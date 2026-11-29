@@ -154,12 +154,12 @@ input[type=text],input[type=password]{font-family:inherit;background:#120a24;bor
   </div>
   <div id="topr">
     <div id="mapname">마을</div>
-    <div class="trow"><button class="tbtn" id="bFold" title="메뉴 열기/닫기">☰ 메뉴</button></div>
+    <div class="trow"><button class="tbtn" id="bChat">💬 채팅</button><button class="tbtn" id="bFold" title="메뉴 열기/닫기">☰ 메뉴</button></div>
     <div id="tbtns" class="hidden">
-    <button class="tbtn" data-tab="stat">상태·스킬</button><button class="tbtn" data-tab="quest">퀘스트</button><button class="tbtn" data-tab="equip">인벤토리</button>
+    <button class="tbtn" data-tab="stat">상태</button><button class="tbtn" data-tab="skill">스킬</button><button class="tbtn" data-tab="quest">퀘스트</button><button class="tbtn" data-tab="equip">인벤토리</button>
     <button class="tbtn" data-tab="map">지도</button><button class="tbtn" id="bGuide">🧭 길안내</button>
     <button class="tbtn" data-tab="party">👥 파티·거래</button><button class="tbtn" id="bCh">📡 서버</button>
-    <button class="tbtn" id="bChat">💬 채팅</button><button class="tbtn hidden" id="bVoice">🎤</button><button class="tbtn hidden" id="bPk">🕊 PvP 끔</button><button class="tbtn" data-tab="cash">💎 상점</button>
+    <button class="tbtn hidden" id="bVoice">🎤</button><button class="tbtn hidden" id="bPk">🕊 PvP 끔</button><button class="tbtn" data-tab="cash">💎 상점</button>
     <button class="tbtn" data-tab="set">⚙ 설정·저장</button><button class="tbtn" id="bFull">⛶ 전체화면</button>
     <button class="tbtn hidden" id="bAdm">👑 관리자</button>
     </div>
@@ -3830,7 +3830,7 @@ function itemName(e,noIc){const it=ITEMS[e.id];return `${noIc?'':itIcon(e.id,18)
 function renderMenu(){
  const inTown=safeHere();
  const tabs=[['stat','상태'],['skill','스킬'+(P.sp?' ⭐':'')]];
- if(menuTab==='quest')tabs.splice(0,9,['quest','퀘스트']);if(menuTab==='sys'||menuTab==='set'||menuTab==='admin')tabs.splice(0,9,['set','⚙ 설정'],['sys','💾 저장'],...(NET.admin?[['admin','👑 관리자']]:[]));if(menuTab==='cash')tabs.splice(0,9,['cash','💎 상점']);
+ if(menuTab==='stat')tabs.splice(0,9,['stat','상태']);if(menuTab==='skill')tabs.splice(0,9,['skill','스킬'+(P.sp?' ⭐':'')]);if(menuTab==='quest')tabs.splice(0,9,['quest','퀘스트']);if(menuTab==='sys'||menuTab==='set'||menuTab==='admin')tabs.splice(0,9,['set','⚙ 설정'],['sys','💾 저장'],...(NET.admin?[['admin','👑 관리자']]:[]));if(menuTab==='cash')tabs.splice(0,9,['cash','💎 상점']);
  if(menuTab==='shop'||menuTab==='sell')tabs.splice(0,9,['shop','구매'],['sell','판매']);
  if(menuTab==='gamble')tabs.splice(0,9,['gamble','도박장']);
  if(menuTab==='book')tabs.splice(0,9,['book','📚 스킬북']);
@@ -4475,7 +4475,8 @@ const TUT=[
  ['#bFold','☰ 메뉴','모든 버튼이 여기 하나로 모여 있어요. 누르면 열리고, 버튼을 고르면 자동으로 닫혀요.'],
  ['[data-tab=set]','⚙ 설정·저장','음악과 효과음 크기를 조절해요. 위쪽 「저장」 탭에서는 직접 저장하거나 타이틀로 돌아가요. (자동 저장도 돼요)'],
  ['#bChat','💬 채팅','같은 맵 사람들에게 말을 걸어요. 말이 머리 위에 말풍선으로 떠요. (PC: Enter)'],
- ['[data-tab=stat]','상태 · 스킬','능력치를 보고 포인트를 찍어요. 위쪽 「스킬」 탭에서는 배운 스킬을 올리고 아래 빈칸 슬롯 3개에 장착해요.'],
+ ['[data-tab=stat]','상태','능력치를 보고 포인트를 찍어요.'],
+ ['[data-tab=skill]','스킬','배운 스킬을 올리고 아래 빈칸 슬롯 3개에 장착해요.'],
  ['[data-tab=quest]','퀘스트','지금 하고 있는 퀘스트와 일일 의뢰를 보여 줘요.'],
  ['#bGuide','🧭 길안내','다음에 갈 곳을 화면에 노란 점선으로 알려 줘요. 누르면 켜고 꺼요.'],
  ['[data-tab=map]','지도','지금 맵 전체 모습과 다른 맵으로 가는 길, 몬스터 정보를 봐요.'],
@@ -4506,7 +4507,7 @@ $('tutPrev').onclick=()=>{if(TS2.i>0){TS2.i--;tutShow();}};
 $('tutSkip').onclick=()=>tutEnd();
 addEventListener('resize',()=>{if(!$('tut').classList.contains('hidden'))tutShow();});
 // 📜 패치노트: 새 패치가 나오면 처음 한 번만 띄운다 (이 기기 기준)
-const PATCH={v:'2026-11-29a',title:'📜 패치노트 · 11월 29일',lines:['🕸 거미줄 갑옷에 전용 그림이 생겼어요 · 💎 상점 탭 추가 (준비 중) · ⚔ PvP 켜기/끄기와 PvP 켜기/끄기와 👑 관리자는 「⚙ 설정·저장」 탭 안으로 옮겼어요 · 🔨 경매인 하몬이 결투 심판 자리로 옮겼어요','🕷 거미 무기에 전용 그림이 생겼어요 · ⛏ 빚 때문에 갇힌 광산에서 버는 돈 3배','🤝 레벨이 60 이상 차이 나면 거래할 수 없어요 · 💳 돈을 빌린 상태에서는 골드 거래·경매장 이용 불가','📂 인벤토리 안에 「🏠 집·농사」 탭 · 「파티·거래」, 「설정·저장」을 하나로 합쳤어요 · 🌑 주간 보스 체력바는 화면 맨 아래, 광폭화까지 남은 시간 표시','🔨 마을 분수 옆에 「경매인 하몬」의 경매장이 생겼어요 · 장비·재료·아이템을 올리고 1분/20분/1시간/12시간 중 기간을 골라요 · 가장 높게 부른 사람에게 팔려요 (수수료 5%)','🏠 끝없는 평야 입구의 「집·농사 상인 한씨」에게서 집을 살 수 있어요 · 텐트 70만 ~ 대저택 10억 · 평야 아무 데나 세우고 들어가 쉴 수 있어요 (비쌀수록 안이 넓어요)','🟫 집 옆 땅을 사서 농사! (첫 땅 1만, 살 때마다 1.5배, 최대 60평) · 거두면 1~3개 · 💧 반쯤 자라면 물을 줘야 끝까지 자라요 (안 주면 멈출 뿐 죽지 않아요)','📦 집 안 상자에 물건 보관 (텐트 10칸 ~ 대저택 200칸) · 🪜 저택·대저택은 2층 · 🚚 집은 언제든 옮길 수 있어요 · 남의 집 근처(대저택+밭 크기)에는 못 지어서 집이 겹치지 않아요','💰 규칙이 바뀌어서 지금까지 산 집·땅 값은 전부 돌려드렸어요','🍳 작물 요리 8가지 추가 (요리사 쿡 · 집 안 부엌) · 집 침대에서 자면 체력·마나가 가득 차요','🥚 보스를 잡으면 0.5% 확률로 「보스알」이 나와요 · 그 지역 재료를 먹이로 주면 깨어나 Lv20까지 자라고, 근처 적을 자동으로 공격해요',
+const PATCH={v:'2026-11-29a',title:'📜 패치노트 · 11월 29일',lines:['💬 채팅 버튼을 메뉴 밖으로 · 상태와 스킬 버튼을 나눴어요 · 🕸 거미줄 갑옷에 전용 그림이 생겼어요 · 💎 상점 탭 추가 (준비 중) · ⚔ PvP 켜기/끄기와 PvP 켜기/끄기와 👑 관리자는 「⚙ 설정·저장」 탭 안으로 옮겼어요 · 🔨 경매인 하몬이 결투 심판 자리로 옮겼어요','🕷 거미 무기에 전용 그림이 생겼어요 · ⛏ 빚 때문에 갇힌 광산에서 버는 돈 3배','🤝 레벨이 60 이상 차이 나면 거래할 수 없어요 · 💳 돈을 빌린 상태에서는 골드 거래·경매장 이용 불가','📂 인벤토리 안에 「🏠 집·농사」 탭 · 「파티·거래」, 「설정·저장」을 하나로 합쳤어요 · 🌑 주간 보스 체력바는 화면 맨 아래, 광폭화까지 남은 시간 표시','🔨 마을 분수 옆에 「경매인 하몬」의 경매장이 생겼어요 · 장비·재료·아이템을 올리고 1분/20분/1시간/12시간 중 기간을 골라요 · 가장 높게 부른 사람에게 팔려요 (수수료 5%)','🏠 끝없는 평야 입구의 「집·농사 상인 한씨」에게서 집을 살 수 있어요 · 텐트 70만 ~ 대저택 10억 · 평야 아무 데나 세우고 들어가 쉴 수 있어요 (비쌀수록 안이 넓어요)','🟫 집 옆 땅을 사서 농사! (첫 땅 1만, 살 때마다 1.5배, 최대 60평) · 거두면 1~3개 · 💧 반쯤 자라면 물을 줘야 끝까지 자라요 (안 주면 멈출 뿐 죽지 않아요)','📦 집 안 상자에 물건 보관 (텐트 10칸 ~ 대저택 200칸) · 🪜 저택·대저택은 2층 · 🚚 집은 언제든 옮길 수 있어요 · 남의 집 근처(대저택+밭 크기)에는 못 지어서 집이 겹치지 않아요','💰 규칙이 바뀌어서 지금까지 산 집·땅 값은 전부 돌려드렸어요','🍳 작물 요리 8가지 추가 (요리사 쿡 · 집 안 부엌) · 집 침대에서 자면 체력·마나가 가득 차요','🥚 보스를 잡으면 0.5% 확률로 「보스알」이 나와요 · 그 지역 재료를 먹이로 주면 깨어나 Lv20까지 자라고, 근처 적을 자동으로 공격해요',
  '🐾 보스가 Lv15가 되면 올라탈 수 있어요 (이동 속도 150%)',
  '🕸 거미 지역 장비가 생겼어요 · 대장장이 제작에서 거미 무기(모든 직업)와 거미줄 갑옷을 만들 수 있어요','💣 개틀링건(3차) 새 스킬 「폭탄 포탑」',
  '🔫 레인저 기본 공격 피해 1.5배',
