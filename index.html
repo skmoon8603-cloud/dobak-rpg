@@ -159,8 +159,8 @@ input[type=text],input[type=password]{font-family:inherit;background:#120a24;bor
     <button class="tbtn" data-tab="stat">상태·스킬</button><button class="tbtn" data-tab="quest">퀘스트</button><button class="tbtn" data-tab="equip">인벤토리</button>
     <button class="tbtn" data-tab="map">지도</button><button class="tbtn" id="bGuide">🧭 길안내</button>
     <button class="tbtn" data-tab="party">👥 파티·거래</button><button class="tbtn" id="bCh">📡 서버</button>
-    <button class="tbtn" id="bChat">💬 채팅</button><button class="tbtn hidden" id="bVoice">🎤</button><button class="tbtn" id="bPk">🕊 PvP 끔</button>
-    <button class="tbtn" data-tab="set">⚙ 설정·저장</button><button class="tbtn" id="bFull">⛶ 전체화면</button>
+    <button class="tbtn" id="bChat">💬 채팅</button><button class="tbtn hidden" id="bVoice">🎤</button><button class="tbtn hidden" id="bPk">🕊 PvP 끔</button><button class="tbtn" data-tab="cash">💎 상점</button>
+    <button class="tbtn" data-tab="set">⚙ 설정·저장·PvP</button><button class="tbtn" id="bFull">⛶ 전체화면</button>
     <button class="tbtn hidden" id="bAdm">👑 관리자</button>
     </div>
   </div>
@@ -2080,6 +2080,13 @@ function aucBind(B){const on=(a,f)=>B.querySelectorAll('['+a+']').forEach(b=>b.o
   if(!r.ok){toast('🔨 '+aucErr(r.j&&r.j.error));aucLoad();return;}
   P.gold-=amt;sfx('coin');toast(`🔨 ${amt.toLocaleString()} G 입찰! (더 높은 입찰이 오면 돌려받아요)`);save(true);try{netFlush();}catch(e){}aucLoad();});
  on('data-acan',async id=>{const r=await netApi('/api/rpg/auc/cancel',{id}).catch(()=>({}));if(!r.ok){toast('🔨 '+aucErr(r.j&&r.j.error));return;}toast('경매를 취소했어요 · 물건은 곧 돌아와요');aucLoad();});}
+// ===== 💎 상점 (현금 결제) =====
+const CASH=[ // 상품은 여기에 추가 · on:1 이 되기 전까지는 「준비 중」으로만 보여요
+ {id:'c1',ic:'💰',name:'골드 꾸러미 (소)',desc:'100만 G',won:1000,on:0},
+ {id:'c2',ic:'💰',name:'골드 꾸러미 (대)',desc:'1,200만 G',won:10000,on:0},
+ {id:'c3',ic:'⭐',name:'경험치 2배권 ×10',desc:'1분짜리 10장',won:3000,on:0},
+ {id:'c4',ic:'💰',name:'골드 2배권 ×10',desc:'1분짜리 10장',won:3000,on:0}];
+function cashHtml(){return `<div style="font-size:12px;color:#b7a6d9;margin-bottom:8px">💎 현금으로 사는 상점이에요 · 결제는 아직 준비 중이에요</div>`+CASH.map(c=>`<div class="row"><div class="t">${c.ic} ${esc(c.name)}<small>${esc(c.desc)}</small></div><button class="btn ${c.on?'gold':''}" data-cash="${c.id}" ${c.on?'':'disabled'}>${c.on?c.won.toLocaleString()+'원':'준비 중'}</button></div>`).join('');}
 // ===== 탈것 =====
 const VEH={kick:{name:'킥보드',ic:'🛴',price:150000,spd:.1,seats:0,up:4,ped:1},fixie:{name:'픽시',ic:'🚲',price:1500000,spd:.3,seats:0,up:9,ped:1},moto:{name:'오토바이',ic:'🏍',price:5000000,spd:.5,seats:1,up:10},bonggu:{name:'봉구차',ic:'🚐',price:10000000,spd:.7,seats:2,up:20,car:1},lambo:{name:'람보르기니',ic:'🏎',price:100000000,spd:1,seats:2,up:5,car:1},heli:{name:'헬기',ic:'🚁',price:1000000000,spd:1.5,seats:2,up:16}};
 const seatOff=(v,seat)=>v==='moto'?15:12+12*seat;
@@ -3057,13 +3064,14 @@ function drawHuman(x,y,o){
  if(o.wt===5||o.armor==='a_dragon'){const a=.2+.12*Math.sin(gameT*5+x*.1);ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(x,y-16,3,x,y-16,o.wt===5&&o.armor==='a_dragon'?32:26);g.addColorStop(0,'rgba(255,61,0,'+a+')');g.addColorStop(.6,'rgba(213,0,0,'+(a*.5)+')');g.addColorStop(1,'rgba(255,0,0,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y-16,32,0,7);ctx.fill();ctx.globalCompositeOperation='source-over';
   if(live&&Math.random()<.18)parts.push({x:x+rnd(-11,11),y:y-rnd(2,30),vx:rnd(-8,8),vy:-rnd(20,45),life:rnd(.4,.8),color:Math.random()<.5?'#ff5722':'#ffab00',s:2});}
  else if((o.wt===6||o.armor==='a_anubis')&&live&&Math.random()<.12)parts.push({x:x+rnd(-11,11),y:y-rnd(2,30),vx:rnd(-6,6),vy:-rnd(15,35),life:.7,color:Math.random()<.6?'#ffd740':'#00e5ff',s:2});
+ else if(o.armor==='a_spider'&&live&&Math.random()<.1)parts.push({x:x+rnd(-9,9),y:y-rnd(6,20),vx:rnd(-3,3),vy:rnd(10,25),life:.8,color:Math.random()<.6?'#76ff03':'#aa00ff',s:2});
  else if((o.wt===7||o.armor==='a_yeti')&&live&&Math.random()<.12)parts.push({x:x+rnd(-12,12),y:y-rnd(18,36),vx:rnd(-8,8),vy:rnd(8,22),life:.9,color:Math.random()<.6?'#ffffff':'#b3e5fc',s:2});
  else if(o.wt===4&&live&&Math.random()<.07)parts.push({x:x+rnd(-10,10),y:y-rnd(4,28),vx:rnd(-5,5),vy:-rnd(15,30),life:.8,color:'#b2ebf2',s:2});
  if(o.tail){const sw=Math.sin(gameT*4+x)*2;px(x-5,y-8,10,6,o.tail);px(x-3+sw*.5,y-2,6,3,o.tail);px(x-7+sw,y+1,5,3,o.tail);px(x+2+sw,y+1,5,3,o.tail);px(x-4,y-7,2,2,'#ffffff66');px(x+1,y-5,2,2,'#ffffff66');}
  else{px(x-5,y-8+(st>0?-1:0),4,8,'#3a2a1a');px(x+1,y-8+(st<0?-1:0),4,8,'#3a2a1a');}
  if(o.armor==='cloak'){px(x-11,y-19,22,17,'#240a44');px(x-11,y-4,22,2,'#5a1fa3');}
  px(x-7,y-18,14,11,o.outfit);px(x-7,y-11,14,2,'rgba(0,0,0,.25)');px(x-9,y-17,3,7,o.outfit);px(x+6,y-17,3,7,o.outfit);
- if(o.armor){const ac={a1:['#8a5a2b','#6b4423'],a2:['#aab2bb','#6f7780'],a3:['#bfe9f2','#5fb4c9'],cloak:['#3a1466','#e040fb'],a_hide:['#8d8d8d','#5f5f5f'],a_bone:['#efe6d2','#a1937a'],a_scale:['#26a69a','#00695c'],a_dragon:['#c62828','#4a0000'],a_anubis:['#1a1a1a','#ffd740'],a_yeti:['#f5f5f5','#b0bec5'],a_desert:['#e6c99a','#a1793e'],a_snow:['#eceff1','#90a4ae']}[o.armor];if(ac){
+ if(o.armor){const ac={a1:['#8a5a2b','#6b4423'],a2:['#aab2bb','#6f7780'],a3:['#bfe9f2','#5fb4c9'],cloak:['#3a1466','#e040fb'],a_hide:['#8d8d8d','#5f5f5f'],a_bone:['#efe6d2','#a1937a'],a_scale:['#26a69a','#00695c'],a_dragon:['#c62828','#4a0000'],a_anubis:['#1a1a1a','#ffd740'],a_yeti:['#f5f5f5','#b0bec5'],a_spider:['#2a1238','#4a148c'],a_desert:['#e6c99a','#a1793e'],a_snow:['#eceff1','#90a4ae']}[o.armor];if(ac){
   if(o.armor==='cloak'){px(x-9,y-19,18,3,ac[0]);px(x-2,y-18,4,4,ac[1]);}
   else{px(x-7,y-18,14,7,ac[0]);px(x-10,y-19,4,5,ac[1]);px(x+6,y-19,4,5,ac[1]);px(x-1,y-17,2,6,ac[1]);if(o.armor==='a3')px(x-5,y-16,2,2,'#fff');
    if(o.armor==='a_hide'){px(x-7,y-12,14,2,'#cfcfcf');px(x-10,y-20,4,2,'#cfcfcf');px(x+6,y-20,4,2,'#cfcfcf');px(x-4,y-15,2,2,'#bdbdbd');px(x+3,y-17,2,2,'#bdbdbd');}
@@ -3073,6 +3081,7 @@ function drawHuman(x,y,o){
    if(o.armor==='a_snow'){px(x-9,y-19,18,12,'#eceff1');px(x-9,y-14,18,1,'#cfd8dc');px(x-9,y-10,18,1,'#cfd8dc');px(x-1,y-19,2,12,'#90a4ae');px(x-11,y-18,4,9,'#eceff1');px(x+7,y-18,4,9,'#eceff1');px(x-11,y-10,4,2,'#8d6e63');px(x+7,y-10,4,2,'#8d6e63');px(x-8,y-21,16,3,'#a1887f');px(x-7,y-22,3,2,'#bcaaa4');px(x+4,y-22,3,2,'#bcaaa4');px(x-8,y-32,16,4,'#d84315');px(x-2,y-35,4,3,'#ffffff');} // 방한복: 패딩·털 깃·털모자
    if(o.armor==='a_anubis'){px(x-8,y-19,16,13,'#1a1a1a');for(let i=0;i<3;i++)px(x-8,y-17+i*4,16,1,'#ffd740');px(x-2,y-19,4,13,'#ffd740');px(x-1,y-16,2,2,'#00bfa5');px(x-12,y-21,5,5,'#ffd740');px(x+7,y-21,5,5,'#ffd740');px(x-11,y-20,3,3,'#1a1a1a');px(x+8,y-20,3,3,'#1a1a1a');px(x-8,y-7,16,3,'#1a1a1a');px(x-8,y-5,16,1,'#ffd740');px(x-7,y-35,2,6,'#1a1a1a');px(x+5,y-35,2,6,'#1a1a1a');px(x-7,y-35,2,2,'#ffd740');px(x+5,y-35,2,2,'#ffd740');} // 아누비스의 수의: 검정·황금 띠, 자칼 귀
    if(o.armor==='a_yeti'){px(x-10,y-20,20,15,'#f5f5f5');for(let i=0;i<5;i++)px(x-9+i*4,y-6+(i%2),3,2,'#ffffff');px(x-10,y-20,20,1,'#e0e0e0');px(x-3,y-16,6,6,'#cfd8dc');px(x-2,y-15,1,1,'#4fc3f7');px(x+1,y-15,1,1,'#4fc3f7');px(x-13,y-21,6,7,'#fafafa');px(x+7,y-21,6,7,'#fafafa');px(x-13,y-15,6,1,'#4fc3f7');px(x+7,y-15,6,1,'#4fc3f7');px(x-11,y-23,2,2,'#4fc3f7');px(x+9,y-23,2,2,'#4fc3f7');} // 예티 털 갑옷: 북슬북슬 흰 털, 얼음 장식
+   if(o.armor==='a_spider'){px(x-9,y-20,18,15,'#24102f');px(x-9,y-6,18,2,'#4a148c');const W='rgba(236,230,255,.85)';px(x-1,y-20,1,15,W);px(x-9,y-13,18,1,W);for(let i=1;i<5;i++){px(x-1-i*2,y-13-i*1.5,1,1,W);px(x-1+i*2,y-13-i*1.5,1,1,W);px(x-1-i*2,y-13+i*1.5,1,1,W);px(x-1+i*2,y-13+i*1.5,1,1,W);}px(x-5,y-17,9,1,W);px(x-5,y-9,9,1,W);px(x-5,y-17,1,8,W);px(x+3,y-17,1,8,W);px(x-3,y-15,1,1,'#76ff03');px(x+1,y-15,1,1,'#76ff03');px(x-2,y-11,3,2,'#64dd17');px(x-13,y-22,6,6,'#3b1a4f');px(x+7,y-22,6,6,'#3b1a4f');px(x-15,y-24,2,4,'#1a0a24');px(x-17,y-26,2,3,'#1a0a24');px(x+13,y-24,2,4,'#1a0a24');px(x+15,y-26,2,3,'#1a0a24');px(x-11,y-20,2,2,'#aa00ff');px(x+9,y-20,2,2,'#aa00ff');} // 거미줄 갑옷: 검보라 몸통·흰 거미줄 무늬·독 초록 눈·어깨 거미 다리
    if(o.armor==='a_dragon'){for(let i=0;i<3;i++)for(let j=0;j<4;j++)px(x-7+j*4+(i%2)*2,y-17+i*2,2,1,'#ff5252');px(x-7,y-12,14,1,'#ffd740');px(x-3,y-19,6,2,'#ffd740');px(x-1,y-18,2,2,'#ff1744');px(x-11,y-22,2,3,'#212121');px(x-9,y-23,2,2,'#212121');px(x+9,y-22,2,3,'#212121');px(x+7,y-23,2,2,'#212121');}}}}
  px(x-6,y-29,12,11,o.skin);
  if(o.ear){px(x-9,y-26,3,3,o.skin);px(x+6,y-26,3,3,o.skin);px(x-10,y-28,2,2,o.skin);px(x+8,y-28,2,2,o.skin);}
@@ -3724,6 +3733,7 @@ function itemSpr(id){const it=ITEMS[id];if(!it)return['star','#bdbdbd'];const n=
  if(it.slot==='weapon'&&it.tier===8&&it.cls){const cl=it.cls;return[cl==='mage'||cl==='spirit'?'spstaff':cl==='archer'?'spbow':cl==='ranger'?'spgun':cl==='ninja'?'spkunai':'spsword','#8e24aa'];}
  if(it.slot==='weapon'){if(id==='baton')return['stick','#37474f'];if(id==='catsword')return['sword','#f8bbd0'];const cl=it.cls||'';
   const s=cl==='mage'||cl==='spirit'?'staff':cl==='archer'?'bow':cl==='ranger'?(/캐논|포|소총/.test(n)?'cannon':'gun'):cl==='ninja'?'kunai':cl==='novice'?'stick':/대검|슬레이어/.test(n)?'bigsword':'sword';return[s,cl==='novice'?'#8d6e63':c];}
+ if(id==='a_spider')return['sparmor','#6a1b9a'];
  if(it.slot==='armor')return[/로브|수의|방한복|망토/.test(n)?'robe':'armor',c];
  if(id==='r4')return['dice','#ffd740'];return[/목걸이/.test(n)?'amulet':/부적/.test(n)?'charm':'ring',c];}
 const CONSPR={hp:['potion','#e53935'],mp:['potion','#1e88e5'],haste:['potion','#26c6da'],lifepot:['potion','#ff1744'],manapot:['potion','#2979ff'],dragonelix:['potion','#ff6d00'],scroll:['scroll','#8d6e63'],seascroll:['scroll','#29b6f6'],desertscroll:['scroll','#ffb300'],snowscroll:['scroll','#80deea'],
@@ -3739,6 +3749,7 @@ Object.assign(SPR,{
  spstaff:['.k..kk..k...','..kk11kk....','.kk1GG1kk...','..k1111k....','.k.k33k.k...','....kbk.....','...kbk......','..kbk.......','.kbk........','kbk.........','kk..........','............'],
  spbow:['...kkk......','..k13Gk.....','..k3kwwk....','.k3kw.w.w...','.k1kww...w..','.k1k.w....w.','.k1kww...w..','.k3kw.w.w...','..k3kwwk....','..k13Gk.....','...kkk......','............'],
  spgun:['............','..kkk.......','.kGGGk......','kkkkkkkkkkk.','k3111111111k','k1kGk1kGk11k','kk11kkkkkkk.','.kbbk.......','.kbbk..G....','kbbk........','kkk....G....','............'],
+ sparmor:['..kk....kk..','.k33k..k33k.','k3w33kk33w3k','k31w1111w13k','.k1w1ww1w1k.','.k1ww11ww1k.','.kwwwGGwwwk.','.k1ww11ww1k.','.k1w1ww1w1k.','.k3w1111w3k.','.k33333333k.','..kkkkkkkk..'],
  spkunai:['.........kk.','........kGk.','.......k1Gk.','......k12k..','.....k12k...','....kk2k....','...k3kk.....','..k3k.......','.kwk........','k.k.........','kk..........','............'],
  potato:['............','............','...kkkkk....','..k22111k...','.k2211111k..','.k21131111k.','.k11111131k.','.k13111111k.','..k1111133k.','...k3333kk..','....kkkk....','............'],
  carrot:['.....G.G....','...G.GGG.G..','....GGGGG...','...kk111kk..','...k21111k..','....k2113k..','....k2113k..','.....k13k...','.....k13k...','......k3k...','......kk....','............'],
@@ -3819,9 +3830,9 @@ function itemName(e,noIc){const it=ITEMS[e.id];return `${noIc?'':itIcon(e.id,18)
 function renderMenu(){
  const inTown=safeHere();
  const tabs=[['stat','상태'],['skill','스킬'+(P.sp?' ⭐':'')]];
- if(menuTab==='quest')tabs.splice(0,9,['quest','퀘스트']);if(menuTab==='sys'||menuTab==='set')tabs.splice(0,9,['set','⚙ 설정'],['sys','💾 저장']);
+ if(menuTab==='quest')tabs.splice(0,9,['quest','퀘스트']);if(menuTab==='sys'||menuTab==='set'||menuTab==='admin')tabs.splice(0,9,['set','⚙ 설정'],['sys','💾 저장'],...(NET.admin?[['admin','👑 관리자']]:[]));if(menuTab==='cash')tabs.splice(0,9,['cash','💎 상점']);
  if(menuTab==='shop'||menuTab==='sell')tabs.splice(0,9,['shop','구매'],['sell','판매']);
- if(menuTab==='gamble')tabs.splice(0,9,['gamble','도박장']);if(menuTab==='admin')tabs.splice(0,9,['admin','👑 관리자']);
+ if(menuTab==='gamble')tabs.splice(0,9,['gamble','도박장']);
  if(menuTab==='book')tabs.splice(0,9,['book','📚 스킬북']);
  if(menuTab==='equip'||menuTab==='home')tabs.splice(0,9,['equip','🎒 인벤토리'],['home','🏠 집·농사']);
  if(menuTab==='nick')tabs.splice(0,9,['nick','✏ 이름 바꾸기']);
@@ -3838,7 +3849,7 @@ function renderMenu(){
  if(menuTab==='smith')tabs.splice(0,9,['smith','🔨 강화']);
  if(menuTab==='bank')tabs.splice(0,9,['bank','🏦 은행']);
  if(menuTab==='slot'||menuTab==='roul')tabs.splice(0,9,['slot','🎰 슬롯머신'],['roul','🎡 빙글판']);
- $('mTitle').textContent={bank:'🏦 도박 은행',smith:'대장장이 볼프의 모루',slot:'🎰 카지노',roul:'🎰 카지노',cook:map&&map.home?'🍳 우리 집 부엌':'요리사 쿡의 요리점',home:'🏠 집 · 농사',chest:'📦 우리 집 상자',auc:'🔨 분수 옆 경매장',sign:'📋 '+(signKey==='sea'?'해저마을':'평화의 마을')+' 표지판',shop:'상점',sell:'상점',gamble:'도박장',book:'아르카의 마법 도서관',equip:'인벤토리',nick:'작명가 렌',title:'칭호',map:'지도',craft:'대장장이 볼프의 대장간',daily:'의뢰 게시판',fish:'낚시',trade:'거래',party:'파티'}[menuTab]||'메뉴';
+ $('mTitle').textContent={bank:'🏦 도박 은행',smith:'대장장이 볼프의 모루',slot:'🎰 카지노',roul:'🎰 카지노',cook:map&&map.home?'🍳 우리 집 부엌':'요리사 쿡의 요리점',home:'🏠 집 · 농사',chest:'📦 우리 집 상자',auc:'🔨 분수 옆 경매장',sign:'📋 '+(signKey==='sea'?'해저마을':'평화의 마을')+' 표지판',shop:'상점',sell:'상점',cash:'💎 상점',gamble:'도박장',book:'아르카의 마법 도서관',equip:'인벤토리',nick:'작명가 렌',title:'칭호',map:'지도',craft:'대장장이 볼프의 대장간',daily:'의뢰 게시판',fish:'낚시',trade:'거래',party:'파티'}[menuTab]||'메뉴';
  $('mTabs').innerHTML=tabs.map(t=>`<button class="${t[0]===menuTab?'on':''}" data-t="${t[0]}">${t[1]}</button>`).join('');
  $('mTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{menuTab=b.dataset.t;renderMenu();});
  const B=$('mBody');calc();const s=P.st;let h='';
@@ -3902,11 +3913,14 @@ function renderMenu(){
   if(P.hq&&P.hq.s!=='none'&&P.hq.s!=='done'&&P.cls==='novice')h+=`<div class="row"><div class="t"><b style="color:#c58bff">🕯 히든: 슬라임 100마리</b><small>보상: 히든 직업 「마검사」 · 마을 남서쪽 끝 집의 수상한 자</small></div><div>${P.hq.s==='clear'?'✅ 보고하기':P.hq.c+'/100'}</div></div>`;
   h+=`<br><div style="color:#b7a6d9;font-size:12px">진행: ${Math.min(q.i,QUESTS.length)}/${QUESTS.length}<br>마을 동쪽 → 바람의 들판 → 북동쪽 끝 → 모르간의 던전</div>`;
  }else if(menuTab==='admin'){h=admHtml();
+ }else if(menuTab==='cash'){h=cashHtml();
  }else if(menuTab==='set'){
   h=`<div style="font-weight:bold;color:#ffe9a8;margin-bottom:6px">🔊 소리</div>
 <div class="row"><div class="t">소리 전체<small>끄면 음악과 효과음이 모두 멈춰요</small></div><button class="btn ${muted?'':'gold'}" id="setMute">${muted?'🔇 꺼짐':'🔊 켜짐'}</button></div>
 <div class="row" style="flex-direction:column;align-items:stretch"><div class="t">🎵 음악 <b id="vmN">${VOLM}</b>%</div><input type="range" id="vmR" min="0" max="100" step="5" value="${VOLM}"></div>
-<div class="row" style="flex-direction:column;align-items:stretch"><div class="t">✨ 효과음 (스킬·공격 소리) <b id="vsN">${VOLS}</b>%</div><input type="range" id="vsR" min="0" max="100" step="5" value="${VOLS}"></div>`;
+<div class="row" style="flex-direction:column;align-items:stretch"><div class="t">✨ 효과음 (스킬·공격 소리) <b id="vsN">${VOLS}</b>%</div><input type="range" id="vsR" min="0" max="100" step="5" value="${VOLS}"></div>
+<div style="font-weight:bold;color:#ffe9a8;margin:12px 0 6px">⚔ PvP</div>
+<div class="row"><div class="t">PvP<small>켠 사람끼리는 마을에서도 서로 공격할 수 있어요 · 공격받은 뒤 10초는 못 꺼요</small></div><button class="btn ${P.pk?'red':''}" id="setPk">${P.pk?'⚔ 켬':'🕊 꺼짐'}</button></div>`+(NET.admin?`<div style="font-weight:bold;color:#ffe9a8;margin:12px 0 6px">👑 관리자</div><button class="btn gold" id="setAdm">👑 관리자 창 열기</button>`:'');
  }else if(menuTab==='sys'){
   h=``+`<div style="margin-bottom:8px;font-size:12px;color:${NET.token?'#7dff7d':'#b7a6d9'}">${NET.token?'👤 '+esc(NET.nick)+' 계정 · 서버에 저장돼요'+(NET.live?' · 실시간 접속 중':''):'이 기기에만 저장돼요'}</div><button class="btn gold" id="mSave">💾 저장하기</button> <span style="font-size:11px;color:#b7a6d9">(5분마다, 그리고 맵을 옮길 때도 자동 저장돼요)</span><br><br><button class="btn" id="mTut">📖 화면 설명 다시 보기</button><br><br><button class="btn red" id="mTitleBtn">타이틀로</button>
   <br><br><div style="font-size:12px;color:#b7a6d9;line-height:1.7">PC: WASD/방향키 이동 · Space/클릭 공격(마우스 방향 조준) · 1~3 스킬 · Shift 대쉬 · E 대화 · Z/X 물약 · I 인벤토리 · M 메뉴 · Enter 채팅<br>폰: 왼쪽 화면을 누르고 드래그해서 이동 · 오른쪽 버튼으로 공격/스킬 (가까운 적 자동 조준)</div>`;
@@ -3925,7 +3939,7 @@ function renderMenu(){
   <div style="color:#b7a6d9;font-size:12px;margin-top:6px">🔨 장비 강화는 대장장이 볼프에게 · 🎰 슬롯머신·빙글판은 카지노 안에서!</div>`;
  }
  B.innerHTML=h;
- if(menuTab==='set'){const sm=$('setMute');if(sm)sm.onclick=()=>{muted=!muted;try{localStorage.setItem('dobakrpg_mute',muted?'1':'0');}catch(e){}bgmUpdate();renderMenu();};
+ if(menuTab==='set'){const sp=$('setPk');if(sp)sp.onclick=()=>{pkToggle();renderMenu();};const sa=$('setAdm');if(sa)sa.onclick=()=>{menuTab='admin';renderMenu();};const sm=$('setMute');if(sm)sm.onclick=()=>{muted=!muted;try{localStorage.setItem('dobakrpg_mute',muted?'1':'0');}catch(e){}bgmUpdate();renderMenu();};
   const vm=$('vmR'),vs=$('vsR');if(vm)vm.oninput=()=>{VOLM=+vm.value;$('vmN').textContent=VOLM;applyVol();};if(vs){vs.oninput=()=>{VOLS=+vs.value;$('vsN').textContent=VOLS;applyVol();};vs.onchange=()=>sfx('hit');}}
  B.querySelectorAll('[data-title]').forEach(b=>b.onclick=()=>{P.title=b.dataset.title;sfx('coin');renderMenu();});
  B.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{addPt(b.dataset.pt);renderMenu();});B.querySelectorAll('[data-pt10]').forEach(b=>b.onclick=()=>{addPt(b.dataset.pt10,10);renderMenu();});
@@ -4492,7 +4506,7 @@ $('tutPrev').onclick=()=>{if(TS2.i>0){TS2.i--;tutShow();}};
 $('tutSkip').onclick=()=>tutEnd();
 addEventListener('resize',()=>{if(!$('tut').classList.contains('hidden'))tutShow();});
 // 📜 패치노트: 새 패치가 나오면 처음 한 번만 띄운다 (이 기기 기준)
-const PATCH={v:'2026-11-28g',title:'📜 패치노트 · 11월 28일',lines:['🕷 거미 무기에 전용 그림이 생겼어요 · ⛏ 빚 때문에 갇힌 광산에서 버는 돈 3배','🤝 레벨이 60 이상 차이 나면 거래할 수 없어요 · 💳 돈을 빌린 상태에서는 골드 거래·경매장 이용 불가','📂 인벤토리 안에 「🏠 집·농사」 탭 · 「파티·거래」, 「설정·저장」을 하나로 합쳤어요 · 🌑 주간 보스 체력바는 화면 맨 아래, 광폭화까지 남은 시간 표시','🔨 마을 분수 옆에 「경매인 하몬」의 경매장이 생겼어요 · 장비·재료·아이템을 올리고 1분/20분/1시간/12시간 중 기간을 골라요 · 가장 높게 부른 사람에게 팔려요 (수수료 5%)','🏠 끝없는 평야 입구의 「집·농사 상인 한씨」에게서 집을 살 수 있어요 · 텐트 70만 ~ 대저택 10억 · 평야 아무 데나 세우고 들어가 쉴 수 있어요 (비쌀수록 안이 넓어요)','🟫 집 옆 땅을 사서 농사! (첫 땅 1만, 살 때마다 1.5배, 최대 60평) · 거두면 1~3개 · 💧 반쯤 자라면 물을 줘야 끝까지 자라요 (안 주면 멈출 뿐 죽지 않아요)','📦 집 안 상자에 물건 보관 (텐트 10칸 ~ 대저택 200칸) · 🪜 저택·대저택은 2층 · 🚚 집은 언제든 옮길 수 있어요 · 남의 집 근처(대저택+밭 크기)에는 못 지어서 집이 겹치지 않아요','💰 규칙이 바뀌어서 지금까지 산 집·땅 값은 전부 돌려드렸어요','🍳 작물 요리 8가지 추가 (요리사 쿡 · 집 안 부엌) · 집 침대에서 자면 체력·마나가 가득 차요','🥚 보스를 잡으면 0.5% 확률로 「보스알」이 나와요 · 그 지역 재료를 먹이로 주면 깨어나 Lv20까지 자라고, 근처 적을 자동으로 공격해요',
+const PATCH={v:'2026-11-29a',title:'📜 패치노트 · 11월 29일',lines:['🕸 거미줄 갑옷에 전용 그림이 생겼어요 · 💎 상점 탭 추가 (준비 중) · ⚔ PvP 켜기/끄기와 👑 관리자는 「⚙ 설정·저장·PvP」 안으로 옮겼어요','🕷 거미 무기에 전용 그림이 생겼어요 · ⛏ 빚 때문에 갇힌 광산에서 버는 돈 3배','🤝 레벨이 60 이상 차이 나면 거래할 수 없어요 · 💳 돈을 빌린 상태에서는 골드 거래·경매장 이용 불가','📂 인벤토리 안에 「🏠 집·농사」 탭 · 「파티·거래」, 「설정·저장」을 하나로 합쳤어요 · 🌑 주간 보스 체력바는 화면 맨 아래, 광폭화까지 남은 시간 표시','🔨 마을 분수 옆에 「경매인 하몬」의 경매장이 생겼어요 · 장비·재료·아이템을 올리고 1분/20분/1시간/12시간 중 기간을 골라요 · 가장 높게 부른 사람에게 팔려요 (수수료 5%)','🏠 끝없는 평야 입구의 「집·농사 상인 한씨」에게서 집을 살 수 있어요 · 텐트 70만 ~ 대저택 10억 · 평야 아무 데나 세우고 들어가 쉴 수 있어요 (비쌀수록 안이 넓어요)','🟫 집 옆 땅을 사서 농사! (첫 땅 1만, 살 때마다 1.5배, 최대 60평) · 거두면 1~3개 · 💧 반쯤 자라면 물을 줘야 끝까지 자라요 (안 주면 멈출 뿐 죽지 않아요)','📦 집 안 상자에 물건 보관 (텐트 10칸 ~ 대저택 200칸) · 🪜 저택·대저택은 2층 · 🚚 집은 언제든 옮길 수 있어요 · 남의 집 근처(대저택+밭 크기)에는 못 지어서 집이 겹치지 않아요','💰 규칙이 바뀌어서 지금까지 산 집·땅 값은 전부 돌려드렸어요','🍳 작물 요리 8가지 추가 (요리사 쿡 · 집 안 부엌) · 집 침대에서 자면 체력·마나가 가득 차요','🥚 보스를 잡으면 0.5% 확률로 「보스알」이 나와요 · 그 지역 재료를 먹이로 주면 깨어나 Lv20까지 자라고, 근처 적을 자동으로 공격해요',
  '🐾 보스가 Lv15가 되면 올라탈 수 있어요 (이동 속도 150%)',
  '🕸 거미 지역 장비가 생겼어요 · 대장장이 제작에서 거미 무기(모든 직업)와 거미줄 갑옷을 만들 수 있어요','💣 개틀링건(3차) 새 스킬 「폭탄 포탑」',
  '🔫 레인저 기본 공격 피해 1.5배',
@@ -4511,7 +4525,7 @@ function patchNote2(){if(!P||dlgState)return;dialog(PATCH.title,[PATCH.lines]);}
 function startGame(isNew){
  $('title').classList.add('hidden');$('hud').classList.remove('hidden');$('ctrl').classList.remove('hidden');
  if(String(P.map).startsWith('arena')){P.map='village';P.x=33.5*TS;P.y=19.6*TS;}
- fixPlayer();calc();if(isNew){P.hp=P.st.hp;P.mp=P.st.mp;}P.pk=pkForced();pkBtn();$('bAdm').classList.toggle('hidden',!NET.admin);$('iHp').innerHTML=consIcon('hp',22);$('iMp').innerHTML=consIcon('mp',22);
+ fixPlayer();calc();if(isNew){P.hp=P.st.hp;P.mp=P.st.mp;}P.pk=pkForced();pkBtn();$('iHp').innerHTML=consIcon('hp',22);$('iMp').innerHTML=consIcon('mp',22);
  if(NET.admin&&NET.token&&!P.flags.admin)adminGift();
  if(NET.admin&&NET.token&&!P.flags.eggs2){P.flags.eggs2=1;if(!P.pets)P.pets={};for(const t in PETS)for(let n=0;n<2;n++)P.pets[petNewKey(t)]={lv:0,xp:0};setTimeout(()=>{toast('🥚 관리자: 모든 보스알 2개씩 지급!');log('🥚 관리자 지급: 보스알 '+Object.keys(PETS).length*2+'개 (인벤토리 「보스」 칸)');},2600);save(true);}
  if(NET.token&&(NET.admin||NET.nick==='이태희')&&!(P.eq.weapon&&P.eq.weapon.id==='baton')&&!P.bag.some(x=>x.id==='baton')){P.bag.push({id:'baton',plus:0});setTimeout(()=>toast('🚓 경찰봉 지급! (인벤토리에서 장착)'),2200);}
