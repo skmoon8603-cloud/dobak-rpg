@@ -4259,7 +4259,7 @@ function fishSpot(){return map&&map.key==='snowvil'?'ice':'lake';}
 function fishPick(sp){const L=FISHES.filter(f=>f[2]===sp),tot=L.reduce((a,f)=>a+f[3],0);let r=Math.random()*tot;for(const f of L){r-=f[3];if(r<=0)return f;}return L[0];}
 function fishHtml(){const sp=fishSpot();return `<div style="font-size:12px">🎣 <b>${FSP[sp]}</b> · 입질이 오면 버튼을 <b>누르고 있으면</b> 초록 칸이 올라가고, 떼면 내려가요. 물고기를 초록 칸 안에 두면 오른쪽 게이지가 차요!</div>
  <div style="display:flex;gap:10px;justify-content:center;margin:10px 0"><div id="fbBar" style="position:relative;width:52px;height:${FB.H}px;background:linear-gradient(#0d47a1,#01204a);border:3px solid #8d6e63;border-radius:8px;overflow:hidden"><div id="fbZone" style="position:absolute;left:2px;right:2px;bottom:0;height:${FB.Z}px;background:rgba(118,255,3,.45);border:2px solid #76ff03;border-radius:6px;box-sizing:border-box"></div><div id="fbFish" style="position:absolute;left:0;right:0;text-align:center;font-size:24px;line-height:24px;bottom:110px;filter:drop-shadow(0 0 3px #000)">🐟</div></div>
- <div style="position:relative;width:14px;height:${FB.H}px;background:#2a1c4a;border:2px solid #6a4fb3;border-radius:6px;overflow:hidden"><div id="fbProg" style="position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(#ffd740,#ff6d00)"></div></div></div>
+ <div style="position:relative;width:14px;height:${FB.H}px;background:#2a1c4a;border:2px solid #6a4fb3;border-radius:6px;overflow:hidden"><div id="fbProg" style="position:absolute;left:0;right:0;bottom:0;height:50%;background:linear-gradient(#ffd740,#ff6d00)"></div></div></div>
  <button class="btn gold big" id="fGo" style="width:100%;touch-action:none;user-select:none;-webkit-user-select:none">🎣 낚싯대 던지기</button><div id="fMsg" style="min-height:40px;margin-top:8px;line-height:1.6;text-align:center"></div>
  <div style="font-size:11px;color:#b7a6d9">지금까지 낚은 물고기 <span id="fCnt">${P.fishN||0}</span>마리 · 📖 도감 ${Object.keys(P.fdex||{}).length}/${FISHES.length}종 (낚시터 옆 표지판) · PC: Space를 누르고 있기</div>`;}
 function fishBind(){const b=$('fGo');if(!b)return;FB.on=0;FB.st='';cancelAnimationFrame(FB.raf);
@@ -4269,15 +4269,15 @@ addEventListener('keydown',e=>{if(e.code==='Space'&&$('fGo')&&!$('menu').classLi
 addEventListener('keyup',e=>{if(e.code==='Space')FB.hold=0;},true);
 function fishCast(){if(P.fishCd>Date.now()){$('fMsg').textContent='물고기들이 놀랐어요. '+Math.ceil((P.fishCd-Date.now())/1000)+'초 뒤에 다시';return;}
  FB.st='wait';FB.f=fishPick(fishSpot());$('fGo').textContent='… 기다리는 중 …';$('fMsg').innerHTML='찌가 둥둥… 🎣';sfx('coin');
- setTimeout(()=>{if(FB.st!=='wait'||!$('fGo'))return;FB.st='play';const d=FB.f[4];FB.Z=Math.round(78-d*8);FB.zone=0;FB.zv=0;FB.fy=FB.H*.4;FB.ftg=FB.fy;FB.ft=0;FB.prog=.3;FB.hold=0;
+ setTimeout(()=>{if(FB.st!=='wait'||!$('fGo'))return;FB.st='play';const d=FB.f[4];FB.Z=Math.round(96-d*8);FB.zone=0;FB.zv=0;FB.fy=FB.H*.4;FB.ftg=FB.fy;FB.ft=0;FB.prog=.5;FB.hold=0;
   const z=$('fbZone');if(z)z.style.height=FB.Z+'px';$('fGo').textContent='⬆ 누르고 있기 (감기)';$('fMsg').innerHTML='<b style="color:#ffd740">입질이다!</b> 물고기를 초록 칸 안에!';sfx('lvl');FB.last=performance.now();FB.raf=requestAnimationFrame(fishStep);},rnd(900,2600));}
 function fishStep(now){if(FB.st!=='play'||!$('fbBar')){FB.st='';return;}const dt=Math.min(.05,(now-FB.last)/1000);FB.last=now;const d=FB.f[4],H=FB.H;
  // 초록 칸: 누르면 위로 힘, 떼면 중력
  FB.zv+=(FB.hold?620:-560)*dt;FB.zv=clamp(FB.zv,-420,420);FB.zone+=FB.zv*dt;if(FB.zone<0){FB.zone=0;FB.zv=-FB.zv*.35;}if(FB.zone>H-FB.Z){FB.zone=H-FB.Z;FB.zv=-FB.zv*.35;}
  // 물고기: 어려울수록 자주, 멀리, 빠르게 움직인다
- FB.ft-=dt;if(FB.ft<=0){FB.ft=rnd(.35,1.4)/(1+d*.35);const jump=Math.random()<.12*d;FB.ftg=clamp(FB.fy+rnd(-1,1)*(jump?H*.8:H*(.2+d*.08)),8,H-24);}
- const sp=(40+d*38)*(Math.abs(FB.ftg-FB.fy)>H*.4?1.8:1);FB.fy+=clamp(FB.ftg-FB.fy,-sp*dt*3,sp*dt*3);
- const inside=FB.fy+12>=FB.zone&&FB.fy+12<=FB.zone+FB.Z;FB.prog=clamp(FB.prog+(inside?.32:-(.18+d*.04))*dt,0,1);
+ FB.ft-=dt;if(FB.ft<=0){FB.ft=rnd(.5,1.6)/(1+d*.25);const jump=Math.random()<.07*d;FB.ftg=clamp(FB.fy+rnd(-1,1)*(jump?H*.8:H*(.2+d*.08)),8,H-24);}
+ const sp=(30+d*28)*(Math.abs(FB.ftg-FB.fy)>H*.4?1.8:1);FB.fy+=clamp(FB.ftg-FB.fy,-sp*dt*3,sp*dt*3);
+ const inside=FB.fy+12>=FB.zone&&FB.fy+12<=FB.zone+FB.Z;FB.prog=clamp(FB.prog+(inside?.34:-(.12+d*.025))*dt,0,1);
  const z=$('fbZone'),f=$('fbFish'),pg=$('fbProg');if(z){z.style.bottom=FB.zone+'px';z.style.background=inside?'rgba(118,255,3,.55)':'rgba(118,255,3,.3)';}if(f)f.style.bottom=FB.fy+'px';if(pg)pg.style.height=(FB.prog*100)+'%';
  if(FB.prog>=1){fishWin();return;}if(FB.prog<=0){fishLose();return;}FB.raf=requestAnimationFrame(fishStep);}
 function fishEnd(){FB.st='';FB.hold=0;cancelAnimationFrame(FB.raf);P.fishCd=Date.now()+1500;const b=$('fGo');if(b)b.textContent='🎣 다시 던지기';}
