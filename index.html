@@ -645,6 +645,9 @@ const TITLES={
  frozen:['🥶 동상 환자','#81d4fa','방한복 없이 버티다 얼어서 쓰러지기',()=>!!P.flags.frozen],
  raid:['🌑 심연을 넘어선 자','#ea80fc','주간 레이드 보스 처치',()=>(P.kc.raidboss||0)>=1],
  raid5:['👑 심연의 정복자','#d500f9','주간 레이드 보스 5번 처치',()=>(P.kc.raidboss||0)>=5],
+ fdexl:['🏞 호수의 낚시꾼','#4fc3f7','마을 호수 물고기 도감 완성',()=>!!(P.flags&&P.flags.fdex_lake)],
+ fdexi:['❄ 얼음 낚시 명인','#b2ebf2','설산 얼음 구멍 물고기 도감 완성',()=>!!(P.flags&&P.flags.fdex_ice)],
+ fdexa:['🎣 전설의 강태공','#ffd740','물고기 도감 전부 완성',()=>!!(P.flags&&P.flags.fdex_all)],
  tiger1:['🐯 백호를 꺾은 자','#e0f7fa','주간 보스 백호 처치',()=>(P.kc.tiger||0)>=1],
  tiger5:['⚪ 서쪽 숲의 수호자','#80deea','주간 보스 백호 5번 처치',()=>(P.kc.tiger||0)>=5],
  yetitrack:['👣 발자국 추적자','#fff59d','예티의 발자국을 끝까지 따라가기',()=>!!P.flags.yetitrack],
@@ -791,6 +794,7 @@ house(20,38,6,'B');house(38,38,6,'R');house(48,38,6,'U');
   {x:26.5*TS,y:24.6*TS,name:'꼬마 토비',type:'talk',color:'#ef6c00',hat:'#1565c0',hatType:'cap',lines:['와아, 진짜 모험가다!','분수에 가까이 가면 체력이랑 마나가 다 회복된대요!']},
   {x:8.6*TS,y:40.4*TS,name:'제단지기 모르',type:'raid',color:'#311b92',hat:'#d500f9',hatType:'wiz'},
   {x:17*TS,y:23.7*TS,name:'꽃집 할머니',granny:1,type:'talk',color:'#8e6bbf',hat:'#eee',hatType:'hood',lines:['이 꽃밭은 내가 평생 가꾼 거라우.','북쪽 도서관의 아르카 님은 못 가르치는 기술이 없다더구먼.']},
+  {x:45.2*TS,y:23.6*TS,name:'📖 낚시 도감',type:'fishsign'},
   {x:47*TS,y:23.5*TS,name:'낚시꾼',fisher:1,type:'fisher2',color:'#00695c',hat:'#c9a66b',hatType:'cow',lines:['쉿… 물고기 도망간다.','…행운의 부적이 있으면 도박장에서 운이 좋아진다던데. 낚시엔 안 통하더군.']},
   {x:26*TS,y:33.6*TS,name:'주민',type:'talk',color:'#6d4c41',hat:'#444',hatType:'',lines:()=>P.flags.boss?['모르간이 사라져서 살맛 나네요!','그런데… 누가 모르간을 부활시키고 다시 죽인대요. 대체 누가 그런 짓을 하는 걸까요?']:['모르간이 깨어난 뒤로 밤마다 무서워서 잠을 못 자요…']}];
  npcs.forEach(n=>{const tx=Math.floor(n.x/TS),ty=Math.floor((n.y-4)/TS);if(['#','r'].includes(t[ty][tx]))t[ty][tx]='.';});
@@ -1076,11 +1080,16 @@ function myRaidPow(){const sk=Object.entries(P.skl||{}).filter(([id])=>!/^u\d+$/
 let RAID_K=7; // 스킬을 섞어 쓸 때의 대략적인 초당 피해 배율 (허수아비로 맞춘 값)
 function tigerTalk(n){const me=myRaidPow(),wk=P.raidW2===weekId();
  dialog(n.name,['이번 주 제단에는 「백호」가 나타났다네! (심연의 군주와 한 주씩 번갈아 나온다네)\n\n다음 주에는 심연의 군주가 돌아오지.','여기는 「백호의 숲」 입구다.\n\n⚔ 반드시 3명 파티로만 들어갈 수 있다. 파티장이 세 명 모두 이 근처에 모였을 때 시작해라.\n🐯 백호도 들어온 세 사람의 강함을 보고 강해진다. 심연의 군주보다 공격력이 1.3배 높다.\n💨 아무것도 쏘지 않지만, 순식간에 달려들어 할퀴고 · 포효하고 · 뛰어올라 내려찍고 · 돌진한다. 피하기 아주 어렵다.\n⏱ 4분이 지나면 광폭화한다.',`내 강함 점수: ${me.p.toLocaleString()}\n이번 주 백호 보상: ${wk?'이미 받음 (다음 주 월요일에 다시)':'받을 수 있음'}`],
-  [{t:'🐯 백호 레이드 시작 (파티장)',c:'gold',f:()=>{if(!NET.sock||!NET.live){toast('서버에 연결돼 있어야 해요');return;}if(!PT.id){toast('3명 파티를 먼저 만들어 주세요');return;}NET.sock.emit('raid:ask',{b:'tiger'});}},{t:'나가기'}]);}
+  [{t:'🐯 백호 레이드 시작 (파티장)',c:'gold',f:()=>{if(!NET.sock||!NET.live){toast('서버에 연결돼 있어야 해요');return;}if(!PT.id){toast('3명 파티를 먼저 만들어 주세요');return;}NET.sock.emit('raid:ask',{b:'tiger'});}},{t:'🏆 순위표',f:raidRankShow},{t:'나가기'}]);}
+function raidRankPost(t){if(!NET.token)return;const sec=Math.max(5,(Date.now()-RAIDT.t0)/1000),names=(PT.st&&PT.st.length?PT.st.map(a=>a[1]):[P.name]).filter(Boolean);
+ netApi('/api/rpg/raidrank',{b:t==='tiger'?'tiger':'raid',t:Math.round(sec*10)/10,names}).catch(()=>{});setTimeout(()=>toast(`⏱ 클리어 기록 ${fmtS(sec)} · 제단지기 모르에게서 순위를 볼 수 있어요`),3500);}
+async function raidRankShow(){let j=null;try{const r=await netApi('/api/rpg/raidrank');if(r.ok)j=r.j;}catch(e){}if(!j){toast('순위를 불러오지 못했어요');return;}
+ const L=(a,me)=>(a||[]).slice(0,5).map((r,i)=>`${['🥇','🥈','🥉','4.','5.'][i]} ${fmtS(r.t)} · ${r.n.map(esc0).join(', ')}`).join('\n')||'아직 기록이 없어요',esc0=x=>String(x).slice(0,12);
+ dialog('🏆 주간 보스 순위 (빨리 잡은 파티)',[`이번 주 · ${raidWeekTiger()?'🐯 백호':'🌑 심연의 군주'}\n\n${L(j.cur[raidWeekTiger()?'tiger':'raid'])}`,`역대 최고 · 🌑 심연의 군주\n\n${L(j.best.raid)}`,`역대 최고 · 🐯 백호\n\n${L(j.best.tiger)}`]);}
 const raidWeekTiger=()=>weekId()%2===1; // 주마다 심연의 군주 ↔ 백호 번갈아
 function raidTalk(n){if(raidWeekTiger()){tigerTalk(n);return;}const me=myRaidPow(),wk=P.raidW===weekId();
  dialog(n.name,['이번 주 제단에는 「심연의 군주」가 깨어났다네! (백호와 한 주씩 번갈아 나온다네)','여기는 매주 열리는 「심연의 제단」 입구라네.\n\n⚔ 반드시 3명 파티로만 들어갈 수 있어. 파티장이 세 명 모두 이 근처에 모였을 때 시작하게.\n🌑 심연의 군주는 들어온 세 사람의 레벨·스킬 레벨·장비·강화도를 보고 그보다 훨씬 강해진다네. 보통은 이길 수 없지.\n⏱ 4분이 지나면 광폭화해서 모두 쓸어 버려.\n🎁 이기면 한 주에 한 번 큰 보상을 준다네.',`내 강함 점수: ${me.p.toLocaleString()}\n이번 주 보상: ${wk?'이미 받음 (다음 주 월요일에 다시)':'받을 수 있음'}`],
-  [{t:'🌑 레이드 시작 (파티장)',c:'gold',f:()=>{if(!NET.sock||!NET.live){toast('서버에 연결돼 있어야 해요');return;}if(!PT.id){toast('3명 파티를 먼저 만들어 주세요');return;}NET.sock.emit('raid:ask',{b:'raid'});}},{t:'나가기'}]);}
+  [{t:'🌑 레이드 시작 (파티장)',c:'gold',f:()=>{if(!NET.sock||!NET.live){toast('서버에 연결돼 있어야 해요');return;}if(!PT.id){toast('3명 파티를 먼저 만들어 주세요');return;}NET.sock.emit('raid:ask',{b:'raid'});}},{t:'🏆 순위표',f:raidRankShow},{t:'나가기'}]);}
 function raidBoss(b){const R=NET.raid;if(!R||R.k!==map.key)return;b.max=b.hp=Math.max(1e5,Math.round(R.hp));b.atk=Math.max(200,Math.round(R.atk*(b.type==='tiger'?1.3:1)));b.def=Math.round(R.def||60);b.strong=false;}
 function raidIntro(){CUT.t=CUT.max=3.9;CUT.name='심연의 군주';CUT.sub='세 사람의 힘을 삼키고 더 강해졌다';shake=1;setTimeout(()=>{if(typeof playRoar==='function')playRoar();},700);setTimeout(()=>{flashA=.5;shake=.9;},2500);}
 function raidAI(e,dt,d,sp,T){
@@ -1331,7 +1340,8 @@ function makeSnowVil(){const w=46,h=30,t=grid(w,h,'.');const R=mulberry(1300);
   {x:30.5*TS,y:7.8*TS,name:'이장 한설',type:'ychief',color:'#455a64',hat:'#eceff1',hatType:'hood',skin:'#f1c27d',beard:1},
   {x:19*TS,y:12.6*TS,name:'꼬마 눈송이',type:'talk',color:'#f06292',hat:'#fff',hatType:'cap',skin:'#ffe0d0',lines:()=>(P.kc.yeti||0)>0?['우와아! 예티를 이긴 사람이다! 나도 크면 예티 잡을 거야!']:['눈사람 만들기 놀이 하고 싶은데… 엄마가 마을 밖에 나가면 예티가 잡아간대요!','근데 왜 다들 두꺼운 옷을 입어요? 아, 안 입으면 얼어 버려서 그렇구나!']},
   {x:40*TS,y:16.8*TS,name:'사냥꾼 볼가',type:'talk',color:'#33691e',hat:'#5d4037',hatType:'cow',skin:'#d2a679',lines:()=>P.flags.yetitrack?['자네가 발자국 끝까지 가 봤다고? 대단하군.','예티는 화가 나면 공격이 훨씬 사나워진다네. 체력이 줄면 조심하게.']:['저기 오른쪽 눈 위의 커다란 발자국 보이나? 내 평생 저런 건 처음 봐.','방한복 없이 마을 밖에 나갔다간 금방 얼어붙을 거야. 모닥불 곁에선 괜찮지만.']},
-  {x:16*TS,y:22.6*TS,name:'얼음낚시꾼',type:'talk',color:'#0277bd',hat:'#fff',hatType:'cap',skin:'#f1c27d',lines:['쉿… 얼음 밑에 물고기가 있어.','…예티가 나타난 뒤로는 물고기도 숨어 버렸지 뭐야.']}];
+  {x:13.8*TS,y:22.8*TS,name:'📖 낚시 도감',type:'fishsign'},
+  {x:16*TS,y:22.6*TS,name:'얼음낚시꾼',type:'fisher2',ice:1,color:'#0277bd',hat:'#fff',hatType:'cap',skin:'#f1c27d',lines:['쉿… 얼음 밑에 물고기가 있어.','…예티가 나타난 뒤로는 물고기도 숨어 버렸지 뭐야.']}];
  return{name:'❄ 설산마을',key:'snowvil',w,h,t,safe:1,cold:1,snow:1,tier:4,pal:SNOWPAL,prints,warm:[{x:8*TS,y:8*TS,r:170}],
   portals:[{look:'rope',x:5*TS,y:5.4*TS,to:'dungeon',tx:38.6*TS,ty:21.6*TS,label:'🪢 동아줄 (모르간의 던전)'},{x:w*TS-TS*1.4,y:15*TS,to:'snowfield',tx:2.5*TS,ty:18*TS,label:'눈밭으로',look:'gate'}],
   npcs,labels:[{x:12.5*TS,y:2*TS-4,t:'🧥 방한복 가게'},{x:30.5*TS,y:3*TS-4,t:'이장의 집'},{x:39*TS,y:11.4*TS,t:'👣 커다란 발자국…'}],spawns:[],start:{x:8*TS,y:10*TS}};}
@@ -1489,6 +1499,7 @@ function fixPlayer(){monReset();take2x();homeRefund();homeFix();if(!P.pets||type
  if(!JOBS[P.job]||JOBS[P.job].cls!==P.cls)P.job='';
  if(!P.pts){P.pts={def:0,patk:0,matk:0};P.ap=3*(P.lv-1);P.ap3=true;}
  if(!P.ap3){P.ap=(P.ap||0)+2*(P.lv-1);P.pts.def*=2;P.pts.patk*=3;P.pts.matk*=3;P.ap3=true;} // 예전 방식(레벨당 1포인트) 저장 변환
+ for(const k of['pkHit','pkT','coldMsg','dkMsg','heatMsg','lockMsg','mineMsg','fartT','_dogOn','_bigOn','dogNear'])delete P[k]; // 게임 시계(gameT) 기준 값은 다시 들어오면 0부터라 지워야 「공격받은 뒤 10초…」가 안 뜬다
  delete P.apAsk;delete P.lakeT;delete P.rideOn;delete P.rideAsk;if(!P.hq)P.hq={s:'none',c:0};if(!P.sq)P.sq={i:0,s:'none',c:0};if(!P.yq||typeof P.yq!=='object')P.yq={i:0,s:'none',c:0};if(P.lv>=YETI_LV&&P.flags)P.flags.lv130=1;
  if(!Array.isArray(P.titles))P.titles=[];if(!Array.isArray(P.gt))P.gt=[];if(!P.kc)P.kc={};
  if(!P.mats)P.mats={bone:0};
@@ -1528,7 +1539,7 @@ function enterMap(k,x,y){
  if(map&&map.pvp&&!P.pvOver&&k!==map.key){P.pvl=(P.pvl||0)+1;netEv({k:'pvend'});toast('🏳 항복했어요');}
  unseal(map);$('boss').classList.add('hidden');if(fromKey!==k){NET.host=true;NET.hostMap=null;NET.dead.clear();} // 같은 맵에서 다시 시작하면 방장 여부는 그대로
  if(map)for(const n of map.npcs)if(n.granny&&n.hx!=null){n.x=n.hx;n.y=n.hy;n.chase=0;n.mad=0;n.angry=0;}
- map=getMap(k);P.map=k;P.x=x!=null?x:map.start.x;P.y=y!=null?y:map.start.y;
+ map=getMap(k);P.map=k;P.x=x!=null?x:map.start.x;P.y=y!=null?y:map.start.y;if(map.visit&&!String(fromKey||'').startsWith(k.slice(0,9)))setTimeout(()=>toast('🏠 '+map.owner+' 님의 집에 놀러 왔어요'),300);
  const same=fromKey===k&&NET.live;if(!same&&NET.live){NET.host=false;NET.hostMap=null;}if(!same)enemies=[];projs=[];pickups=[];traps=[];timers=[];fx=[];parts=[];texts=[];zones=[];turrets=[];
  map.spawnT=map.spawns.map(()=>0);
  if(!same)map.spawns.forEach(s=>{let left=s.max;while(left>0){const before=enemies.length;spawnIn(s,left);const made=enemies.length-before;if(!made)break;left-=made;}});
@@ -1753,6 +1764,7 @@ function rewardKill(i){
   if(sh<.05){log(`👑 보스 기여도 ${Math.round(sh*1000)/10}% — 5%가 안 돼서 보상을 못 받았어요`);toast(`👑 기여도 ${Math.round(sh*1000)/10}% · 5% 미만이라 보상 없음`);return;}
   rewardKill(Object.assign({},i,{ok:1,sh}));},1300);return;}
  P.kills++;P.kc[i.t]=(P.kc[i.t]||0)+1;
+ if((i.t==='tiger'||i.t==='raidboss')&&map&&map.raid)raidRankPost(i.t);
  if(i.t==='tiger'&&P.raidW2!==weekId()){P.raidW2=weekId();P.gold+=10000000;for(const m of['dheart','aheart','yeye'])P.mats[m]=(P.mats[m]||0)+3;setTimeout(()=>{dialog('🐯 백호 레이드 클리어!',['서쪽 숲의 주인, 백호를 쓰러뜨렸다!\n\n💰 10,000,000 G\n❤️‍🔥 드래곤 하트 ×3 · 🖤 아누비스의 심장 ×3 · 👁 예티의 눈 ×3\n\n(이번 주 백호 보상은 받았어요. 다음 주 월요일에 다시 받을 수 있어요)']);sfx('win');},1500);save(true);try{netFlush();}catch(e){}}
  if(i.t==='raidboss'&&P.raidW!==weekId()){P.raidW=weekId();P.gold+=10000000;for(const m of['dheart','aheart','yeye'])P.mats[m]=(P.mats[m]||0)+3;P.flags.raid=1;setTimeout(()=>{dialog('🌑 주간 레이드 클리어!',['심연의 군주를 쓰러뜨렸다!\n\n💰 10,000,000 G\n❤️‍🔥 드래곤 하트 ×3 · 🖤 아누비스의 심장 ×3 · 👁 예티의 눈 ×3\n\n(이번 주 보상은 받았어요. 다음 주 월요일에 다시 받을 수 있어요)']);sfx('win');},1500);save(true);try{netFlush();}catch(e){}}if(P.job==='dark')P.hp=Math.min(P.st.hp,P.hp+P.st.hp*.04);
  const rm=lvMul(b.lv||1);
@@ -1939,7 +1951,7 @@ for(const k in CROPS){const c=CROPS[k];MATS[k]=[c.n,'🌱',`밭에서 기른 ${c
  ['goldpie','황금사과 파이','🍎 8분간 공격력 +70% · 방어 +50% · 이동 속도 +30% · 음식 버프 1개만',{goldapple:1,pumpkin:1,strawberry:2},30000,{atk:.7,def:.5,spd:.3,dur:480}]
 ].forEach(([id,n,d,need,g,f])=>{CONS[id]=[n,d,0,'🍽'];COOK.push([id,need,g]);FOOD[id]=f;});
 const fmtS=s=>{s=Math.max(0,Math.ceil(s));return s>=3600?Math.floor(s/3600)+'시간'+(s%3600>=60?' '+Math.floor(s%3600/60)+'분':''):s>=60?Math.floor(s/60)+'분'+(s%60?' '+s%60+'초':''):s+'초';};
-const homeKey=()=>{let h=7;for(const ch of String(P&&P.name||'me'))h=(h*31+ch.charCodeAt(0))>>>0;return 'hm'+h.toString(36).padStart(7,'0');}; // 집 안은 사람마다 따로 · 2층은 끝에 u
+const homeKeyOf=nm=>{let h=7;for(const ch of String(nm||'me'))h=(h*31+ch.charCodeAt(0))>>>0;return 'hm'+h.toString(36).padStart(7,'0');};const homeKey=()=>homeKeyOf(P&&P.name); // 집 안은 사람마다 따로 · 2층은 끝에 u
 const LAND_MAX=60;const landPrice=()=>Math.round(10000*Math.pow(1.5,P.land|0)); // 첫 땅 1만, 살 때마다 1.5배
 const plotPos=i=>plotPosOf(P.home,i);
 function plotPosOf(h,i){const H=HOUSES[h.t];return{x:h.x+H.w/2+30+(i%6)*TS+TS/2,y:h.y-2*TS+Math.floor(i/6)*TS+TS/2};}
@@ -1961,7 +1973,7 @@ function homeHit(x,y){if(!map||map.key!=='plain'||!P)return false;const hit=h=>{
 // 다른 사람들의 집·밭 (서버가 모든 저장에서 모아 준다 · 주인이 없어도 보인다)
 const HOMES={list:[],t:-99,off:0,busy:0};
 async function homesLoad(){if(HOMES.busy||!P)return;HOMES.busy=1;HOMES.t=gameT;try{const r=await fetch((NET.base||'')+'/api/rpg/homes',{cache:'no-store'});if(r.ok){const j=await r.json();HOMES.off=(+j.now||Date.now())-Date.now();HOMES.list=(Array.isArray(j.list)?j.list:[]).filter(h=>h&&HOUSES[h.t]&&isFinite(h.x)&&isFinite(h.y)&&h.u!==NET.uid&&h.n!==P.name);homesSync();}}catch(e){}HOMES.busy=0;}
-function homesSync(){const m=MAPS.plain;if(!m)return;m.npcs=m.npcs.filter(n=>!n.oh);for(const h of HOMES.list){const H=HOUSES[h.t];m.npcs.push({type:'myhouse',oh:1,x:h.x,y:h.y,t:h.t,name:H.ic+' '+h.n+'의 '+H.n});(Array.isArray(h.f)?h.f:[]).slice(0,80).forEach((f,i)=>{const q=plotPosOf(h,i);m.npcs.push({type:'plot',oh:1,of:Array.isArray(f)&&CROPS[f[0]]?{c:f[0],t:f[1]-HOMES.off,w:f[2]===0?0:1,am:ANIM[h.a]?ANIM[h.a].g:1}:null,i,x:q.x,y:q.y-14,cy:q.y,name:''});});if(ANIM[h.a]){const c=farmCenter(h,(Array.isArray(h.f)?h.f.length:0));m.npcs.push({type:'animal',oh:1,k:h.a,x:c.x,y:c.y,hx:c.x,hy:c.y,ow:h.n,name:ANIM[h.a].ic+' '+h.n+'의 '+ANIM[h.a].n});}}}
+function homesSync(){const m=MAPS.plain;if(!m)return;m.npcs=m.npcs.filter(n=>!n.oh);m.portals=m.portals.filter(p=>!p.oh);for(const k in MAPS)if(k.startsWith('hm')&&k.slice(0,9)!==homeKey()&&(!map||map.key!==k))delete MAPS[k];for(const h of HOMES.list){const H=HOUSES[h.t];m.portals.push({oh:1,door:1,x:h.x,y:h.y+4,to:homeKeyOf(h.n),tx:H.iw/2*TS,ty:(H.ih-2.6)*TS});m.npcs.push({type:'myhouse',oh:1,x:h.x,y:h.y,t:h.t,name:H.ic+' '+h.n+'의 '+H.n});(Array.isArray(h.f)?h.f:[]).slice(0,80).forEach((f,i)=>{const q=plotPosOf(h,i);m.npcs.push({type:'plot',oh:1,of:Array.isArray(f)&&CROPS[f[0]]?{c:f[0],t:f[1]-HOMES.off,w:f[2]===0?0:1,am:ANIM[h.a]?ANIM[h.a].g:1}:null,i,x:q.x,y:q.y-14,cy:q.y,name:''});});if(ANIM[h.a]){const c=farmCenter(h,(Array.isArray(h.f)?h.f.length:0));m.npcs.push({type:'animal',oh:1,k:h.a,x:c.x,y:c.y,hx:c.x,hy:c.y,ow:h.n,name:ANIM[h.a].ic+' '+h.n+'의 '+ANIM[h.a].n});}}}
 function homeDrop(){for(const k in MAPS)if(k.startsWith('hm'))delete MAPS[k];}
 function homeClaim(h){const H=HOUSES.grand;return{x0:h.x-H.w/2-16,x1:h.x+H.w/2+30+6*TS+16,y0:h.y-H.h-16,y1:h.y+9*TS};} // 어떤 집이든 대저택+밭 60평 자리를 차지한다 → 언제든 집을 바꿔도 겹치지 않는다
 function homeClash(h){const a=homeClaim(h);for(const o of HOMES.list){const b=homeClaim(o);if(a.x0<b.x1&&b.x0<a.x1&&a.y0<b.y1&&b.y0<a.y1)return o;}return null;}
@@ -1997,7 +2009,7 @@ function plotTalk(n){const i=n.i,f=P.farm[i],st=cropState(f);
  opts.push({t:'그만'});dialog('🟫 빈 밭',['무엇을 심을까요? 거둔 작물을 다시 심으면 1~3개로 불어나요.','💧 반쯤 자라면 물을 줘야 해요. 안 주면 죽지는 않지만 자라다 멈춰요.'],opts);}
 function homeTalk(n){dialog(n.name,['어서 오게! 이 끝없는 평야에 내 집 한 채 마련해 보겠나?','집을 사서 평야 아무 데나 세우면 안에 들어가 쉴 수 있지. 비싼 집일수록 안이 넓다네.','집 옆 땅을 사면 농사도 지을 수 있어. 거둔 작물은 팔아도 되고, 요리해도 되고, 다시 심으면 불어나지!'],
  [{t:'🏠 집 · 땅 · 씨앗',c:'gold',f:()=>openMenu('home')},...(P.home?[{t:'🏃 우리 집 앞으로 데려다줘',f:()=>{P.x=P.home.x;P.y=P.home.y+44;cam.x=P.x-W/SC/2;cam.y=P.y-H/SC/2;toast('🏠 집 앞에 도착!');}}]:[]),{t:'나가기'}]);}
-function furnUse(n){if(n.k==='chest'){openMenu('chest');return;}if(n.k==='bed'){P.hp=P.st.hp;P.mp=P.st.mp;sfx('coin');toast('😴 푹 잤다! 체력과 마나가 가득 찼어요');for(let i=0;i<10;i++)parts.push({x:n.x+rnd(-14,14),y:n.y-20,vx:rnd(-10,10),vy:rnd(-50,-20),life:1,color:'#b3e5fc',s:3});}else if(n.k==='stove')openMenu('cook');}
+function furnUse(n){if(n.k==='chest'){if(map&&map.visit){toast('🔒 남의 집 상자는 열 수 없어요');return;}openMenu('chest');return;}if(n.k==='bed'){P.hp=P.st.hp;P.mp=P.st.mp;sfx('coin');toast('😴 푹 잤다! 체력과 마나가 가득 찼어요');for(let i=0;i<10;i++)parts.push({x:n.x+rnd(-14,14),y:n.y-20,vx:rnd(-10,10),vy:rnd(-50,-20),life:1,color:'#b3e5fc',s:3});}else if(n.k==='stove')openMenu('cook');}
 // ===== 🐾 농장 가축: 밭에 한 마리 · 뽑기로 정해진다 =====
 const ANIM={pig:{n:'돼지',ic:'🐷',p:.42,g:1.3,d:'작물이 30% 빨리 자라요'},cow:{n:'소',ic:'🐮',p:.32,g:1,per:120,it:'milk',d:'2분마다 우유를 짜요 (최대 10개) · 우유를 마시면 1분 동안 몸이 커져요'},chicken:{n:'닭',ic:'🐔',p:.22,g:1.4,per:60,it:'fegg',d:'1분마다 달걀을 낳아요 (최대 10개) · 작물이 40% 빨리 자라요 · 달걀을 먹으면 1분 동안 5초마다 방귀!'},dog:{n:'강아지',ic:'🐶',p:.04,g:1.5,d:'작물이 50% 빨리 자라요 · 농장에 올 때마다 주인을 반겨서 10분 동안 공격력·방어 +10% (음식과 따로)'}};
 const ANIM_PRICE=300000;
@@ -2009,10 +2021,10 @@ function animSet(k){const old=farmMul();P.animal={k,t:Date.now(),n:0};const nw=f
  for(const f of P.farm||[])if(f&&CROPS[f.c]){const r=(now-f.t)/(CROPS[f.c].g*1000)*old;f.t=now-r*CROPS[f.c].g*1000/nw;} // 가축이 바뀌어도 지금까지 자란 만큼은 그대로
  calc();homeSync();}
 function animGacha(){if(!P.home){toast('먼저 집을 세워야 가축을 키울 수 있어요');return;}if(P.gold<ANIM_PRICE){toast('💰 골드가 모자라요');return;}
- const go=()=>{if(P.gold<ANIM_PRICE)return;P.gold-=ANIM_PRICE;const r=Math.random();let acc=0,k='pig';for(const q in ANIM){acc+=ANIM[q].p;if(r<acc){k=q;break;}}
-  animSet(k);P.animN=(P.animN||0)+1;const D=ANIM[k];sfx(k==='dog'?'win':'lvl');if(k==='dog'){flashA=.4;P.dogNear=0;}
-  $('menu').classList.add('hidden');dialog('🎲 가축 뽑기',[`${k==='dog'?'✨✨ 대박! ✨✨\n\n':''}${D.ic} 「${D.n}」이(가) 나왔다! (${Math.round(D.p*100)}%)\n\n${D.d}`,'우리 집 밭에서 지내요. 가까이 가서 말을 걸어 보세요!'],[{t:'좋아!',c:'gold'}]);save(true);try{netFlush();}catch(e){}};
- if(P.animal&&ANIM[P.animal.k]){const D=ANIM[P.animal.k];$('menu').classList.add('hidden');dialog('🎲 가축 뽑기',[`지금 키우는 ${D.ic} ${D.n}은(는) 떠나보내고 새로 뽑아요. 정말 뽑을까요? (${ANIM_PRICE.toLocaleString()} G)${D.per&&animProd()?'\n\n⚠ 아직 안 거둔 '+CONS[D.it][0]+' '+animProd()+'개는 사라져요':''}`],[{t:'🎲 뽑는다',c:'gold',f:go},{t:'그만'}]);}else go();}
+const go=()=>{if(P.gold<ANIM_PRICE)return;P.gold-=ANIM_PRICE;const r=Math.random();let acc=0,k='pig';for(const q in ANIM){acc+=ANIM[q].p;if(r<acc){k=q;break;}}
+  animSet(k);P.animN=(P.animN||0)+1;const D=ANIM[k];sfx(k==='dog'?'win':'lvl');if(k==='dog'){flashA=.4;P.dogNear=0;}ANIMRES=k;HTAB='animal';toast(`🎲 ${D.ic} 「${D.n}」이(가) 나왔다!`);save(true);try{netFlush();}catch(e){}renderMenu();};
+ if(P.animal&&ANIM[P.animal.k]&&!ANIMOK){const D=ANIM[P.animal.k];ANIMOK=1;toast(`⚠ 지금 키우는 ${D.ic} ${D.n}은(는) 떠나보내요${D.per&&animProd()?' (안 거둔 '+CONS[D.it][0]+' '+animProd()+'개도 사라져요)':''} · 한 번 더 누르면 뽑아요`);setTimeout(()=>{ANIMOK=0;},4000);return;}ANIMOK=0;go();}
+let ANIMOK=0;
 function animTalk(n){const A=P.animal,D=A&&ANIM[A.k];if(!D)return;const c=animProd();
  if(D.per&&c>0){P.pots[D.it]=(P.pots[D.it]||0)+c;A.n=0;A.t=Date.now();sfx('coin');toast(`${D.ic} ${CONS[D.it][3]} ${CONS[D.it][0]} ${c}개를 얻었다!`);for(let i=0;i<8;i++)parts.push({x:n.x+rnd(-10,10),y:n.y-16,vx:rnd(-40,40),vy:rnd(-90,-30),life:.6,color:D.it==='milk'?'#ffffff':'#fff3e0',s:3});save(true);return;}
  const lines={pig:['꿀꿀! 🐷','(진흙에서 뒹굴며 밭을 일구고 있다. 작물이 30% 빨리 자란다)'],cow:['음메~ 🐮',`(우유가 아직 덜 찼다 · ${fmtS(D.per-((Date.now()-A.t)/1000)%D.per)} 뒤에 1개)`],chicken:['꼬꼬댁! 🐔',`(달걀을 품고 있다 · ${fmtS(D.per-((Date.now()-A.t)/1000)%D.per)} 뒤에 1개 · 작물이 40% 빨리 자란다)`],dog:['멍멍! 🐶','(꼬리를 마구 흔들며 반긴다. 작물이 50% 빨리 자란다)',(P.dogU||0)>Date.now()?`💕 애정 버프: 공격력·방어 +10% · ${fmtS(((P.dogU||0)-Date.now())/1000)} 남음`:'💕 농장에 다시 오면 또 반겨 줘요']}[A.k];
@@ -2038,27 +2050,32 @@ function drawAnimal(n){const x=n.x,y=n.y,fl=n.fx||1,b=n.mv?Math.abs(Math.sin((n.
  if(!n.oh&&P.animal&&ANIM[P.animal.k]&&ANIM[P.animal.k].per){const c=animProd();if(c>0){const bb=Math.sin(gameT*5)*2;ctx.font='12px sans-serif';ctx.textAlign='center';ctx.fillText((P.animal.k==='cow'?'🥛':'🥚')+c,x,y-36+bb);}}
  label(n.name,x,y-(n.k==='cow'?34:28),n.oh?'#c5e1a5':'#ffe9a8');}
 function homeHtml(){homeFix();const nearShop=!!(map&&map.key==='plain'&&map.npcs.some(n=>n.type==='homenpc'&&Math.hypot(n.x-P.x,n.y-P.y)<140));const own=P.homes;
- let h=`<div>💰 ${P.gold.toLocaleString()} G${nearShop?' · 🧑‍🌾 상인 한씨의 가게':''}</div><div style="color:#ffe9a8;margin-top:8px">🏠 집</div>`;
+ let h=`<div>💰 ${P.gold.toLocaleString()} G${nearShop?' · 🧑‍🌾 상인 한씨의 가게':''}</div>\u0001house<div style="color:#ffe9a8;margin-top:8px">🏠 집</div>`;
  if(P.home)h+=`<div style="font-size:12px;color:#9dffb0">지금 세운 집: ${HOUSES[P.home.t].ic} ${HOUSES[P.home.t].n} (끝없는 평야)</div>`;
  for(const t in HOUSES){const H=HOUSES[t],has=own[t],cur=P.home&&P.home.t===t;if(!has&&!nearShop)continue;
   h+=`<div class="row"><div class="t">${H.ic} <b>${H.n}</b>${cur?' <span style="color:#7dff7d">· 세움</span>':has?' <span style="color:#b7a6d9">· 보유</span>':''}<small>방 ${H.iw}×${H.ih}칸 · ${HFEAT[H.i]}</small>${has?'':`<small>${H.p.toLocaleString()} G</small>`}</div>`;
   if(!has)h+=`<button class="btn gold" data-hbuy="${t}" ${P.gold>=H.p?'':'disabled'}>사기</button>`;else if(!cur)h+=P.home?`<button class="btn gold" data-hswap="${t}">이 집으로 바꾸기</button>`:`<button class="btn gold" data-hset="${t}">여기에 설치</button>`;h+='</div>';}
  if(!Object.keys(own).length&&!nearShop)h+=`<div style="font-size:12px;color:#b7a6d9">아직 집이 없어요. 🌾 끝없는 평야 입구의 상인 한씨에게서 살 수 있어요.</div>`;
  if(!P.home&&Object.keys(own).length)h+=`<div style="font-size:11px;color:#ffab91">끝없는 평야에서 「여기에 설치」를 누르면 내 앞에 집이 생겨요</div>`;else if(P.home&&map.key==='plain')h+=`<button class="btn" data-hmove="1" style="margin-top:4px">🚚 지금 서 있는 곳으로 집·밭 옮기기</button>`;
- h+=`<div style="color:#ffe9a8;margin-top:10px">🟫 밭 ${P.land}평</div>`;
+ h+=`\u0001farm<div style="color:#ffe9a8;margin-top:10px">🟫 밭 ${P.land}평</div>`;
  if(P.home){const F=P.farm,ripe=F.filter(f=>cropState(f)>=1).length,grow=F.filter(f=>f&&cropState(f)<1).length;
   const dryN=F.filter(f=>f&&!f.w).length;h+=`<div style="font-size:12px">🧺 다 익음 ${ripe} · 🌱 자라는 중 ${grow} · 빈 밭 ${F.length-ripe-grow}${dryN?` · <span style="color:#4fc3f7">💧 물 필요 ${dryN}</span>`:''}</div><div style="font-size:11px;color:#8d7bb3">💧 반쯤 자라면 물을 줘야 끝까지 자라요 (안 주면 멈출 뿐 죽지 않아요)</div>`;
   if(nearShop)h+=`<div class="row"><div class="t">🟫 땅 1평 더 사기<small>${P.land>=LAND_MAX?'최대 '+LAND_MAX+'평까지 샀어요':'다음 가격 '+landPrice().toLocaleString()+' G · 살 때마다 1.5배 · 최대 '+LAND_MAX+'평'}</small></div><button class="btn gold" data-land="1" ${P.gold>=landPrice()&&P.land<LAND_MAX?'':'disabled'}>사기</button></div>`;
-  {const A=P.animal&&ANIM[P.animal.k]?ANIM[P.animal.k]:null;h+=`<div style="color:#ffe9a8;margin-top:10px">🐾 가축</div><div style="font-size:12px">${A?`${A.ic} <b>${A.n}</b> · ${A.d}${A.per?` · 지금 ${animProd()}개 모임`:''}`:'아직 가축이 없어요. 밭에 가축 한 마리를 키울 수 있어요.'}</div><div style="font-size:11px;color:#8d7bb3">뽑기 확률: 🐷 돼지 42% · 🐮 소 32% · 🐔 닭 22% · 🐶 강아지 4%</div>`;if(nearShop)h+=`<div class="row"><div class="t">🎲 가축 뽑기<small>${ANIM_PRICE.toLocaleString()} G${A?' · 지금 가축은 떠나보내요':''}</small></div><button class="btn gold" data-agacha="1" ${P.gold>=ANIM_PRICE?'':'disabled'}>뽑기</button></div>`;else if(!A)h+=`<div style="font-size:11px;color:#8d7bb3">🌾 평야 입구의 상인 한씨에게서 뽑을 수 있어요</div>`;}
-  if(map.key==='plain'&&Math.hypot(P.x-P.home.x,P.y-P.home.y)<520){h+=`<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:4px"><button class="btn gold" data-harv="1" ${ripe?'':'disabled'}>🧺 모두 수확</button><button class="btn" data-water="1" ${dryN?'':'disabled'}>💧 모두 물 주기</button>`;for(const k in CROPS)if(P.mats[k]>0)h+=`<button class="btn" data-pall="${k}">🌱 빈 밭에 ${CROPS[k].n}</button>`;h+='</div>';}
+  {const A=P.animal&&ANIM[P.animal.k]?ANIM[P.animal.k]:null;h+=`\u0001animal${ANIMRES?`<div style="margin:6px 0;padding:8px;border-radius:8px;background:${ANIMRES==='dog'?'#4a2a10':'#22163d'};border:1px solid ${ANIMRES==='dog'?'#ffd740':'#6a4fb3'};text-align:center"><div style="font-size:30px">${ANIM[ANIMRES].ic}</div><b>${ANIMRES==='dog'?'✨ 대박! ':''}「${ANIM[ANIMRES].n}」이(가) 나왔다! (${Math.round(ANIM[ANIMRES].p*100)}%)</b></div>`:''}<div style="color:#ffe9a8;margin-top:10px">🐾 가축</div><div style="font-size:12px">${A?`${A.ic} <b>${A.n}</b> · ${A.d}${A.per?` · 지금 ${animProd()}개 모임`:''}`:'아직 가축이 없어요. 밭에 가축 한 마리를 키울 수 있어요.'}</div><div style="font-size:11px;color:#8d7bb3">뽑기 확률: 🐷 돼지 42% · 🐮 소 32% · 🐔 닭 22% · 🐶 강아지 4%</div>`;if(nearShop)h+=`<div class="row"><div class="t">🎲 가축 뽑기<small>${ANIM_PRICE.toLocaleString()} G${A?' · 지금 가축은 떠나보내요':''}</small></div><button class="btn gold" data-agacha="1" ${P.gold>=ANIM_PRICE?'':'disabled'}>뽑기</button></div>`;else if(!A)h+=`<div style="font-size:11px;color:#8d7bb3">🌾 평야 입구의 상인 한씨에게서 뽑을 수 있어요</div>`;}
+  h+='\u0001farm';if(map.key==='plain'&&Math.hypot(P.x-P.home.x,P.y-P.home.y)<520){h+=`<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:4px"><button class="btn gold" data-harv="1" ${ripe?'':'disabled'}>🧺 모두 수확</button><button class="btn" data-water="1" ${dryN?'':'disabled'}>💧 모두 물 주기</button>`;for(const k in CROPS)if(P.mats[k]>0)h+=`<button class="btn" data-pall="${k}">🌱 빈 밭에 ${CROPS[k].n}</button>`;h+='</div>';}
   else h+=`<div style="font-size:11px;color:#8d7bb3">밭 근처에 가면 여기서 한꺼번에 심고 거둘 수 있어요 · 밭을 눌러도 돼요</div>`;}
  else h+=`<div style="font-size:12px;color:#b7a6d9">집을 세우면 그 옆 땅을 살 수 있어요 (첫 땅 1만 G, 살 때마다 1.5배)</div>`;
- h+=`<div style="color:#ffe9a8;margin-top:10px">🌱 작물</div>`;let any=0;
+ h+=`\u0001crop<div style="color:#ffe9a8;margin-top:10px">🌱 작물</div>`;let any=0;
  for(const k in CROPS){const c=CROPS[k],n=P.mats[k]|0;if(!nearShop&&!n)continue;any=1;
   h+=`<div class="row"><div class="t">${matIcon(k,20)} <b>${c.n}</b> <span style="color:#b7a6d9;font-size:11px">보유 ${n}</span><small>${fmtS(c.g)} 뒤 익음 · 수확 ${c.y[0]}~${c.y[1]}개 · 1개 ${c.s.toLocaleString()} G에 팔림</small>${nearShop?`<small>씨앗 ${c.p.toLocaleString()} G</small>`:''}</div>`;
   if(nearShop)h+=`<button class="btn gold" data-seed="${k}:1" ${P.gold>=c.p?'':'disabled'}>1개</button><button class="btn" data-seed="${k}:10" ${P.gold>=c.p*10?'':'disabled'}>10개</button>${n?`<button class="btn" data-csell="${k}">모두 팔기</button>`:''}`;h+='</div>';}
  if(!any)h+=`<div style="font-size:12px;color:#b7a6d9">작물이 없어요</div>`;
- h+=`<div style="font-size:11px;color:#8d7bb3;margin-top:6px">🍳 작물 요리는 요리사 쿡이나 집 안 부엌에서 · 상점에서도 팔 수 있어요</div>`;return h;}
+ h+=`<div style="font-size:11px;color:#8d7bb3;margin-top:6px">🍳 작물 요리는 요리사 쿡이나 집 안 부엌에서 · 상점에서도 팔 수 있어요</div>`;
+ const parts=h.split('\u0001'),head=parts.shift(),sec={};for(const q of parts){const m=q.match(/^(house|farm|animal|crop)/);if(m)sec[m[1]]=(sec[m[1]]||'')+q.slice(m[1].length);}
+ if(!sec.animal)sec.animal=`<div style="font-size:12px;color:#b7a6d9;margin-top:8px">🐾 집을 세우면 밭에 가축 한 마리를 키울 수 있어요<br>뽑기 확률: 🐷 돼지 42% · 🐮 소 32% · 🐔 닭 22% · 🐶 강아지 4%</div>`;
+ const T=[['house','🏠 집'],['farm','🟫 밭'],['crop','🌱 작물·씨앗'],['animal','🐾 가축']];if(!sec[HTAB])HTAB='house';
+ return head+`<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:8px 0">${T.map(([k,t])=>`<button class="btn ${HTAB===k?'gold':''}" data-htab="${k}" style="padding:6px 2px;font-size:12px">${t}</button>`).join('')}</div>`+sec[HTAB];}
+let HTAB='house',ANIMRES='';
 const chestCap=()=>CHEST_CAP[P.home&&HOUSES[P.home.t]?HOUSES[P.home.t].i:0];
 const chestUsed=()=>{const C=P.chest;return Object.keys(C.m).filter(k=>C.m[k]>0).length+Object.keys(C.p).filter(k=>C.p[k]>0).length+C.g.length;};
 function chestHtml(){homeFix();const C=P.chest,cap=chestCap(),used=chestUsed();
@@ -2080,13 +2097,15 @@ function chestMove(v,into){const[t,k]=v.split(':');const C=P.chest;const full=()
  sfx('coin');save(true);renderMenu();}
 function chestBind(B){B.querySelectorAll('[data-cin]').forEach(b=>b.onclick=()=>chestMove(b.dataset.cin,true));B.querySelectorAll('[data-cout]').forEach(b=>b.onclick=()=>chestMove(b.dataset.cout,false));}
 function homeBind(B){const on=(a,f)=>B.querySelectorAll('['+a+']').forEach(b=>b.onclick=()=>f(b.getAttribute(a)));
- on('data-hbuy',homeBuy);on('data-hset',homeInstall);on('data-hswap',homeSwap);on('data-water',waterAll);on('data-hmove',()=>homeInstall(P.home.t,true));on('data-land',landBuy);on('data-agacha',animGacha);on('data-harv',harvestAll);on('data-pall',plantAll);on('data-csell',cropSell);on('data-seed',v=>{const[k,n]=v.split(':');seedBuy(k,+n);});}
+ on('data-hbuy',homeBuy);on('data-hset',homeInstall);on('data-hswap',homeSwap);on('data-water',waterAll);on('data-hmove',()=>homeInstall(P.home.t,true));on('data-land',landBuy);on('data-agacha',animGacha);on('data-htab',k=>{HTAB=k;ANIMRES='';renderMenu();});on('data-harv',harvestAll);on('data-pall',plantAll);on('data-csell',cropSell);on('data-seed',v=>{const[k,n]=v.split(':');seedBuy(k,+n);});}
 // 집 안
 const HCOL={tent:[['#d9a55c','#b9853e'],['#cdb486','#c1a877']],container:[['#607d8b','#4b636e'],['#8d9ba3','#84929a']],cabin:[['#8d5a2b','#6d4320'],['#a8743f','#9c6a37']],small:[['#f3e3c3','#d6bf92'],['#b07a46','#a6713f']],mansion:[['#d1c4e9','#9575cd'],['#f2f2f2','#e6e6e6']],grand:[['#7b1f2b','#d4af37'],['#f7f3e8','#e3dccb']]};
-function makeHome(k){const up=String(k||'').length===10;const h=P&&P.home&&HOUSES[P.home.t]?P.home:{t:'tent',x:1520*TS,y:1500*TS};const H=HOUSES[h.t],w=H.iw,hh=H.ih,t=grid(w,hh,'g');rect(t,1,2,w-2,hh-3,'h');const K=homeKey();
- if(up&&H.i>=4){rect(t,1,hh-1,w-2,1,'g');return{name:H.ic+' '+(P?P.name:'')+'의 '+H.n+' · 2층',key:K+'u',w,h:hh,t,safe:1,hc:HCOL[h.t],home:1,portals:[{door:1,x:2*TS,y:3.1*TS,to:K,tx:2*TS,ty:4.8*TS}],npcs:homeFurn2(H.i,w,hh),spawns:[],labels:[],start:{x:2*TS,y:4.8*TS}};}
+function makeHome(k){const up=String(k||'').length===10,base=String(k||'').slice(0,9);let h=P&&P.home&&HOUSES[P.home.t]?P.home:{t:'tent',x:1520*TS,y:1500*TS},own=P?P.name:'',visit=0;
+ if(base!==homeKey()){const o=HOMES.list.find(q=>homeKeyOf(q.n)===base);if(o){h=o;own=o.n;visit=1;}} // 이웃집 놀러 가기
+ const H=HOUSES[h.t],w=H.iw,hh=H.ih,t=grid(w,hh,'g');rect(t,1,2,w-2,hh-3,'h');const K=visit?base:homeKey();
+ if(up&&H.i>=4){rect(t,1,hh-1,w-2,1,'g');return{name:H.ic+' '+own+'의 '+H.n+' · 2층',key:K+'u',w,h:hh,t,safe:1,hc:HCOL[h.t],home:1,visit,owner:own,portals:[{door:1,x:2*TS,y:3.1*TS,to:K,tx:2*TS,ty:4.8*TS}],npcs:homeFurn2(H.i,w,hh),spawns:[],labels:[],start:{x:2*TS,y:4.8*TS}};}
  const ps=[{x:w/2*TS,y:(hh-1.3)*TS,to:'plain',tx:h.x,ty:h.y+40,label:'나가기'}];if(H.i>=4)ps.push({door:1,x:2*TS,y:3.1*TS,to:K+'u',tx:2*TS,ty:4.8*TS});
- return{name:H.ic+' '+(P?P.name:'')+'의 '+H.n,key:K,w,h:hh,t,safe:1,hc:HCOL[h.t],home:1,portals:ps,npcs:homeFurn(H.i,w,hh),spawns:[],labels:[],start:{x:w/2*TS,y:(hh-2.6)*TS}};}
+ return{name:H.ic+' '+own+'의 '+H.n,key:K,w,h:hh,t,safe:1,hc:HCOL[h.t],home:1,visit,owner:own,portals:ps,npcs:homeFurn(H.i,w,hh),spawns:[],labels:[],start:{x:w/2*TS,y:(hh-2.6)*TS}};}
 function homeFurn2(i,w,h){const F=[],f=(k,x,y,deco)=>F.push({type:'furn',k,x:x*TS,y:y*TS,ry:y*TS,deco:deco?1:0,name:''});
  f('stair',2,3.3,1);F[0].down=1;f('bed',w/2-1.6,3.4);f('bed',w/2+1.6,3.4);f('shelf',w-3,2.9,1);f('rug',w/2,h-3.6,1);f('sofa',w/2,h-2.4,1);f('lamp',1.5,h-2.1,1);f('plant',w-1.5,h-2.1,1);
  if(i>=5){f('bed',w/2+4.8,3.4);f('tv',w/2-5,2.9,1);f('aqua',w-3.4,h-4.5,1);f('chand',w/2,4.4,1);f('plant',1.5,6,1);}
@@ -3316,6 +3335,7 @@ function drawNpc(n){
  if(n.type==='plot'){drawPlot(n);return;}
  if(n.type==='furn'){drawFurn(n);return;}
  if(n.type==='animal'){drawAnimal(n);return;}
+ if(n.type==='fishsign'){const x=n.x,y=n.y;ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(x,y,12,4,0,0,7);ctx.fill();px(x-2,y-22,4,22,'#5d4037');px(x-16,y-40,32,20,'#8d6e63');px(x-14,y-38,28,16,'#d7ccc8');ctx.font='12px sans-serif';ctx.textAlign='center';ctx.fillText('🐟',x,y-25);label(n.name,x,y-46,'#b3e5fc');return;}
  if(n.type==='sign'){drawSign(n);return;}
  if(n.type==='bonfire'){drawBonfire(n);return;}
  if(n.type==='yetisleep'){drawSleepYeti(n);return;}
@@ -3658,6 +3678,7 @@ function interact(){
  if(n.type==='craft')dialog(n.name,['쾅! 쾅! 왔는가. 재료를 가져오면 장비를 만들어 주고, 장비를 가져오면 모루에서 두들겨 강화해 주지.','단, 높이 올릴수록 깨질 수도 있다는 건 알아 두게!'],[{t:'⚒ 장비 제작',c:'gold',f:()=>openMenu('craft')},{t:'🔨 장비 강화',c:'gold',f:()=>openMenu('smith')},{t:'나가기'}]);
  if(n.type==='board')openMenu('daily');
  if(n.type==='fisher2')fishTalk(n);
+ if(n.type==='fishsign'){openMenu('fdex');return;}
  if(n.type==='duel'){if(!NET.live){dialog(n.name,['결투는 계정으로 로그인한 모험가끼리만 할 수 있다네.']);return;}
   dialog(n.name,['결투를 원하나?','⚔ 1:1 — 싸울 상대도 15초 안에 나에게 말을 걸어야 하네.\n👑 1:다수 — 한 명이 「혼자」로 열면, 15초 동안 「여럿 쪽 참가」를 누른 사람(최대 4명)이 한 팀이 되어 싸운다네. 팀원끼리는 공격이 안 맞아.','결투장에서는 모든 공격력이 10분의 1이고, 물약과 인벤토리를 쓸 수 없다네.\n자연 회복은 되고, 마나는 50% 더 빨리 찬다네.'],[{t:'⚔ 1:1 결투',c:'gold',f:()=>{if(NET.sock&&NET.sock.connected)NET.sock.emit('duel:req');}},{t:'👑 1:다수 (내가 혼자)',c:'gold',f:()=>{if(NET.sock&&NET.sock.connected)NET.sock.emit('duel:solo');}},{t:'👥 1:다수 (여럿 쪽 참가)',c:'gold',f:()=>{if(NET.sock&&NET.sock.connected)NET.sock.emit('duel:team');}},{t:'나중에'}]);}
  if(n.type==='rank')rankTalk(n);
@@ -3742,7 +3763,7 @@ const ERR={
  snowk:{by:'꼬마 눈송이',k:'bring',it:{carrot:1},nm:'눈사람 코 만들기',ask:['나 마을 안에서 눈사람 만들었는데 코가 없어!','당근 하나만 구해 줄래? 이 동네는 너무 추워서 당근이 안 자란대…'],done:['코가 생겼다! 이제 진짜 눈사람 같아!','이거 내 보물 상자에서 꺼낸 거야. 줄게!'],g:12000,x:.15},
  volga:{by:'사냥꾼 볼가',k:'deliver',to:'방한복 상인 누크',nm:'털가죽 값 받아 오기',ask:['누크 녀석이 지난번 털가죽 값을 아직 안 줬다네.','가서 \"볼가가 털가죽 값 달란다\"고 전해 주게. 그 녀석, 자네가 가면 줄 거야.'],recv:['아차! 볼가 털가죽 값을 깜빡했네.','여기 있네. 볼가한테 미안하다고 전해 주게!'],done:['허허, 받아 왔나? 고맙네.','심부름 값으로 반 떼어 주지.'],g:15000,x:.18},
  icef:{by:'얼음낚시꾼',k:'fish',n:10,nm:'얼음 낚시 시합',ask:['나랑 시합 하나 하지! 지금부터 누가 먼저 물고기 10마리를 낚나!','…사실 나는 오늘 한 마리도 못 낚았지만. 아무 데서나 낚아도 되네.'],done:['10마리?! 졌다, 졌어!','약속한 내기 돈일세. 다음엔 안 질 거야!'],g:20000,x:.2},
- sango:{by:'주민 산호',k:'bring',it:{scale:5},nm:'비늘 장식 만들기',ask:['우리 집 대문에 반짝이는 비늘 장식을 달고 싶어요.','비늘 5개만 모아다 줄래요? 낚시하다 보면 가끔 걸리고, 바다 몬스터도 떨어뜨려요.'],done:['와, 이 정도면 대문이 반짝반짝하겠어요!','감사의 표시예요!'],g:8000,x:.15}};
+ sango:{by:'주민 산호',k:'bring',it:{scale:5},nm:'비늘 장식 만들기',ask:['우리 집 대문에 반짝이는 비늘 장식을 달고 싶어요.','비늘 5개만 모아다 줄래요? 바다 몬스터들이 떨어뜨려요.'],done:['와, 이 정도면 대문이 반짝반짝하겠어요!','감사의 표시예요!'],g:8000,x:.15}};
 const errHave=id=>MATS[id]?P.mats[id]|0:P.pots[id]|0;
 const errItem=id=>MATS[id]?MATS[id][0]:CONS[id]?CONS[id][0]:id;
 function errSt(id){const E=ERR[id],q=P.er&&P.er[id];if(!q)return 'none';if(q.s==='d')return 'done';
@@ -3983,11 +4004,12 @@ function invHtml(){const sel=INVSEL;let d='';const SELL=menuTab==='sell';if(SELL
    (p.lv<PET_MAX?'<div style="font-size:11px;color:#ffe9a8">🍖 먹이 (이 지역 재료)</div>'+Object.entries(F.food).map(([k,v])=>`<div class="row" style="padding:3px 6px"><div class="t" style="font-size:11px">${matIcon(k,16)} ${MATS[k]?MATS[k][0]:k} <span style="color:#9a8cc4">+${v}점 · 보유 ${P.mats[k]||0}</span></div><button class="btn" data-pfeed="${t}:${k}:1" ${P.mats[k]>0?'':'disabled'}>1개</button><button class="btn gold" data-pfeed="${t}:${k}:all" ${P.mats[k]>0?'':'disabled'}>전부</button></div>`).join(''):'')+
    (egg?'':`<div style="margin-top:4px"><button class="btn ${P.petOn===t?'':'gold'}" data-pon="${t}">${P.petOn===t?'들여보내기':'데리고 다니기'}</button>${p.lv>=PET_RIDE?`<button class="btn gold" data-pride="${t}">${P.petOn===t&&P.petRide?'내리기':'타기'}</button>`:''}</div>`);}}
  if(INVTAB==='title'){checkTitles();const T=P.titles.filter(id=>TITLES[id]);g=`<div style="grid-column:1/-1"><div style="font-size:12px">지금 칭호: <b style="color:${TITLES[P.title]?TITLES[P.title][1]:'#fff'}">${TITLES[P.title]?TITLES[P.title][0]:'없음'}</b></div><div style="color:#b7a6d9;font-size:11px;margin:3px 0 6px">머리 위에 보여줄 칭호를 고르세요.</div>`+T.map(id=>{const t=TITLES[id];return `<div class="row"><div class="t"><b style="color:${t[1]}">${t[0]}</b><small>${t[2]}</small></div><button class="btn ${P.title===id?'gold':''}" data-title="${id}" ${P.title===id?'disabled':''}>${P.title===id?'사용 중':'달기'}</button></div>`;}).join('')+'</div>';n=T.length;}
- const R=`<div class="ivtabs">${tabs.map(([k,t,c])=>`<button class="ivt${INVTAB===k?' on':''}" data-ivt="${k}">${t}${c?` <small>${c}</small>`:''}</button>`).join('')}</div><div class="invg">${g}</div>`+(INVTAB==='gear'?`<div style="font-size:10px;color:#9a8cc4;margin-top:4px">장비 ${st.length}/24칸</div>`:'')+(SELL&&INVTAB==='gear'&&st.length?`<div style="margin-top:6px"><button class="btn" id="sellAll" style="border-color:#ff5252;color:#ff8a80">🗑 장비 모두 팔기 (${st.reduce((a,e)=>a+e.n,0)}개 · ${sellAllVal().toLocaleString()}G)</button></div>`:'')+(SELL&&INVTAB==='item'&&mats.length?`<div style="margin-top:6px"><button class="btn" id="sellAllM" style="border-color:#ff5252;color:#ff8a80">🗑 재료 모두 팔기 (${G2(mats.reduce((a,k)=>a+MATP[k]*P.mats[k],0)).toLocaleString()}G)</button></div>`:'')+(n?'':`<div style="color:#777;font-size:11px;margin-top:4px">${INVTAB==='veh'?'탈것이 없어요 · 탈것 가게에서 살 수 있어요':INVTAB==='pet'?'보스를 잡으면 0.5% 확률로 보스알이 나와요':'비어 있음'}</div>`);
+ const R=`<div class="ivtabs">${tabs.map(([k,t,c])=>`<button class="ivt${INVTAB===k?' on':''}" data-ivt="${k}">${t}${c?` <small>${c}</small>`:''}</button>`).join('')}</div><div class="invg">${g}</div>`+(INVTAB==='gear'?`<div style="font-size:10px;color:#9a8cc4;margin-top:4px">장비 ${st.length}/${BAGMAX}칸</div>`:'')+(SELL&&INVTAB==='gear'&&st.length?`<div style="margin-top:6px"><button class="btn" id="sellAll" style="border-color:#ff5252;color:#ff8a80">🗑 장비 모두 팔기 (${st.reduce((a,e)=>a+e.n,0)}개 · ${sellAllVal().toLocaleString()}G)</button></div>`:'')+(SELL&&INVTAB==='item'&&mats.length?`<div style="margin-top:6px"><button class="btn" id="sellAllM" style="border-color:#ff5252;color:#ff8a80">🗑 재료 모두 팔기 (${G2(mats.reduce((a,k)=>a+MATP[k]*P.mats[k],0)).toLocaleString()}G)</button></div>`:'')+(n?'':`<div style="color:#777;font-size:11px;margin-top:4px">${INVTAB==='veh'?'탈것이 없어요 · 탈것 가게에서 살 수 있어요':INVTAB==='pet'?'보스를 잡으면 0.5% 확률로 보스알이 나와요':'비어 있음'}</div>`);
  return `<div class="inv2">${SELL?'':`<div class="invL">${L}</div>`}<div class="invR">${R}</div></div>`+(d?`<div class="invD">${d}</div>`:'');}
 function sellAllVal(){let t=0;for(const e of P.bag){const it=ITEMS[e.id];if(it)t+=G2(1)*Math.floor(it.price*.4*EARN*(1+(e.plus||0)*.3));}return t;}
+const BAGMAX=60; // 장비 칸 (같은 장비는 한 칸에 겹친다)
 function bagStacks(){const m=new Map();P.bag.forEach((e,i)=>{const k=e.id+':'+(e.plus||0);let st=m.get(k);if(!st){st={id:e.id,plus:e.plus||0,n:0,i};m.set(k,st);}st.n++;});return [...m.values()];}
-function bagCanAdd(id,plus){return P.bag.some(e=>e.id===id&&(e.plus||0)===(plus||0))||bagStacks().length<24;}
+function bagCanAdd(id,plus){return P.bag.some(e=>e.id===id&&(e.plus||0)===(plus||0))||bagStacks().length<BAGMAX;}
 const fmtA=v=>v>=1e8?'∞':v;
 function basicHitMult(wid){const j=P.job,c=P.cls;if(wid==='catsword')return 1;if(c==='mage')return 1.05;if(c==='msword')return 1.2+(j==='msorder'?.6:0);if(c==='sword')return 1.15+(j==='peak'?.6:0);if(c==='archer')return j==='magicbow'?1.2:1.1;if(c==='ranger')return (j==='assault'||j==='sniper'?1.3:.8)*1.5;return 1;}
 // DPS = 이 무기로 1분 동안 기본 공격만 했을 때 넣는 피해 ÷ 60 (치명타 확률·배율, 공격 속도, 직업 보너스, 강화 포함)
@@ -4016,7 +4038,7 @@ function renderMenu(){
  if(menuTab==='craft')tabs.splice(0,9,['craft','⚒ 제작']);
  if(menuTab==='trade'||menuTab==='party')tabs.splice(0,9,['party','👥 파티'],['trade','🤝 거래']);
  if(menuTab==='daily')tabs.splice(0,9,['daily','📋 일일 의뢰']);
- if(menuTab==='fish')tabs.splice(0,9,['fish','🎣 낚시']);
+ if(menuTab==='fish'||menuTab==='fdex')tabs.splice(0,9,['fish','🎣 낚시'],['fdex','📖 도감']);
  if(menuTab==='sign')tabs.splice(0,9,['sign','📋 마을 표지판']);
  if(menuTab==='cook')tabs.splice(0,9,['cook','🍳 요리']);
  if(menuTab==='chest')tabs.splice(0,9,['chest','📦 상자']);
@@ -4024,7 +4046,7 @@ function renderMenu(){
  if(menuTab==='smith')tabs.splice(0,9,['smith','🔨 강화']);
  if(menuTab==='bank')tabs.splice(0,9,['bank','🏦 은행']);
  if(menuTab==='slot'||menuTab==='roul')tabs.splice(0,9,['slot','🎰 슬롯머신'],['roul','🎡 빙글판']);
- $('mTitle').textContent={bank:'🏦 도박 은행',smith:'대장장이 볼프의 모루',slot:'🎰 카지노',roul:'🎰 카지노',cook:map&&map.home?'🍳 우리 집 부엌':'요리사 쿡의 요리점',home:'🏠 집 · 농사',chest:'📦 우리 집 상자',auc:'🔨 분수 옆 경매장',sign:'📋 '+(signKey==='sea'?'해저마을':'평화의 마을')+' 표지판',shop:'상점',sell:'상점',cash:'💎 상점',gamble:'도박장',book:'아르카의 마법 도서관',equip:'인벤토리',nick:'작명가 렌',title:'칭호',map:'지도',craft:'대장장이 볼프의 대장간',daily:'의뢰 게시판',fish:'낚시',trade:'거래',party:'파티'}[menuTab]||'메뉴';
+ $('mTitle').textContent={bank:'🏦 도박 은행',smith:'대장장이 볼프의 모루',slot:'🎰 카지노',roul:'🎰 카지노',cook:map&&map.home?'🍳 우리 집 부엌':'요리사 쿡의 요리점',home:'🏠 집 · 농사',chest:'📦 우리 집 상자',auc:'🔨 분수 옆 경매장',sign:'📋 '+(signKey==='sea'?'해저마을':'평화의 마을')+' 표지판',shop:'상점',sell:'상점',cash:'💎 상점',fish:'🎣 낚시',fdex:'📖 낚시 도감',gamble:'도박장',book:'아르카의 마법 도서관',equip:'인벤토리',nick:'작명가 렌',title:'칭호',map:'지도',craft:'대장장이 볼프의 대장간',daily:'의뢰 게시판',fish:'낚시',trade:'거래',party:'파티'}[menuTab]||'메뉴';
  $('mTabs').innerHTML=tabs.map(t=>`<button class="${t[0]===menuTab?'on':''}" data-t="${t[0]}">${t[1]}</button>`).join('');
  $('mTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{menuTab=b.dataset.t;renderMenu();});
  const B=$('mBody');calc();const s=P.st;let h='';
@@ -4065,11 +4087,8 @@ function renderMenu(){
   dailyCheck();const D=P.dq;
   h=`<div>📋 오늘의 의뢰 · 매일 자정(한국 시간)에 바뀌어요 · 지금까지 완료 ${P.dqn||0}개</div>`;
   D.list.forEach((q,i)=>{const b=ENEMIES[q.t];h+=`<div class="row"><div class="t"><b style="color:#ffe9a8">${b.name} ${q.n}마리 처치</b> <span style="color:#b7a6d9;font-size:11px">Lv${b.lv}</span><small>보상 ${q.gold.toLocaleString()}G · 경험치 ${q.exp.toLocaleString()}</small></div>${q.done?'<div style="color:#7dff7d">✅ 완료</div>':q.c>=q.n?`<button class="btn gold" data-dq="${i}">보상 받기</button>`:`<div>${q.c}/${q.n}</div>`}</div>`;});
- }else if(menuTab==='fish'){
-  h=`<div>🎣 초록 칸에 바늘이 왔을 때 「챔질!」을 누르세요. 3번 중 2번 이상 성공하면 물고기를 낚아요.</div>
-  <div style="position:relative;height:34px;background:#123;border:2px solid #4fc3f7;border-radius:8px;margin:14px 0;overflow:hidden"><div id="fZone" style="position:absolute;top:0;bottom:0;background:#2e7d32"></div><div id="fHook" style="position:absolute;top:-2px;bottom:-2px;width:6px;background:#ffe066;box-shadow:0 0 8px #ffe066"></div></div>
-  <div style="display:flex;gap:8px;align-items:center"><button class="btn gold big" id="fGo" style="min-width:0;flex:1">🎣 낚싯대 던지기</button></div><div id="fMsg" style="min-height:40px;margin-top:8px;line-height:1.6"></div>
-  <div style="font-size:11px;color:#b7a6d9">지금까지 낚은 물고기 <span id="fCnt">${P.fishN||0}</span>마리</div>`;
+ }else if(menuTab==='fish'){h=fishHtml();
+ }else if(menuTab==='fdex'){h=fdexHtml();
  }else if(menuTab==='title'){
   checkTitles();const all=Object.keys(TITLES).filter(id=>(id!=='admin'&&id!=='lost')||P.titles.includes(id));
   h=`<div>지금 칭호: <b style="color:${TITLES[P.title]?TITLES[P.title][1]:'#fff'}">${TITLES[P.title]?TITLES[P.title][0]:'없음'}</b> · 얻은 칭호 ${P.titles.length}/${all.length}</div><div style="color:#b7a6d9;font-size:11px;margin:4px 0 8px">머리 위에 보여줄 칭호를 고르세요. 여러 가지 일을 해내면 새 칭호를 얻어요.</div>`;
@@ -4141,7 +4160,7 @@ function renderMenu(){
  B.querySelectorAll('[data-craft]').forEach(b=>b.onclick=()=>{const r=RECIPES.find(x=>x[0]===b.dataset.craft);if(!r)return;const id=r[0].replace('{cls}',P.cls);if(!ITEMS[id]||P.gold<r[2]||!Object.entries(r[1]).every(([k,n])=>(P.mats[k]||0)>=n))return;if(!bagCanAdd(id,0)){toast('가방이 가득 찼어요');return;}
   for(const[k,n]of Object.entries(r[1]))P.mats[k]-=n;P.gold-=r[2];P.bag.push({id,plus:0});P.crafted=(P.crafted||0)+1;sfx('win');toast('⚒ '+ITEMS[id].name+' 완성!');save(true);renderMenu();});
  B.querySelectorAll('[data-dq]').forEach(b=>b.onclick=()=>{const q=P.dq.list[+b.dataset.dq];if(!q||q.done||q.c<q.n)return;q.done=1;P.dqn=(P.dqn||0)+1;P.gold+=G2(q.gold);gainExp(q.exp);sfx('win');log(`📋 의뢰 완료! ${q.gold}G · 경험치 ${q.exp}`);save(true);renderMenu();});
- const fg=$('fGo');if(fg)fg.onclick=fishGo;
+ if(menuTab==='fish')fishBind();
  const uc=$('useConch');if(uc)uc.onclick=useConch;
  const uh=$('useHorn');if(uh)uh.onclick=useDHorn;
  if(menuTab==='sign')signBind(B);
@@ -4195,7 +4214,6 @@ function dailyCheck(){const d=kstDay();if(P.dq&&P.dq.day===d&&P.dq.v===2)return;
  const list=[];const use=pool.length?pool:['slime'];for(let i=0;i<3;i++){const t=use[Math.floor(R()*use.length)],b=ENEMIES[t],n=10+Math.floor(P.lv/8)*5+Math.floor(R()*3)*5;list.push({t,n,c:0,gold:Math.round(n*(b.gold[0]+b.gold[1])/2*2*EARN),exp:Math.round(n*b.exp*1.5)});}
  P.dq={day:d,lv:P.lv,v:2,list};}
 // ================= 낚시 =================
-const FISH={on:false,t:0,round:0,ok:0,zone:[0,0],raf:0,cd:0};
 function useDHorn(){if(!(P.mats.dhorn>0))return;$('mClose').click();
  try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(!muted){const t=AC.currentTime;for(const[f,v]of[[73,.35],[110,.18],[146,.08]]){const o=AC.createOscillator(),g=AC.createGain(),fl=AC.createBiquadFilter();o.type='sawtooth';o.frequency.setValueAtTime(f*.9,t);o.frequency.linearRampToValueAtTime(f,t+.4);fl.type='lowpass';fl.frequency.value=600;o.connect(fl);fl.connect(g);g.connect(sfxOut());g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.35);g.gain.setValueAtTime(v,t+2.2);g.gain.exponentialRampToValueAtTime(.0001,t+3);o.start(t);o.stop(t+3.1);}}}catch(e){}
  toast('📯 부우우우웅~~~');addText(P.x,P.y-60,'부우우웅~~','#ff8a65',16);shake=.3;for(let i=0;i<30;i++)parts.push({x:P.x,y:P.y-20,vx:rnd(-90,90),vy:rnd(-120,-20),life:rnd(.6,1.2),color:i%2?'#ff7043':'#ffab00',s:3});
@@ -4215,19 +4233,66 @@ function useConch(){if(!(P.mats.conch>0))return;$('mClose').click();hornSfx();to
  timers.push({t:4.2,f:()=>{P.flags.firepath=1;const x=9*TS,y=15.2*TS;explodeFx(x,y,90,'#ff3d00');flashA=.4;sfx('boom');toast('🔥 땅이 갈라지며 붉은 계단이 나타났다! (폐허 입구 옆)');log('🔥 「불의 길」이 열렸다. 폐허 입구 옆 붉은 계단으로 내려가 보자');save(true);GUIDE.t=0;}});}
 function fishTalk(n){if(P.flags.levi&&!n.asked){n.asked=1;dialog(n.name,['어이, 자네! 니가 레비아탄을 잡았다던데… 진짜야?'],[{t:'진짜야!',c:'gold',f:()=>dialog(n.name,['허허… 그 괴물을! 내가 평생 낚은 것 중 제일 큰 게 붕어였는데 말이야.','다음엔 나도 데려가 주게. 미끼는 내가 챙기지.'],[{t:'🎣 낚시하기',c:'gold',f:()=>fishTalk(n)},{t:'나중에'}])},{t:'아니, 헛소문이야',f:()=>dialog(n.name,['그럼 그렇지. 그런 괴물을 누가 잡겠나.','…근데 자네한테서 바다 냄새가 나는데?'],[{t:'🎣 낚시하기',c:'gold',f:()=>fishTalk(n)},{t:'나중에'}])}]);return;}
  if(!n.asked2){n.asked2=1;dialog(n.name,['쉿… 물고기 도망간다.','…낚시 해 보겠나? 운 좋으면 황금 잉어도 잡힌다네.'],[{t:'🎣 낚시하기',c:'gold',f:()=>fishTalk(n)},{t:'나중에'}]);return;}if(P.fishCd>Date.now()){dialog(n.name,['물고기들이 놀랐어. 조금만 기다렸다 다시 해 보게.']);return;}openMenu('fish');}
-function fishGo(){const b=$('fGo');if(!b)return;if(!FISH.on){if(P.fishCd>Date.now()){$('fMsg').textContent='물고기들이 놀랐어요. '+Math.ceil((P.fishCd-Date.now())/1000)+'초 뒤에 다시';return;}FISH.on=true;FISH.round=0;FISH.ok=0;fishRound();b.textContent='⚡ 챔질!';return;}
- const x=FISH.pos,hit=x>=FISH.zone[0]&&x<=FISH.zone[0]+FISH.zone[1];FISH.round++;if(hit){FISH.ok++;sfx('coin');}else sfx('hurt');
- $('fMsg').innerHTML=(hit?'<span style="color:#7dff7d">걸렸다!</span>':'<span style="color:#ff9a9a">놓쳤다…</span>')+` (${FISH.ok}/${FISH.round})`;
- if(FISH.round>=3){FISH.on=false;cancelAnimationFrame(FISH.raf);b.textContent='🎣 낚싯대 던지기';P.fishCd=Date.now()+4000;
-  if(FISH.ok>=2){const r=Math.random(),id=FISH.ok===3&&r<.06?'goldfish':r<.25?'bigfish':r<.33?'scale':'fish';P.mats[id]=(P.mats[id]||0)+1;P.fishN=(P.fishN||0)+1;if(id==='goldfish')toast('🎏 황금 잉어!!');sfx('win');
-   $('fMsg').innerHTML+=`<br>🎉 ${matIcon(id,18)} <b>${MATS[id][0]}</b>을(를) 낚았다!`;if($('fCnt'))$('fCnt').textContent=P.fishN;save(true);}
-  else $('fMsg').innerHTML+='<br>물고기가 도망갔다…';
-  if(FISH.ok>=2&&Math.random()<.2){P.pots.jobticket=(P.pots.jobticket||0)+1;$('fMsg').innerHTML+='<br>🎫 낚싯줄에 <b style="color:#ffd740">직업 변경권</b>이 걸려 올라왔다!';toast('🎫 직업 변경권을 낚았다!');save(true);}
-  return;}
- fishRound();}
-function fishRound(){const w=Math.max(10,24-FISH.round*5);FISH.zone=[rnd(5,95-w),w];const z=$('fZone');if(z){z.style.left=FISH.zone[0]+'%';z.style.width=w+'%';}
- const sp=rnd(70,120)*(1+FISH.round*.25),t0=performance.now(),ph=rnd(0,6);cancelAnimationFrame(FISH.raf);
- const step=now=>{if(!FISH.on||!$('fHook')){FISH.on=false;return;}FISH.pos=50+48*Math.sin(ph+(now-t0)/1000*sp/45);$('fHook').style.left='calc('+FISH.pos+'% - 3px)';FISH.raf=requestAnimationFrame(step);};FISH.raf=requestAnimationFrame(step);}
+// ===== 🎣 막대 낚시: 버튼을 누르고 있으면 초록 칸이 올라가고, 떼면 내려간다. 물고기를 칸 안에 두면 게이지가 찬다 =====
+// 낚시터: lake(평화의 마을 호수) · ice(설산마을 얼음 구멍) · [id, 이름, 낚시터, 확률 가중치, 난이도1~5, 크기 cm 범위]
+const FSP={lake:'🏞 마을 호수',ice:'❄ 설산 얼음 구멍'};
+const FISHES=[['minnow','피라미','lake',30,1,[6,12]],['fish','물고기','lake',30,1,[15,30]],['crucian','붕어','lake',18,2,[12,35]],['bigfish','큰 물고기','lake',10,3,[40,80]],['catfish','메기','lake',8,3,[30,90]],['eel','뱀장어','lake',4,4,[40,120]],['goldfish','황금 잉어','lake',1.2,5,[30,70]],
+ ['smelt','빙어','ice',32,1,[8,15]],['trout','송어','ice',24,2,[25,60]],['salmon','연어','ice',16,3,[50,100]],['icecod','얼음 대구','ice',10,3,[40,90]],['sturgeon','철갑상어','ice',5,4,[80,200]],['icedragon','얼음 용고기','ice',1,5,[100,300]]];
+const FISHC={minnow:'#b0bec5',crucian:'#a1887f',catfish:'#6d4c41',eel:'#4e342e',smelt:'#e0f7fa',trout:'#81c784',salmon:'#ff8a65',icecod:'#90caf9',sturgeon:'#546e7a',icedragon:'#4dd0e1'};
+[['minnow','피라미','🐟','마을 호수의 작은 물고기. 튀기면 고소하다',8],['crucian','붕어','🐟','호수에 흔한 통통한 물고기',30],['catfish','메기','🐟','수염이 긴 호수 바닥의 주인',90],['eel','뱀장어','🐍','미끌미끌, 힘이 세다. 호수의 귀한 손님',160],
+ ['smelt','빙어','🐟','얼음 구멍에서 잡히는 작고 투명한 물고기',20],['trout','송어','🐟','차가운 물을 좋아하는 물고기',70],['salmon','연어','🍣','힘차게 거슬러 오르는 붉은 살 물고기',130],['icecod','얼음 대구','🐟','얼음장 밑에 사는 커다란 대구',110],['sturgeon','철갑상어','🐟','갑옷 같은 비늘. 알은 캐비어!',350],['icedragon','얼음 용고기','🐉','설산 전설 속의 물고기. 몸에서 냉기가 뿜어져 나온다',2000]
+].forEach(([k,n,ic,d,pr])=>{MATS[k]=[n,ic,d+' · 낚시로 잡는다 · 요리 재료'];MATP[k]=pr;MATSPR[k]=['fish',FISHC[k]];});
+// 물고기 요리 (요리사 쿡)
+[['minnowfry','피라미 튀김','🐟 체력 30% 회복 · 체력 물약과 쿨타임 공유',{minnow:5},100,{hp:.3,cd:'hp'}],
+ ['smeltfry','빙어 튀김','🐟 마나 40% 회복 · 마나 물약과 쿨타임 공유',{smelt:5},150,{mp:.4,cd:'mp'}],
+ ['crucianstew','붕어찜','🐟 3분간 공격력 +20% · 음식 버프 1개만',{crucian:3,potato:2},800,{atk:.2,dur:180}],
+ ['catfishsoup','메기 매운탕','🌶 4분간 방어 +35% · 음식 버프 1개만',{catfish:2,carrot:2},1500,{def:.35,dur:240}],
+ ['troutgrill','송어 소금구이','🐟 4분간 공격력 +25% · 이동 속도 +10% · 음식 버프 1개만',{trout:2},1500,{atk:.25,spd:.1,dur:240}],
+ ['codsoup','대구탕','🍲 5분간 방어 +40% · 체력 회복 · 음식 버프 1개만',{icecod:2,potato:2},2500,{def:.4,hp:.3,dur:300}],
+ ['eelrice','장어덮밥','🍱 5분간 공격력 +35% · 이동 속도 +15% · 음식 버프 1개만',{eel:2,corn:1},4000,{atk:.35,spd:.15,dur:300}],
+ ['salmonsteak','연어 스테이크','🍣 5분간 공격력 +30% · 방어 +25% · 음식 버프 1개만',{salmon:2,tomato:1},4000,{atk:.3,def:.25,dur:300}],
+ ['caviar','캐비어 카나페','✨ 6분간 공격력 +50% · 방어 +30% · 음식 버프 1개만',{sturgeon:1,strawberry:1},10000,{atk:.5,def:.3,dur:360}],
+ ['icedragonsteak','얼음 용고기 스테이크','🐉 10분간 공격력 +80% · 방어 +60% · 이동 속도 +30% · 음식 버프 1개만',{icedragon:1},50000,{atk:.8,def:.6,spd:.3,dur:600}]
+].forEach(([id,n,d,need,g,f])=>{CONS[id]=[n,d+' · 요리사 쿡',0,'🍽'];COOK.push([id,need,g]);FOOD[id]=f;CONSPR[id]=/탕|찜|덮밥/.test(n)?['bowl','#ffb74d']:['fish','#ff8a65'];});
+const FB={on:0,st:'',t:0,H:240,zone:0,zv:0,Z:70,fy:120,ftg:120,fv:0,ft:0,prog:.3,hold:0,f:null,raf:0,last:0};
+function fishSpot(){return map&&map.key==='snowvil'?'ice':'lake';}
+function fishPick(sp){const L=FISHES.filter(f=>f[2]===sp),tot=L.reduce((a,f)=>a+f[3],0);let r=Math.random()*tot;for(const f of L){r-=f[3];if(r<=0)return f;}return L[0];}
+function fishHtml(){const sp=fishSpot();return `<div style="font-size:12px">🎣 <b>${FSP[sp]}</b> · 입질이 오면 버튼을 <b>누르고 있으면</b> 초록 칸이 올라가고, 떼면 내려가요. 물고기를 초록 칸 안에 두면 오른쪽 게이지가 차요!</div>
+ <div style="display:flex;gap:10px;justify-content:center;margin:10px 0"><div id="fbBar" style="position:relative;width:52px;height:${FB.H}px;background:linear-gradient(#0d47a1,#01204a);border:3px solid #8d6e63;border-radius:8px;overflow:hidden"><div id="fbZone" style="position:absolute;left:2px;right:2px;bottom:0;height:${FB.Z}px;background:rgba(118,255,3,.45);border:2px solid #76ff03;border-radius:6px;box-sizing:border-box"></div><div id="fbFish" style="position:absolute;left:0;right:0;text-align:center;font-size:24px;line-height:24px;bottom:110px;filter:drop-shadow(0 0 3px #000)">🐟</div></div>
+ <div style="position:relative;width:14px;height:${FB.H}px;background:#2a1c4a;border:2px solid #6a4fb3;border-radius:6px;overflow:hidden"><div id="fbProg" style="position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(#ffd740,#ff6d00)"></div></div></div>
+ <button class="btn gold big" id="fGo" style="width:100%;touch-action:none;user-select:none;-webkit-user-select:none">🎣 낚싯대 던지기</button><div id="fMsg" style="min-height:40px;margin-top:8px;line-height:1.6;text-align:center"></div>
+ <div style="font-size:11px;color:#b7a6d9">지금까지 낚은 물고기 <span id="fCnt">${P.fishN||0}</span>마리 · 📖 도감 ${Object.keys(P.fdex||{}).length}/${FISHES.length}종 (낚시터 옆 표지판) · PC: Space를 누르고 있기</div>`;}
+function fishBind(){const b=$('fGo');if(!b)return;FB.on=0;FB.st='';cancelAnimationFrame(FB.raf);
+ const down=e=>{e.preventDefault();if(FB.st==='play'){FB.hold=1;return;}if(!FB.st)fishCast();},up=e=>{FB.hold=0;};
+ b.onpointerdown=down;b.onpointerup=up;b.onpointerleave=up;b.onpointercancel=up;b.oncontextmenu=e=>e.preventDefault();}
+addEventListener('keydown',e=>{if(e.code==='Space'&&$('fGo')&&!$('menu').classList.contains('hidden')&&menuTab==='fish'){e.preventDefault();e.stopPropagation();if(FB.st==='play')FB.hold=1;else if(!FB.st&&!e.repeat)fishCast();}},true);
+addEventListener('keyup',e=>{if(e.code==='Space')FB.hold=0;},true);
+function fishCast(){if(P.fishCd>Date.now()){$('fMsg').textContent='물고기들이 놀랐어요. '+Math.ceil((P.fishCd-Date.now())/1000)+'초 뒤에 다시';return;}
+ FB.st='wait';FB.f=fishPick(fishSpot());$('fGo').textContent='… 기다리는 중 …';$('fMsg').innerHTML='찌가 둥둥… 🎣';sfx('coin');
+ setTimeout(()=>{if(FB.st!=='wait'||!$('fGo'))return;FB.st='play';const d=FB.f[4];FB.Z=Math.round(78-d*8);FB.zone=0;FB.zv=0;FB.fy=FB.H*.4;FB.ftg=FB.fy;FB.ft=0;FB.prog=.3;FB.hold=0;
+  const z=$('fbZone');if(z)z.style.height=FB.Z+'px';$('fGo').textContent='⬆ 누르고 있기 (감기)';$('fMsg').innerHTML='<b style="color:#ffd740">입질이다!</b> 물고기를 초록 칸 안에!';sfx('lvl');FB.last=performance.now();FB.raf=requestAnimationFrame(fishStep);},rnd(900,2600));}
+function fishStep(now){if(FB.st!=='play'||!$('fbBar')){FB.st='';return;}const dt=Math.min(.05,(now-FB.last)/1000);FB.last=now;const d=FB.f[4],H=FB.H;
+ // 초록 칸: 누르면 위로 힘, 떼면 중력
+ FB.zv+=(FB.hold?620:-560)*dt;FB.zv=clamp(FB.zv,-420,420);FB.zone+=FB.zv*dt;if(FB.zone<0){FB.zone=0;FB.zv=-FB.zv*.35;}if(FB.zone>H-FB.Z){FB.zone=H-FB.Z;FB.zv=-FB.zv*.35;}
+ // 물고기: 어려울수록 자주, 멀리, 빠르게 움직인다
+ FB.ft-=dt;if(FB.ft<=0){FB.ft=rnd(.35,1.4)/(1+d*.35);const jump=Math.random()<.12*d;FB.ftg=clamp(FB.fy+rnd(-1,1)*(jump?H*.8:H*(.2+d*.08)),8,H-24);}
+ const sp=(40+d*38)*(Math.abs(FB.ftg-FB.fy)>H*.4?1.8:1);FB.fy+=clamp(FB.ftg-FB.fy,-sp*dt*3,sp*dt*3);
+ const inside=FB.fy+12>=FB.zone&&FB.fy+12<=FB.zone+FB.Z;FB.prog=clamp(FB.prog+(inside?.32:-(.18+d*.04))*dt,0,1);
+ const z=$('fbZone'),f=$('fbFish'),pg=$('fbProg');if(z){z.style.bottom=FB.zone+'px';z.style.background=inside?'rgba(118,255,3,.55)':'rgba(118,255,3,.3)';}if(f)f.style.bottom=FB.fy+'px';if(pg)pg.style.height=(FB.prog*100)+'%';
+ if(FB.prog>=1){fishWin();return;}if(FB.prog<=0){fishLose();return;}FB.raf=requestAnimationFrame(fishStep);}
+function fishEnd(){FB.st='';FB.hold=0;cancelAnimationFrame(FB.raf);P.fishCd=Date.now()+1500;const b=$('fGo');if(b)b.textContent='🎣 다시 던지기';}
+function fishLose(){fishEnd();sfx('hurt');$('fMsg').innerHTML='<span style="color:#ff9a9a">물고기가 도망갔다…</span>';}
+function fishWin(){fishEnd();const F=FISHES.find(f=>f===FB.f),id=F[0],cm=Math.round(rnd(F[5][0],F[5][1]));P.mats[id]=(P.mats[id]||0)+1;P.fishN=(P.fishN||0)+1;
+ if(!P.fdex)P.fdex={};const D=P.fdex[id],isNew=!D;P.fdex[id]={n:(D?D.n:0)+1,cm:Math.max(D?D.cm:0,cm)};const rec=!isNew&&cm>D.cm;sfx('win');if(F[4]>=5){toast('✨ 전설의 물고기 '+F[1]+'!!');flashA=.3;}
+ $('fMsg').innerHTML=`🎉 ${matIcon(id,22)} <b>${F[1]}</b> ${cm}cm 낚았다!${isNew?' <b style="color:#7dff7d">📖 도감 새로 등록!</b>':rec?' <b style="color:#ffd740">🏆 최고 기록!</b>':''}`;if($('fCnt'))$('fCnt').textContent=P.fishN;
+ if(Math.random()<.05){P.pots.jobticket=(P.pots.jobticket||0)+1;$('fMsg').innerHTML+='<br>🎫 낚싯줄에 <b style="color:#ffd740">직업 변경권</b>이 걸려 올라왔다!';toast('🎫 직업 변경권을 낚았다!');}
+ fdexCheck();save(true);}
+function fdexDone(sp){return FISHES.filter(f=>!sp||f[2]===sp).every(f=>P.fdex&&P.fdex[f[0]]);}
+function fdexCheck(){if(!P.flags)return;for(const[sp,g]of[['lake',100000],['ice',300000],['',1000000]]){const k='fdex_'+(sp||'all');if(!P.flags[k]&&fdexDone(sp)){P.flags[k]=1;P.gold+=g;setTimeout(()=>{sfx('win');dialog('📖 낚시 도감',[`${sp?FSP[sp]+' 물고기를':'모든 물고기를'} 다 모았다!\n\n💰 ${g.toLocaleString()} G · 🏅 칭호`]);},800);}}checkTitles();}
+function fdexHtml(){let h=`<div style="font-size:12px;color:#b7a6d9">낚은 물고기가 여기 기록돼요. 한 낚시터를 다 채우면 보상과 칭호를 받아요!</div>`;
+ for(const sp in FSP){const L=FISHES.filter(f=>f[2]===sp),got=L.filter(f=>P.fdex&&P.fdex[f[0]]).length;h+=`<div style="color:#ffe9a8;margin:10px 0 4px">${FSP[sp]} · ${got}/${L.length}${got===L.length?' ✅':''}</div>`;
+  for(const f of L){const D=P.fdex&&P.fdex[f[0]];h+=`<div class="row"><div class="t">${D?matIcon(f[0],22):'<span style="font-size:20px">❓</span>'} <b>${D?f[1]:'???'}</b> <span style="color:#ffd740;font-size:11px">${'★'.repeat(f[4])}</span><small>${D?`잡은 수 ${D.n} · 최고 ${D.cm}cm · ${MATP[f[0]]}G`:'아직 못 잡았어요'}</small></div></div>`;}}
+ return h;}
 // ================= 길안내 (모르간을 잡을 때까지) =================
 const GUIDE={t:0,path:null,goal:null,text:''};
 const QMAP={slime:'field',wolf:'field',goblin:'field',skeleton:'dungeon',lich:'dungeon'};
@@ -4460,7 +4525,7 @@ function vcNet(k){k.on('vc',async d=>{if(!d||!d.from||d.from===NET.uid)return;co
   try{if(d.t==='sdp'){await q.pc.setRemoteDescription(d.d);if(d.d.type==='offer'){const a=await q.pc.createAnswer();await q.pc.setLocalDescription(a);k.emit('vc',{t:'sdp',to:d.from,d:q.pc.localDescription});}}
    else if(d.t==='ice'&&d.c)await q.pc.addIceCandidate(d.c);}catch(e){}vcBtn();});}
 // ================= 지도 =================
-const mapName=k=>String(k).startsWith('hm')?'우리 집':String(k).startsWith('arena')?'결투장':MAPN[k]||k;
+const mapName=k=>String(k).startsWith('hm')?(String(k).slice(0,9)===homeKey()?'우리 집':'이웃집'):String(k).startsWith('arena')?'결투장':MAPN[k]||k;
 const MAPN={snowvil:'설산마을',snowfield:'설원',yetilair:'예티의 얼음 동굴',clonearena:'분신의 시련',desert:'오아시스 마을',palace:'사막 궁전',dunes:'사막',sandstorm:'모래폭풍 지대',anubislair:'아누비스의 무덤',shaft1:'제 1갱도',mine:'아오지 탄광',bank:'은행',casino:'카지노',plain:'끝없는 평야',police:'파출소',volcano:'불타는 화산',lair:'화염 드래곤의 둥지',grotto:'비밀의 해저 동굴',sea:'해저마을',abyss:'레비아탄의 둥지',village:'평화의 마을',field:'바람의 들판',dungeon:'모르간의 던전',ruins:'저주받은 폐허',house:'수상한 집'};
 let whoList=null,whoT=0;
 function mapGuideHtml(){const lines=[];for(const pt of map.portals){if(pt.need&&!P.flags[pt.need])continue;if(pt.door||!pt.to)continue;const m2=getMap(pt.to);const mobs=[...new Set(m2.spawns.map(z=>ENEMIES[z.type].name+' Lv'+ENEMIES[z.type].lv))];lines.push(`◆ <b>${pt.label||mapName(pt.to)}</b> → ${m2.name}${mobs.length?' · '+mobs.join(', '):''}${m2.boss?' · 👑 '+ENEMIES[m2.boss.type].name+' Lv'+ENEMIES[m2.boss.type].lv:''}`);}
@@ -4498,7 +4563,7 @@ function coinFlip(bet){
   $('gGold').textContent=P.gold.toLocaleString();gambling=false;setTimeout(()=>{if(menuTab==='gamble'&&!$('menu').classList.contains('hidden')){const r=$('gRes').innerHTML,ct=c.textContent;renderMenu();$('gRes').innerHTML=r;$('coin').textContent=ct;}},50);},900);
 }
 function openBox(){
- if(gambling||P.gold<300)return;if(bagStacks().length>=24){$('gBoxRes').textContent='가방이 가득 찼어!';return;}
+ if(gambling||P.gold<300)return;if(bagStacks().length>=BAGMAX){$('gBoxRes').textContent='가방이 가득 찼어!';return;}
  gambling=true;P.gold-=300;$('gBoxRes').textContent='📦 덜컹덜컹…';sfx('shoot');
  setTimeout(()=>{const r=Math.random()*100-P.st.luck*.3;let res;
   if(r<1)res='r4';else if(r<8)res=pickItem(3);else if(r<30)res=pickItem(2);else if(r<75)res=pickItem(1);else res=null;
@@ -4683,7 +4748,7 @@ $('tutPrev').onclick=()=>{if(TS2.i>0){TS2.i--;tutShow();}};
 $('tutSkip').onclick=()=>tutEnd();
 addEventListener('resize',()=>{if(!$('tut').classList.contains('hidden'))tutShow();});
 // 📜 패치노트: 새 패치가 나오면 처음 한 번만 띄운다 (이 기기 기준)
-const PATCH={v:'2026-11-30b',title:'📜 패치노트 · 11월 30일',lines:['🔄 주간 보스가 한 주씩 번갈아 나와요 (심연의 군주 ↔ 백호) · 제단지기 모르에게 말을 걸면 이번 주 보스를 알려 줘요','📝 마을 주민들이 한 번만 하는 「부탁」을 해요 · 낚시 · 심부름 · 물건 가져다주기 · 다녀오기 (머리 위 노란 !) · 14가지','🐯 새 주간 보스 「백호」 · 제단지기 옆 「백호 사당지기 범」 · 심연의 군주와 같은 방식으로 세지고 공격력은 1.3배 · 쏘는 건 없지만 할퀴기·포효·내려찍기·돌진이 아주 빨라요 · 따로 주간 보상','🐾 농장 가축 뽑기 (30만 G, 상인 한씨) · 🐷 돼지 42% 작물 +30% · 🐮 소 32% 우유(마시면 거대화) · 🐔 닭 22% 달걀(먹으면 방귀!) 작물 +40% · 🐶 강아지 4% 작물 +50% · 농장에 올 때마다 공격력·방어 +10% 10분','✨ 다른 사람 · 몬스터 · 펫 움직임이 훨씬 부드러워지고, 펫·보스가 좌우로 떨리던 문제를 고쳤어요','💬 채팅 버튼을 메뉴 밖으로 · 상태와 스킬 버튼을 나눴어요 · 🕸 거미줄 갑옷에 전용 그림이 생겼어요 · 💎 상점 탭 추가 (준비 중) · ⚔ PvP 켜기/끄기와 PvP 켜기/끄기와 👑 관리자는 「⚙ 설정·저장」 탭 안으로 옮겼어요 · 🔨 경매인 하몬이 결투 심판 자리로 옮겼어요','🕷 거미 무기에 전용 그림이 생겼어요 · ⛏ 빚 때문에 갇힌 광산에서 버는 돈 3배','🤝 레벨이 60 이상 차이 나면 거래할 수 없어요 · 💳 돈을 빌린 상태에서는 골드 거래·경매장 이용 불가','📂 인벤토리 안에 「🏠 집·농사」 탭 · 「파티·거래」, 「설정·저장」을 하나로 합쳤어요 · 🌑 주간 보스 체력바는 화면 맨 아래, 광폭화까지 남은 시간 표시','🔨 마을 분수 옆에 「경매인 하몬」의 경매장이 생겼어요 · 장비·재료·아이템을 올리고 1분/20분/1시간/12시간 중 기간을 골라요 · 가장 높게 부른 사람에게 팔려요 (수수료 5%)','🏠 끝없는 평야 입구의 「집·농사 상인 한씨」에게서 집을 살 수 있어요 · 텐트 70만 ~ 대저택 10억 · 평야 아무 데나 세우고 들어가 쉴 수 있어요 (비쌀수록 안이 넓어요)','🟫 집 옆 땅을 사서 농사! (첫 땅 1만, 살 때마다 1.5배, 최대 60평) · 거두면 1~3개 · 💧 반쯤 자라면 물을 줘야 끝까지 자라요 (안 주면 멈출 뿐 죽지 않아요)','📦 집 안 상자에 물건 보관 (텐트 10칸 ~ 대저택 200칸) · 🪜 저택·대저택은 2층 · 🚚 집은 언제든 옮길 수 있어요 · 남의 집 근처(대저택+밭 크기)에는 못 지어서 집이 겹치지 않아요','💰 규칙이 바뀌어서 지금까지 산 집·땅 값은 전부 돌려드렸어요','🍳 작물 요리 8가지 추가 (요리사 쿡 · 집 안 부엌) · 집 침대에서 자면 체력·마나가 가득 차요','🥚 보스를 잡으면 0.5% 확률로 「보스알」이 나와요 · 그 지역 재료를 먹이로 주면 깨어나 Lv20까지 자라고, 근처 적을 자동으로 공격해요',
+const PATCH={v:'2026-12-01a',title:'📜 패치노트 · 12월 1일',lines:['🎣 낚시가 바뀌었어요! 버튼을 누르고 있으면 초록 칸이 올라가요 · 물고기를 칸 안에 두면 게이지가 차요 · 물고기 13종 (마을 호수 7 · 설산 얼음 구멍 6) · 낚시터 옆 표지판에서 📖 도감 · 다 모으면 보상과 칭호 · 물고기 요리 10가지','🏠 다른 사람 집 문으로 들어가 놀러 갈 수 있어요 (상자는 못 열어요) · 🏆 주간 보스 순위표 (제단지기 모르) · 🎒 장비 칸 24 → 60 · 🧑‍🌾 한씨 가게에 집·밭·작물·가축 탭','🔄 주간 보스가 한 주씩 번갈아 나와요 (심연의 군주 ↔ 백호) · 제단지기 모르에게 말을 걸면 이번 주 보스를 알려 줘요','📝 마을 주민들이 한 번만 하는 「부탁」을 해요 · 낚시 · 심부름 · 물건 가져다주기 · 다녀오기 (머리 위 노란 !) · 14가지','🐯 새 주간 보스 「백호」 · 제단지기 옆 「백호 사당지기 범」 · 심연의 군주와 같은 방식으로 세지고 공격력은 1.3배 · 쏘는 건 없지만 할퀴기·포효·내려찍기·돌진이 아주 빨라요 · 따로 주간 보상','🐾 농장 가축 뽑기 (30만 G, 상인 한씨) · 🐷 돼지 42% 작물 +30% · 🐮 소 32% 우유(마시면 거대화) · 🐔 닭 22% 달걀(먹으면 방귀!) 작물 +40% · 🐶 강아지 4% 작물 +50% · 농장에 올 때마다 공격력·방어 +10% 10분','✨ 다른 사람 · 몬스터 · 펫 움직임이 훨씬 부드러워지고, 펫·보스가 좌우로 떨리던 문제를 고쳤어요','💬 채팅 버튼을 메뉴 밖으로 · 상태와 스킬 버튼을 나눴어요 · 🕸 거미줄 갑옷에 전용 그림이 생겼어요 · 💎 상점 탭 추가 (준비 중) · ⚔ PvP 켜기/끄기와 PvP 켜기/끄기와 👑 관리자는 「⚙ 설정·저장」 탭 안으로 옮겼어요 · 🔨 경매인 하몬이 결투 심판 자리로 옮겼어요','🕷 거미 무기에 전용 그림이 생겼어요 · ⛏ 빚 때문에 갇힌 광산에서 버는 돈 3배','🤝 레벨이 60 이상 차이 나면 거래할 수 없어요 · 💳 돈을 빌린 상태에서는 골드 거래·경매장 이용 불가','📂 인벤토리 안에 「🏠 집·농사」 탭 · 「파티·거래」, 「설정·저장」을 하나로 합쳤어요 · 🌑 주간 보스 체력바는 화면 맨 아래, 광폭화까지 남은 시간 표시','🔨 마을 분수 옆에 「경매인 하몬」의 경매장이 생겼어요 · 장비·재료·아이템을 올리고 1분/20분/1시간/12시간 중 기간을 골라요 · 가장 높게 부른 사람에게 팔려요 (수수료 5%)','🏠 끝없는 평야 입구의 「집·농사 상인 한씨」에게서 집을 살 수 있어요 · 텐트 70만 ~ 대저택 10억 · 평야 아무 데나 세우고 들어가 쉴 수 있어요 (비쌀수록 안이 넓어요)','🟫 집 옆 땅을 사서 농사! (첫 땅 1만, 살 때마다 1.5배, 최대 60평) · 거두면 1~3개 · 💧 반쯤 자라면 물을 줘야 끝까지 자라요 (안 주면 멈출 뿐 죽지 않아요)','📦 집 안 상자에 물건 보관 (텐트 10칸 ~ 대저택 200칸) · 🪜 저택·대저택은 2층 · 🚚 집은 언제든 옮길 수 있어요 · 남의 집 근처(대저택+밭 크기)에는 못 지어서 집이 겹치지 않아요','💰 규칙이 바뀌어서 지금까지 산 집·땅 값은 전부 돌려드렸어요','🍳 작물 요리 8가지 추가 (요리사 쿡 · 집 안 부엌) · 집 침대에서 자면 체력·마나가 가득 차요','🥚 보스를 잡으면 0.5% 확률로 「보스알」이 나와요 · 그 지역 재료를 먹이로 주면 깨어나 Lv20까지 자라고, 근처 적을 자동으로 공격해요',
  '🐾 보스가 Lv15가 되면 올라탈 수 있어요 (이동 속도 150%)',
  '🕸 거미 지역 장비가 생겼어요 · 대장장이 제작에서 거미 무기(모든 직업)와 거미줄 갑옷을 만들 수 있어요','💣 개틀링건(3차) 새 스킬 「폭탄 포탑」',
  '🔫 레인저 기본 공격 피해 1.5배',
