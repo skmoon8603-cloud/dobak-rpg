@@ -3753,6 +3753,7 @@ function drawDemonWing(cx,cy,sc,t,glow,C){const fl=Math.sin(t*2.2+.6)*.07,wx=cx+
  if(Math.random()<.25)parts.push({x:wx+rnd(-30,60)*sc,y:wy+rnd(-60,30)*sc,vx:rnd(-10,10),vy:-rnd(20,50),life:.5,color:Math.random()<.6?'#ff1744':'#300008',s:2});}
 function drawChainCurve(x0,y0,x1,y1,sag,t,ph){const n=Math.max(6,Math.hypot(x1-x0,y1-y0)/6|0);for(let i=0;i<=n;i++){const k=i/n,mx=(x0+x1)/2,my=(y0+y1)/2+sag+Math.sin(t*2+ph)*6,ax=(1-k)*(1-k)*x0+2*(1-k)*k*mx+k*k*x1,ay=(1-k)*(1-k)*y0+2*(1-k)*k*my+k*k*y1;
   if(i%2){px(Math.round(ax-3),Math.round(ay-1),6,3,'#8e8e8e');px(Math.round(ax-2),Math.round(ay-1),4,1,'#e0e0e0');}else{px(Math.round(ax-1),Math.round(ay-3),3,6,'#6e6e6e');px(Math.round(ax),Math.round(ay-2),1,4,'#d6d6d6');}}}
+const FHEAD=["..........W..B..........", "........WWW..BBB........", "......WWWWWW.BBBBB......", ".....WWVVWWWWBBBBBB.....", "....WWWVWWWWWBBBBBBB....", "...WWWWWWWWWWBBBBbBBB...", "..WWWWWWWWWWWBBBBBBBBB..", "..WWWWWWWWWWWBBBBBBBBBB.", ".WWWWwWWWWWWWBBBBBBbBBB.", ".WWWWWWWWwWWWBBBBBBBBBB.", ".WWWSWWWWSWWWBBSBBBBBBB.", "WWWSSSWWSSSWSSBSSBBSBBBB", "WWwSSSSWSSSSSSSSSSBBBBBB", "WWwSKKSSSSSSSSSSSKKSBBBB", ".WwSSSKKSSSSSSSKKSSSBBBB", ".WwSKKKKKSSSSSKKKKKSBBBB", ".WwSeUUuKSSsSSKrRReSBBBb", ".WwSSeUuSSSsSSSrReSSBBBB", ".WwSSSSSSSSsSSSSSSSsBBBB", ".WWsSSSSSSSsSSSSSSSsBBB.", "..WsSSSSSSSSSSSSSmSsBBB.", "..WWsSSSSSSmmmmmSSsBBBB.", "..W.sSSSSSSSSSSSSSsB.B..", "....tsSSSSSSSSSSSst.....", ".....tsSSSSSSSSSst......", "......ttsSSSSSSst.......", "........ttsssst........."];
 function drawFallen(e,x,y,t,hit){
  const pz=e.pz||1;if(e.pzS==null)e.pzS=pz;else if(pz>e.pzS){e.pzS=pz;fallenPhaseCut(pz);}
  const C=c=>hit?'#ffffff':c,st=e.st&&e.st.k,side=e.st&&e.st.side,tr=e.intro>0&&pz>1;
@@ -3804,15 +3805,12 @@ function drawFallen(e,x,y,t,hit){
  // 어둠의 구체
  const dx=rhx+2,dy=rhy-14;glowAt(dx,dy,28+(rU?10:0),'#ff1744',.55);ctx.fillStyle='#0a0205';ctx.beginPath();ctx.arc(dx,dy,8,0,7);ctx.fill();ctx.strokeStyle='#ff1744';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(dx,dy,8+Math.sin(t*9),0,7);ctx.stroke();px(Math.round(dx-3),Math.round(dy-4),2,2,'#ff8a80');
  if(Math.random()<.4)parts.push({x:dx+rnd(-8,8),y:dy+rnd(-8,8),vx:rnd(-20,20),vy:-rnd(20,50),life:.5,color:Math.random()<.5?'#ff1744':'#2a0008',s:2});
- // 목과 얼굴
- px(cx-3,y0-92,6,6,C('#e2c3ae'));px(cx-9,y0-110,18,19,SK);px(cx-9,y0-93,18,2,C('#d9bba6'));px(cx+5,y0-108,4,15,C('#e2c3ae'));
- // 눈: 왼쪽은 파랑, 오른쪽은 빨강 (빛난다)
- px(cx-7,y0-102,5,3,'#ffffff');px(cx-5,y0-102,3,3,'#4d7cff');px(cx-4,y0-101,1,1,'#0a1a50');px(cx+2,y0-102,5,3,'#ffffff');px(cx+3,y0-102,3,3,'#ff1744');px(cx+4,y0-101,1,1,'#3a0008');
- glowAt(cx-4,y0-101,9,'#4d7cff',.8);glowAt(cx+4,y0-101,9,'#ff1744',.8);px(cx-8,y0-105,6,1,C('#cfcfe0'));px(cx+2,y0-105,6,1,C('#2a1420'));px(cx-2,y0-96,4,1,C('#b07a6a'));px(cx+1,y0-97,2,1,C('#b07a6a'));
- // 머리카락: 왼쪽 반은 은백, 오른쪽 반은 흑발
- const HW=C('#f4f4ff'),HWd=C('#c9cbe0'),HB=C('#141018'),HBr=C('#4a0f1e');
- px(cx-12,y0-118,12,10,HW);px(cx-14,y0-112,5,14,HW);px(cx-11,y0-108,7,4,HW);px(cx-10,y0-104,3,3,HW);px(cx-16,y0-116,3,5,HW);px(cx-13,y0-121,4,4,HW);px(cx-7,y0-122,4,5,HW);px(cx-14,y0-104,2,6,HWd);px(cx-10,y0-118,8,2,'#ffffff');
- px(cx,y0-118,12,10,HB);px(cx+9,y0-112,5,16,HB);px(cx+1,y0-108,9,5,HB);px(cx+5,y0-104,4,4,HB);px(cx+13,y0-116,3,6,HB);px(cx+2,y0-122,4,5,HB);px(cx+8,y0-121,4,4,HB);px(cx+3,y0-116,6,2,HBr);px(cx+10,y0-108,2,6,HBr);
+ // 목
+ const SKd=C('#dcbfa9');px(cx-3,y0-93,6,7,SKd);px(cx-3,y0-93,6,1,C('#c9a893'));
+ // 얼굴과 머리카락 (도트 그림): 왼쪽 반은 은발·파란 눈, 오른쪽 반은 흑발·붉은 눈, 날카로운 눈매와 비웃는 입꼬리
+ {const PAL={W:C('#f4f4ff'),w:C('#c9cbe0'),V:'#ffffff',B:C('#141018'),b:C('#5a1424'),S:C('#f1d9c8'),s:C('#dcbfa9'),t:C('#c9a893'),K:'#1a1020',e:'#f6f3ff',U:'#3d6bff',u:'#0a1a50',R:'#ff1744',r:'#3a0008',m:C('#9a6a5c')},X0=cx-12,Y0=y0-119;
+  for(let r=0;r<FHEAD.length;r++){const row=FHEAD[r];let c=0;while(c<row.length){const ch=row[c];let n=1;while(c+n<row.length&&row[c+n]===ch)n++;if(ch!=='.')px(X0+c,Y0+r,n,1,PAL[ch]);c+=n;}}
+  glowAt(X0+6,Y0+16.5,6,'#4d7cff',.75);glowAt(X0+17,Y0+16.5,6,'#ff1744',.75);px(X0+6,Y0+16,1,1,'#ffffff');px(X0+16,Y0+16,1,1,'#ffd0d6');}
  // 뿔 (오른쪽)
  const hc=['#2a0a10','#3a0d14','#4a1018','#6a1420','#8b1a2a','#b02232','#d6303f','#ff4d5e'],HN=[[8,-118,7,6],[12,-123,7,6],[15,-129,6,7],[17,-135,5,6],[17,-140,4,5],[15,-144,4,4],[12,-147,4,3],[9,-149,3,2]];HN.forEach(q=>px(cx+q[0]-1,y0+q[1]-1,q[2]+2,q[3]+2,'#0a0205'));HN.forEach((q,i)=>px(cx+q[0],y0+q[1],q[2],q[3],C(hc[i])));px(cx+16,y0-133,2,8,'#ff8a80');glowAt(cx+12,y0-146,8,'#ff1744',.5);
  // 헤일로 (최종 페이즈에는 반쪽이 붉게 금이 간다)
