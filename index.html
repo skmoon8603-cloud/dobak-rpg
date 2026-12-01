@@ -1527,7 +1527,7 @@ function getMap(k){if(!MAPS[k]){MAPS[k]=buildMap(k);if(!MAPS[k].inf)prerender(MA
 // 길안내용: 그림은 그리지 않고 지도 모양(출구)만 만든다 (모든 지도를 그려 두면 폰 메모리가 모자라다)
 const RAWM={};function mapInfo(k){if(MAPS[k])return MAPS[k];if(!RAWM[k]){try{RAWM[k]=buildMap(k);}catch(e){RAWM[k]={portals:[]};}}return RAWM[k];}
 function spawnBoss(){if(!map.boss||map.bossPend)return;const isDragon=map.boss.type==='dragon';const mk=map.key,wait=10-(Date.now()-(map.bossDeadAt||0))/1000;
- const go=()=>{if(map&&map.key===mk)map.bossPend=false;if(map&&map.key===mk&&isHost()&&!enemies.some(e=>e.b.boss)){map.bossDone=true;const b=spawnEnemy(map.boss.type,map.boss.x,map.boss.y);if(isDragon){b.intro=4;b.face=1;dragonIntro();}else if(map.boss.type==='anubis'){b.intro=3.5;b.face=-1;anubisIntro();}else if(map.boss.type==='yeti'){b.intro=3.6;b.face=-1;yetiIntro();}else if(map.boss.type==='spider'){b.intro=3.2;b.face=-1;CUT.t=CUT.max=3.4;CUT.name='Lv190 거대 거미 아라크네';CUT.sub='산 꼭대기 동굴의 주인';shake=.8;}else if(map.boss.type==='raidboss'){raidBoss(b);b.intro=3.6;b.face=1;raidIntro();}else if(map.boss.type==='tiger'){raidBoss(b);b.intro=3.6;b.face=1;tigerIntro();}}};
+ const go=()=>{if(map&&map.key===mk)map.bossPend=false;if(map&&map.key===mk&&isHost()&&!enemies.some(e=>e.b.boss)){map.bossDone=true;const b=spawnEnemy(map.boss.type,map.boss.x,map.boss.y);if(isDragon){b.face=1;if(!binSeen('dragon')){b.intro=4;dragonIntro();binMark('dragon');CUT.line=BIN.dragon[2];CUT.lc=BIN.dragon[3];}}else if(map.boss.type==='anubis'){b.intro=3.5;b.face=-1;anubisIntro();}else if(map.boss.type==='yeti'){b.face=-1;if(!binSeen('yeti')){b.intro=3.6;yetiIntro();binMark('yeti');CUT.line=BIN.yeti[2];CUT.lc=BIN.yeti[3];}}else if(map.boss.type==='spider'){b.face=-1;if(!binSeen('spider')){b.intro=3.6;CUT.t=CUT.max=3.8;CUT.name=BIN.spider[0];CUT.sub=BIN.spider[1];CUT.line=BIN.spider[2];CUT.lc=BIN.spider[3];shake=.8;binMark('spider');}}else if(map.boss.type==='raidboss'){raidBoss(b);b.intro=3.6;b.face=1;raidIntro();}else if(map.boss.type==='tiger'){raidBoss(b);b.intro=3.6;b.face=1;tigerIntro();}}};
  if(wait>0){enemies=enemies.filter(e=>!e.b.boss||e.mirror);map.bossPend=true;timers.push({t:wait,f:go});}else go();}
 function yetiIntro(){CUT.t=CUT.max=3.9;CUT.name='Lv160 예티';CUT.sub='만년설에 잠들어 있던 설산의 주인';shake=1;setTimeout(()=>{if(typeof playRoar==='function')playRoar();},700);setTimeout(()=>{flashA=.4;shake=.9;},2500);}
 function anubisIntro(){CUT.t=CUT.max=3.8;CUT.name='Lv130 아누비스';CUT.sub='망자를 다스리는 무덤의 지배자';shake=1;setTimeout(()=>{flashA=.4;shake=.8;},2400);}
@@ -1552,7 +1552,7 @@ function enterMap(k,x,y){
  if(!map.inf&&blocked(P.x,P.y,8)){P.x=map.start.x;P.y=map.start.y;}
  if(k==='sandstorm'||k==='anubislair'||k==='dunes')P.portalLock=Math.max(P.portalLock||0,1.5);
  if(k==='plain'&&fromKey!=='plain'&&!fromKey.startsWith('hm')){P.pots.scroll=(P.pots.scroll||0)+1;setTimeout(()=>{toast('📜 바람에 날려 온 귀환서를 하나 주웠다!');log('🌾 끝없는 평야 — 걸어서는 나갈 수 없어요. 📜 귀환서로만 돌아갈 수 있어요');setTimeout(()=>toast('🍃 바람이 남동쪽(오른쪽 아래)으로 불어간다… 저 멀리 무언가가 빛나고 있다'),2600);},900);}
- if(k==='lair'){P.flags.volcano=1;setTimeout(()=>{if(map&&map.key==='lair'&&!CUT.t&&enemies.some(e=>e.b.boss&&!e.intro)){CUT.t=CUT.max=3;CUT.name='Lv80 화염 드래곤';CUT.sub='불타는 화산의 지배자';playRoar();shake=.6;}},1200);}
+ if(k==='lair'){P.flags.volcano=1;setTimeout(()=>{if(map&&map.key==='lair'&&!CUT.t&&!binSeen('dragon')&&false){CUT.t=CUT.max=3;CUT.name='Lv80 화염 드래곤';CUT.sub='불타는 화산의 지배자';playRoar();shake=.6;}},1200);}
  if(k==='volcano')P.flags.volcano=1;
  map.bossPend=false;map.bossDone=false;map.bwT=0;spawnBoss(); // 아무도 없다가 누가 들어오면 보스가 다시 나타난다 (쓰러진 뒤 최소 10초)
  $('mapname').textContent='📍 '+map.name;NET.others.clear();armed=-1;
@@ -1805,14 +1805,21 @@ function gainExp(v){
   log('⭐ 스킬 포인트 +1 · 능력치 포인트 +3 (메뉴 → 상태)');if(atCap()){P.exp=0;log('🏔 최고 레벨 Lv'+CAP+' 달성!');}}
  if(atCap())P.exp=0;
 }
-function hurtPlayer(d){
+function hurtPlayer(d){if(BFRZ)return;
  if(P.inv>0||P.dash||P.dead)return;
  let v=Math.max(1,Math.round(d*rnd(.85,1.15)-P.st.def*.6));if(P.guard>0)v=Math.max(1,Math.round(v*.35));
  if(P.shield>0){const ab=Math.min(P.shield,v);P.shield-=ab;v-=ab;addText(P.x,P.y-24,'보호막','#9be7ff',10);if(v<=0){P.inv=.3;return;}}
  P.hp-=v;P.inv=.45;addText(P.x,P.y-24,'-'+v,'#ff6b6b',12);sfx('hurt');shake=.15;
  if(P.hp<=0)die();
 }
-const CUT={t:0,max:0,name:'',sub:''};
+const CUT={t:0,max:0,name:'',sub:'',line:''};
+const BIN={lich:['Lv12 리치 모르간','던전 가장 깊은 곳의 어둠','하필... 지금이라니...','#b388ff'],leviathan:['Lv42 레비아탄','깊은 바다의 지배자','치시시시시식','#4fc3f7'],dragon:['Lv80 화염 드래곤','불타는 화산의 지배자','쿠와와왕!!','#ff7043'],spider:['Lv190 거대 거미 아라크네','산 꼭대기 동굴의 주인','사삭사삭...','#ce93d8'],yeti:['Lv160 예티','만년설에 잠들어 있던 설산의 주인','크르릉...','#e1f5fe']};
+let BFRZ=null;
+function binSeen(t){return !!(P.flags.bi&&P.flags.bi[t]);}
+function binMark(t){if(!P.flags.bi)P.flags.bi={};P.flags.bi[t]=1;save(true);}
+function binStart(e){const B=BIN[e.type];binMark(e.type);CUT.t=CUT.max=4;CUT.name=B[0];CUT.sub=B[1];CUT.line=B[2];CUT.lc=B[3];shake=1;setTimeout(()=>{try{playRoar();}catch(x){}},500);BFRZ={e,t:4,x:e.x,y:e.y};}
+function binTick(dt){if(BFRZ){BFRZ.t-=dt;const e=BFRZ.e;if(BFRZ.t<=0||e.dead||!enemies.includes(e)){BFRZ=null;}else{e.x=BFRZ.x;e.y=BFRZ.y;e.tx=BFRZ.x;e.ty=BFRZ.y;}return;}
+ if(!P||P.dead||CUT.t>0)return;for(const e of enemies){if(!BIN[e.type]||e.dead||!e.b||!e.b.boss||binSeen(e.type))continue;if(Math.hypot(e.x-P.x,e.y-P.y)<Math.max(600,(e.b.aggro||0)+150)){binStart(e);return;}}}
 let shake=0,flashA=0,lakeT=0; // lakeT: 호수 판정 대기시간 (저장하지 않는다)
 function die(){if(P.horcrux>0&&!(map&&map.pvp)){P.horcrux=0;P.hp=Math.round(P.st.hp*.5);P.inv=2;P.dead=false;flashA=.5;sfx('lvl');toast('🐍 영혼 그릇가 부서지며 되살아났다!');for(let i=0;i<30;i++)parts.push({x:P.x,y:P.y-14,vx:rnd(-140,140),vy:rnd(-180,0),life:rnd(.5,1),color:'#00e676',s:3});return;}
  spirits=[];if(map&&map.pvp){pvLose();return;}P.hp=0;P.dead=true;const evFree=evtLocked()||!!(map&&map.key==='clonearena')||!!P.pkDie;P.pkDie=0;P.cloneFight=0;P.cloneSpawned=0;const inBoss=inBossFight()||!!(map&&map.sealed);$('boss').classList.add('hidden');const lost=evFree?0:Math.floor(P.gold*(inBoss?.05:.1));P.gold-=lost;
@@ -2605,7 +2612,7 @@ function update(dt){
  for(let i=timers.length-1;i>=0;i--){timers[i].t-=dt;if(timers[i].t<=0){const f=timers[i].f;timers.splice(i,1);f();}}
  if(!P.dead){
  // 이동
- if(CUT.t>0){CUT.t-=dt;}
+ binTick(dt);if(CUT.t>0){CUT.t-=dt;if(CUT.t<=0)CUT.line='';}
  const mv=CUT.t>0||(P&&P.rideOn)?{x:0,y:0,l:0}:getMove(),mx=mv.x,my=mv.y,ml=mv.l;behTick(mv);
  if(map.key==='abyss'&&ml>0&&mx>.3){const tx=Math.floor((P.x+16)/TS),ty=Math.floor(P.y/TS);if(map.t[ty]&&map.t[ty][tx]==='Q'){toast('…벽이 물결처럼 일렁인다!');sfx('lvl');enterMap('grotto',3*TS,6*TS);P.portalLock=1.2;return;}}
  if(map.key==='grotto'&&!P.flags.conch&&Math.hypot(P.x-7.5*TS,P.y-5*TS)<34){P.flags.conch=1;P.mats.conch=(P.mats.conch||0)+1;toast('🐚 수상한 고동을 얻었다!');log('🐚 수상한 고동… 귀에 대면 노랫소리가 들린다. (어디에 쓰는 걸까?)');sfx('win');flashA=.3;save(true);}
@@ -2784,7 +2791,7 @@ function mirrorTick(dt){let boss=null;for(const e of enemies){if(e.pv)continue;e
 function takeOver(){for(const e of enemies)if(e.mirror){delete e.mirror;e.hx=e.x;e.hy=e.y;e.acd=1;e.sp=e.summon?null:(map.spawns.find(s=>s.type===e.type)||null);e.def=e.def*(e.strong?2:1);}
  if(map.spawnT)map.spawnT=map.spawns.map(()=>7);}
 function updateEnemy(e,dt){
- e.anim+=dt;e.hitT-=dt;e.acd-=dt;if(e.dummy){e.burn=0;e.slow=0;e.root=0;return;}
+ e.anim+=dt;if(BFRZ&&BFRZ.e===e)return;e.hitT-=dt;e.acd-=dt;if(e.dummy){e.burn=0;e.slow=0;e.root=0;return;}
  if(e.burn>0){e.burn-=dt;e.burnTick=(e.burnTick||0)-dt;if(e.burnTick<=0){e.burnTick=.5;e.hp-=Math.max(1,Math.round(e.burnD));addText(e.x+rnd(-6,6),e.y-e.r-8,Math.max(1,Math.round(e.burnD)),'#ff9f43',10);if(e.hp<=0){killEnemy(e);return;}}}
  e.slow=Math.max(0,e.slow-dt);e.root=Math.max(0,e.root-dt);
  const T=pickTarget(e),d=T?T.d:1e9;
@@ -3129,7 +3136,8 @@ function draw(){
  // 던전 어둠
  if(map.dark){ctx.setTransform(1,0,0,1,0,0);const g=ctx.createRadialGradient((P.x-cam.x)*k,(P.y-cam.y)*k,60*k,(P.x-cam.x)*k,(P.y-cam.y)*k,260*k);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(5,0,12,.85)');ctx.fillStyle=g;ctx.fillRect(0,0,cv.width,cv.height);}
  if(CUT.t>0){ctx.setTransform(1,0,0,1,0,0);const CW=cv.width,CH=cv.height,u=CW/W;const k=Math.min(1,(CUT.max-CUT.t)*2,CUT.t*2),bh=CH*.12*k;ctx.fillStyle='#000';ctx.fillRect(0,0,CW,bh);ctx.fillRect(0,CH-bh,CW,bh);
-  if(CUT.max-CUT.t>1.4){ctx.globalAlpha=Math.min(1,(CUT.max-CUT.t-1.4)*2)*Math.min(1,CUT.t*2);ctx.textAlign='center';const f1=Math.round(Math.min(W/10,46)*u),f2=Math.round(Math.min(W/22,20)*u),ty=CH*.74;ctx.font='bold '+f1+'px Galmuri11, sans-serif';ctx.lineWidth=6*u;ctx.strokeStyle='#000';ctx.strokeText(CUT.name,CW/2,ty);ctx.fillStyle='#ff5252';ctx.fillText(CUT.name,CW/2,ty);ctx.font=f2+'px Galmuri11, sans-serif';ctx.strokeText(CUT.sub,CW/2,ty+f1*.8);ctx.fillStyle='#ffcc80';ctx.fillText(CUT.sub,CW/2,ty+f1*.8);ctx.globalAlpha=1;}}
+  if(CUT.max-CUT.t>1.4){ctx.globalAlpha=Math.min(1,(CUT.max-CUT.t-1.4)*2)*Math.min(1,CUT.t*2);ctx.textAlign='center';const f1=Math.round(Math.min(W/10,46)*u),f2=Math.round(Math.min(W/22,20)*u),ty=CH*.74;ctx.font='bold '+f1+'px Galmuri11, sans-serif';ctx.lineWidth=6*u;ctx.strokeStyle='#000';ctx.strokeText(CUT.name,CW/2,ty);ctx.fillStyle='#ff5252';ctx.fillText(CUT.name,CW/2,ty);ctx.font=f2+'px Galmuri11, sans-serif';ctx.strokeText(CUT.sub,CW/2,ty+f1*.8);ctx.fillStyle='#ffcc80';ctx.fillText(CUT.sub,CW/2,ty+f1*.8);ctx.globalAlpha=1;}
+  if(CUT.line&&CUT.max-CUT.t>.5){const a=Math.min(1,(CUT.max-CUT.t-.5)*3)*Math.min(1,CUT.t*2);ctx.globalAlpha=a;ctx.textAlign='center';const f3=Math.round(Math.min(W/12,40)*u),ly=CH*.3,jit=CUT.max-CUT.t<1.2?(Math.random()-.5)*4*u:0;ctx.font='bold '+f3+'px Galmuri11, sans-serif';const tw=ctx.measureText(CUT.line).width+f3*1.2;ctx.fillStyle='rgba(10,5,20,.75)';ctx.fillRect(CW/2-tw/2,ly-f3*1.1,tw,f3*1.6);ctx.strokeStyle=CUT.lc||'#fff';ctx.lineWidth=2*u;ctx.strokeRect(CW/2-tw/2,ly-f3*1.1,tw,f3*1.6);ctx.lineWidth=6*u;ctx.strokeStyle='#000';ctx.strokeText(CUT.line,CW/2+jit,ly);ctx.fillStyle=CUT.lc||'#fff';ctx.fillText(CUT.line,CW/2+jit,ly);ctx.globalAlpha=1;}}
  if(ULT){ctx.setTransform(1,0,0,1,0,0);const CW=cv.width,CH=cv.height,u=CW/W,e=ULT.max-ULT.t,k=Math.max(0,Math.min(1,e*6,ULT.t*3));
   const g=ctx.createRadialGradient(CW/2,CH/2,CH*.25,CW/2,CH/2,CH*.95);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,ULT.col);ctx.globalAlpha=.5*k;ctx.fillStyle=g;ctx.fillRect(0,0,CW,CH);
   const bh=CH*.07*k;ctx.globalAlpha=.9*k;ctx.fillStyle='#000';ctx.fillRect(0,0,CW,bh);ctx.fillRect(0,CH-bh,CW,bh);
