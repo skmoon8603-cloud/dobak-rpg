@@ -3601,6 +3601,7 @@ function hud(){
   if(GUIDE.text&&guideActive())q+=`<div style="border-left-color:#4fc3f7;color:#b3e5fc">🧭 ${esc(GUIDE.text)}</div>`;
   const qb=q.length;
   if(P.dq&&P.dq.day===kstDay()){const L=P.dq.list.filter(q=>!q.done);const rd=L.filter(q=>q.c>=q.n).length;if(rd)q+=`<div class="ok">✅ 일일 의뢰 ${rd}개 · 게시판에서 보상 받기</div>`;else if(L.some(q=>q.c>0))q+=`<div>📋 일일 ${L.map(q=>ENEMIES[q.t].name+' '+q.c+'/'+q.n).join(' · ')}</div>`;}
+  {const y=P.yq;if(y&&y.i<YQUESTS.length){const Q=YQUESTS[y.i];if(y.s==='active')q+=`<div>❄ ${Q.name} · ${Q.track?'발자국 따라가기':ENEMIES[Q.tgt].name+' '+y.c+'/'+Q.n}</div>`;else if(y.s==='clear')q+=`<div class="ok">✅ ${Q.name} · 설산마을 이장에게 보고하기</div>`;}}
   {const m2=P.sq;if(m2&&m2.i<SQUESTS.length){const Q=SQUESTS[m2.i];if(m2.s==='active')q+=`<div>🌊 ${Q.name} · ${ENEMIES[Q.tgt].name} ${m2.c}/${Q.n}</div>`;else if(m2.s==='clear')q+=`<div class="ok">✅ ${Q.name} · 해저마을 이장에게 보고하기</div>`;}}
   const hq=P.hq;if(hq&&P.cls==='novice'){if(hq.s==='active')q+=`<div class="h">🕯 히든 · 슬라임 ${hq.c}/100</div>`;else if(hq.s==='clear')q+=`<div class="ok">✅ 히든 · 수상한 자에게 보고하기</div>`;}
   if(!P.flags.qshow)q=q.slice(0,qb);
@@ -4134,6 +4135,7 @@ function renderMenu(){
  }else if(menuTab==='quest'){
   const q=P.q;if(q.i>=QUESTS.length)h='모든 퀘스트를 완료했습니다! 🏆';else{const Q=QUESTS[q.i];h=`<div class="row"><div class="t"><b style="color:#ffe9a8">메인 · ${Q.name}</b><small>${ENEMIES[Q.tgt].name} ${Q.n}마리 처치 · 보상 ${Q.gold}G / 경험치 ${Q.exp}</small></div><div>${q.s==='none'?'촌장에게 받기':q.s==='clear'?'✅ 보고하기':q.c+'/'+Q.n}</div></div>`;}
   if(P.mq&&(P.q.i>=QUESTS.length||P.mq.s!=='none')&&P.mq.s!=='done')h+=`<div class="row"><div class="t"><b style="color:#ffd740">📜 메인 2장 · 다섯 수호자</b><small>${MQ5.map(([t,l])=>((P.kc[t]||0)>=1?'✅':'⬜')+ENEMIES[t].name).join(' ')} · 보상 🗝 하늘의 열쇠 · 촌장</small></div><div>${P.mq.s==='none'?'촌장에게 받기':P.mq.s==='clear'?'✅ 보고하기':mqDone()+'/5'}</div></div>`;
+  {const y=P.yq;if(P.flags.snowvil&&y&&y.i<YQUESTS.length){const Q=YQUESTS[y.i];h+=`<div class="row"><div class="t"><b style="color:#b3e5fc">❄ 메인 · ${Q.name}</b><small>${Q.track?'눈밭의 발자국 끝까지 따라가기':ENEMIES[Q.tgt].name+' '+Q.n+'마리 처치'} · 보상 ${Q.gold.toLocaleString()}G / 경험치 ${Q.exp.toLocaleString()} · 설산마을 이장</small></div><div>${y.s==='none'?'이장에게 받기':y.s==='clear'?'✅ 보고하기':Q.track?y.c+'개':y.c+'/'+Q.n}</div></div>`;}}
   {const m2=P.sq;if(P.flags.sea&&m2&&m2.i<SQUESTS.length){const Q=SQUESTS[m2.i];h+=`<div class="row"><div class="t"><b style="color:#4fc3f7">🌊 메인 · ${Q.name}</b><small>${ENEMIES[Q.tgt].name} ${Q.n}마리 처치 · 보상 ${Q.gold}G / 경험치 ${Q.exp} · 해저마을 이장</small></div><div>${m2.s==='none'?'이장에게 받기':m2.s==='clear'?'✅ 보고하기':m2.c+'/'+Q.n}</div></div>`;}}
   if(P.hq&&P.hq.s!=='none'&&P.hq.s!=='done'&&P.cls==='novice')h+=`<div class="row"><div class="t"><b style="color:#c58bff">🕯 히든: 슬라임 100마리</b><small>보상: 히든 직업 「마검사」 · 마을 남서쪽 끝 집의 수상한 자</small></div><div>${P.hq.s==='clear'?'✅ 보고하기':P.hq.c+'/100'}</div></div>`;
   h+=errQuestHtml();
