@@ -773,7 +773,7 @@ house(20,38,6,'B');house(38,38,6,'R');house(48,38,6,'U');
  rect(t,29,42,2,2,',');rect(t,22,43,17,2,',');rect(t,22,43,2,8,',');rect(t,37,43,2,8,',');rect(t,22,49,17,2,',');
  house(25,45,11,'G');t[51][26]=t[51][34]='L';
  rect(t,1,21,3,2,','); // 광산 입구로 이어지는 서쪽 길
- for(let y=1;y<=9;y++)for(let x=50;x<=58;x++){const dx=(x-55)/4.6,dy=(y-3.5)/5;if(dx*dx+dy*dy<1)t[y][x]='0';} // 북동쪽 하얀 땅
+ for(let y=1;y<=12;y++)for(let x=47;x<=58;x++){const dx=(x-55)/4.6,dy=(y-3.5)/5,q=dx*dx+dy*dy;if(q<.75)t[y][x]='0';else if(q<1.15)t[y][x]='3';else if(q<1.7&&'.f'.includes(t[y][x]))t[y][x]='4';} // 북동쪽 하얀 땅
  t[2][55]='2';t[3][55]='1'; // 작은 문 (닫혀 있음)
  const npcs=[
   {x:10.5*TS,y:10.6*TS,name:'촌장',type:'elder',color:'#7b5ea7',hat:'#d4af37'},
@@ -1395,8 +1395,9 @@ function prerender(m){
   if(ch==='.'){grass();}
   else if(ch==='f'){grass();const col=['#ff6b9d','#ffe066','#ffffff','#b18cff'][R()*4|0];P(X+10,Y+12,4,4,col);P(X+20,Y+20,4,4,col);P(X+11,Y+16,2,4,'#2f6b25');}
   else if(ch==='e'){P(X,Y,TS,TS,(x+y)%2?'#f3e0ad':'#ecd79c');for(let i=0;i<5;i++)P(X+R()*28|0,Y+R()*28|0,2,2,R()<.5?'#e3c889':'#f8ecc4');}
-  else if(ch==='0'){P(X,Y,TS,TS,'#f4f6fb');for(let i=0;i<5;i++)P(X+R()*29|0,Y+R()*29|0,3,2,R()<.5?'#e3e8f2':'#ffffff');if(R()<.25)P(X+R()*28|0,Y+R()*28|0,2,2,'#fff59d');
-   for(const[dx,dy,s2]of[[0,-1,'t'],[0,1,'b'],[-1,0,'l'],[1,0,'r']]){const n=m.t[y+dy]&&m.t[y+dy][x+dx];if(n&&!'012'.includes(n)){if(s2==='t')P(X,Y,TS,3,'#dfe5ef');if(s2==='b')P(X,Y+29,TS,3,'#dfe5ef');if(s2==='l')P(X,Y,3,TS,'#dfe5ef');if(s2==='r')P(X+29,Y,3,TS,'#dfe5ef');}}}
+  else if(ch==='0'||ch==='3'||ch==='4'){const wq=(a,b)=>((a-55.5)/4.6)**2+((b-4)/5)**2;let full=true;for(const[a,b]of[[0,0],[1,0],[0,1],[1,1]])if(wq(x+a,y+b)>.6)full=false;
+   if(full)P(X,Y,TS,TS,'#f4f6fb');else{grass();for(let sy=0;sy<8;sy++)for(let sx=0;sx<8;sx++){const q=wq(x+(sx+.5)/8,y+(sy+.5)/8),p=Math.max(0,Math.min(1,(1.7-q)/1.1));if(R()<p*p*(3-2*p))P(X+sx*4,Y+sy*4,4,4,R()<.75?'#f4f6fb':'#e8ecf4');}}
+   for(let i=0;i<3;i++)if(R()<.5){const a=R()*29|0,b=R()*29|0;if(wq(x+a/TS,y+b/TS)<1)P(X+a,Y+b,2,2,R()<.3?'#fff59d':'#ffffff');}}
   else if(ch==='2'){P(X,Y,TS,TS,'#f4f6fb');P(X+4,Y+8,24,24,'#e8ecf4');P(X+6,Y+4,20,6,'#e8ecf4');P(X+10,Y+1,12,4,'#e8ecf4');P(X+9,Y+2,14,2,'#ffd740');P(X+6,Y+5,4,4,'#ffd740');P(X+22,Y+5,4,4,'#ffd740');P(X+8,Y+10,16,22,'#2a3a7a');P(X+11,Y+7,10,4,'#2a3a7a');P(X+15,Y+3,2,2,'#fff');P(X+10,Y+12,3,20,'#c5cbe0');P(X+19,Y+12,3,20,'#c5cbe0');}
   else if(ch==='1'){P(X,Y,TS,TS,'#f4f6fb');P(X+4,Y,24,26,'#e8ecf4');P(X+8,Y,16,24,'#2a3a7a');P(X+15,Y,2,24,'#1a2550');P(X+10,Y+4,4,16,'#33468f');P(X+18,Y+4,4,16,'#33468f');P(X+13,Y+11,6,6,'#ffd740');P(X+15,Y+13,2,3,'#1a2550');P(X+2,Y+26,28,4,'#d7dce8');P(X+4,Y+24,24,2,'#ffd740');P(X+10,Y,3,24,'#c5cbe0');P(X+19,Y,3,24,'#c5cbe0');}
   else if(ch===','){P(X,Y,TS,TS,'#c9a66b');for(let i=0;i<6;i++)P(X+R()*30|0,Y+R()*30|0,3,2,R()<.5?'#b08d56':'#dcbc84');}
