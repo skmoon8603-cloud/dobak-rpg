@@ -3775,25 +3775,26 @@ const ERR={
  sango:{by:'주민 산호',k:'bring',it:{scale:5},nm:'비늘 장식 만들기',ask:['우리 집 대문에 반짝이는 비늘 장식을 달고 싶어요.','비늘 5개만 모아다 줄래요? 바다 몬스터들이 떨어뜨려요.'],done:['와, 이 정도면 대문이 반짝반짝하겠어요!','감사의 표시예요!'],g:8000,x:.15}};
 const errHave=id=>MATS[id]?P.mats[id]|0:P.pots[id]|0;
 const errItem=id=>MATS[id]?MATS[id][0]:CONS[id]?CONS[id][0]:id;
+function errFish(){let c=0;for(const f of FISHES)c+=P.mats[f[0]]||0;return c;}
 function errSt(id){const E=ERR[id],q=P.er&&P.er[id];if(!q)return 'none';if(q.s==='d')return 'done';
- if(E.k==='fish')return (P.fishN||0)-(q.f0||0)>=E.n?'ready':'active';
+ if(E.k==='fish')return errFish()>=E.n?'ready':'active';
  if(E.k==='bring')return Object.keys(E.it).every(k=>errHave(k)>=E.it[k])?'ready':'active';
  if(E.k==='deliver')return q.dv?'ready':'active';
  if(E.k==='visit')return q.v?'ready':'active';return 'active';}
 function errProg(id){const E=ERR[id],q=P.er[id];
- if(E.k==='fish')return `물고기 낚기 ${Math.min(E.n,(P.fishN||0)-(q.f0||0))}/${E.n}`;
+ if(E.k==='fish')return `물고기 ${Math.min(E.n,errFish())}/${E.n}`;
  if(E.k==='bring')return Object.keys(E.it).map(k=>`${errItem(k)} ${Math.min(errHave(k),E.it[k])}/${E.it[k]}`).join(' · ');
  if(E.k==='deliver')return q.dv?`${E.by}에게 돌아가기`:`${E.to}에게 전하기`;
  if(E.k==='visit')return q.v?`${E.by}에게 보고하기`:`${E.mn}에 다녀오기`;return '';}
-function errGive(id){const E=ERR[id],q=P.er[id];if(E.k==='bring')for(const k in E.it){if(MATS[k])P.mats[k]-=E.it[k];else P.pots[k]-=E.it[k];}
+function errGive(id){const E=ERR[id],q=P.er[id];if(E.k==='fish'){let r=E.n;for(const f of FISHES){const t=Math.min(r,P.mats[f[0]]||0);P.mats[f[0]]-=t;r-=t;}}if(E.k==='bring')for(const k in E.it){if(MATS[k])P.mats[k]-=E.it[k];else P.pots[k]-=E.it[k];}
  q.s='d';P.errN=(P.errN||0)+1;const xp=Math.max(20,Math.round(need(P.lv)*E.x));P.gold+=E.g;sfx('win');toast(`📝 부탁 완료! 💰 ${E.g.toLocaleString()} G · ⭐ 경험치 ${xp.toLocaleString()}`);log(`📝 「${E.nm}」 완료 · ${E.g.toLocaleString()} G · 경험치 ${xp.toLocaleString()}`);gainExp(xp);save(true);}
 let ERRSKIP=null;
 function errTalk(n){if(!P.er)P.er={};if(ERRSKIP===n){ERRSKIP=null;return false;}
  const plain=()=>({t:'그냥 이야기하기',f:()=>{ERRSKIP=n;interact();}});
  for(const id in ERR){const E=ERR[id],q=P.er[id];if(E.k==='deliver'&&E.to===n.name&&q&&q.s==='a'&&!q.dv){q.dv=1;sfx('coin');dialog(n.name,E.recv,[{t:'📦 전했다',c:'gold',f:()=>{toast(`📦 전했어요! ${E.by}에게 돌아가세요`);save(true);}}]);return true;}}
  const id=Object.keys(ERR).find(k=>ERR[k].by===n.name);if(!id)return false;const E=ERR[id],st=errSt(id);if(st==='done')return false;
- if(st==='none'){dialog(n.name,E.ask.concat([`📝 부탁: ${E.nm}\n보상: 💰 ${E.g.toLocaleString()} G · ⭐ 경험치`]),[{t:'👍 해 줄게',c:'gold',f:()=>{P.er[id]={s:'a',f0:P.fishN||0};toast(`📝 부탁 「${E.nm}」을(를) 받았어요`);save(true);}},plain()]);return true;}
- if(st==='ready'){dialog(n.name,E.done,[{t:E.k==='bring'?'🎁 건네주기':'✅ 다 했어',c:'gold',f:()=>{if(errSt(id)==='ready')errGive(id);}}]);return true;}
+ if(st==='none'){dialog(n.name,E.ask.concat([`📝 부탁: ${E.nm}\n보상: 💰 ${E.g.toLocaleString()} G · ⭐ 경험치`]),[{t:'👍 해 줄게',c:'gold',f:()=>{P.er[id]={s:'a',f0:P.fishN||0};toast(`📝 부탁 「${E.nm}」을(를) 받았어요`);save(true);if(errSt(id)==='ready')setTimeout(()=>interact(),50);}},plain()]);return true;}
+ if(st==='ready'){dialog(n.name,E.done,[{t:(E.k==='bring'||E.k==='fish')?'🎁 건네주기':'✅ 다 했어',c:'gold',f:()=>{if(errSt(id)==='ready')errGive(id);}}]);return true;}
  dialog(n.name,[`부탁한 거 잊지 않았지?\n\n📝 ${E.nm}\n${errProg(id)}`],[{t:'금방 할게',c:'gold'},plain(),{t:'❌ 부탁 그만두기',f:()=>{delete P.er[id];toast('부탁을 그만뒀어요 (다시 말을 걸면 또 받을 수 있어요)');save(true);}}]);return true;}
 function errTick(){if(!P||!P.er||!map)return;for(const id in P.er){const E=ERR[id],q=P.er[id];if(!E||q.s!=='a')continue;if(E.k==='visit'&&!q.v&&map.key===E.map){q.v=1;toast(`📝 ${E.mn}에 왔다! ${E.by}에게 보고하세요`);sfx('coin');save(true);}}}
 function errMark(n){if(!P)return null;if(!P.er)P.er={};for(const id in ERR){const E=ERR[id],q=P.er[id];if(E.k==='deliver'&&E.to===n.name&&q&&q.s==='a'&&!q.dv)return['📦','#ffe066'];}const id=Object.keys(ERR).find(k=>ERR[k].by===n.name);if(!id)return null;const st=errSt(id);return st==='none'?['!','#ffe066']:st==='ready'?['?','#7dff7d']:null;}
