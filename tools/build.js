@@ -14,7 +14,7 @@ const code = '(function(){\n' + guard + '\n' + parts.map((p) => p.code).join('\n
 const ob = JO.obfuscate(code, {
   compact: true, controlFlowFlattening: false, deadCodeInjection: false, debugProtection: false,
   identifierNamesGenerator: 'mangled-shuffled', renameGlobals: false, stringArray: true, stringArrayThreshold: 0.8, stringArrayRotate: true, stringArrayShuffle: true, stringArrayIndexShift: true, selfDefending: true,
-  stringArrayEncoding: ['base64'], stringArrayWrappersCount: 2, stringArrayWrappersType: 'function', splitStrings: false, transformObjectKeys: false, unicodeEscapeSequence: false,
+  stringArrayEncoding: [], stringArrayWrappersCount: 1, stringArrayWrappersType: 'function', splitStrings: false, transformObjectKeys: false, unicodeEscapeSequence: false,
   numbersToExpressions: false, simplify: true, target: 'browser',
 }).getObfuscatedCode();
 html = html.replace(parts[0].full, () => '<script>' + ob + '</script>'); // 함수로 넘겨야 코드 속 $' 같은 글자가 바뀌지 않는다
