@@ -108,7 +108,7 @@ button{font-family:inherit;cursor:pointer}
 .invg{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.ivc{min-height:54px;padding:3px 1px 2px;background:#1b1236;border:2px solid #3b2d66;border-radius:7px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;overflow:hidden}
 .ivc .i{font-size:22px;line-height:24px}.ivc .n{font-size:8.5px;line-height:1.1;text-align:center;padding:0 2px;max-height:19px;overflow:hidden}.ivc .c{position:absolute;right:3px;bottom:1px;font-size:10px;color:#ffe066;font-weight:bold;text-shadow:0 0 2px #000}.ivc .p{position:absolute;left:3px;top:1px;font-size:9px;color:#ffe066}
 .ivc .nm{font-size:8px;line-height:9px;text-align:center;color:#d8cff0;max-height:18px;overflow:hidden;word-break:break-all;margin-top:1px;width:100%}.ivc .c{bottom:auto;top:1px}.ivc.sel{border-color:#ffe066;box-shadow:0 0 6px #ffe066}.ivc.empty{opacity:.35;cursor:default}.ivc.t2{border-color:#2f6c9c}.ivc.t3{border-color:#6b3fa0}.ivc.t4{border-color:#a8682a}.ivc.t5{border-color:#b71c1c}.ivc.t6{border-color:#c79a00}.ivc.t7{border-color:#00acc1}
-.invD{background:#120c26;border:2px solid #ffe066;border-radius:8px;padding:8px;margin:8px 0}.invD .btn{margin:6px 6px 0 0}
+.invD{background:#120c26;border:2px solid #ffe066;border-radius:8px;padding:8px;margin:0;position:fixed;z-index:30;width:min(290px,86vw);max-height:56vh;overflow:auto;box-shadow:0 6px 24px #000;visibility:hidden}.invD .btn{margin:6px 6px 0 0}
 .r1{color:#e8e8e8}.r2{color:#6fc3ff}.r3{color:#c58bff}.r5{color:#ff5252;text-shadow:0 0 6px #ff1744,0 0 2px #ffd740;font-weight:bold}
 .r4{color:#ffb84d}.r6{color:#ffd740;text-shadow:0 0 6px #ffab00,0 0 2px #fff8e1;font-weight:bold}.r7{color:#b3f5ff;text-shadow:0 0 7px #00e5ff,0 0 2px #ffffff;font-weight:bold}.r8{color:#e1bee7;text-shadow:0 0 7px #aa00ff,0 0 2px #ffffff;font-weight:bold}
 /* dialog */
@@ -3597,11 +3597,13 @@ function hud(){
  $('nHp').textContent=POTCD.hp>0?Math.ceil(POTCD.hp)+'s':P.pots.hp;$('nMp').textContent=POTCD.mp>0?Math.ceil(POTCD.mp)+'s':P.pots.mp;$('bHp').style.opacity=POTCD.hp>0?.5:1;$('bMp').style.opacity=POTCD.mp>0?.5:1;
  $('hint').classList.toggle('hidden',armed<0||paused);
  {let q='';const m=P.q;if(m.i<QUESTS.length){const Q=QUESTS[m.i];if(m.s==='active')q+=`<div>📜 ${Q.name} · ${ENEMIES[Q.tgt].name} ${m.c}/${Q.n}</div>`;else if(m.s==='clear')q+=`<div class="ok">✅ ${Q.name} · 촌장에게 보고하기</div>`;}
-  q+=errHud();errTick();
+  q+=errHud();errTick();if(!P.flags.qshow)q='';
   if(GUIDE.text&&guideActive())q+=`<div style="border-left-color:#4fc3f7;color:#b3e5fc">🧭 ${esc(GUIDE.text)}</div>`;
+  const qb=q.length;
   if(P.dq&&P.dq.day===kstDay()){const L=P.dq.list.filter(q=>!q.done);const rd=L.filter(q=>q.c>=q.n).length;if(rd)q+=`<div class="ok">✅ 일일 의뢰 ${rd}개 · 게시판에서 보상 받기</div>`;else if(L.some(q=>q.c>0))q+=`<div>📋 일일 ${L.map(q=>ENEMIES[q.t].name+' '+q.c+'/'+q.n).join(' · ')}</div>`;}
   {const m2=P.sq;if(m2&&m2.i<SQUESTS.length){const Q=SQUESTS[m2.i];if(m2.s==='active')q+=`<div>🌊 ${Q.name} · ${ENEMIES[Q.tgt].name} ${m2.c}/${Q.n}</div>`;else if(m2.s==='clear')q+=`<div class="ok">✅ ${Q.name} · 해저마을 이장에게 보고하기</div>`;}}
   const hq=P.hq;if(hq&&P.cls==='novice'){if(hq.s==='active')q+=`<div class="h">🕯 히든 · 슬라임 ${hq.c}/100</div>`;else if(hq.s==='clear')q+=`<div class="ok">✅ 히든 · 수상한 자에게 보고하기</div>`;}
+  if(!P.flags.qshow)q=q.slice(0,qb);
   $('bGuide').classList.add('hidden');
 
  if(spirits.length)q+=`<div style="color:#9ccc65">🧚 ${spirits.map(x=>SPT[x.t].n.replace(' 정령','')+' '+Math.ceil(x.life)+'초').join(' · ')}${P.spBoost>0?' · ✨축복':''}</div>`;
@@ -3979,6 +3981,14 @@ const vehIcon=(k,sz)=>{const[s,c]=vehSpr(k);return pxImg(s,c,sz);};
 let INVSEL='',INVTAB='gear';
 const EDIBLE=k=>!!FOOD[k]||['milk','fegg','hp','mp','haste','lifepot','manapot','dragonelix','burger'].includes(k)||['fish','meat','bowl','jelly','burger','cup','potion'].includes(consSpr(k)[0]);
 let INVAUTO=0;
+function placeInvD(){const B=$('mBody'),d=B&&B.querySelector('.invD');if(!d)return;
+ const el=B.querySelector('[data-sel].sel');if(!el){d.style.visibility='visible';d.style.left='8px';d.style.bottom='8px';return;}
+ const r=el.getBoundingClientRect(),w=d.offsetWidth,h=d.offsetHeight,W=innerWidth,H=innerHeight;
+ let top=r.bottom+6;if(top+h>H-8)top=r.top-h-6;top=Math.max(8,Math.min(top,H-h-8));
+ let left=r.left+r.width/2-w/2;left=Math.max(8,Math.min(left,W-w-8));
+ d.style.top=top+'px';d.style.left=left+'px';d.style.visibility='visible';
+ if(!B._invOut){B._invOut=1;B.addEventListener('scroll',()=>{if(B.querySelector('.invD'))placeInvD();});
+  document.addEventListener('click',e=>{const dd=B.querySelector('.invD');if(!dd||!INVSEL)return;if(dd.contains(e.target)||e.target.closest('[data-sel]')||e.target.closest('.btn'))return;INVSEL='';renderMenu();});}}
 function invHtml(){const sel=INVSEL;let d='';const SELL=menuTab==='sell';if(SELL&&INVTAB!=='gear'&&INVTAB!=='item')INVTAB='gear';
  const cell=(key,img,cnt,cls,pl,nm)=>`<div class="ivc ${cls||''}${sel===key?' sel':''}" data-sel="${key}">${img}<div class="nm">${nm||''}</div>${pl?`<div class="p">+${pl}</div>`:''}${cnt>1?`<div class="c">${cnt}</div>`:''}</div>`;
  const slot=(key,lab,img,nm,on,tag)=>`<div class="eqs${on?' on':''}${sel===key?' sel':''}" data-sel="${key}"><div class="k">${lab}${tag?` <span class="tg">${tag}</span>`:''}</div><div class="b">${img||''}</div><div class="n">${nm||'<span class="z">비어 있음</span>'}</div></div>`;
@@ -4123,6 +4133,7 @@ function renderMenu(){
 <div class="row" style="flex-direction:column;align-items:stretch"><div class="t">✨ 효과음 (스킬·공격 소리) <b id="vsN">${VOLS}</b>%</div><input type="range" id="vsR" min="0" max="100" step="5" value="${VOLS}"></div>
 <div style="font-weight:bold;color:#ffe9a8;margin:12px 0 6px">🧭 튜토리얼</div>
 <div class="row"><div class="t">튜토리얼 (길안내)<small>할 일과 레벨에 맞는 사냥터를 노란 점선으로 알려 줘요</small></div><button class="btn ${guideWant()?'gold':''}" id="setGuide">${guideWant()?'🧭 켬':'꺼짐'}</button></div>
+<div class="row"><div class="t">퀘스트 알림<small>화면 왼쪽 위에 퀘스트·일일 의뢰 진행 상황을 계속 보여 줘요 (끄면 퀘스트 창에서만 봐요)</small></div><button class="btn ${P.flags.qshow?'gold':''}" id="setQ">${P.flags.qshow?'📜 켬':'꺼짐'}</button></div>
 <div style="font-weight:bold;color:#ffe9a8;margin:12px 0 6px">⚔ PvP</div>
 <div class="row"><div class="t">PvP<small>켠 사람끼리는 마을에서도 서로 공격할 수 있어요 · 공격받은 뒤 10초는 못 꺼요</small></div><button class="btn ${P.pk?'red':''}" id="setPk">${P.pk?'⚔ 켬':'🕊 꺼짐'}</button></div>`+(NET.admin?`<div style="font-weight:bold;color:#ffe9a8;margin:12px 0 6px">👑 관리자</div><button class="btn gold" id="setAdm">👑 관리자 창 열기</button>`:'');
  }else if(menuTab==='sys'){
@@ -4142,8 +4153,8 @@ function renderMenu(){
   <div class="row" style="display:block"><b style="color:#ffe9a8">📦 랜덤 장비 상자 — 300G</b><small>꽝 25% · 일반 45% · 희귀 22% · 영웅 7% · <span class="r4">전설 1%</span></small><div style="margin-top:6px"><button class="btn gold" id="gBox" ${P.gold<300?'disabled':''}>상자 열기</button> <span id="gBoxRes"></span></div></div>
   <div style="color:#b7a6d9;font-size:12px;margin-top:6px">🔨 장비 강화는 대장장이 볼프에게 · 🎰 슬롯머신·빙글판은 카지노 안에서!</div>`;
  }
- B.innerHTML=h;
- if(menuTab==='set'){const sg=$('setGuide');if(sg)sg.onclick=()=>{P.flags.guide=guideWant()?0:1;GUIDE.t=0;toast(P.flags.guide?'🧭 튜토리얼(길안내) 켬':'튜토리얼(길안내) 끔');save(true);renderMenu();};const sp=$('setPk');if(sp)sp.onclick=()=>{pkToggle();renderMenu();};const sa=$('setAdm');if(sa)sa.onclick=()=>{menuTab='admin';renderMenu();};const sm=$('setMute');if(sm)sm.onclick=()=>{muted=!muted;try{localStorage.setItem('dobakrpg_mute',muted?'1':'0');}catch(e){}bgmUpdate();renderMenu();};
+ B.innerHTML=h;placeInvD();
+ if(menuTab==='set'){const sq=$('setQ');if(sq)sq.onclick=()=>{P.flags.qshow=P.flags.qshow?0:1;toast(P.flags.qshow?'📜 퀘스트 알림 켬':'퀘스트 알림 끔');save(true);renderMenu();};const sg=$('setGuide');if(sg)sg.onclick=()=>{P.flags.guide=guideWant()?0:1;GUIDE.t=0;toast(P.flags.guide?'🧭 튜토리얼(길안내) 켬':'튜토리얼(길안내) 끔');save(true);renderMenu();};const sp=$('setPk');if(sp)sp.onclick=()=>{pkToggle();renderMenu();};const sa=$('setAdm');if(sa)sa.onclick=()=>{menuTab='admin';renderMenu();};const sm=$('setMute');if(sm)sm.onclick=()=>{muted=!muted;try{localStorage.setItem('dobakrpg_mute',muted?'1':'0');}catch(e){}bgmUpdate();renderMenu();};
   const vm=$('vmR'),vs=$('vsR');if(vm)vm.oninput=()=>{VOLM=+vm.value;$('vmN').textContent=VOLM;applyVol();};if(vs){vs.oninput=()=>{VOLS=+vs.value;$('vsN').textContent=VOLS;applyVol();};vs.onchange=()=>sfx('hit');}}
  B.querySelectorAll('[data-title]').forEach(b=>b.onclick=()=>{P.title=b.dataset.title;sfx('coin');renderMenu();});
  B.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{addPt(b.dataset.pt);renderMenu();});B.querySelectorAll('[data-pt10]').forEach(b=>b.onclick=()=>{addPt(b.dataset.pt10,10);renderMenu();});
