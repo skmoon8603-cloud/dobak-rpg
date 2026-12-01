@@ -747,7 +747,7 @@ const QUESTS=[
 
 // ================= 맵 생성 =================
 const AUCX=33.5,AUCY=18.7; // 경매인 자리 (옛 결투 심판 자리)
-const SOLID=new Set(['g','C','I','D','M','Z','O','A','N','J','V','Y','Q','c','T','X','#','~','H','R','B','U','G','K','d','W','r','F','L','b']);
+const SOLID=new Set(['1','2','g','C','I','D','M','Z','O','A','N','J','V','Y','Q','c','T','X','#','~','H','R','B','U','G','K','d','W','r','F','L','b']);
 function grid(w,h,c){return Array.from({length:h},()=>Array(w).fill(c));}
 function rect(t,x0,y0,w,h,c){for(let y=y0;y<y0+h;y++)for(let x=x0;x<x0+w;x++)if(t[y]&&t[y][x]!==undefined)t[y][x]=c;}
 function border(t,c){const h=t.length,w=t[0].length;for(let x=0;x<w;x++){t[0][x]=c;t[h-1][x]=c;}for(let y=0;y<h;y++){t[y][0]=c;t[y][w-1]=c;}}
@@ -773,6 +773,8 @@ house(20,38,6,'B');house(38,38,6,'R');house(48,38,6,'U');
  rect(t,29,42,2,2,',');rect(t,22,43,17,2,',');rect(t,22,43,2,8,',');rect(t,37,43,2,8,',');rect(t,22,49,17,2,',');
  house(25,45,11,'G');t[51][26]=t[51][34]='L';
  rect(t,1,21,3,2,','); // 광산 입구로 이어지는 서쪽 길
+ for(let y=1;y<=9;y++)for(let x=50;x<=58;x++){const dx=(x-55)/4.6,dy=(y-3.5)/5;if(dx*dx+dy*dy<1)t[y][x]='0';} // 북동쪽 하얀 땅
+ t[2][55]='2';t[3][55]='1'; // 작은 문 (닫혀 있음)
  const npcs=[
   {x:10.5*TS,y:10.6*TS,name:'촌장',type:'elder',color:'#7b5ea7',hat:'#d4af37'},
   {x:22.5*TS,y:10.6*TS,name:'현자 아르카',type:'book',color:'#4a2a8a',hat:'#2a1560',hatType:'wiz'},
@@ -781,6 +783,7 @@ house(20,38,6,'B');house(38,38,6,'R');house(48,38,6,'U');
   {x:11.5*TS,y:20.6*TS,name:'여관 주인 로사',type:'inn',color:'#c2185b',hat:'#fff',hatType:'cap'},
   {x:11.5*TS,y:33.6*TS,name:'도박꾼 럭키',type:'gamble',color:'#b8860b',hat:'#222'},
   {x:30*TS,y:24.3*TS,name:'회복의 샘',type:'fountain',invisible:1},
+  {x:55.5*TS,y:4.7*TS,name:'하얀 문',type:'talk',invisible:1,lines:['…굳게 닫혀 있다.','문 너머에서 희미한 빛이 새어 나온다. 아직은 열 수 없을 것 같다.']},
   {x:30*TS,y:28.4*TS,name:'마을 표지판',type:'sign',sign:'village'},
   {x:24.5*TS,y:18.7*TS,name:'의뢰 게시판',type:'board',color:'#795548',hat:'#5d4037',hatType:'',board:1},
   {x:28.2*TS,y:51.9*TS,type:'prop',w:62,h:26,stand:12,bg:'#8f7118',edge:'#5d4037',lines:[['↑ 은행 입구',10,'#fffde7']]},
@@ -1392,6 +1395,10 @@ function prerender(m){
   if(ch==='.'){grass();}
   else if(ch==='f'){grass();const col=['#ff6b9d','#ffe066','#ffffff','#b18cff'][R()*4|0];P(X+10,Y+12,4,4,col);P(X+20,Y+20,4,4,col);P(X+11,Y+16,2,4,'#2f6b25');}
   else if(ch==='e'){P(X,Y,TS,TS,(x+y)%2?'#f3e0ad':'#ecd79c');for(let i=0;i<5;i++)P(X+R()*28|0,Y+R()*28|0,2,2,R()<.5?'#e3c889':'#f8ecc4');}
+  else if(ch==='0'){P(X,Y,TS,TS,'#f4f6fb');for(let i=0;i<5;i++)P(X+R()*29|0,Y+R()*29|0,3,2,R()<.5?'#e3e8f2':'#ffffff');if(R()<.25)P(X+R()*28|0,Y+R()*28|0,2,2,'#fff59d');
+   for(const[dx,dy,s2]of[[0,-1,'t'],[0,1,'b'],[-1,0,'l'],[1,0,'r']]){const n=m.t[y+dy]&&m.t[y+dy][x+dx];if(n&&!'012'.includes(n)){if(s2==='t')P(X,Y,TS,3,'#dfe5ef');if(s2==='b')P(X,Y+29,TS,3,'#dfe5ef');if(s2==='l')P(X,Y,3,TS,'#dfe5ef');if(s2==='r')P(X+29,Y,3,TS,'#dfe5ef');}}}
+  else if(ch==='2'){P(X,Y,TS,TS,'#f4f6fb');P(X+4,Y+8,24,24,'#e8ecf4');P(X+6,Y+4,20,6,'#e8ecf4');P(X+10,Y+1,12,4,'#e8ecf4');P(X+9,Y+2,14,2,'#ffd740');P(X+6,Y+5,4,4,'#ffd740');P(X+22,Y+5,4,4,'#ffd740');P(X+8,Y+10,16,22,'#2a3a7a');P(X+11,Y+7,10,4,'#2a3a7a');P(X+15,Y+3,2,2,'#fff');P(X+10,Y+12,3,20,'#c5cbe0');P(X+19,Y+12,3,20,'#c5cbe0');}
+  else if(ch==='1'){P(X,Y,TS,TS,'#f4f6fb');P(X+4,Y,24,26,'#e8ecf4');P(X+8,Y,16,24,'#2a3a7a');P(X+15,Y,2,24,'#1a2550');P(X+10,Y+4,4,16,'#33468f');P(X+18,Y+4,4,16,'#33468f');P(X+13,Y+11,6,6,'#ffd740');P(X+15,Y+13,2,3,'#1a2550');P(X+2,Y+26,28,4,'#d7dce8');P(X+4,Y+24,24,2,'#ffd740');P(X+10,Y,3,24,'#c5cbe0');P(X+19,Y,3,24,'#c5cbe0');}
   else if(ch===','){P(X,Y,TS,TS,'#c9a66b');for(let i=0;i<6;i++)P(X+R()*30|0,Y+R()*30|0,3,2,R()<.5?'#b08d56':'#dcbc84');}
   else if(ch==='#'){grass();P(X+13,Y+20,6,10,'#6b4423');P(X+4,Y+4,24,18,'#2d6e2a');P(X+7,Y+1,18,6,'#2d6e2a');P(X+8,Y+6,8,6,'#3f8f39');P(X+4,Y+18,24,4,'#225a20');}
   else if(ch==='r'){grass();P(X+6,Y+12,20,14,'#8a8f99');P(X+8,Y+12,10,5,'#a8adb6');P(X+6,Y+24,20,2,'#5d6168');}
