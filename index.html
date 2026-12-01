@@ -158,7 +158,7 @@ input[type=text],input[type=password]{font-family:inherit;background:#120a24;bor
     <div id="tbtns" class="hidden">
     <button class="tbtn" data-tab="stat">상태</button><button class="tbtn" data-tab="skill">스킬</button><button class="tbtn" data-tab="quest">퀘스트</button><button class="tbtn" data-tab="equip">인벤토리</button>
     <button class="tbtn" data-tab="map">지도</button><button class="tbtn" id="bGuide">🧭 길안내</button>
-    <button class="tbtn" data-tab="guild">🛡 길드·파티·거래</button><button class="tbtn" id="bCh">📡 서버</button>
+    <button class="tbtn" data-tab="guild">👥 소셜</button><button class="tbtn" id="bCh">📡 서버</button>
     <button class="tbtn hidden" id="bVoice">🎤</button><button class="tbtn hidden" id="bPk">🕊 PvP 끔</button><button class="tbtn" data-tab="cash">💎 상점</button>
     <button class="tbtn" data-tab="set">⚙ 설정·저장</button><button class="tbtn" id="bFull">⛶ 전체화면</button>
     <button class="tbtn hidden" id="bAdm">👑 관리자</button>
@@ -1796,7 +1796,7 @@ function pickItem(tier){const pool=Object.keys(ITEMS).filter(k=>ITEMS[k].tier===
 const G2=v=>(P&&(P.g2u||0)>Date.now())?v*2:v; // 골드 2배권 (도박·은행에는 쓰지 않는다)
 function gainExp(v){
  if(atCap()){P.exp=0;return;}
- P.exp+=Math.round(v*RACES[P.race].exp*((P.x2u||0)>Date.now()?2:1)*(1+Math.min(30,gldLv())/100));
+ P.exp+=Math.round(v*RACES[P.race].exp*((P.x2u||0)>Date.now()?2:1));
  while(P.exp>=need(P.lv)&&!atCap()){P.exp-=need(P.lv);P.lv++;P.sp++;P.ap=(P.ap||0)+3;calc();enemies.forEach(scaleEnemy);P.hp=P.st.hp;P.mp=P.st.mp;toast('✨ LEVEL UP! Lv'+P.lv);sfx('lvl');
   for(let i=0;i<24;i++)parts.push({x:P.x,y:P.y,vx:rnd(-120,120),vy:rnd(-160,0),life:rnd(.4,.9),color:'#ffe066',s:3});
   autoLearn();if(P.lv===20&&!P.job)log('⚜ 2차 전직 가능! 마을 「전직의 전당」으로 가세요');
@@ -2694,7 +2694,7 @@ function update(dt){
  spawnTick(dt);
  // 줍기
  for(let i=pickups.length-1;i>=0;i--){const p=pickups[i];p.t+=dt;const d=Math.hypot(P.x-p.x,P.y-p.y);if(p.t>.4&&d<70){const n=norm(P.x-p.x,P.y-p.y);p.x+=n.x*300*dt;p.y+=n.y*300*dt;}
-  if(p.t>.4&&d<14){pickups.splice(i,1);if(p.k==='gold'){P.gold+=G2(p.v);sfx('coin');}else if(p.k==='potHp'){P.pots.hp++;log('❤ 체력 물약 획득');}else if(p.k==='potMp'){P.pots.mp++;log('💧 마나 물약 획득');}else if(p.k==='mat'){const n=p.n||1,M=MATS[p.id];P.mats[p.id]=(P.mats[p.id]||0)+n;if(M)log(M[1]+' '+M[0]+' +'+n);sfx('coin');}else if(p.k==='cons'){const n=p.n||1,c=CONS[p.id];P.pots[p.id]=(P.pots[p.id]||0)+n;if(c)log(c[3]+' '+c[0]+' +'+n+' (인벤토리에서 사용)');sfx('coin');}else if(p.k==='item'){if(bagCanAdd(p.id,0)){P.bag.push({id:p.id,plus:0});const it=ITEMS[p.id];log('🎁 <span class="r'+it.tier+'">'+it.name+'</span> 획득!');sfx('win');}else log('가방이 가득 찼어요');}}}
+  if(p.t>.4&&d<14){pickups.splice(i,1);if(p.k==='gold'){P.gold+=Math.round(G2(p.v)*(1+Math.min(15,gldLv())/100));sfx('coin');}else if(p.k==='potHp'){P.pots.hp++;log('❤ 체력 물약 획득');}else if(p.k==='potMp'){P.pots.mp++;log('💧 마나 물약 획득');}else if(p.k==='mat'){const n=p.n||1,M=MATS[p.id];P.mats[p.id]=(P.mats[p.id]||0)+n;if(M)log(M[1]+' '+M[0]+' +'+n);sfx('coin');}else if(p.k==='cons'){const n=p.n||1,c=CONS[p.id];P.pots[p.id]=(P.pots[p.id]||0)+n;if(c)log(c[3]+' '+c[0]+' +'+n+' (인벤토리에서 사용)');sfx('coin');}else if(p.k==='item'){if(bagCanAdd(p.id,0)){P.bag.push({id:p.id,plus:0});const it=ITEMS[p.id];log('🎁 <span class="r'+it.tier+'">'+it.name+'</span> 획득!');sfx('win');}else log('가방이 가득 찼어요');}}}
  // 이펙트
  flashA=Math.max(0,flashA-dt*1.6);if(NET.admin&&!P.flags.adm3b){P.flags.adm3b=1;P.gold=3e9;save(true);toast('👑 관리자 골드 30억 지급');}if(ULT){ULT.t-=dt;if(ULT.t<=0)ULT=null;}
  for(let i=parts.length-1;i>=0;i--){const p=parts[i];if(p.g)p.vy+=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;if(p.life<=0)parts.splice(i,1);}
@@ -3602,8 +3602,7 @@ function hud(){
   if(P.dq&&P.dq.day===kstDay()){const L=P.dq.list.filter(q=>!q.done);const rd=L.filter(q=>q.c>=q.n).length;if(rd)q+=`<div class="ok">✅ 일일 의뢰 ${rd}개 · 게시판에서 보상 받기</div>`;else if(L.some(q=>q.c>0))q+=`<div>📋 일일 ${L.map(q=>ENEMIES[q.t].name+' '+q.c+'/'+q.n).join(' · ')}</div>`;}
   {const m2=P.sq;if(m2&&m2.i<SQUESTS.length){const Q=SQUESTS[m2.i];if(m2.s==='active')q+=`<div>🌊 ${Q.name} · ${ENEMIES[Q.tgt].name} ${m2.c}/${Q.n}</div>`;else if(m2.s==='clear')q+=`<div class="ok">✅ ${Q.name} · 해저마을 이장에게 보고하기</div>`;}}
   const hq=P.hq;if(hq&&P.cls==='novice'){if(hq.s==='active')q+=`<div class="h">🕯 히든 · 슬라임 ${hq.c}/100</div>`;else if(hq.s==='clear')q+=`<div class="ok">✅ 히든 · 수상한 자에게 보고하기</div>`;}
-  $('bGuide').classList.remove('hidden');
-  $('bGuide').textContent=guideWant()?'🧭 길안내 켬':'🧭 길안내 끔';
+  $('bGuide').classList.add('hidden');
 
  if(spirits.length)q+=`<div style="color:#9ccc65">🧚 ${spirits.map(x=>SPT[x.t].n.replace(' 정령','')+' '+Math.ceil(x.life)+'초').join(' · ')}${P.spBoost>0?' · ✨축복':''}</div>`;
  {const ST=[],T=(v,ic,t,c)=>{if(v>0)ST.push(`<span style="color:${c}">${ic} ${t} ${Math.ceil(v)}초</span>`);};
@@ -4122,10 +4121,12 @@ function renderMenu(){
 <div class="row"><div class="t">소리 전체<small>끄면 음악과 효과음이 모두 멈춰요</small></div><button class="btn ${muted?'':'gold'}" id="setMute">${muted?'🔇 꺼짐':'🔊 켜짐'}</button></div>
 <div class="row" style="flex-direction:column;align-items:stretch"><div class="t">🎵 음악 <b id="vmN">${VOLM}</b>%</div><input type="range" id="vmR" min="0" max="100" step="5" value="${VOLM}"></div>
 <div class="row" style="flex-direction:column;align-items:stretch"><div class="t">✨ 효과음 (스킬·공격 소리) <b id="vsN">${VOLS}</b>%</div><input type="range" id="vsR" min="0" max="100" step="5" value="${VOLS}"></div>
+<div style="font-weight:bold;color:#ffe9a8;margin:12px 0 6px">🧭 튜토리얼</div>
+<div class="row"><div class="t">튜토리얼 (길안내)<small>할 일과 레벨에 맞는 사냥터를 노란 점선으로 알려 줘요</small></div><button class="btn ${guideWant()?'gold':''}" id="setGuide">${guideWant()?'🧭 켬':'꺼짐'}</button></div>
 <div style="font-weight:bold;color:#ffe9a8;margin:12px 0 6px">⚔ PvP</div>
 <div class="row"><div class="t">PvP<small>켠 사람끼리는 마을에서도 서로 공격할 수 있어요 · 공격받은 뒤 10초는 못 꺼요</small></div><button class="btn ${P.pk?'red':''}" id="setPk">${P.pk?'⚔ 켬':'🕊 꺼짐'}</button></div>`+(NET.admin?`<div style="font-weight:bold;color:#ffe9a8;margin:12px 0 6px">👑 관리자</div><button class="btn gold" id="setAdm">👑 관리자 창 열기</button>`:'');
  }else if(menuTab==='sys'){
-  h=``+`<div style="margin-bottom:8px;font-size:12px;color:${NET.token?'#7dff7d':'#b7a6d9'}">${NET.token?'👤 '+esc(NET.nick)+' 계정 · 서버에 저장돼요'+(NET.live?' · 실시간 접속 중':''):'이 기기에만 저장돼요'}</div><button class="btn gold" id="mSave">💾 저장하기</button> <span style="font-size:11px;color:#b7a6d9">(5분마다, 그리고 맵을 옮길 때도 자동 저장돼요)</span><br><br><button class="btn" id="mTut">📖 화면 설명 다시 보기</button><br><br><button class="btn red" id="mTitleBtn">타이틀로</button>
+  h=``+`<div style="margin-bottom:8px;font-size:12px;color:${NET.token?'#7dff7d':'#b7a6d9'}">${NET.token?'👤 '+esc(NET.nick)+' 계정 · 서버에 저장돼요'+(NET.live?' · 실시간 접속 중':''):'이 기기에만 저장돼요'}</div><button class="btn gold" id="mSave">💾 저장하기</button> <span style="font-size:11px;color:#b7a6d9">(5분마다, 그리고 맵을 옮길 때도 자동 저장돼요)</span><br><br><br><br><button class="btn red" id="mTitleBtn">타이틀로</button>
   <br><br><div style="font-size:12px;color:#b7a6d9;line-height:1.7">PC: WASD/방향키 이동 · Space/클릭 공격(마우스 방향 조준) · 1~3 스킬 · Shift 대쉬 · E 대화 · Z/X 물약 · I 인벤토리 · M 메뉴 · Enter 채팅<br>폰: 왼쪽 화면을 누르고 드래그해서 이동 · 오른쪽 버튼으로 공격/스킬 (가까운 적 자동 조준)</div>`;
  }else if(menuTab==='shop'){
   h=`<div>💰 ${P.gold.toLocaleString()} G</div>`;
@@ -4142,7 +4143,7 @@ function renderMenu(){
   <div style="color:#b7a6d9;font-size:12px;margin-top:6px">🔨 장비 강화는 대장장이 볼프에게 · 🎰 슬롯머신·빙글판은 카지노 안에서!</div>`;
  }
  B.innerHTML=h;
- if(menuTab==='set'){const sp=$('setPk');if(sp)sp.onclick=()=>{pkToggle();renderMenu();};const sa=$('setAdm');if(sa)sa.onclick=()=>{menuTab='admin';renderMenu();};const sm=$('setMute');if(sm)sm.onclick=()=>{muted=!muted;try{localStorage.setItem('dobakrpg_mute',muted?'1':'0');}catch(e){}bgmUpdate();renderMenu();};
+ if(menuTab==='set'){const sg=$('setGuide');if(sg)sg.onclick=()=>{P.flags.guide=guideWant()?0:1;GUIDE.t=0;toast(P.flags.guide?'🧭 튜토리얼(길안내) 켬':'튜토리얼(길안내) 끔');save(true);renderMenu();};const sp=$('setPk');if(sp)sp.onclick=()=>{pkToggle();renderMenu();};const sa=$('setAdm');if(sa)sa.onclick=()=>{menuTab='admin';renderMenu();};const sm=$('setMute');if(sm)sm.onclick=()=>{muted=!muted;try{localStorage.setItem('dobakrpg_mute',muted?'1':'0');}catch(e){}bgmUpdate();renderMenu();};
   const vm=$('vmR'),vs=$('vsR');if(vm)vm.oninput=()=>{VOLM=+vm.value;$('vmN').textContent=VOLM;applyVol();};if(vs){vs.oninput=()=>{VOLS=+vs.value;$('vsN').textContent=VOLS;applyVol();};vs.onchange=()=>sfx('hit');}}
  B.querySelectorAll('[data-title]').forEach(b=>b.onclick=()=>{P.title=b.dataset.title;sfx('coin');renderMenu();});
  B.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{addPt(b.dataset.pt);renderMenu();});B.querySelectorAll('[data-pt10]').forEach(b=>b.onclick=()=>{addPt(b.dataset.pt10,10);renderMenu();});
@@ -4305,7 +4306,7 @@ function fdexHtml(){let h=`<div style="font-size:12px;color:#b7a6d9">낚은 물�
 // ================= 길안내 (모르간을 잡을 때까지) =================
 const GUIDE={t:0,path:null,goal:null,text:''};
 const QMAP={slime:'field',wolf:'field',goblin:'field',skeleton:'dungeon',lich:'dungeon'};
-const guideWant=()=>P.flags.guide!=null?!!P.flags.guide:P.lv<60; // Lv60 전에는 기본으로 켜 둔다
+const guideWant=()=>P.flags.guide!=null?!!P.flags.guide:true; // 튜토리얼(길안내): 기본 켬 · 설정에서 끄면 저장된다
 function guideActive(ignoreOff){return !!(P&&P.q&&(ignoreOff||guideWant()));}
 // 레벨에 맞는 사냥터 (몬스터 레벨이 내 레벨+2 이하 중 가장 높은 곳)
 const LVHUNT=[['field','slime'],['field','wolf'],['field','goblin'],['dungeon','skeleton'],['dungeon','darkmage'],['ruins','orc'],['ruins','direwolf'],['ruins','wraith'],['sea','marlin'],['sea','crab'],['volcano','firespirit'],['volcano','firelizard'],['volcano','lavacrab'],['volcano','golem'],['dunes','scorpion'],['dunes','centipede'],['mount','mosq'],['mount','hopper']];
@@ -4359,7 +4360,7 @@ function guildHtml(){if(!NET.live||!NET.token)return '<div>길드는 계정으�
  if(me){const full=me.need?Math.round(me.xp/me.need*100):100,lead=me.lead===D.uid;
   h+=`<div style="padding:8px;border:1px solid #ffd740;border-radius:8px"><div style="font-size:15px"><b style="color:#ffd740">🛡 ${esc(me.n)}</b> <span style="color:#ffe066">Lv${me.lv}</span> <small style="color:#b7a6d9">길드원 ${me.m.length}/${me.max}</small></div>
    <div class="bar" style="height:10px;margin:6px 0"><i style="width:${full}%;background:linear-gradient(#ffe066,#ffab00)"></i><span style="font-size:9px">${me.need?`길드 경험치 ${me.xp}/${me.need}`:'최고 레벨'}</span></div>
-   <small style="color:#cfc3ee">매일 한 번 출석하면 길드 경험치 +1 · 3명 이상 전원 출석하면 +2 더 · 길드 보너스: 사냥 경험치 +${Math.min(30,me.lv)}%</small>
+   <small style="color:#cfc3ee">매일 한 번 출석하면 길드 경험치 +1 · 3명 이상 전원 출석하면 +2 더 · 길드 보너스: 사냥 골드 +${Math.min(15,me.lv)}%</small>
    <div style="margin-top:6px">${me.did?'<button class="btn" disabled>✅ 오늘 출석 완료</button>':`<button class="btn gold" id="gAtt">📅 오늘 출석하기 (보상 ${(me.lv*10000).toLocaleString()}G)</button>`} <small style="color:#9a8cc4">오늘 ${me.att.length}/${me.m.length}명 출석</small></div></div>`;
   h+='<div style="color:#ffe9a8;margin-top:10px">길드원</div>';
   for(const m of me.m){const att=me.att.includes(m.u),isL=m.u===me.lead,mine=m.u===D.uid;
@@ -4779,10 +4780,10 @@ const TUT=[
  ['[data-tab=stat]','상태','능력치를 보고 포인트를 찍어요.'],
  ['[data-tab=skill]','스킬','배운 스킬을 올리고 아래 빈칸 슬롯 3개에 장착해요.'],
  ['[data-tab=quest]','퀘스트','지금 하고 있는 퀘스트와 일일 의뢰를 보여 줘요.'],
- ['#bGuide','🧭 길안내','다음에 갈 곳을 화면에 노란 점선으로 알려 줘요. 누르면 켜고 꺼요.'],
+ 
  ['[data-tab=map]','지도','지금 맵 전체 모습과 다른 맵으로 가는 길, 몬스터 정보를 봐요.'],
  ['[data-tab=equip]','인벤토리','무기 · 갑옷 · 장신구를 끼고 빼고, 물약 · 재료 · 탈것 · 칭호를 관리해요. 안 쓰는 물건은 상점에서 팔 수 있어요.'],
- ['[data-tab=guild]','🛡 길드·파티·거래','위쪽 탭에서 거래 · 파티 · 길드를 골라요. 길드는 최대 10명이고, 매일 출석하면 길드 레벨이 올라요.'],
+ ['[data-tab=guild]','👥 소셜','위쪽 탭에서 거래 · 파티 · 길드를 골라요. 길드는 최대 10명이고, 매일 출석하면 길드 레벨이 올라요.'],
  ['#qtrack','📜 할 일 알림','지금 퀘스트 진행 상황, 일일 의뢰, 길안내, 음식 효과 같은 걸 여기서 알려 줘요.'],
  [()=>({left:0,top:innerHeight*.45,width:innerWidth*.5,height:innerHeight*.55}),'🕹 이동','폰: 화면 왼쪽 아무 데나 누른 채로 끌면 그쪽으로 걸어가요.\nPC: WASD 또는 방향키.'],
  ['#bAtk','⚔ 공격','누르고 있으면 계속 기본 공격을 해요. 가까운 적을 자동으로 노려요. (PC: Space 또는 마우스 클릭)\n광산에서는 곡괭이질이 돼요.'],
@@ -4808,7 +4809,7 @@ $('tutPrev').onclick=()=>{if(TS2.i>0){TS2.i--;tutShow();}};
 $('tutSkip').onclick=()=>tutEnd();
 addEventListener('resize',()=>{if(!$('tut').classList.contains('hidden'))tutShow();});
 // 📜 패치노트: 새 패치가 나오면 처음 한 번만 띄운다 (이 기기 기준)
-const PATCH={v:'2026-12-01b',title:'📜 패치노트 · 12월 1일',lines:['🛡 길드가 생겼어요! 메뉴의 「🛡 길드·파티·거래」 → 위쪽 🛡 길드 탭 · 최대 10명 · 매일 출석하면 길드 레벨이 올라요 · 길드 레벨만큼 사냥 경험치 보너스 · 소식통 할아범에게 길드 순위 · 🧭 길안내가 레벨에 맞는 사냥터를 알려 줘요 · 게임과 음악이 더 빨리 열려요','🎣 낚시가 바뀌었어요! 버튼을 누르고 있으면 초록 칸이 올라가요 · 물고기를 칸 안에 두면 게이지가 차요 · 물고기 13종 (마을 호수 7 · 설산 얼음 구멍 6) · 낚시터 옆 표지판에서 📖 도감 · 다 모으면 보상과 칭호 · 물고기 요리 10가지','🏠 다른 사람 집 문으로 들어가 놀러 갈 수 있어요 (상자는 못 열어요) · 🏆 주간 보스 순위표 (제단지기 모르) · 🎒 아이템 칸 50칸 (아이템·재료는 제한 없음) · 🧑‍🌾 한씨 가게에 집·밭·작물·가축 탭','🔄 주간 보스가 한 주씩 번갈아 나와요 (심연의 군주 ↔ 백호) · 제단지기 모르에게 말을 걸면 이번 주 보스를 알려 줘요','📝 마을 주민들이 한 번만 하는 「부탁」을 해요 · 낚시 · 심부름 · 물건 가져다주기 · 다녀오기 (머리 위 노란 !) · 14가지','🐯 새 주간 보스 「백호」 · 제단지기 옆 「백호 사당지기 범」 · 심연의 군주와 같은 방식으로 세지고 공격력은 1.3배 · 쏘는 건 없지만 할퀴기·포효·내려찍기·돌진이 아주 빨라요 · 따로 주간 보상','🐾 농장 가축 뽑기 (30만 G, 상인 한씨) · 🐷 돼지 42% 작물 +30% · 🐮 소 32% 우유(마시면 거대화) · 🐔 닭 22% 달걀(먹으면 방귀!) 작물 +40% · 🐶 강아지 4% 작물 +50% · 농장에 올 때마다 공격력·방어 +10% 10분','✨ 다른 사람 · 몬스터 · 펫 움직임이 훨씬 부드러워지고, 펫·보스가 좌우로 떨리던 문제를 고쳤어요','💬 채팅 버튼을 메뉴 밖으로 · 상태와 스킬 버튼을 나눴어요 · 🕸 거미줄 갑옷에 전용 그림이 생겼어요 · 💎 상점 탭 추가 (준비 중) · ⚔ PvP 켜기/끄기와 PvP 켜기/끄기와 👑 관리자는 「⚙ 설정·저장」 탭 안으로 옮겼어요 · 🔨 경매인 하몬이 결투 심판 자리로 옮겼어요','🕷 거미 무기에 전용 그림이 생겼어요 · ⛏ 빚 때문에 갇힌 광산에서 버는 돈 3배','🤝 레벨이 60 이상 차이 나면 거래할 수 없어요 · 💳 돈을 빌린 상태에서는 골드 거래·경매장 이용 불가','📂 인벤토리 안에 「🏠 집·농사」 탭 · 「파티·거래」, 「설정·저장」을 하나로 합쳤어요 · 🌑 주간 보스 체력바는 화면 맨 아래, 광폭화까지 남은 시간 표시','🔨 마을 분수 옆에 「경매인 하몬」의 경매장이 생겼어요 · 장비·재료·아이템을 올리고 1분/20분/1시간/12시간 중 기간을 골라요 · 가장 높게 부른 사람에게 팔려요 (수수료 5%)','🏠 끝없는 평야 입구의 「집·농사 상인 한씨」에게서 집을 살 수 있어요 · 텐트 70만 ~ 대저택 10억 · 평야 아무 데나 세우고 들어가 쉴 수 있어요 (비쌀수록 안이 넓어요)','🟫 집 옆 땅을 사서 농사! (첫 땅 1만, 살 때마다 1.5배, 최대 60평) · 거두면 1~3개 · 💧 반쯤 자라면 물을 줘야 끝까지 자라요 (안 주면 멈출 뿐 죽지 않아요)','📦 집 안 상자에 물건 보관 (텐트 10칸 ~ 대저택 200칸) · 🪜 저택·대저택은 2층 · 🚚 집은 언제든 옮길 수 있어요 · 남의 집 근처(대저택+밭 크기)에는 못 지어서 집이 겹치지 않아요','💰 규칙이 바뀌어서 지금까지 산 집·땅 값은 전부 돌려드렸어요','🍳 작물 요리 8가지 추가 (요리사 쿡 · 집 안 부엌) · 집 침대에서 자면 체력·마나가 가득 차요','🥚 보스를 잡으면 0.5% 확률로 「보스알」이 나와요 · 그 지역 재료를 먹이로 주면 깨어나 Lv20까지 자라고, 근처 적을 자동으로 공격해요',
+const PATCH={v:'2026-12-01b',title:'📜 패치노트 · 12월 1일',lines:['🛡 길드가 생겼어요! 메뉴의 「👥 소셜」 → 위쪽 🛡 길드 탭 · 최대 10명 · 매일 출석하면 길드 레벨이 올라요 · 길드 레벨만큼 사냥 골드 보너스 (최대 15%) · 소식통 할아범에게 길드 순위 · 🧭 튜토리얼(길안내)이 레벨에 맞는 사냥터를 알려 줘요 · 설정에서 끄고 켜요 · PvP 설정이 다시 들어와도 그대로예요 · 게임과 음악이 더 빨리 열려요','🎣 낚시가 바뀌었어요! 버튼을 누르고 있으면 초록 칸이 올라가요 · 물고기를 칸 안에 두면 게이지가 차요 · 물고기 13종 (마을 호수 7 · 설산 얼음 구멍 6) · 낚시터 옆 표지판에서 📖 도감 · 다 모으면 보상과 칭호 · 물고기 요리 10가지','🏠 다른 사람 집 문으로 들어가 놀러 갈 수 있어요 (상자는 못 열어요) · 🏆 주간 보스 순위표 (제단지기 모르) · 🎒 아이템 칸 50칸 (아이템·재료는 제한 없음) · 🧑‍🌾 한씨 가게에 집·밭·작물·가축 탭','🔄 주간 보스가 한 주씩 번갈아 나와요 (심연의 군주 ↔ 백호) · 제단지기 모르에게 말을 걸면 이번 주 보스를 알려 줘요','📝 마을 주민들이 한 번만 하는 「부탁」을 해요 · 낚시 · 심부름 · 물건 가져다주기 · 다녀오기 (머리 위 노란 !) · 14가지','🐯 새 주간 보스 「백호」 · 제단지기 옆 「백호 사당지기 범」 · 심연의 군주와 같은 방식으로 세지고 공격력은 1.3배 · 쏘는 건 없지만 할퀴기·포효·내려찍기·돌진이 아주 빨라요 · 따로 주간 보상','🐾 농장 가축 뽑기 (30만 G, 상인 한씨) · 🐷 돼지 42% 작물 +30% · 🐮 소 32% 우유(마시면 거대화) · 🐔 닭 22% 달걀(먹으면 방귀!) 작물 +40% · 🐶 강아지 4% 작물 +50% · 농장에 올 때마다 공격력·방어 +10% 10분','✨ 다른 사람 · 몬스터 · 펫 움직임이 훨씬 부드러워지고, 펫·보스가 좌우로 떨리던 문제를 고쳤어요','💬 채팅 버튼을 메뉴 밖으로 · 상태와 스킬 버튼을 나눴어요 · 🕸 거미줄 갑옷에 전용 그림이 생겼어요 · 💎 상점 탭 추가 (준비 중) · ⚔ PvP 켜기/끄기와 PvP 켜기/끄기와 👑 관리자는 「⚙ 설정·저장」 탭 안으로 옮겼어요 · 🔨 경매인 하몬이 결투 심판 자리로 옮겼어요','🕷 거미 무기에 전용 그림이 생겼어요 · ⛏ 빚 때문에 갇힌 광산에서 버는 돈 3배','🤝 레벨이 60 이상 차이 나면 거래할 수 없어요 · 💳 돈을 빌린 상태에서는 골드 거래·경매장 이용 불가','📂 인벤토리 안에 「🏠 집·농사」 탭 · 「파티·거래」, 「설정·저장」을 하나로 합쳤어요 · 🌑 주간 보스 체력바는 화면 맨 아래, 광폭화까지 남은 시간 표시','🔨 마을 분수 옆에 「경매인 하몬」의 경매장이 생겼어요 · 장비·재료·아이템을 올리고 1분/20분/1시간/12시간 중 기간을 골라요 · 가장 높게 부른 사람에게 팔려요 (수수료 5%)','🏠 끝없는 평야 입구의 「집·농사 상인 한씨」에게서 집을 살 수 있어요 · 텐트 70만 ~ 대저택 10억 · 평야 아무 데나 세우고 들어가 쉴 수 있어요 (비쌀수록 안이 넓어요)','🟫 집 옆 땅을 사서 농사! (첫 땅 1만, 살 때마다 1.5배, 최대 60평) · 거두면 1~3개 · 💧 반쯤 자라면 물을 줘야 끝까지 자라요 (안 주면 멈출 뿐 죽지 않아요)','📦 집 안 상자에 물건 보관 (텐트 10칸 ~ 대저택 200칸) · 🪜 저택·대저택은 2층 · 🚚 집은 언제든 옮길 수 있어요 · 남의 집 근처(대저택+밭 크기)에는 못 지어서 집이 겹치지 않아요','💰 규칙이 바뀌어서 지금까지 산 집·땅 값은 전부 돌려드렸어요','🍳 작물 요리 8가지 추가 (요리사 쿡 · 집 안 부엌) · 집 침대에서 자면 체력·마나가 가득 차요','🥚 보스를 잡으면 0.5% 확률로 「보스알」이 나와요 · 그 지역 재료를 먹이로 주면 깨어나 Lv20까지 자라고, 근처 적을 자동으로 공격해요',
  '🐾 보스가 Lv15가 되면 올라탈 수 있어요 (이동 속도 150%)',
  '🕸 거미 지역 장비가 생겼어요 · 대장장이 제작에서 거미 무기(모든 직업)와 거미줄 갑옷을 만들 수 있어요','💣 개틀링건(3차) 새 스킬 「폭탄 포탑」',
  '🔫 레인저 기본 공격 피해 1.5배',
@@ -4827,7 +4828,7 @@ function patchNote2(){if(!P||dlgState)return;dialog(PATCH.title,[PATCH.lines]);}
 function startGame(isNew){
  $('title').classList.add('hidden');$('hud').classList.remove('hidden');$('ctrl').classList.remove('hidden');
  if(String(P.map).startsWith('arena')){P.map='village';P.x=33.5*TS;P.y=19.6*TS;}
- fixPlayer();calc();if(isNew){P.hp=P.st.hp;P.mp=P.st.mp;}P.pk=pkForced();pkBtn();$('iHp').innerHTML=consIcon('hp',22);$('iMp').innerHTML=consIcon('mp',22);
+ fixPlayer();calc();if(isNew){P.hp=P.st.hp;P.mp=P.st.mp;}P.pk=pkForced()||!!P.pk;pkBtn();$('iHp').innerHTML=consIcon('hp',22);$('iMp').innerHTML=consIcon('mp',22);
  if(NET.admin&&NET.token&&!P.flags.admin)adminGift();
  if(NET.admin&&NET.token&&!P.flags.eggs2){P.flags.eggs2=1;if(!P.pets)P.pets={};for(const t in PETS)for(let n=0;n<2;n++)P.pets[petNewKey(t)]={lv:0,xp:0};setTimeout(()=>{toast('🥚 관리자: 모든 보스알 2개씩 지급!');log('🥚 관리자 지급: 보스알 '+Object.keys(PETS).length*2+'개 (인벤토리 「보스」 칸)');},2600);save(true);}
  if(NET.token&&(NET.admin||NET.nick==='이태희')&&!(P.eq.weapon&&P.eq.weapon.id==='baton')&&!P.bag.some(x=>x.id==='baton')){P.bag.push({id:'baton',plus:0});setTimeout(()=>toast('🚓 경찰봉 지급! (인벤토리에서 장착)'),2200);}
