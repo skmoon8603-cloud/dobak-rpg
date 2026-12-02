@@ -591,7 +591,7 @@ gslime0:{name:'거대 슬라임',hp:422400,atk:1,def:20,spd:.7,r:96,exp:0,gold:[
  tiger:{name:'백호',hp:5000000,atk:2600,def:60,spd:3.6,r:34,exp:3000000,split:1,gold:[0,0],aggro:900,boss:1,noCC:1,ai:'tiger'},
  dummy:{name:'허수아비',hp:1e15,atk:0,def:0,spd:0,r:14,exp:0,gold:[0,0],aggro:0,noCC:1,ai:'dummy'},
  yeti:{name:'예티',hp:200000,atk:420,def:55,spd:1.6,r:40,exp:400000,split:1,gold:[120000,120000],aggro:800,boss:1,ai:'yeti'},
- titan:{name:'태고의 골렘',hp:1400000,atk:1500,def:100,spd:.75,r:46,exp:150000,split:1,gold:[150000,150000],aggro:800,boss:1,noCC:1,ai:'titan'},
+ titan:{name:'태고의 골렘',hp:2200000,atk:1800,def:110,spd:.75,r:46,exp:150000,split:1,gold:[150000,150000],aggro:800,boss:1,noCC:1,ai:'titan'},
  fallen:{name:'타락천사',hp:2500000,atk:1100,def:100,spd:2.2,r:34,exp:3000000,split:1,gold:[500000,500000],aggro:900,boss:1,noCC:1,ai:'fallen',phases:3}
 };
 const ELV={titan:200,fallen:250,raidboss:200,tiger:200,mosq:170,hopper:175,spider:190,spiderling:185,snowman:150,yeti:160,gslime0:150,gslime1:150,gslime2:150,gslime3:150,gslime4:150,gslime5:150,gslime6:150,firespirit:58,firelizard:62,lavacrab:66,golem:72,dragon:80,slime:1,wolf:3,goblin:5,skeleton:8,darkmage:9,lich:12,orc:13,direwolf:14,wraith:16,marlin:28,crab:35,leviathan:42,scorpion:100,centipede:110,mummy:120,anubis:130};for(const k in ELV)ENEMIES[k].lv=ELV[k];
@@ -3054,7 +3054,7 @@ function bTalk(e,txt,col,sz){addText(e.x,e.y-(e.type==='titan'?180:170),txt,col,
 function titanAI(e,dt,d,sp,T){bossBar(e);
  if(e.intro>0){e.intro-=dt;if(e.intro<=0)e.aggroed=true;return;}
  if(!T){e.st=null;return;}if(d<e.b.aggro)e.aggroed=true;if(!e.aggroed)return;
- const rage=e.hp<e.max*.35,n=norm(T.x-e.x,T.y-e.y),ang=Math.atan2(n.y,n.x);
+ const rage=e.hp<e.max*.5,n=norm(T.x-e.x,T.y-e.y),ang=Math.atan2(n.y,n.x);
  if(rage&&!e.raged){e.raged=1;e.ep=(e.ep||0)+1;e.st={k:'roar',t:1.6,max:1.6};bTalk(e,'쿠오오오오오… 코어 과부하!!','#ff6d00',17);shake=1;flashA=.35;try{playRoar();}catch(x){}bfx({k:'shock',x:e.x,y:e.y,r:420,life:.8,max:.8,color:'#ff6d00'});return;}
  if(e.slamCd>0)e.slamCd-=dt;
  if(e.st){const S=e.st;S.t-=dt;
@@ -3063,7 +3063,7 @@ function titanAI(e,dt,d,sp,T){bossBar(e);
    else{const want=Math.atan2(T.y-(e.y-70),T.x-e.x),turn=(rage?1.3:.95)*dt;S.ang+=clamp(((want-S.ang+Math.PI*3)%(Math.PI*2))-Math.PI,-turn,turn);S.tk-=dt;
     if(S.tk<=0){S.tk=.18;const c=rage?'#ff6d00':'#4dd0e1';bfx({k:'beam',x:e.x,y:e.y-70,ang:S.ang,len:780,w:36,life:.24,max:.24,color:c});bLine(e.x,e.y-70,S.ang,780,34,e.atk*.42);
      const ex=e.x+Math.cos(S.ang)*780,ey=e.y-70+Math.sin(S.ang)*780;for(let k=0;k<2;k++)parts.push({x:ex+rnd(-20,20),y:ey+rnd(-10,10),vx:rnd(-80,80),vy:rnd(-120,-20),life:.4,color:c,s:4});}}}
-  if(S.t<=0){e.st=null;e.pt=Math.max(e.pt,S.k==='beam'?(rage?1:1.5):.4);}
+  if(S.t<=0){e.st=null;e.pt=Math.max(e.pt,S.k==='beam'?(rage?.6:1):.3);}
   return;}
  // 아주 느리게, 쿵… 쿵… 걷는다
  e.face=n.x<0?-1:1;
@@ -3073,44 +3073,44 @@ function titanAI(e,dt,d,sp,T){bossBar(e);
  const list=rage?['throw','quake','spikes','beam','overload','rockfall','throw','spikes','quake','beam']:['throw','quake','spikes','beam','rockfall','throw','spikes','quake'];
  const pat=list[e.ph%list.length];e.ph++;const tg=allTargets();
  if(pat==='throw'){ // 거대 바위 던지기
-  const N=rage?5:3;e.st={k:'throw',t:.5+N*.42,max:.5+N*.42};bTalk(e,'바위 던지기!','#d7ccc8');
+  const N=rage?7:4;e.st={k:'throw',t:.5+N*.42,max:.5+N*.42};bTalk(e,'바위 던지기!','#d7ccc8');
   for(let k=0;k<N;k++){const q=tg[k%Math.max(1,tg.length)]||T,tx=q.x+rnd(-50,50),ty=q.y+rnd(-40,40),dl=.45+k*.42;
    bTm(e,dl,()=>{bfx({k:'warn',x:tx,y:ty,r:112,life:1.15,max:1.15,color:'#bcaaa4'});bfx({k:'boulder',x:tx,y:ty,s:30,life:1.15,max:1.15,color:'#8d8a80'});});
    bTm(e,dl+1.15,()=>{explodeFx(tx,ty,112,'#bcaaa4');netEv({k:'sk',v:[{t:'x',x:Math.round(tx),y:Math.round(ty),r:112,c:'#bcaaa4'}]});shake=Math.max(shake,.45);sfx('boom');bHit(tx,ty,118,e.atk*1.4);rockShards(e,tx,ty,rage?8:6,230,e.atk*.45);});}
-  e.pt=rage?.8:1.2;}
+  e.pt=rage?.5:.8;}
  else if(pat==='quake'){ // 대지 진동: 퍼져 나가는 충격파 3번 — 대쉬로 넘거나 멀리 피한다
-  const W=rage?4:3;e.st={k:'stomp',t:.9+W*.75,max:.9+W*.75,n:W};bTalk(e,'대지 진동!','#ffcc80',15);
+  const W=rage?5:3;e.st={k:'stomp',t:.9+W*.75,max:.9+W*.75,n:W};bTalk(e,'대지 진동!','#ffcc80',15);
   for(let w=0;w<W;w++){const t0=.9+w*.75;bTm(e,t0-.5,()=>bfx({k:'warn',x:e.x,y:e.y,r:90,life:.5,max:.5,color:'#ffcc80'}));
    bTm(e,t0,()=>{shake=Math.max(shake,.5);sfx('boom');const cx=e.x,cy=e.y,hit=new Set();bfx({k:'shock',x:cx,y:cy,r:620,life:.66,max:.66,color:rage?'#ff8a65':'#d7ccc8'});
     for(let s=1;s<=9;s++)bTm(e,s*.07,()=>{const R=s*68;for(const q of allTargets()){const dd=Math.hypot(q.x-cx,q.y-cy),id=q.uid||'me';if(!hit.has(id)&&Math.abs(dd-R)<40){hit.add(id);hitTarget(q,e.atk*1.0);}}
      for(let j=0;j<10;j++){const a=Math.random()*Math.PI*2;parts.push({x:cx+Math.cos(a)*R,y:cy+Math.sin(a)*R*.8,vx:0,vy:rnd(-80,-30),life:.35,color:'#a1887f',s:5});}});});}
-  e.pt=rage?.7:1.1;}
+  e.pt=rage?.45:.75;}
  else if(pat==='spikes'){ // 대지의 가시: 겨냥한 방향으로 바위 가시가 줄지어 솟는다
-  const L=rage?5:3,sp2=rage?.24:.32;e.st={k:'stomp',t:.7,max:.7,n:1};bTalk(e,'대지의 가시!','#bcaaa4');
+  const L=rage?7:4,sp2=rage?.24:.32;e.st={k:'stomp',t:.7,max:.7,n:1};bTalk(e,'대지의 가시!','#bcaaa4');
   for(let i=0;i<L;i++){const a=ang+(i-(L-1)/2)*sp2;for(let r0=1;r0<=10;r0++){const sx=e.x+Math.cos(a)*r0*60,sy=e.y+Math.sin(a)*r0*60;if(blocked(sx,sy,4))break;const dl=r0*.08;
     bTm(e,dl,()=>bfx({k:'warn',x:sx,y:sy,r:32,life:.55,max:.55,color:'#a1887f'}));
     bTm(e,dl+.55,()=>{bfx({k:'pillar',x:sx,y:sy,w:13,life:.4,max:.4,color:'#8d6e63'});for(let j=0;j<4;j++)parts.push({x:sx,y:sy-6,vx:rnd(-70,70),vy:rnd(-180,-60),g:420,life:.45,color:j%2?'#8d8a80':'#6d4c41',s:4});bHit(sx,sy,36,e.atk*1.1);});}}
-  e.pt=rage?.9:1.3;}
+  e.pt=rage?.55:.85;}
  else if(pat==='beam'){ // 코어 레이저: 모았다가 천천히 따라오며 쏜다 — 옆으로 달리면 피한다
   const a0=Math.atan2(T.y-(e.y-70),T.x-e.x);e.st={k:'beam',t:1.4+2.8,max:4.2,ch:1.4,ang:a0,tk:0};bTalk(e,'코어 레이저!',rage?'#ff6d00':'#4dd0e1',15);
   bfx({k:'line',x:e.x,y:e.y-70,ang:a0,len:780,life:1.4,max:1.4,color:rage?'#ff6d00':'#4dd0e1'});}
  else if(pat==='rockfall'){ // 낙석: 사방에 바위가 쏟아진다
-  const N=rage?22:16;e.st={k:'roar',t:1,max:1};bTalk(e,'낙석이다!','#d7ccc8');shake=.4;
+  const N=rage?30:20;e.st={k:'roar',t:1,max:1};bTalk(e,'낙석이다!','#d7ccc8');shake=.4;
   for(let k=0;k<N;k++){let tx,ty;if(k<tg.length*2&&tg.length){const q=tg[k%tg.length];tx=q.x+rnd(-40,40);ty=q.y+rnd(-30,30);}else{const a=Math.random()*Math.PI*2,r=rnd(60,460);tx=e.x+Math.cos(a)*r;ty=e.y+Math.sin(a)*r*.8;}
    const dl=.3+k*(1.9/N);bTm(e,dl,()=>{bfx({k:'warn',x:tx,y:ty,r:72,life:1,max:1,color:'#bcaaa4'});bfx({k:'boulder',x:tx,y:ty,s:16,life:1,max:1,color:'#9e9a8e'});});
    bTm(e,dl+1,()=>{explodeFx(tx,ty,70,'#bcaaa4');bHit(tx,ty,76,e.atk*1.15);});}
-  e.pt=rage?.9:1.3;}
+  e.pt=rage?.55:.85;}
  else if(pat==='overload'){ // 분노 전용 · 코어 폭주: 넓게 폭발 — 멀리 도망쳐야 산다
   e.st={k:'over',t:2.8,max:2.8};bTalk(e,'코어 폭주!! 멀리 피해!!','#ff3d00',16);bfx({k:'warn',x:e.x,y:e.y,r:345,life:2.5,max:2.5,color:'#ff6d00'});
   bTm(e,2.5,()=>{explodeFx(e.x,e.y,345,'#ff6d00');explodeFx(e.x,e.y,200,'#ffd180');netEv({k:'sk',v:[{t:'x',x:Math.round(e.x),y:Math.round(e.y),r:345,c:'#ff6d00'}]});shake=1.2;flashA=.45;sfx('boom');bHit(e.x,e.y,350,e.atk*2.4);rockShards(e,e.x,e.y,16,300,e.atk*.5);});
   e.pt=1.2;}
 }
-function titanSlam(e,ang,rage){const w=rage?.8:1.05,cx=e.x+Math.cos(ang)*80,cy=e.y+Math.sin(ang)*60;e.st={k:'slam',t:w+.55,max:w+.55,w};e.face=Math.cos(ang)<0?-1:1;
+function titanSlam(e,ang,rage){const w=rage?.7:.9,cx=e.x+Math.cos(ang)*80,cy=e.y+Math.sin(ang)*60;e.st={k:'slam',t:w+.55,max:w+.55,w};e.face=Math.cos(ang)<0?-1:1;
  bfx({k:'warn',x:cx,y:cy,r:178,life:w,max:w,color:'#d7ccc8'});bTalk(e,'내려찍기!','#efebe9');
  bTm(e,w,()=>{explodeFx(cx,cy,178,'#bcaaa4');netEv({k:'sk',v:[{t:'x',x:Math.round(cx),y:Math.round(cy),r:178,c:'#bcaaa4'}]});shake=.85;sfx('boom');
   bHit(cx,cy,182,e.atk*1.7,q=>{if(q.me){const k=norm(P.x-cx,P.y-cy);moveEnt(P,k.x*120,k.y*120);}});rockShards(e,cx,cy,rage?10:6,260,e.atk*.5);
   for(let k=0;k<18;k++)parts.push({x:cx+rnd(-120,120),y:cy+rnd(-50,50),vx:rnd(-60,60),vy:rnd(-160,-40),g:300,life:.6,color:k%3?'#8d8a80':'#5d4037',s:5});});
- e.slamCd=3.4;e.pt=.5;}
+ e.slamCd=2.4;e.pt=.35;}
 
 // ---------- 타락천사: 3페이즈 (체력이 반이 되면 각성하며 회복 → 한 번 더 → 마지막) ----------
 const FCUT={2:['타락천사 · 2페이즈','각성 — 날개가 깨어난다','…재밌군. 조금은 진지해져 볼까.','#e1bee7'],3:['타락천사 · 최종 페이즈','종말 — 빛과 어둠이 하나로','빛도 어둠도… 전부 내 것이다!!','#ff5252']};
