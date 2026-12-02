@@ -524,6 +524,7 @@ const ITEMS={
  r4:{name:'황금 주사위',slot:'acc',luck:15,gold:50,atk:10,tier:4,price:5000},
  a_anubis:{name:'아누비스의 수의',slot:'armor',def:62,hp:750,mp:160,hpr:4,tier:6,price:80000,craft:1,heat:1,desc0:'망자의 힘이 깃든 황금 수의 · 모래열을 막아 준다'},
  a_yeti:{name:'예티 털 갑옷',slot:'armor',def:80,hp:1000,mp:200,hpr:5,tier:7,price:150000,craft:1,cold:1,desc0:'예티의 털로 짠 갑옷 · 추위를 막아 준다'},
+ a_golem:{name:'골렘 갑옷',slot:'armor',def:118,hp:1550,mp:260,hpr:7,tier:9,price:300000,craft:1,desc0:'태고의 골렘 파편을 깎아 맞춘 돌 갑옷. 가슴의 코어가 푸르게 빛난다'},
  a_spider:{name:'거미줄 갑옷',slot:'armor',def:96,hp:1250,mp:240,hpr:6,tier:8,price:220000,craft:1,desc0:'아라크네의 거미줄을 겹겹이 엮은 갑옷'},
  a_snow:{name:'방한복',slot:'armor',def:40,hp:400,mp:40,tier:4,price:50000,cold:1,desc0:'설산의 매서운 추위를 막아 준다'},
  // 아누비스 무기 (6등급 · 황금) — 아누비스의 가죽·심장·창으로 만든다
@@ -590,24 +591,24 @@ gslime0:{name:'거대 슬라임',hp:422400,atk:1,def:20,spd:.7,r:96,exp:0,gold:[
  tiger:{name:'백호',hp:5000000,atk:2600,def:60,spd:3.6,r:34,exp:3000000,split:1,gold:[0,0],aggro:900,boss:1,noCC:1,ai:'tiger'},
  dummy:{name:'허수아비',hp:1e15,atk:0,def:0,spd:0,r:14,exp:0,gold:[0,0],aggro:0,noCC:1,ai:'dummy'},
  yeti:{name:'예티',hp:200000,atk:420,def:55,spd:1.6,r:40,exp:400000,split:1,gold:[120000,120000],aggro:800,boss:1,ai:'yeti'},
- titan:{name:'태고의 골렘',hp:1400000,atk:1500,def:90,spd:.75,r:46,exp:600000,split:1,gold:[150000,150000],aggro:800,boss:1,noCC:1,ai:'titan'},
+ titan:{name:'태고의 골렘',hp:1400000,atk:1500,def:100,spd:.75,r:46,exp:150000,split:1,gold:[150000,150000],aggro:800,boss:1,noCC:1,ai:'titan'},
  fallen:{name:'타락천사',hp:2500000,atk:1100,def:100,spd:2.2,r:34,exp:3000000,split:1,gold:[500000,500000],aggro:900,boss:1,noCC:1,ai:'fallen',phases:3}
 };
 const ELV={titan:200,fallen:250,raidboss:200,tiger:200,mosq:170,hopper:175,spider:190,spiderling:185,snowman:150,yeti:160,gslime0:150,gslime1:150,gslime2:150,gslime3:150,gslime4:150,gslime5:150,gslime6:150,firespirit:58,firelizard:62,lavacrab:66,golem:72,dragon:80,slime:1,wolf:3,goblin:5,skeleton:8,darkmage:9,lich:12,orc:13,direwolf:14,wraith:16,marlin:28,crab:35,leviathan:42,scorpion:100,centipede:110,mummy:120,anubis:130};for(const k in ELV)ENEMIES[k].lv=ELV[k];
 const ATK_MUL=1.4; // 몬스터 공격력 전체 배율
-const MATS={mblood:['모기 피','🩸','산 모기가 빨아 둔 피. 요리 재료'],sleg:['작은 다리','🦵','메뚜기·거미의 작은 다리. 바삭하게 튀기면 별미'],seye:['거미 눈','👁','거대 거미 아라크네의 눈. 아주 귀하다'],silk:['거미줄','🕸','산의 거대 거미가 뿜는 질긴 줄'],sfang:['거미 독니','🦷','거대 거미 아라크네의 독니'],aheart2:['아라크네의 심장','💜','거대 거미의 심장. 아주 드물다'],dhorn:['레드 드래곤의 뿔','📯','화염 드래곤을 쓰러뜨린 증표. 불면 깊은 소리가 울린다… (아직 아무 일도 일어나지 않는다)'],dscale:['드래곤 비늘','🔴','화염 드래곤의 단단한 비늘'],dtooth:['드래곤 이빨','🦷','용암도 씹어 먹는 이빨'],dheart:['드래곤 하트','❤️‍🔥','아직도 뜨겁게 뛰고 있다'],conch:['수상한 고동','🐚','어디에 쓰는 걸까… 귀에 대면 노랫소리가 들린다'],fish:['물고기','🐟','낚시로 잡았다'],bigfish:['큰 물고기','🐠','팔면 꽤 값이 나간다'],goldfish:['황금 잉어','🎏','전설의 물고기!'],bone:['모르간의 뼈','🦴','리치 모르간이 남긴 뼈'],slime:['슬라임의 점액','🟢','끈적끈적하다'],hide:['가죽','🟫','늑대의 가죽'],bone2:['뼈','🦴','평범한 뼈'],heart:['고블린의 심장','💗','아주 드물게 나온다'],flesh:['고블린의 살점','🥩','…먹을 수 있을까?'],scale:['비늘','🐟','바다 생물의 반짝이는 비늘'],horn:['청새치 뿔','📯','단단하고 뾰족하다'],ltooth:['큰 이빨','🦷','레비아탄의 이빨'],poisongland:['독샘','🟣','사막 전갈의 독주머니'],centleg:['지네 다리','🦿','사막 지네의 날카로운 다리'],ahide:['아누비스의 가죽','🟫','검게 빛나는 자칼의 가죽'],aheart:['아누비스의 심장','🖤','아직도 차갑게 뛰고 있다'],aspear:['아누비스의 창','🔱','황금빛 창. 너무 무거워 아무도 들 수 없다… 대장장이라면 무기로 다시 벼려 줄지도?'],yhand:['예티의 손','🖐','얼음처럼 차갑고 커다란 손'],yfur:['예티의 털','🤍','눈보다 하얀 털. 아무리 추워도 따뜻하다'],yeye:['예티의 눈','👁','푸르게 빛나는 눈. 아주 드물게 나온다'],gshard:['골렘 파편','🪨','태고의 골렘에서 떨어져 나온 돌 조각. 희미하게 푸른 빛이 난다'],gheart:['골렘의 심장','💠','태고의 골렘 가슴에서 뛰던 코어. 아직도 따뜻하다'],ytalis:['예티의 부적','🧿','설산마을 이장이 준 부적. 잠든 예티 앞에 들이대면 예티가 깨어난다 (팔 수 없다)'],skykey:['하늘의 열쇠','🗝','메인퀘스트 2장 보상. 다섯 수호자의 봉인을 다시 잠근 증표. 하늘 어딘가의 문을 여는 열쇠 같다… 아직 아무 일도 일어나지 않는다 (팔 수 없다)']};
+const MATS={mblood:['모기 피','🩸','산 모기가 빨아 둔 피. 요리 재료'],sleg:['작은 다리','🦵','메뚜기·거미의 작은 다리. 바삭하게 튀기면 별미'],seye:['거미 눈','👁','거대 거미 아라크네의 눈. 아주 귀하다'],silk:['거미줄','🕸','산의 거대 거미가 뿜는 질긴 줄'],sfang:['거미 독니','🦷','거대 거미 아라크네의 독니'],aheart2:['아라크네의 심장','💜','거대 거미의 심장. 아주 드물다'],dhorn:['레드 드래곤의 뿔','📯','화염 드래곤을 쓰러뜨린 증표. 불면 깊은 소리가 울린다… (아직 아무 일도 일어나지 않는다)'],dscale:['드래곤 비늘','🔴','화염 드래곤의 단단한 비늘'],dtooth:['드래곤 이빨','🦷','용암도 씹어 먹는 이빨'],dheart:['드래곤 하트','❤️‍🔥','아직도 뜨겁게 뛰고 있다'],conch:['수상한 고동','🐚','어디에 쓰는 걸까… 귀에 대면 노랫소리가 들린다'],fish:['물고기','🐟','낚시로 잡았다'],bigfish:['큰 물고기','🐠','팔면 꽤 값이 나간다'],goldfish:['황금 잉어','🎏','전설의 물고기!'],bone:['모르간의 뼈','🦴','리치 모르간이 남긴 뼈'],slime:['슬라임의 점액','🟢','끈적끈적하다'],hide:['가죽','🟫','늑대의 가죽'],bone2:['뼈','🦴','평범한 뼈'],heart:['고블린의 심장','💗','아주 드물게 나온다'],flesh:['고블린의 살점','🥩','…먹을 수 있을까?'],scale:['비늘','🐟','바다 생물의 반짝이는 비늘'],horn:['청새치 뿔','📯','단단하고 뾰족하다'],ltooth:['큰 이빨','🦷','레비아탄의 이빨'],poisongland:['독샘','🟣','사막 전갈의 독주머니'],centleg:['지네 다리','🦿','사막 지네의 날카로운 다리'],ahide:['아누비스의 가죽','🟫','검게 빛나는 자칼의 가죽'],aheart:['아누비스의 심장','🖤','아직도 차갑게 뛰고 있다'],aspear:['아누비스의 창','🔱','황금빛 창. 너무 무거워 아무도 들 수 없다… 대장장이라면 무기로 다시 벼려 줄지도?'],yhand:['예티의 손','🖐','얼음처럼 차갑고 커다란 손'],yfur:['예티의 털','🤍','눈보다 하얀 털. 아무리 추워도 따뜻하다'],yeye:['예티의 눈','👁','푸르게 빛나는 눈. 아주 드물게 나온다'],rainbow:['무지개 꽃','🌈','천상의 구름 위에서만 피는 꽃. 아직 어디에 쓰는지 아무도 모른다'],gorb:['골렘의 구슬','🔮','골렘의 코어 깊은 곳에서 굳은 구슬. 구슬 장인에게 가져가면 무기에 박아 준다'],gshard:['골렘 파편','🪨','태고의 골렘에서 떨어져 나온 돌 조각. 희미하게 푸른 빛이 난다'],gheart:['골렘의 심장','💠','태고의 골렘 가슴에서 뛰던 코어. 아직도 따뜻하다'],ytalis:['예티의 부적','🧿','설산마을 이장이 준 부적. 잠든 예티 앞에 들이대면 예티가 깨어난다 (팔 수 없다)'],skykey:['하늘의 열쇠','🗝','메인퀘스트 2장 보상. 다섯 수호자의 봉인을 다시 잠근 증표. 하늘 어딘가의 문을 여는 열쇠 같다… 아직 아무 일도 일어나지 않는다 (팔 수 없다)']};
 const MATC={dscale:'#d32f2f',dtooth:'#fff8e1',dheart:'#ff1744',bone:'#f1ede0',slime:'#5fd35f',hide:'#8a5a2b',bone2:'#f1ede0',heart:'#ff5c8a',flesh:'#d9534f',scale:'#6fd3ff',horn:'#cfd8dc',ltooth:'#fffde7',burger:'#e0a030',yhand:'#b3e5fc',yfur:'#ffffff',yeye:'#00e5ff',ytalis:'#4fc3f7',ahide:'#3e2723',aheart:'#455a64',aspear:'#ffca28'};
 // 몬스터별 드랍: [재료, 최소, 최대, 확률]
-const DROPS={titan:[['gshard',2,4,1],['gheart',1,1,.3]],spider:[['silk',3,6,1],['sfang',1,2,1],['sleg',4,8,1],['seye',1,1,.3],['aheart2',1,1,.1]],mosq:[['mblood',1,2,.6]],hopper:[['sleg',1,2,.6]],yeti:[['yfur',2,5,1],['yhand',1,2,1],['yeye',1,1,.1]],anubis:[['ahide',1,5,1],['aspear',1,1,.2],['aheart',1,1,.1]],scorpion:[['poisongland',1,2,.6]],centipede:[['centleg',1,2,.6]],dragon:[['dscale',5,10,1],['dtooth',1,2,1],['dheart',1,1,.3]],firespirit:[['scale',1,2,.3]],golem:[['bone2',3,5,1]],slime:[['slime',5,5,1]],wolf:[['hide',2,3,1],['bone2',1,1,1]],goblin:[['heart',1,1,.1],['flesh',3,3,1]],skeleton:[['bone2',5,5,1]],marlin:[['horn',1,1,.2],['scale',1,3,1]],crab:[['burger',1,1,1]],leviathan:[['scale',10,13,1],['ltooth',3,4,1]]};
+const DROPS={titan:[['gshard',2,4,1],['gheart',1,1,.3],['gorb',1,1,.01]],spider:[['silk',3,6,1],['sfang',1,2,1],['sleg',4,8,1],['seye',1,1,.3],['aheart2',1,1,.1]],mosq:[['mblood',1,2,.6]],hopper:[['sleg',1,2,.6]],yeti:[['yfur',2,5,1],['yhand',1,2,1],['yeye',1,1,.1]],anubis:[['ahide',1,5,1],['aspear',1,1,.2],['aheart',1,1,.1]],scorpion:[['poisongland',1,2,.6]],centipede:[['centleg',1,2,.6]],dragon:[['dscale',5,10,1],['dtooth',1,2,1],['dheart',1,1,.3]],firespirit:[['scale',1,2,.3]],golem:[['bone2',3,5,1]],slime:[['slime',5,5,1]],wolf:[['hide',2,3,1],['bone2',1,1,1]],goblin:[['heart',1,1,.1],['flesh',3,3,1]],skeleton:[['bone2',5,5,1]],marlin:[['horn',1,1,.2],['scale',1,3,1]],crab:[['burger',1,1,1]],leviathan:[['scale',10,13,1],['ltooth',3,4,1]]};
 // 대장장이 제작법: [만들 장비, {재료:개수}, 골드]
 const RECIPES=[['a_hide',{hide:8,bone2:4},200],['r_slime',{slime:30},150],['a_bone',{bone2:20,hide:5},500],['r_heart',{heart:3,flesh:10},800],
- ['r_lich',{bone:6},1500],['r_horn',{horn:4,scale:6},1500],['w_{cls}5',{dscale:50,dtooth:13,dheart:3},0],['a_dragon',{dscale:100,dheart:5},0],['a_scale',{scale:35,hide:20,horn:3,ltooth:2},4000],['w_{cls}4',{ltooth:12,scale:45,horn:8,bone:4},9000],['w_{cls}6',{ahide:40,aheart:2,aspear:1},50000],['w_{cls}7',{yfur:60,yhand:15,yeye:2},100000],['a_anubis',{ahide:60,aheart:2},80000],['a_yeti',{yfur:80,yhand:20,yeye:1},150000],['w_{cls}8',{silk:80,sfang:20,seye:3},180000],['a_spider',{silk:100,sleg:60,aheart2:1},220000]];
+ ['r_lich',{bone:6},1500],['r_horn',{horn:4,scale:6},1500],['w_{cls}5',{dscale:50,dtooth:13,dheart:3},0],['a_dragon',{dscale:100,dheart:5},0],['a_scale',{scale:35,hide:20,horn:3,ltooth:2},4000],['w_{cls}4',{ltooth:12,scale:45,horn:8,bone:4},9000],['w_{cls}6',{ahide:40,aheart:2,aspear:1},50000],['w_{cls}7',{yfur:60,yhand:15,yeye:2},100000],['a_anubis',{ahide:60,aheart:2},80000],['a_yeti',{yfur:80,yhand:20,yeye:1},150000],['w_{cls}8',{silk:80,sfang:20,seye:3},180000],['a_spider',{silk:100,sleg:60,aheart2:1},220000],['a_golem',{gshard:60,gheart:2},300000]];
 const EARN=1; // 일반 수입 배율 (원래대로)
 const MINE_K=.5,MINE_ORD=.25,LABOR_MUL=3; // 탄광 가격은 절반, 빚 없는 일반인은 거기서 또 4분의 1
 const earnG=v=>Math.floor(v*EARN+Math.random()); // 소수는 확률로 올림
 const MATP={dscale:300,dtooth:1500,dheart:6000,bone:50,slime:2,hide:6,bone2:4,heart:60,flesh:3,scale:25,horn:80,ltooth:150,fish:12,bigfish:60,goldfish:400,poisongland:600,centleg:800,ahide:3000,aheart:20000,yfur:3500,yhand:8000,yeye:30000}; // 재료 판매가 (아누비스의 창은 못 팜)
 for(const k in MATP)MATP[k]=Math.max(1,Math.round(MATP[k]*EARN));
-const CONS={hp:['체력 물약','❤ 최대 체력의 35% 회복 · 쿨타임 10초 · 단축키 Z · 결투장에서는 못 씀',25,'❤'],mp:['마나 물약','💧 최대 마나의 35% 회복 · 쿨타임 10초 · 단축키 X · 결투장에서는 못 씀',25,'💧'],haste:['신속 물약','💨 30초간 이동·공격 속도 증가 (공격 간격 35% 짧아짐) · 쿨타임 없음',60,'💨'],scroll:['귀환서','📜 어디서든 마을로 돌아온다 · 보스 결계·드래곤 전투 중에는 못 씀',80,'📜'],seascroll:['바다마을 귀환권','🌊 어디서든 해저마을로 돌아간다 · 보스 결계·드래곤 전투 중에는 못 씀 (해저마을 상점)',150,'🌊'],desertscroll:['사막마을 귀환권','🏜 어디서든 오아시스 마을로 돌아간다 · 보스 결계 중에는 못 씀 (사막 상점)',150,'🏜'],snowscroll:['설산마을 귀환권','❄ 어디서든 설산마을 모닥불 앞으로 돌아간다 · 보스전 중에는 못 씀 (설산마을 방한복 상인)',300,'❄'],slimejelly:['슬라임 젤리','🍮 체력 25% 회복 · 체력 물약과 쿨타임 공유(10초) · 요리사 쿡',0,'🍮'],
+const CONS={hp:['체력 물약','❤ 최대 체력의 35% 회복 · 쿨타임 10초 · 단축키 Z · 결투장에서는 못 씀',25,'❤'],mp:['마나 물약','💧 최대 마나의 35% 회복 · 쿨타임 10초 · 단축키 X · 결투장에서는 못 씀',25,'💧'],haste:['신속 물약','💨 30초간 이동·공격 속도 증가 (공격 간격 35% 짧아짐) · 쿨타임 없음',60,'💨'],scroll:['귀환서','📜 어디서든 마을로 돌아온다 · 보스 결계·드래곤 전투 중에는 못 씀',80,'📜'],seascroll:['바다마을 귀환권','🌊 어디서든 해저마을로 돌아간다 · 보스 결계·드래곤 전투 중에는 못 씀 (해저마을 상점)',150,'🌊'],desertscroll:['사막마을 귀환권','🏜 어디서든 오아시스 마을로 돌아간다 · 보스 결계 중에는 못 씀 (사막 상점)',150,'🏜'],hscroll:['천상 귀환서','✨ 어디서든 천상 마을 빛의 샘으로 돌아간다 · 2세계가 열린 사람만 · 보스전 중에는 못 씀 (천상 상점)',3000,'✨'],snowscroll:['설산마을 귀환권','❄ 어디서든 설산마을 모닥불 앞으로 돌아간다 · 보스전 중에는 못 씀 (설산마을 방한복 상인)',300,'❄'],slimejelly:['슬라임 젤리','🍮 체력 25% 회복 · 체력 물약과 쿨타임 공유(10초) · 요리사 쿡',0,'🍮'],
  grillfish:['생선구이','🐟 체력 40% · 마나 30% 회복 · 체력 물약과 쿨타임 공유 · 요리사 쿡',0,'🐟'],
  lifepot:['생명의 물약','💗 체력 70% 회복 · 체력 물약과 쿨타임 공유 · 요리사 쿡',0,'💗'],
  manapot:['마력의 물약','💠 마나 70% 회복 · 마나 물약과 쿨타임 공유 · 요리사 쿡',0,'💠'],
@@ -1481,6 +1482,7 @@ function calc(){
  const r=RACES[P.race],c=CLASSES[P.cls],L=P.lv-1;
  const s={hp:r.hp+c.hp+L*12,mp:r.mp+c.mp+L*6,atk:r.atk+c.atk+L*2,def:r.def+c.def+L,spd:r.spd+c.spd,hpr:r.hpr+L*.1,mpr:r.mpr+L*.08,luck:0,gold:0};
  for(const k in P.eq){const e=P.eq[k];if(!e)continue;const it=ITEMS[e.id];const m=1+.15*e.plus;for(const st in STATNAME)if(it[st])s[st]+=st==='spd'?it[st]:it[st]*m;}
+ if(P.eq.weapon&&P.eq.weapon.orb==='golem')s.atk*=1.12; // 🔮 골렘의 구슬: 무기 공격력 +12%
  const j=P.job;if(j==='dark')s.atk*=1.25;if(j==='white'){s.hp*=1.25;s.hpr+=3;s.mpr+=2;}if(j==='magicbow'){s.mp+=50;s.mpr+=1;}if(j==='expert')s.atk*=1.2;if(j==='peak'){s.hp*=1.25;s.def+=10;}if(j==='assault'){s.hp*=1.2;s.spd+=.3;}if(j==='msorder'){s.atk*=1.2;s.hp*=1.15;}if(j==='ninjutsu'){s.atk*=1.15;s.spd+=.3;}
  if(P.job3){s.atk*=1.15;s.hp*=1.15;}
  {const F=foodOn();if(F){if(F.atk)s.atk*=1+F.atk;if(F.def)s.def*=1+F.def;if(F.spd)s.spd*=1+F.spd;}}
@@ -1570,20 +1572,22 @@ function makeHeaven(){const w=60,h=48,t=grid(w,h,'.');const R=mulberry(2002);
  [10,20,40,50].forEach(x=>{t[11][x]='L';t[41][x]='L';});
  const house=(x,y,wd,roof)=>{rect(t,x,y,wd,2,roof);rect(t,x,y+2,wd,2,'H');const dx=x+(wd>>1);t[y+3][dx]='d';if(t[y+4][dx]!==',')t[y+4][dx]=',';return dx;};
  rect(t,21,2,18,2,'R');rect(t,21,4,18,3,'H');t[6][29]='d';t[6][30]='d';rect(t,29,7,2,1,','); // 빛의 대성당
- house(6,7,8,'B');house(43,7,8,'U');house(8,17,7,'K');house(44,17,7,'G');house(7,27,8,'B');house(44,26,8,'R');house(18,30,6,'U');house(36,30,6,'K');house(20,42,6,'B');house(34,42,6,'G');
+ house(6,7,8,'B');house(43,7,8,'U');house(8,17,7,'K');house(44,17,7,'G');house(7,27,8,'B');house(44,26,8,'R');house(18,30,6,'U');house(36,30,6,'K');
  rect(t,28,h-2,4,1,',');
  const A=(o)=>Object.assign({type:'talk',angel:1,skin:'#f6e0d2',hatType:''},o);
  const npcs=[
   A({x:30*TS,y:8.6*TS,name:'대천사 세라핌',color:'#fafafa',hat:'#ffd54f',hatType:'wiz',beard:1,lines:()=>['어서 오너라, 시련을 이겨 낸 아래 세상의 아이야.','이곳은 천상 — 빛이 머무는 마지막 땅이다.','…하지만 요즘 하늘 저편에서 불길한 어둠이 번지고 있다. 빛과 어둠이 뒤섞인 무언가가…','아직 네게 말해 줄 때는 아니구나. 우선 이 마을을 둘러보거라.']}),
-  A({x:10*TS,y:11.6*TS,name:'천상 상인 루미엘',color:'#ffe082',hat:'#ffffff',hatType:'cap',lines:['구름 사탕, 별빛 물약, 날개 깃털 장식… 천상의 물건이 가득하답니다!','…라고 말하고 싶지만, 아직 가게 문을 열 준비가 덜 됐어요. 조금만 기다려 줘요!']}),
-  A({x:47*TS,y:11.6*TS,name:'빛의 대장장이 오리엘',color:'#bcaaa4',hat:'#ffd54f',hatType:'helm',lines:['땅의 쇠붙이는 여기선 쓸모가 없지. 천상의 무기는 빛으로 벼린다네.','골렘의 파편과 심장… 그걸 가져오면 언젠가 멋진 걸 만들어 줄 수 있을 게야.']}),
+  A({x:10*TS,y:11.6*TS,name:'천상 상인 루미엘',type:'hshop',color:'#ffe082',hat:'#ffffff',hatType:'cap'}),
+  A({x:47*TS,y:11.6*TS,name:'빛의 대장장이 오리엘',type:'craft',color:'#bcaaa4',hat:'#ffd54f',hatType:'helm'}),
+  A({x:51*TS,y:12*TS,name:'구슬 장인 사피라',type:'orbsmith',color:'#4dd0e1',hat:'#ffffff',hatType:'wiz'}),
+  A({x:48*TS,y:30.6*TS,name:'천상 요리사 미엘',type:'cook',color:'#fafafa',hat:'#ffffff',hatType:'cap'}),
   A({x:11.5*TS,y:21.6*TS,name:'수호기사 미카',color:'#90caf9',hat:'#e0e0e0',hatType:'helm',lines:['천상문을 지키던 태고의 골렘을 쓰러뜨렸다고? …대단하군.','그 골렘은 원래 우리 천상을 지키던 수호자였다. 언젠가부터 누구든 막아서게 됐지만.']}),
   A({x:47.5*TS,y:21.6*TS,name:'구름 정원사 넬',color:'#c5e1a5',hat:'#a5d6a7',hatType:'cap',lines:['여기 꽃은 햇빛 대신 별빛을 먹고 자라요.','구름 위에 씨앗을 심으면 다음 날 무지개 싹이 나요. 정말이에요!']}),
   A({x:26.5*TS,y:24.6*TS,name:'꼬마 천사 루루',color:'#f8bbd0',hat:'#ffffff',hatType:'',lines:['우와! 아래 세상 사람이다! 날개는 어디 갔어요?','빛의 샘에 가까이 가면 기운이 펄펄 나요!']}),
   A({x:33.5*TS,y:24.6*TS,name:'하프 연주자 아리아',color:'#e1bee7',hat:'#ffd54f',hatType:'',lines:['♪ 빛은 위에, 어둠은 아래에… 둘이 만나면 하늘이 운다네 ♪','옛날 노래예요. 왜 이런 가사가 있는지는 아무도 몰라요.']}),
   A({x:11*TS,y:31.6*TS,name:'천상 사서 에녹',color:'#9fa8da',hat:'#3949ab',hatType:'wiz',beard:1,lines:['천상의 기록에는 이렇게 적혀 있지. 「다섯 시련을 마친 자, 하늘의 열쇠로 문을 열리라」.','그다음 장은… 누군가 찢어 갔다네.']}),
-  A({x:47*TS,y:30.6*TS,name:'별지기 오린',color:'#80deea',hat:'#ffffff',hatType:'cap',lines:['밤마다 별을 하나씩 닦아요. 하나라도 빠지면 아래 세상이 어두워지거든요.']}),
-  A({x:21*TS,y:46*TS-14,name:'천상 경비병',color:'#e0e0e0',hat:'#ffd54f',hatType:'helm',lines:['아래로 내려가는 길은 이 문 하나뿐이다.','천상에서는 싸움이 금지되어 있다. 무기는 넣어 두도록.']}),
+  A({x:39*TS,y:34.6*TS,name:'별지기 오린',color:'#80deea',hat:'#ffffff',hatType:'cap',lines:['밤마다 별을 하나씩 닦아요. 하나라도 빠지면 아래 세상이 어두워지거든요.']}),
+  A({x:21*TS,y:34.6*TS,name:'천상 경비병',color:'#e0e0e0',hat:'#ffd54f',hatType:'helm',lines:['아래로 내려가는 길은 이 문 하나뿐이다.','천상에서는 싸움이 금지되어 있다. 무기는 넣어 두도록.']}),
   {x:30*TS,y:23.3*TS,name:'빛의 샘',type:'fountain',invisible:1}];
  return{name:'✨ 천상 마을',key:'heaven',w,h,t,safe:1,heav:1,tier:5,pal:HEAVPAL,
   portals:[{x:30*TS,y:(h-1.4)*TS,to:'skygate',tx:17*TS,ty:5*TS,label:'천상문 (1세계로)',look:'gate'}],
@@ -1776,7 +1780,7 @@ const myAtk=()=>{const k=basicKind();return Math.round((k==='m'?P.st.matk:k==='h
 const petDmg=(t,lv)=>petBase(t,lv)+Math.round(myAtk()*(.4+lv*.04)); // + 내 무기·강화·능력치에 비례 (Lv20이면 내 기본 공격의 1.2배)
 function petCur(){const t=P&&P.petOn,p=t&&petOf(t);return p&&p.lv>=1?t:null;}
 function petRiding(){const t=petCur();return !!(t&&P.petRide&&petOf(t).lv>=PET_RIDE&&!rideBan());}
-function petFeed(t,k,all){const p=petOf(t),F=PETS[pb(t)];if(!p||!F||!F.food[k]||!(P.mats[k]>0))return;if(p.lv>=PET_MAX){toast('이미 최고 레벨(Lv'+PET_MAX+')이에요');return;}
+function petFeed(t,k,all){const p=petOf(t),F=PETS[pb(t)];if(!p||!F||!F.food[k]||!(P.mats[k]>0))return;if(p.lv<1&&!p.u&&!(p.xp>0)){toast('🥚 먼저 알을 사용해 주세요');return;}if(p.lv>=PET_MAX){toast('이미 최고 레벨(Lv'+PET_MAX+')이에요');return;}
  let n=0;const was=p.lv;while(P.mats[k]>0&&p.lv<PET_MAX&&(all||n<1)){P.mats[k]--;n++;p.xp+=F.food[k];while(p.lv<PET_MAX&&p.xp>=petNeed(p.lv)){p.xp-=petNeed(p.lv);p.lv++;}}
  if(p.lv>=PET_MAX)p.xp=0;sfx('coin');
  if(was<1&&p.lv>=1){toast('🥚 알이 깨어났어요! '+petName(t)+'의 새끼');log('🥚 보스알에서 '+petName(t)+'의 새끼가 깨어났다!');sfx('lvl');}
@@ -1823,13 +1827,13 @@ function killEnemy(e){ // 방장(또는 혼자일 때)만 부른다
  netEv(info);rewardKill(info);
 }
 // 몬스터가 죽으면 근처에 있던 모두가 경험치·골드·퀘스트를 받는다
-const BOSSDROP={titan:'드랍: 🪨 골렘 파편 2~4개 · 💠 골렘의 심장 30%',tiger:'주간 보상 (한 주에 한 번): 💰 1,000만 G · ❤️‍🔥 드래곤 하트·🖤 아누비스의 심장·👁 예티의 눈 3개씩 · 칭호',spider:'드랍: 🕸 거미줄 3~6개 · 🦷 거미 독니 1~2개 · 🦵 작은 다리 4~8개 · 👁 거미 눈 30% · 💜 아라크네의 심장 10%',raidboss:'주간 보상 (한 주에 한 번): 💰 1,000만 G · ❤️‍🔥 드래곤 하트·🖤 아누비스의 심장·👁 예티의 눈 3개씩 · 칭호',dragon:'드랍: 🔴 드래곤 비늘 5~10개 · 🦷 드래곤 이빨 1~2개 · ❤️‍🔥 드래곤 하트 30%',lich:'드랍: 🦴 모르간의 뼈 2~3개 · 🧥 모르간의 망토 10% · 내 직업 무기 · 행운의 부적',leviathan:'드랍: 🐟 비늘 10~13개 · 🦷 큰 이빨 3~4개 · 💧 스킬 「물방울 쏘기」 30%',anubis:'드랍: 🟫 아누비스의 가죽 1~5개 · 🔱 아누비스의 창 20% · 🖤 아누비스의 심장 10%',yeti:'드랍: 🤍 예티의 털 2~5개 · 🖐 예티의 손 1~2개 · 👁 예티의 눈 10%'};
+const BOSSDROP={titan:'드랍: 🪨 골렘 파편 2~4개 · 💠 골렘의 심장 30% · 🔮 골렘의 구슬 1%',tiger:'주간 보상 (한 주에 한 번): 💰 1,000만 G · ❤️‍🔥 드래곤 하트·🖤 아누비스의 심장·👁 예티의 눈 3개씩 · 칭호',spider:'드랍: 🕸 거미줄 3~6개 · 🦷 거미 독니 1~2개 · 🦵 작은 다리 4~8개 · 👁 거미 눈 30% · 💜 아라크네의 심장 10%',raidboss:'주간 보상 (한 주에 한 번): 💰 1,000만 G · ❤️‍🔥 드래곤 하트·🖤 아누비스의 심장·👁 예티의 눈 3개씩 · 칭호',dragon:'드랍: 🔴 드래곤 비늘 5~10개 · 🦷 드래곤 이빨 1~2개 · ❤️‍🔥 드래곤 하트 30%',lich:'드랍: 🦴 모르간의 뼈 2~3개 · 🧥 모르간의 망토 10% · 내 직업 무기 · 행운의 부적',leviathan:'드랍: 🐟 비늘 10~13개 · 🦷 큰 이빨 3~4개 · 💧 스킬 「물방울 쏘기」 30%',anubis:'드랍: 🟫 아누비스의 가죽 1~5개 · 🔱 아누비스의 창 20% · 🖤 아누비스의 심장 10%',yeti:'드랍: 🤍 예티의 털 2~5개 · 🖐 예티의 손 1~2개 · 👁 예티의 눈 10%'};
 // 몬스터 레벨이 내 레벨보다 낮을수록 경험치·골드가 줄어든다 (2레벨 차이까지는 100%, 그 뒤로 1레벨마다 -10%, 최소 10%)
 const lvMul=mobLv=>{const d=P.lv-mobLv;return d<=2?1:Math.max(.1,1-(d-2)*.1);};
 function rewardKill(i){
  const b=ENEMIES[i.t];if(!b)return;
  if(!i.ok&&(i.t==='fallen'||i.t==='titan'))bossDeathFx(i);
- if(i.t==='titan'&&map&&map.key==='skygate'&&P&&P.flags&&!P.flags.w2){P.flags.w2=1;save(true);setTimeout(()=>{flashA=.5;dialog('✨ 천상문',['골렘이 무너지자 문 너머로 빛의 계단이 나타났다!','이제 위쪽 문으로 2세계 「천상」에 갈 수 있어요.']);},2000);}
+ if(i.ok&&i.t==='titan'&&map&&map.key==='skygate'&&P&&P.flags&&!P.flags.w2){P.flags.w2=1;save(true);setTimeout(()=>{flashA=.5;dialog('✨ 천상문',['골렘이 무너지자 문 너머로 빛의 계단이 나타났다!','이제 위쪽 문으로 2세계 「천상」에 갈 수 있어요.']);},2000);}
  for(let k=0;k<14;k++)parts.push({x:i.x,y:i.y,vx:rnd(-110,110),vy:rnd(-150,30),g:300,life:rnd(.3,.6),color:i.t==='slime'?'#5fd35f':'#ddd',s:3});
  fx.push({k:'ring',x:i.x,y:i.y,r:26,life:.25,max:.25,color:'#ffffff'});
  if(b.boss&&!i.ok){map.bossDone=true;unseal(map);$('boss').classList.add('hidden');map.bossDeadAt=Date.now();}
@@ -1916,6 +1920,8 @@ function useItem(k){if(/scroll$/.test(k)&&P&&gameT-(P.pkHit||-99)<10){toast('⚔
  if(k==='haste'){P.pots.haste--;P.haste=Math.max(P.haste||0,30);sfx('lvl');toast('💨 신속! 30초간 빨라져요');renderMenu();return;}
  if(k==='seascroll'){if(map.key==='sea'){toast('이미 해저마을이에요');return;}if(lairLocked()){toast('🔥 드래곤과 싸우는 중에는 도망칠 수 없어요!');return;}if(map.sealed||map.pvp){toast('여기서는 쓸 수 없어요');return;}
   P.pots.seascroll--;P.flags.sea=1;$('mClose').click();puff(P.x,P.y,'#4fc3f7');enterMap('sea',9*TS,15*TS);P.portalLock=1.5;sfx('lvl');toast('🌊 해저마을로 돌아왔다');return;}
+ if(k==='hscroll'){if(!P.flags.w2||!isAdm()){toast('✨ 2세계 「천상」이 열린 사람만 쓸 수 있어요');return;}if(map.key==='heaven'){toast('이미 천상 마을이에요');return;}if(lairLocked()||inBossFight()){toast('보스와 싸우는 중에는 쓸 수 없어요');return;}if(map.sealed||map.pvp||P.labor||P.cloneFight||inJail()||evtLocked()){toast('여기서는 쓸 수 없어요');return;}
+  P.pots.hscroll--;$('mClose').click();puff(P.x,P.y,'#fff59d');enterMap('heaven',30*TS,24*TS);P.portalLock=1.5;sfx('lvl');toast('✨ 천상 마을 빛의 샘으로 돌아왔다');return;}
  if(k==='snowscroll'){if(map.key==='snowvil'){toast('이미 설산마을이에요');return;}if(lairLocked()||inBossFight()){toast('보스와 싸우는 중에는 쓸 수 없어요');return;}if(map.sealed||map.pvp||P.labor||P.cloneFight||inJail()||evtLocked()){toast('여기서는 쓸 수 없어요');return;}
   P.pots.snowscroll--;$('mClose').click();puff(P.x,P.y,'#e1f5fe');enterMap('snowvil',8*TS,10*TS);P.portalLock=1.5;sfx('lvl');toast('❄ 설산마을 모닥불 앞으로 돌아왔다');return;}
  if(k==='desertscroll'){if(map.key==='desert'){toast('이미 오아시스 마을이에요');return;}if(lairLocked()||inBossFight()){toast('보스와 싸우는 중에는 쓸 수 없어요');return;}if(map.sealed||map.pvp||P.labor||P.cloneFight){toast('여기서는 쓸 수 없어요');return;}
@@ -1923,6 +1929,13 @@ function useItem(k){if(/scroll$/.test(k)&&P&&gameT-(P.pkHit||-99)<10){toast('⚔
  if(k==='scroll'||k==='seascroll'){if(inJail()){toast('🔒 감옥에서는 쓸 수 없어요');return;}if(P.cloneFight){toast('🪞 분신과 싸우는 중에는 도망칠 수 없어요!');return;}if(P.labor){toast('⛓ 빚을 다 갚기 전에는 광산을 나갈 수 없어요!');return;}if(evtLocked()){toast('🟢 거대 슬라임 이벤트 중에는 마을을 나갈 수 없어요!');return;}}
  if(k==='scroll'){if(map.key==='village'){toast('이미 마을이에요');return;}if(lairLocked()){toast('🔥 드래곤과 싸우는 중에는 도망칠 수 없어요!');return;}if(map.sealed){toast('⛓ 결계 안에서는 귀환서를 쓸 수 없어요');return;}
   P.pots.scroll--;$('mClose').click();puff(P.x,P.y,'#ffe066');enterMap('village',30*TS,25*TS);sfx('lvl');toast('📜 마을로 돌아왔다');}}
+function buyHeav(kind,id,price,nm){if(P.gold<price){toast('골드가 부족해요');return;}P.gold-=price;sfx('coin');if(kind==='m')P.mats[id]=(P.mats[id]||0)+1;else P.pots[id]=(P.pots[id]||0)+1;toast(nm+'을(를) 샀어요 · 남은 골드 '+P.gold.toLocaleString()+'G');save(true);}
+function orbTalk(n){const w=P.eq.weapon,cost=100000;
+ if(!w){dialog(n.name,['구슬을 박을 무기를 손에 들고 오게나.','골렘의 구슬을 무기에 박으면 공격력이 12% 오르고 무기가 푸르게 빛난다네.']);return;}
+ if(w.orb){dialog(n.name,[`${ITEMS[w.id].name}에는 이미 🔮 골렘의 구슬이 박혀 있구먼. 아주 좋은 빛이야.`]);return;}
+ const have=P.mats.gorb||0;
+ dialog(n.name,['나는 무기에 구슬을 박는 구슬 장인이라네.',`🔮 골렘의 구슬 1개 + ${cost.toLocaleString()}G를 주면 지금 든 「${ITEMS[w.id].name}」에 구슬을 박아 주지.\n· 무기 공격력 +12% · 무기가 푸르게 빛남\n· 구슬은 그 무기에 계속 남아 있어요 (거래하면 사라져요)\n· 골렘의 구슬은 태고의 골렘이 아주 드물게(1%) 떨어뜨려요`,`가진 골렘의 구슬: ${have}개`],
+  have>0?[{t:'🔮 구슬 박기',c:'gold',f:()=>{if(!(P.mats.gorb>0)){toast('골렘의 구슬이 없어요');return;}if(P.gold<cost){toast('골드가 부족해요');return;}if(!P.eq.weapon||P.eq.weapon!==w){toast('무기가 바뀌었어요');return;}P.mats.gorb--;P.gold-=cost;w.orb='golem';calc();save(true);sfx('lvl');flashA=.3;puff(P.x,P.y-20,'#00e5ff');toast('🔮 '+ITEMS[w.id].name+'에 골렘의 구슬을 박았다! 공격력 +12%');}},{t:'나중에'}]:[{t:'구슬을 구해 올게요'}]);}
 function buyDesert(id,price){if(P.gold<price){toast('골드가 부족해요');return;}P.gold-=price;sfx('coin');
  if(id==='desertscroll'){P.pots.desertscroll=(P.pots.desertscroll||0)+1;toast('🏜 사막마을 귀환권을 샀어요');}
  else if(id==='snowscroll'){P.pots.snowscroll=(P.pots.snowscroll||0)+1;toast('❄ 설산마을 귀환권을 샀어요');}
@@ -3051,7 +3064,7 @@ function titanAI(e,dt,d,sp,T){bossBar(e);
  if(e.st){const S=e.st;S.t-=dt;
   if(S.k==='beam'){
    if(S.ch>0){S.ch-=dt;if(S.ch<=0){sfx('boom');shake=.5;}}
-   else{const want=Math.atan2(T.y-(e.y-70),T.x-e.x),turn=(rage?.7:.45)*dt;S.ang+=clamp(((want-S.ang+Math.PI*3)%(Math.PI*2))-Math.PI,-turn,turn);S.tk-=dt;
+   else{const want=Math.atan2(T.y-(e.y-70),T.x-e.x),turn=(rage?1.3:.95)*dt;S.ang+=clamp(((want-S.ang+Math.PI*3)%(Math.PI*2))-Math.PI,-turn,turn);S.tk-=dt;
     if(S.tk<=0){S.tk=.18;const c=rage?'#ff6d00':'#4dd0e1';bfx({k:'beam',x:e.x,y:e.y-70,ang:S.ang,len:780,w:36,life:.24,max:.24,color:c});bLine(e.x,e.y-70,S.ang,780,34,e.atk*.42);
      const ex=e.x+Math.cos(S.ang)*780,ey=e.y-70+Math.sin(S.ang)*780;for(let k=0;k<2;k++)parts.push({x:ex+rnd(-20,20),y:ey+rnd(-10,10),vx:rnd(-80,80),vy:rnd(-120,-20),life:.4,color:c,s:4});}}}
   if(S.t<=0){e.st=null;e.pt=Math.max(e.pt,S.k==='beam'?(rage?1:1.5):.4);}
@@ -3466,7 +3479,7 @@ function drawHuman(x,y,o){
  else{px(x-5,y-8+(st>0?-1:0),4,8,'#3a2a1a');px(x+1,y-8+(st<0?-1:0),4,8,'#3a2a1a');}
  if(o.armor==='cloak'){px(x-11,y-19,22,17,'#240a44');px(x-11,y-4,22,2,'#5a1fa3');}
  px(x-7,y-18,14,11,o.outfit);px(x-7,y-11,14,2,'rgba(0,0,0,.25)');px(x-9,y-17,3,7,o.outfit);px(x+6,y-17,3,7,o.outfit);
- if(o.armor){const ac={a1:['#8a5a2b','#6b4423'],a2:['#aab2bb','#6f7780'],a3:['#bfe9f2','#5fb4c9'],cloak:['#3a1466','#e040fb'],a_hide:['#8d8d8d','#5f5f5f'],a_bone:['#efe6d2','#a1937a'],a_scale:['#26a69a','#00695c'],a_dragon:['#c62828','#4a0000'],a_anubis:['#1a1a1a','#ffd740'],a_yeti:['#f5f5f5','#b0bec5'],a_spider:['#2a1238','#4a148c'],a_desert:['#e6c99a','#a1793e'],a_snow:['#eceff1','#90a4ae']}[o.armor];if(ac){
+ if(o.armor){const ac={a1:['#8a5a2b','#6b4423'],a2:['#aab2bb','#6f7780'],a3:['#bfe9f2','#5fb4c9'],cloak:['#3a1466','#e040fb'],a_hide:['#8d8d8d','#5f5f5f'],a_bone:['#efe6d2','#a1937a'],a_scale:['#26a69a','#00695c'],a_dragon:['#c62828','#4a0000'],a_anubis:['#1a1a1a','#ffd740'],a_yeti:['#f5f5f5','#b0bec5'],a_spider:['#2a1238','#4a148c'],a_desert:['#e6c99a','#a1793e'],a_snow:['#eceff1','#90a4ae'],a_golem:['#8d8a80','#5f5b52']}[o.armor];if(ac){
   if(o.armor==='cloak'){px(x-9,y-19,18,3,ac[0]);px(x-2,y-18,4,4,ac[1]);}
   else{px(x-7,y-18,14,7,ac[0]);px(x-10,y-19,4,5,ac[1]);px(x+6,y-19,4,5,ac[1]);px(x-1,y-17,2,6,ac[1]);if(o.armor==='a3')px(x-5,y-16,2,2,'#fff');
    if(o.armor==='a_hide'){px(x-7,y-12,14,2,'#cfcfcf');px(x-10,y-20,4,2,'#cfcfcf');px(x+6,y-20,4,2,'#cfcfcf');px(x-4,y-15,2,2,'#bdbdbd');px(x+3,y-17,2,2,'#bdbdbd');}
@@ -3477,6 +3490,7 @@ function drawHuman(x,y,o){
    if(o.armor==='a_anubis'){px(x-8,y-19,16,13,'#1a1a1a');for(let i=0;i<3;i++)px(x-8,y-17+i*4,16,1,'#ffd740');px(x-2,y-19,4,13,'#ffd740');px(x-1,y-16,2,2,'#00bfa5');px(x-12,y-21,5,5,'#ffd740');px(x+7,y-21,5,5,'#ffd740');px(x-11,y-20,3,3,'#1a1a1a');px(x+8,y-20,3,3,'#1a1a1a');px(x-8,y-7,16,3,'#1a1a1a');px(x-8,y-5,16,1,'#ffd740');px(x-7,y-35,2,6,'#1a1a1a');px(x+5,y-35,2,6,'#1a1a1a');px(x-7,y-35,2,2,'#ffd740');px(x+5,y-35,2,2,'#ffd740');} // 아누비스의 수의: 검정·황금 띠, 자칼 귀
    if(o.armor==='a_yeti'){px(x-10,y-20,20,15,'#f5f5f5');for(let i=0;i<5;i++)px(x-9+i*4,y-6+(i%2),3,2,'#ffffff');px(x-10,y-20,20,1,'#e0e0e0');px(x-3,y-16,6,6,'#cfd8dc');px(x-2,y-15,1,1,'#4fc3f7');px(x+1,y-15,1,1,'#4fc3f7');px(x-13,y-21,6,7,'#fafafa');px(x+7,y-21,6,7,'#fafafa');px(x-13,y-15,6,1,'#4fc3f7');px(x+7,y-15,6,1,'#4fc3f7');px(x-11,y-23,2,2,'#4fc3f7');px(x+9,y-23,2,2,'#4fc3f7');} // 예티 털 갑옷: 북슬북슬 흰 털, 얼음 장식
    if(o.armor==='a_spider'){px(x-9,y-20,18,15,'#24102f');px(x-9,y-6,18,2,'#4a148c');const W='rgba(236,230,255,.85)';px(x-1,y-20,1,15,W);px(x-9,y-13,18,1,W);for(let i=1;i<5;i++){px(x-1-i*2,y-13-i*1.5,1,1,W);px(x-1+i*2,y-13-i*1.5,1,1,W);px(x-1-i*2,y-13+i*1.5,1,1,W);px(x-1+i*2,y-13+i*1.5,1,1,W);}px(x-5,y-17,9,1,W);px(x-5,y-9,9,1,W);px(x-5,y-17,1,8,W);px(x+3,y-17,1,8,W);px(x-3,y-15,1,1,'#76ff03');px(x+1,y-15,1,1,'#76ff03');px(x-2,y-11,3,2,'#64dd17');px(x-13,y-22,6,6,'#3b1a4f');px(x+7,y-22,6,6,'#3b1a4f');px(x-15,y-24,2,4,'#1a0a24');px(x-17,y-26,2,3,'#1a0a24');px(x+13,y-24,2,4,'#1a0a24');px(x+15,y-26,2,3,'#1a0a24');px(x-11,y-20,2,2,'#aa00ff');px(x+9,y-20,2,2,'#aa00ff');} // 거미줄 갑옷: 검보라 몸통·흰 거미줄 무늬·독 초록 눈·어깨 거미 다리
+   if(o.armor==='a_golem'){px(x-10,y-20,20,15,'#8d8a80');px(x-10,y-20,20,2,'#b3ae9f');px(x-10,y-7,20,2,'#5f5b52');px(x-10,y-14,20,1,'#6f6b62');px(x-5,y-20,1,13,'#6f6b62');px(x+4,y-20,1,13,'#6f6b62');px(x-3,y-17,6,6,'#45423b');px(x-2,y-16,4,4,'#1a3a40');const cg=.6+.4*Math.sin(gameT*4);ctx.globalAlpha=cg;px(x-1,y-15,2,2,'#4dd0e1');px(x-9,y-12,1,4,'#4dd0e1');px(x+7,y-18,1,4,'#4dd0e1');px(x+6,y-11,2,1,'#4dd0e1');ctx.globalAlpha=1;px(x-15,y-24,7,8,'#8d8a80');px(x-15,y-24,7,2,'#b3ae9f');px(x-15,y-18,7,2,'#5f5b52');px(x+8,y-24,7,8,'#8d8a80');px(x+8,y-24,7,2,'#b3ae9f');px(x+8,y-18,7,2,'#5f5b52');px(x-15,y-25,4,1,'#7fa04a');px(x+10,y-25,4,1,'#7fa04a');px(x-14,y-21,1,2,'#4dd0e1');px(x+13,y-21,1,2,'#4dd0e1');} // 골렘 갑옷: 돌 판·푸른 룬·가슴 코어·이끼 낀 바위 어깨
    if(o.armor==='a_dragon'){for(let i=0;i<3;i++)for(let j=0;j<4;j++)px(x-7+j*4+(i%2)*2,y-17+i*2,2,1,'#ff5252');px(x-7,y-12,14,1,'#ffd740');px(x-3,y-19,6,2,'#ffd740');px(x-1,y-18,2,2,'#ff1744');px(x-11,y-22,2,3,'#212121');px(x-9,y-23,2,2,'#212121');px(x+9,y-22,2,3,'#212121');px(x+7,y-23,2,2,'#212121');}}}}
  px(x-6,y-29,12,11,o.skin);
  if(o.ear){px(x-9,y-26,3,3,o.skin);px(x+6,y-26,3,3,o.skin);px(x-10,y-28,2,2,o.skin);px(x+8,y-28,2,2,o.skin);}
@@ -3504,6 +3518,7 @@ function drawHuman(x,y,o){
  else if(o.weapon==='sword'){const sw=o.atk?6:0,L=11+wt*3,bc=o.wcol||['#dfe6ee','#f4fbff','#ffe9a8'][wt-1];px(wx-1+fl*sw,wy-L,wt>2?4:3,L,bc);if(wt>1)px(wx+fl*sw,wy-L,1,L,'#fff');px(wx-3+fl*sw,wy,7,2,'#d4af37');px(wx+fl*sw,wy+2,2,4,'#6b4423');}
  else if(o.weapon==='bow'){const R=8+wt*1.5;ctx.strokeStyle=['#8a5a2b','#3f8f39','#6fe3ff'][wt-1];ctx.lineWidth=wt>2?3:2;ctx.beginPath();ctx.arc(wx-fl*2,wy-2,R,fl>0?-1.3:1.84,fl>0?1.3:4.44);ctx.stroke();px(wx-fl*2,wy-2-R,1,R*2,'#eee');}
  else if(o.weapon==='gun'){const L=6+wt*3;px(wx-(fl<0?L-1:0),wy-2,L,wt>2?4:3,['#3a3a3a','#aab2bb','#8a5bd6'][wt-1]);px(wx+(fl<0?-2:0),wy+1,3,4,'#6b4423');if(wt>2)px(wx+(fl<0?-L:L-2),wy-3,2,2,'#e040fb');}
+ if(o.orb){const pl2=.5+.5*Math.sin(gameT*5);glowAt(wx,wy-10,13,'#00e5ff',.35+.25*pl2);px(Math.round(wx)-2,Math.round(wy)-12,4,4,'#00e5ff');px(Math.round(wx)-1,Math.round(wy)-11,1,1,'#ffffff');}
  if((o.wl||0)>=14){const ac=auraCol(o.wl),pl=.5+.5*Math.sin(gameT*6);ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.35+.25*pl;const g=ctx.createRadialGradient(wx,wy-10,1,wx,wy-10,16);g.addColorStop(0,ac[1]);g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(wx,wy-10,16,0,7);ctx.fill();ctx.restore();}
  if(wk>1)ctx.restore();
 }
@@ -3518,7 +3533,7 @@ function drawChar(o){
  const r=RACES[o.race]||RACES.human,c=CLASSES[o.cls]||CLASSES.mage,J=(o.job3&&JOBS3[o.job3])||JOBS[o.job];
  const ht={ninja:'ninja',mage:'wiz',sword:'helm',archer:'hood',ranger:'cow',msword:'hood',novice:'cap',spirit:'hood'}[o.cls];
  const wp={mage:'staff',sword:'sword',archer:'bow',ranger:'gun',msword:'sword',novice:'stick',spirit:'staff',ninja:'sword'}[o.cls];
- drawHuman(o.x,o.y,{skin:r.skin,hair:r.hair,outfit:J?J.color:c.color,hat:J?J.hat:{mage:'#3a2a8a',sword:'#999',archer:'#1f5e3a',ranger:'#6b4423',msword:'#1d1440',novice:'#a1887f',spirit:'#1b5e20'}[o.cls],wcol:o.cls==='ninja'?'#cfd8dc':o.cls==='msword'?(['#b388ff','#d1b3ff','#ffd1ff'][((ITEMS[o.wp]||{}).tier||1)-1]||'#b388ff'):null,wt:['catsword','baton','dalkong'].includes(o.wp)?1:Math.min(8,(ITEMS[o.wp]||{}).tier||1),armor:ITEMS[o.ar]&&ITEMS[o.ar].slot==='armor'?o.ar:null,hatType:map&&map.mine?'miner':ht,left:o.fx<0,up:o.fy<-.7,walk:o.walk,ear:r.ear,beard:r.beard,horn:r.horn,wl:map&&map.mine?0:o.wl||0,weapon:map&&map.mine?'pick':o.wp==='catsword'?'cat':o.wp==='baton'?'baton':o.wp==='dalkong'?'dkwand':wp,atk:o.atk});
+ drawHuman(o.x,o.y,{skin:r.skin,hair:r.hair,outfit:J?J.color:c.color,hat:J?J.hat:{mage:'#3a2a8a',sword:'#999',archer:'#1f5e3a',ranger:'#6b4423',msword:'#1d1440',novice:'#a1887f',spirit:'#1b5e20'}[o.cls],wcol:o.cls==='ninja'?'#cfd8dc':o.cls==='msword'?(['#b388ff','#d1b3ff','#ffd1ff'][((ITEMS[o.wp]||{}).tier||1)-1]||'#b388ff'):null,wt:['catsword','baton','dalkong'].includes(o.wp)?1:Math.min(8,(ITEMS[o.wp]||{}).tier||1),armor:ITEMS[o.ar]&&ITEMS[o.ar].slot==='armor'?o.ar:null,hatType:map&&map.mine?'miner':ht,left:o.fx<0,up:o.fy<-.7,walk:o.walk,ear:r.ear,beard:r.beard,horn:r.horn,wl:map&&map.mine?0:o.wl||0,orb:map&&map.mine?0:o.orb,weapon:map&&map.mine?'pick':o.wp==='catsword'?'cat':o.wp==='baton'?'baton':o.wp==='dalkong'?'dkwand':wp,atk:o.atk});
 }
 function drawPlayer(){const big=P&&(P.bigU||0)>Date.now();if(!big){drawPlayer0();return;}ctx.save();ctx.translate(P.x,P.y);ctx.scale(1.5,1.5);ctx.translate(-P.x,-P.y);try{drawPlayer0();}finally{ctx.restore();}}
 function drawPlayer0(){
@@ -3527,7 +3542,7 @@ function drawPlayer0(){
  const myV=!PR&&!P.rideOn&&!rideBan()&&VEH[P.ride]?P.ride:'';if(myV&&myV!=='fixie')drawVehicle(P.x,P.y,myV,P.fx<0?-1:1,P.walk,P.moving);const pv=P.rideOn&&VEH[P.rideV]?P.rideV:'';
  const meC={job3:P.job3,sk:P.skid?Math.max(.35,1-(P.skidT||0)/SKID_STOP):0,wl:P.eq&&P.eq.weapon?P.eq.weapon.plus||0:0,hd:myV==='fixie'?(P.hd!=null?P.hd:(P.fx<0?Math.PI:0)):null,lean:P.lean||0,x:P.x,y:P.y,race:P.race,cls:P.cls,job:P.job,fx:P.fx,fy:P.fy,walk:P.walk,atk:P.atkAnim>0,wp:P.eq&&P.eq.weapon?P.eq.weapon.id:'',ar:P.eq&&P.eq.armor?P.eq.armor.id:''};
  if(myV||pv)drawRider(meC,P.x,P.y,myV||pv,!!myV&&P.moving,P.walk,!myV);else
- drawChar({wl:P.eq&&P.eq.weapon?P.eq.weapon.plus||0:0,x:P.x,y:P.y,race:P.race,cls:P.cls,job:P.job,fx:P.fx,fy:P.fy,walk:P.walk,atk:P.atkAnim>0,wp:P.eq&&P.eq.weapon?P.eq.weapon.id:'',ar:P.eq&&P.eq.armor?P.eq.armor.id:''});
+ drawChar({orb:P.eq&&P.eq.weapon&&P.eq.weapon.orb?1:0,wl:P.eq&&P.eq.weapon?P.eq.weapon.plus||0:0,x:P.x,y:P.y,race:P.race,cls:P.cls,job:P.job,fx:P.fx,fy:P.fy,walk:P.walk,atk:P.atkAnim>0,wp:P.eq&&P.eq.weapon?P.eq.weapon.id:'',ar:P.eq&&P.eq.armor?P.eq.armor.id:''});
  if(P.webN>0||P.webS>0){ctx.strokeStyle=P.webN>0?'rgba(255,255,255,.9)':'rgba(255,255,255,.5)';ctx.lineWidth=1;for(let i=0;i<8;i++){const a=i/8*6.283;ctx.beginPath();ctx.moveTo(P.x,P.y-16);ctx.lineTo(P.x+Math.cos(a)*18,P.y-16+Math.sin(a)*22);ctx.stroke();}for(const r of[7,13])  {ctx.beginPath();ctx.ellipse(P.x,P.y-16,r,r*1.2,0,0,7);ctx.stroke();}if(P.webN>0)label('🕸 화면을 눌러 끊기! '+P.webN,P.x,P.y-74,'#ff80ab');}
  const lup=(myV||pv)==='bonggu'?18:(myV||pv)?VEH[myV||pv].up:0;
  if(P.name)label(P.name+' Lv'+P.lv,P.x,P.y-46-lup,'#ffe9a8');if(P.guildN&&!map.pvp)label('🛡'+P.guildN,P.x,P.y+15,'#80d8ff');
@@ -4125,6 +4140,8 @@ function interact(){
  if(n.type==='bonfire'){P.hp=P.st.hp;P.mp=P.st.mp;toast('🔥 따뜻하다… 체력과 마나가 회복되었다');sfx('lvl');save(true);return;}
  if(n.type==='ychief'){yChiefTalk(n);return;}
  if(n.type==='yetisleep'){yetiSleepTalk(n);return;}
+ if(n.type==='hshop'){dialog(n.name,['어서 오세요, 아래 세상 손님! 천상의 물건만 모아 뒀어요.'],[{t:'🌈 무지개 꽃 (20,000G)',keep:1,f:()=>buyHeav('m','rainbow',20000,'🌈 무지개 꽃')},{t:'✨ 천상 귀환서 (3,000G)',keep:1,f:()=>buyHeav('c','hscroll',3000,'✨ 천상 귀환서')},{t:'🛡 강화 방지권 (100,000G)',keep:1,f:()=>buyHeav('c','protect',100000,'🛡 강화 방지권')},{t:'판매하기',f:()=>openMenu('sell')},{t:'나가기'}]);return;}
+ if(n.type==='orbsmith'){orbTalk(n);return;}
  if(n.type==='skydoor'){if(isAdm())dialog('✨ 천상문',['하얀 문이 빛을 내며 천천히 열린다…','(지금은 관리자만 들어갈 수 있어요)'],[{t:'들어가기',c:'gold',f:()=>enterMap('skygate')},{t:'나중에'}]);else dialog(n.name,n.lines);return;}
  if(n.type==='elder')elderTalk();
  if(n.type==='shop')dialog(n.name,['어서 오세요! 무기, 방어구, 물약 다 있어요.'],[{t:'구매하기',f:()=>openMenu('shop')},{t:'판매하기',f:()=>openMenu('sell')},{t:'나가기'}]);
@@ -4433,12 +4450,12 @@ function itemSpr(id){const it=ITEMS[id];if(!it)return['star','#bdbdbd'];const n=
  if(id==='a_spider')return['sparmor','#6a1b9a'];
  if(it.slot==='armor')return[/로브|수의|방한복|망토/.test(n)?'robe':'armor',c];
  if(id==='r4')return['dice','#ffd740'];return[/목걸이/.test(n)?'amulet':/부적/.test(n)?'charm':'ring',c];}
-const CONSPR={milk:['cup','#fafafa'],fegg:['egg','#fff3e0'],hp:['potion','#e53935'],mp:['potion','#1e88e5'],haste:['potion','#26c6da'],lifepot:['potion','#ff1744'],manapot:['potion','#2979ff'],dragonelix:['potion','#ff6d00'],scroll:['scroll','#8d6e63'],seascroll:['scroll','#29b6f6'],desertscroll:['scroll','#ffb300'],snowscroll:['scroll','#80deea'],
+const CONSPR={milk:['cup','#fafafa'],fegg:['egg','#fff3e0'],hp:['potion','#e53935'],mp:['potion','#1e88e5'],haste:['potion','#26c6da'],lifepot:['potion','#ff1744'],manapot:['potion','#2979ff'],dragonelix:['potion','#ff6d00'],scroll:['scroll','#8d6e63'],seascroll:['scroll','#29b6f6'],hscroll:['scroll','#fff59d'],desertscroll:['scroll','#ffb300'],snowscroll:['scroll','#80deea'],
  slimejelly:['jelly','#66bb6a'],eyejelly:['jelly','#ce93d8'],grillfish:['fish','#ff8a65'],sashimi:['fish','#f48fb1'],goldcarp:['fish','#ffd740'],skewer:['meat','#a1572b'],legfry:['meat','#ffb74d'],mountfeast:['meat','#d84315'],heartstew:['bowl','#c62828'],scalesoup:['bowl','#4fc3f7'],hornsoup:['bowl','#90caf9'],bloodsoup:['bowl','#8e0000'],
  protect:['ticket','#4fc3f7'],statreset:['ticket','#ba68c8'],jobticket:['ticket','#ffb74d'],burger:['burger','#8d6e63'],xp2:['ticket','#66bb6a'],gold2:['ticket','#ffd740'],
  americano:['cup','#4e342e'],latte:['cup','#bcaaa4'],monster:['cup','#76ff03'],smoothie:['cup','#f06292'],tea:['cup','#aed581']};
 function consSpr(k){return CONSPR[k]||(/수프|탕|국|스튜/.test((CONS[k]||[''])[0])?['bowl','#ffb74d']:/커피|라떼|차|음료|스무디/.test((CONS[k]||[''])[0])?['cup','#8d6e63']:['meat','#ff8a65']);}
-const MATSPR={gshard:['gem','#9e9a8e'],gheart:['heart','#4dd0e1'],mblood:['drop','#c62828'],sleg:['leg','#8d6e63'],seye:['eye','#d50000'],silk:['web','#eeeeee'],sfang:['fang','#7b1fa2'],aheart2:['heart','#9c27b0'],dhorn:['horn','#d84315'],dscale:['scale','#e53935'],dtooth:['fang','#ff7043'],dheart:['heart','#ff3d00'],conch:['shell','#f8bbd0'],fish:['fish','#4fc3f7'],bigfish:['fish','#1e88e5'],goldfish:['fish','#ffd740'],
+const MATSPR={rainbow:['flower','#f48fb1'],gorb:['gem','#00e5ff'],gshard:['gem','#9e9a8e'],gheart:['heart','#4dd0e1'],mblood:['drop','#c62828'],sleg:['leg','#8d6e63'],seye:['eye','#d50000'],silk:['web','#eeeeee'],sfang:['fang','#7b1fa2'],aheart2:['heart','#9c27b0'],dhorn:['horn','#d84315'],dscale:['scale','#e53935'],dtooth:['fang','#ff7043'],dheart:['heart','#ff3d00'],conch:['shell','#f8bbd0'],fish:['fish','#4fc3f7'],bigfish:['fish','#1e88e5'],goldfish:['fish','#ffd740'],
  bone:['bone','#b39ddb'],slime:['slime','#66bb6a'],hide:['hide','#8d6e63'],bone2:['bone','#eeeeee'],heart:['heart','#ec407a'],flesh:['meat','#e57373'],scale:['scale','#4fc3f7'],horn:['horn','#90caf9'],ltooth:['fang','#e0e0e0'],poisongland:['drop','#9c27b0'],centleg:['leg','#ff7043'],ahide:['hide','#37474f'],aheart:['heart','#424242'],aspear:['spear','#ffc107'],
  yhand:['hand','#e0f7fa'],yfur:['hide','#f5f5f5'],yeye:['eye','#00b0ff'],ytalis:['charm','#00bcd4'],skykey:['key','#ffd740']};
 Object.assign(SPR,{
@@ -4510,7 +4527,7 @@ function invHtml(){const sel=INVSEL;let d='';const SELL=menuTab==='sell';if(SELL
   if(sel===key){const need=petNeed(p.lv),pc=p.lv>=PET_MAX?100:Math.floor(p.xp/need*100);
    d=`<div class="dh">${petIcon(t,36,egg)}<div><b style="color:${F.col}">${egg?petName(t)+'의 보스알':petName(t)+' Lv'+p.lv}</b>${P.petOn===t?` <span style="color:#4dd0e1">${petRiding()?'타는 중':'데리고 다니는 중'}</span>`:''}<br><small style="color:#cfc3ee">${egg?'먹이를 '+need+'점 주면 깨어나요':'근처 적을 자동으로 공격 · 공격력 '+petDmg(t,p.lv).toLocaleString()+' · '+(p.lv>=PET_RIDE?'탈 수 있어요 (속도 150%)':'Lv'+PET_RIDE+'부터 탈 수 있어요')}</small></div></div>`+
    `<div style="font-size:11px;margin:4px 0">${p.lv>=PET_MAX?'⭐ 최고 레벨':`먹이 ${p.xp}/${need}점 (${pc}%)`}<div style="height:5px;background:#2a1c4a;border-radius:3px;margin-top:2px"><div style="height:5px;width:${pc}%;background:${F.col};border-radius:3px"></div></div></div>`+
-   (p.lv<PET_MAX?'<div style="font-size:11px;color:#ffe9a8">🍖 먹이 (이 지역 재료)</div>'+Object.entries(F.food).map(([k,v])=>`<div class="row" style="padding:3px 6px"><div class="t" style="font-size:11px">${matIcon(k,16)} ${MATS[k]?MATS[k][0]:k} <span style="color:#9a8cc4">+${v}점 · 보유 ${P.mats[k]||0}</span></div><button class="btn" data-pfeed="${t}:${k}:1" ${P.mats[k]>0?'':'disabled'}>1개</button><button class="btn gold" data-pfeed="${t}:${k}:all" ${P.mats[k]>0?'':'disabled'}>전부</button></div>`).join(''):'')+
+   (egg&&!p.u&&!(p.xp>0)?`<div style="font-size:11px;color:#9dffb0;margin:4px 0">🔓 아직 사용하지 않은 알이에요 · 다른 사람과 거래할 수 있어요<br><span style="color:#ff8a80">사용하면 먹이를 줄 수 있지만 거래할 수 없게 돼요</span></div><button class="btn gold" data-puse="${t}">🥚 사용하기</button>`:(egg?'<div style="font-size:11px;color:#ff8a80;margin:2px 0">🔒 사용한 알 · 거래 불가</div>':'')+(p.lv<PET_MAX?'<div style="font-size:11px;color:#ffe9a8">🍖 먹이 (이 지역 재료)</div>'+Object.entries(F.food).map(([k,v])=>`<div class="row" style="padding:3px 6px"><div class="t" style="font-size:11px">${matIcon(k,16)} ${MATS[k]?MATS[k][0]:k} <span style="color:#9a8cc4">+${v}점 · 보유 ${P.mats[k]||0}</span></div><button class="btn" data-pfeed="${t}:${k}:1" ${P.mats[k]>0?'':'disabled'}>1개</button><button class="btn gold" data-pfeed="${t}:${k}:all" ${P.mats[k]>0?'':'disabled'}>전부</button></div>`).join(''):''))+
    (egg?'':`<div style="margin-top:4px"><button class="btn ${P.petOn===t?'':'gold'}" data-pon="${t}">${P.petOn===t?'들여보내기':'데리고 다니기'}</button>${p.lv>=PET_RIDE?`<button class="btn gold" data-pride="${t}">${P.petOn===t&&P.petRide?'내리기':'타기'}</button>`:''}</div>`);}}
  if(INVTAB==='title'){checkTitles();const T=P.titles.filter(id=>TITLES[id]);g=`<div style="grid-column:1/-1"><div style="font-size:12px">지금 칭호: <b style="color:${TITLES[P.title]?TITLES[P.title][1]:'#fff'}">${TITLES[P.title]?TITLES[P.title][0]:'없음'}</b></div><div style="color:#b7a6d9;font-size:11px;margin:3px 0 6px">머리 위에 보여줄 칭호를 고르세요.</div>`+T.map(id=>{const t=TITLES[id];return `<div class="row"><div class="t"><b style="color:${t[1]}">${t[0]}</b><small>${t[2]}</small></div><button class="btn ${P.title===id?'gold':''}" data-title="${id}" ${P.title===id?'disabled':''}>${P.title===id?'사용 중':'달기'}</button></div>`;}).join('')+'</div>';n=T.length;}
  const R=`<div class="ivtabs">${tabs.map(([k,t,c])=>`<button class="ivt${INVTAB===k?' on':''}" data-ivt="${k}">${t}${c?` <small>${c}</small>`:''}</button>`).join('')}</div><div class="invg">${g}</div>`+(INVTAB==='gear'?`<div style="font-size:10px;color:#9a8cc4;margin-top:4px">장비 ${st.length}/${BAGMAX}칸</div>`:INVTAB==='item'||INVTAB==='food'?`<div style="font-size:10px;color:#9a8cc4;margin-top:4px">아이템·재료·먹을것은 칸 제한 없이 들어가요 (종류마다 1칸)</div>`:'')+(SELL&&INVTAB==='gear'&&st.length?`<div style="margin-top:6px"><button class="btn" id="sellAll" style="border-color:#ff5252;color:#ff8a80">🗑 장비 모두 팔기 (${st.reduce((a,e)=>a+e.n,0)}개 · ${sellAllVal().toLocaleString()}G)</button></div>`:'')+(SELL&&INVTAB==='item'&&mats.length?`<div style="margin-top:6px"><button class="btn" id="sellAllM" style="border-color:#ff5252;color:#ff8a80">🗑 재료 모두 팔기 (${G2(mats.reduce((a,k)=>a+MATP[k]*P.mats[k],0)).toLocaleString()}G)</button></div>`:'')+(n?'':`<div style="color:#777;font-size:11px;margin-top:4px">${INVTAB==='veh'?'탈것이 없어요 · 탈것 가게에서 살 수 있어요':INVTAB==='pet'?'보스를 잡으면 0.5% 확률로 보스알이 나와요':'비어 있음'}</div>`);
@@ -4532,7 +4549,7 @@ function itemDesc(it,plus){const m=1+.15*(plus||0);const d=wDps(it,plus);const c
  const dt=d?` · <span style="color:#ff8a65">⚔ DPS ${d.toLocaleString()}</span>${df?` <span style="color:${df>0?'#7dff7d':'#ff8a80'}">(지금 무기보다 ${df>0?'+':''}${df.toLocaleString()} · ${df>0?'+':''}${Math.round(df/cd*1000)/10}%)</span>`:''}`:'';
  const wid=it.slot==='weapon'&&P?Object.keys(ITEMS).find(q=>ITEMS[q]===it):null;const wf=wid?wFacOf(wid,P.lv):0;
  return Object.keys(STATNAME).filter(k=>it[k]).map(k=>STATNAME[k]+' +'+(k==='spd'?it[k]:fmtA(Math.round(it[k]*m*10)/10))).join(' · ')+(wf?` · <span style="color:${wf>1.001?'#7dff7d':wf<.999?'#ff8a80':'#ddd'}">무기 위력 ×${wf.toFixed(2)}</span>`:'')+dt;}
-function itemName(e,noIc){const it=ITEMS[e.id];return `${noIc?'':itIcon(e.id,18)+' '}<span class="r${it.tier}">${it.name}${e.plus?' +'+e.plus:''}</span>`;}
+function itemName(e,noIc){const it=ITEMS[e.id];return `${noIc?'':itIcon(e.id,18)+' '}<span class="r${it.tier}">${it.name}${e.plus?' +'+e.plus:''}${e.orb?' 🔮':''}</span>`;}
 function renderMenu(){
  const inTown=safeHere();
  const tabs=[['stat','상태'],['skill','스킬'+(P.sp?' ⭐':'')]];
@@ -4655,6 +4672,7 @@ function renderMenu(){
   const vm=$('vmR'),vs=$('vsR');if(vm)vm.oninput=()=>{VOLM=+vm.value;$('vmN').textContent=VOLM;applyVol();};if(vs){vs.oninput=()=>{VOLS=+vs.value;$('vsN').textContent=VOLS;applyVol();};vs.onchange=()=>sfx('hit');}}
  B.querySelectorAll('[data-title]').forEach(b=>b.onclick=()=>{P.title=b.dataset.title;sfx('coin');renderMenu();});
  B.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{addPt(b.dataset.pt);renderMenu();});B.querySelectorAll('[data-pt10]').forEach(b=>b.onclick=()=>{addPt(b.dataset.pt10,10);renderMenu();});
+ B.querySelectorAll('[data-puse]').forEach(b=>b.onclick=()=>{const t=b.dataset.puse;dialog('🥚 알 사용하기',['이 알을 사용할까요?','사용하면 먹이를 줘서 깨울 수 있지만, 다른 사람과 거래할 수 없게 돼요.'],[{t:'사용하기',c:'gold',f:()=>{const p=petOf(t);if(p){p.u=1;save(true);toast('🥚 알을 사용했어요 · 이제 먹이를 줄 수 있어요');openMenu('equip');}}},{t:'취소'}]);});
  B.querySelectorAll('[data-pfeed]').forEach(b=>b.onclick=()=>{const[t,k,q]=b.dataset.pfeed.split(':');petFeed(t,k,q==='all');renderMenu();});
  B.querySelectorAll('[data-pon]').forEach(b=>b.onclick=()=>{petToggle(b.dataset.pon);renderMenu();});
  B.querySelectorAll('[data-pride]').forEach(b=>b.onclick=()=>{petRideToggle(b.dataset.pride);renderMenu();});
@@ -4938,9 +4956,11 @@ function partyNet(k){
 setInterval(()=>{if(menuTab==='party'&&!$('menu').classList.contains('hidden')&&PT.id){const b=$('mBody');if(b&&!b.contains(document.activeElement))renderMenu();}},1000);
 // ================= 거래 =================
 const TR={id:null,op:'',mine:null,theirs:null,lk:[]};
-const offerEmpty=()=>({g:0,it:[],m:{},c:{}});
+const offerEmpty=()=>({g:0,it:[],m:{},c:{},pe:{}});
+const eggFree=k=>{const p=P.pets&&P.pets[k];return !!p&&p.lv<1&&!p.u&&!(p.xp>0);}; // 아직 사용하지 않은 알만 거래할 수 있다
+const eggKeys=t=>Object.keys(P.pets||{}).filter(k=>pb(k)===t&&eggFree(k)).sort((a,b)=>b.length-a.length||b.localeCompare(a));
 function offerText(o){if(!o)return '<span style="color:#777">아직 아무것도 올리지 않았어요</span>';const a=[];if(o.g>0)a.push('💰 '+(+o.g).toLocaleString()+'G');
- for(const[id,pl,n]of o.it||[])if(ITEMS[id])a.push(itemName({id,plus:pl})+' ×'+n);for(const k in o.m||{})if(MATS[k])a.push(matIcon(k,16)+' '+MATS[k][0]+' ×'+o.m[k]);for(const k in o.c||{})if(CONS[k])a.push(consIcon(k,16)+' '+CONS[k][0]+' ×'+o.c[k]);
+ for(const[id,pl,n]of o.it||[])if(ITEMS[id])a.push(itemName({id,plus:pl})+' ×'+n);for(const k in o.m||{})if(MATS[k])a.push(matIcon(k,16)+' '+MATS[k][0]+' ×'+o.m[k]);for(const k in o.c||{})if(CONS[k])a.push(consIcon(k,16)+' '+CONS[k][0]+' ×'+o.c[k]);for(const k in o.pe||{})if(PETS[k])a.push(petIcon(k,16,true)+' '+petName(k)+'의 보스알 ×'+o.pe[k]);
  return a.length?a.join('<br>'):'<span style="color:#777">빈손</span>';}
 function tradeHtml(){
  if(!NET.live)return '<div>거래는 계정으로 로그인한 사람끼리만 할 수 있어요.</div>';
@@ -4959,6 +4979,7 @@ function tradeHtml(){
  const left=(kind,id,pl,have)=>{let used=0;if(kind==='it'){const r=me.it.find(x=>x[0]===id&&x[1]===pl);used=r?r[2]:0;}else used=(me[kind][id]||0);return have-used;};
  for(const st of bagStacks()){if(st.id==='catsword'||st.id==='dalkong'||st.id==='baton')continue;const l=left('it',st.id,st.plus,st.n);h+=`<div class="row"><div class="t">${itemName(st)} <span style="color:#b7a6d9">×${l}</span></div><button class="btn" data-tadd="it:${st.id}:${st.plus}" ${l>0?'':'disabled'}>+1</button><button class="btn" data-tsub="it:${st.id}:${st.plus}">-1</button></div>`;}
  for(const k in MATS){if(!(P.mats[k]>0)||k==='conch'||k==='dhorn')continue;const l=left('m',k,0,P.mats[k]);h+=`<div class="row"><div class="t">${matIcon(k,20)} ${MATS[k][0]} <span style="color:#b7a6d9">×${l}</span></div><button class="btn" data-tadd="m:${k}" ${l>0?'':'disabled'}>+1</button><button class="btn" data-tadd="m:${k}:10" ${l>=10?'':'disabled'}>+10</button><button class="btn" data-tsub="m:${k}">-1</button></div>`;}
+ {const seen=new Set();for(const k of Object.keys(P.pets||{})){const t=pb(k);if(seen.has(t)||!PETS[t])continue;seen.add(t);const have=eggKeys(t).length;if(!have)continue;const l=have-((me.pe||{})[t]||0);h+=`<div class="row"><div class="t">${petIcon(t,20,true)} ${petName(t)}의 보스알 <span style="color:#b7a6d9">×${l}</span><small>사용하지 않은 알</small></div><button class="btn" data-tadd="pe:${t}" ${l>0?'':'disabled'}>+1</button><button class="btn" data-tsub="pe:${t}">-1</button></div>`;}}
  for(const k in CONS){if(!(P.pots[k]>0))continue;const l=left('c',k,0,P.pots[k]);h+=`<div class="row"><div class="t">${consIcon(k,20)} ${CONS[k][0]} <span style="color:#b7a6d9">×${l}</span></div><button class="btn" data-tadd="c:${k}" ${l>0?'':'disabled'}>+1</button><button class="btn" data-tsub="c:${k}">-1</button></div>`;}
  return h;}
 function hasLoan(){return !!(P&&P.bank&&P.bank.loan>0);}
@@ -5053,6 +5074,7 @@ function tradeBind(B){const k=NET.sock;
  const gs=$('trGoldSet');if(gs)gs.onclick=()=>{if(hasLoan()){toast('💳 돈을 빌린 상태에서는 골드를 주고받을 수 없어요');return;}const v=Math.max(0,Math.min(P.gold,Math.floor(+($('trGold').value||0)||0)));TR.mine.g=v;tradeSend();renderMenu();};
  B.querySelectorAll('[data-tadd],[data-tsub]').forEach(b=>b.onclick=()=>{const add=!!b.dataset.tadd,[kind,id,x]=(b.dataset.tadd||b.dataset.tsub).split(':'),me=TR.mine;
   if(kind==='it'){const pl=+x||0,have=P.bag.filter(e=>e.id===id&&(e.plus||0)===pl).length;let r=me.it.find(q=>q[0]===id&&q[1]===pl);if(add){if(!r){r=[id,pl,0];me.it.push(r);}if(r[2]<have)r[2]++;}else if(r){r[2]--;if(r[2]<=0)me.it.splice(me.it.indexOf(r),1);}}
+  else if(kind==='pe'){if(!me.pe)me.pe={};me.pe[id]=clamp((me.pe[id]||0)+(add?1:-1),0,eggKeys(id).length);if(!me.pe[id])delete me.pe[id];}
   else{const box=kind==='m'?P.mats:P.pots,n=add?(+x||1):-1;me[kind][id]=clamp((me[kind][id]||0)+n,0,box[id]||0);if(!me[kind][id])delete me[kind][id];}
   tradeSend();renderMenu();});}
 setInterval(()=>{const c=$('trCount');if(c&&TR.at)c.textContent=Math.max(0,Math.ceil((TR.at-Date.now())/1000));},200);
@@ -5063,10 +5085,12 @@ function tradeApply(give,get){const N=(v,hi)=>Math.max(0,Math.min(hi,Math.floor(
  for(const r of give.it||[]){let n=N(r[2],99);while(n-->0){const i=P.bag.findIndex(e=>e.id===r[0]&&(e.plus||0)===N(r[1],10));if(i<0)break;P.bag.splice(i,1);}}
  for(const k in give.m||{})if(MATS[k])P.mats[k]=Math.max(0,(P.mats[k]||0)-N(give.m[k],1e6));
  for(const k in give.c||{})if(CONS[k])P.pots[k]=Math.max(0,(P.pots[k]||0)-N(give.c[k],1e6));
+ for(const t in give.pe||{})if(PETS[t]){const ks=eggKeys(t);for(let n=N(give.pe[t],20);n>0&&ks.length;n--){const k=ks.shift();delete P.pets[k];if(P.petOn===k)P.petOn='';}}
  P.gold+=N(get.g,1e9);
  for(const r of get.it||[])if(ITEMS[r[0]]&&r[0]!=='catsword'&&r[0]!=='dalkong'&&r[0]!=='baton')for(let n=N(r[2],99);n>0;n--)P.bag.push({id:r[0],plus:N(r[1],10)});
  for(const k in get.m||{})if(MATS[k])P.mats[k]=(P.mats[k]||0)+N(get.m[k],1e6);
  for(const k in get.c||{})if(CONS[k])P.pots[k]=(P.pots[k]||0)+N(get.c[k],1e6);
+ for(const t in get.pe||{})if(PETS[t]){if(!P.pets)P.pets={};for(let n=N(get.pe[t],20);n>0;n--)P.pets[petNewKey(t)]={lv:0,xp:0};}
  P.trades=(P.trades||0)+1;calc();save(true);netFlush();}
 function tradeNet(k){
  k.on('tr:msg',m=>toast(String(m).slice(0,60)));
