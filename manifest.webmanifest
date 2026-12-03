@@ -5,7 +5,7 @@
   "lang": "ko",
   "start_url": "./?app=1",
   "scope": "./",
-  "display": "fullscreen",
+  "display": "standalone",
   "orientation": "any",
   "background_color": "#0d0818",
   "theme_color": "#1a1030",
