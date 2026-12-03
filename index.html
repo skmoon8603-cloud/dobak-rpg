@@ -4558,6 +4558,7 @@ function itemDesc(it,plus){const m=1+.15*(plus||0);const d=wDps(it,plus);const c
  return Object.keys(STATNAME).filter(k=>it[k]).map(k=>STATNAME[k]+' +'+(k==='spd'?it[k]:fmtA(Math.round(it[k]*m*10)/10))).join(' · ')+(wf?` · <span style="color:${wf>1.001?'#7dff7d':wf<.999?'#ff8a80':'#ddd'}">무기 위력 ×${wf.toFixed(2)}</span>`:'')+dt;}
 function itemName(e,noIc){const it=ITEMS[e.id];return `${noIc?'':itIcon(e.id,18)+' '}<span class="r${it.tier}">${it.name}${e.plus?' +'+e.plus:''}${e.orb?' 🔮':''}</span>`;}
 function renderMenu(){
+ if(TR.id&&(menuTab==='guild'||menuTab==='party'))menuTab='trade';
  const inTown=safeHere();
  const tabs=[['stat','상태'],['skill','스킬'+(P.sp?' ⭐':'')]];
  if(menuTab==='stat')tabs.splice(0,9,['stat','상태']);if(menuTab==='skill')tabs.splice(0,9,['skill','스킬'+(P.sp?' ⭐':'')]);if(menuTab==='quest')tabs.splice(0,9,['quest','퀘스트']);if(menuTab==='sys'||menuTab==='set'||menuTab==='admin')tabs.splice(0,9,['set','⚙ 설정'],['sys','💾 저장'],...(NET.admin?[['admin','👑 관리자']]:[]));if(menuTab==='cash')tabs.splice(0,9,['cash','💎 상점']);
@@ -4569,7 +4570,7 @@ function renderMenu(){
  if(menuTab==='title')tabs.splice(0,9,['title','🏅 칭호']);
  if(menuTab==='map')tabs.splice(0,9,['map','🗺 지도']);
  if(menuTab==='craft')tabs.splice(0,9,['craft','⚒ 제작']);
- if(menuTab==='trade'||menuTab==='party'||menuTab==='guild')tabs.splice(0,9,['trade','🤝 거래'],['party','👥 파티'],['guild','🛡 길드']);
+ if(menuTab==='trade'||menuTab==='party'||menuTab==='guild')tabs.splice(0,9,...(TR.id?[['trade','🤝 거래']]:[['trade','🤝 거래'],['party','👥 파티'],['guild','🛡 길드']]));
  if(menuTab==='daily')tabs.splice(0,9,['daily','📋 일일 의뢰']);
  if(menuTab==='fish'||menuTab==='fdex')tabs.splice(0,9,['fish','🎣 낚시'],['fdex','📖 도감']);
  if(menuTab==='rank')tabs.splice(0,9,['rank','📜 순위표']);
@@ -5107,7 +5108,7 @@ function tradeApply(give,get){const N=(v,hi)=>Math.max(0,Math.min(hi,Math.floor(
 function tradeNet(k){
  k.on('tr:msg',m=>toast(String(m).slice(0,60)));
  k.on('tr:ask',d=>{if(!d||!P||P.dead)return;if(isBlocked(d.from)){k.emit('tr:ans',{id:d.id,yes:0});return;}{const o=NET.others.get(d.from);if(o&&Math.abs((o.lv|0)-P.lv)>=60){k.emit('tr:ans',{id:d.id,yes:0});toast('🤝 레벨 차이가 60 이상이라 '+String(d.op||'?').slice(0,12)+' 님과 거래할 수 없어요');return;}}if(inDebt()){k.emit('tr:ans',{id:d.id,yes:0});toast('💳 빚이 있어서 '+String(d.op||'?').slice(0,12)+' 님의 거래 신청을 받을 수 없어요');return;}$('menu').classList.add('hidden');dialog('🤝 거래 신청',[`${String(d.op||'?').slice(0,12)} 님이 거래를 신청했어요.`],[{t:'수락',c:'gold',f:()=>{const S=NET.sock||k;S.emit('tr:ans',{id:d.id,yes:1});const id=d.id;setTimeout(()=>{if(TR.id!==id&&!TR.id)toast('🤝 거래창이 열리지 않았어요. 상대에게 다시 신청해 달라고 해 주세요');},5000);}},{t:'거절',f:()=>k.emit('tr:ans',{id:d.id,yes:0})}]);});
- k.on('tr:open',d=>{if(!d)return;if(inDebt()){k.emit('tr:cancel',{id:d.id});toast('💳 Lv100 전에는 빚이 있으면 거래할 수 없어요');return;}TR.id=d.id;TR.op=String(d.op||'?').slice(0,12);TR.mine=offerEmpty();TR.theirs=null;TR.lk=[];if(dlgState)closeDlg();if(P.dead){toast('🤝 쓰러진 상태라 거래창을 열 수 없어요');(NET.sock||k).emit('tr:cancel',{id:d.id});return;}try{openMenu('trade');}catch(err){cerr('trade open: '+(err&&err.message));toast('⚠ 거래창 오류: '+(err&&err.message));}setTimeout(()=>{if(TR.id===d.id&&$('menu').classList.contains('hidden')&&!dlgState)try{openMenu('trade');}catch(e){}},600);sfx('coin');});
+ k.on('tr:open',d=>{if(!d)return;if(inDebt()){k.emit('tr:cancel',{id:d.id});toast('💳 Lv100 전에는 빚이 있으면 거래할 수 없어요');return;}TR.id=d.id;TR.op=String(d.op||'?').slice(0,12);TR.mine=offerEmpty();TR.theirs=null;TR.lk=[];if(dlgState)closeDlg();if(P.dead){toast('🤝 쓰러진 상태라 거래창을 열 수 없어요');(NET.sock||k).emit('tr:cancel',{id:d.id});return;}menuTab='trade';try{openMenu('trade');}catch(err){cerr('trade open: '+(err&&err.message));toast('⚠ 거래창 오류: '+(err&&err.message));}setTimeout(()=>{if(TR.id===d.id&&$('menu').classList.contains('hidden')&&!dlgState)try{openMenu('trade');}catch(e){}},600);sfx('coin');});
  k.on('tr:offer',d=>{if(!d||d.id!==TR.id)return;TR.theirs=d.offer;if(menuTab==='trade')renderMenu();});
  k.on('tr:st',d=>{if(!d||d.id!==TR.id)return;TR.lk=Array.isArray(d.lk)?d.lk:[];TR.at=d.at?Date.now()+Math.max(0,Math.min(6000,d.at-Date.now())):0;if(TR.at)sfx('coin');if(menuTab==='trade')renderMenu();});
  k.on('tr:end',d=>{if(!d||d.id!==TR.id)return;tradeReset(d.msg||'거래가 끝났어요');});
@@ -5367,7 +5368,7 @@ addEventListener('resize',()=>{if(!$('tut').classList.contains('hidden'))tutShow
 // 게임에서 오류가 나면 관리자 알림으로 보낸다 (버그 찾기용, 1분에 한 번)
 let CERR_T=0;function cerr(m){try{if(Date.now()-CERR_T<60000||!NET.sock)return;CERR_T=Date.now();NET.sock.emit('cerr',{m:String(m).slice(0,300)});}catch(e){}}
 addEventListener('error',ev=>cerr((ev.message||'error')+' @'+(ev.lineno||0)+':'+(ev.colno||0)));addEventListener('unhandledrejection',ev=>cerr('promise: '+((ev.reason&&ev.reason.message)||ev.reason)));
-const PATCH={v:'2026-12-03a',title:'📜 패치노트 · 12월 3일',lines:['✨ 2세계 「천상」이 열렸어요! 200레벨부터 평화의 마을 북동쪽 하얀 문(천상문)에 들어갈 수 있어요 · 문을 지키는 🗿 태고의 골렘을 쓰러뜨리면 2세계 천상 마을로 가는 길이 열려요 · 골렘 드랍: 🪨 골렘 파편 · 💠 골렘의 심장 30% · 🔮 골렘의 구슬 1%','⛪ 천상 마을: 천상 상점(무지개 꽃 · 천상 귀환서 · 강화 방지권) · 요리사 · 빛의 대장장이(🗿 골렘 갑옷 제작) · 빛의 샘 · 천상 사람들','📜 소식통 할아범에게 말을 걸면 순위표 창이 열려요 · 💪 강함 · ⭐ 레벨 · 💰 돈 · 💸 빚 · ⚔ 결투 · 🛡 길드','🥚 보스알은 「사용하기」 전에는 거래할 수 있어요 · 사용하면 거래 불가','⚔ 마검사 공격력 +30% · 레인저 공격력 +45% · 강화 +14부터 장비에 아우라','🤝 거래가 막히던 문제를 고쳤어요 · 📡 서버를 옮기면 새로고침해서 그 서버로 바로 들어가요 · ⚙ 설정에서 전체화면을 켜고 끌 수 있어요 (크롬·앱)']}; // 최신 2개만 보여 준다
+const PATCH={v:'2026-12-03b',title:'📜 패치노트 · 12월 3일',lines:['✨ 2세계 「천상」이 열렸어요! 200레벨부터 평화의 마을 북동쪽 하얀 문(천상문)에 들어갈 수 있어요 · 문을 지키는 🗿 태고의 골렘을 쓰러뜨리면 2세계 천상 마을로 가는 길이 열려요 · 골렘 드랍: 🪨 골렘 파편 · 💠 골렘의 심장 30% · 🔮 골렘의 구슬 1%','⛪ 천상 마을: 천상 상점(무지개 꽃 · 천상 귀환서 · 강화 방지권) · 요리사 · 빛의 대장장이(🗿 골렘 갑옷 제작) · 빛의 샘 · 천상 사람들','📜 소식통 할아범에게 말을 걸면 순위표 창이 열려요 · 💪 강함 · ⭐ 레벨 · 💰 돈 · 💸 빚 · ⚔ 결투 · 🛡 길드','🥚 보스알은 「사용하기」 전에는 거래할 수 있어요 · 사용하면 거래 불가','⚔ 마검사 공격력 +30% · 레인저 공격력 +45% · 강화 +14부터 장비에 아우라','🤝 거래가 막히던 문제를 고쳤어요 · 📡 서버를 옮기면 새로고침해서 그 서버로 바로 들어가요 · ⚙ 설정에서 전체화면을 켜고 끌 수 있어요 (크롬·앱)']}; // 최신 2개만 보여 준다
 function patchNote(){let seen='';try{seen=localStorage.getItem('dpm_patch')||'';}catch(e){}if(seen===PATCH.v)return;try{localStorage.setItem('dpm_patch',PATCH.v);}catch(e){}setTimeout(()=>{if(!P)return;if(dlgState){setTimeout(patchNote2,4000);return;}patchNote2();},1800);}
 function patchNote2(){if(!P||dlgState)return;dialog(PATCH.title,[PATCH.lines]);}
 function startGame(isNew){
