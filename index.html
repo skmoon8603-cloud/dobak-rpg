@@ -551,13 +551,13 @@ const ITEMS={
  w_ninja8:{name:'독거미 쿠나이',slot:'weapon',cls:'ninja',atk:185,spd:.4,tier:8,price:180000,craft:1},
  w_spirit8:{name:'거미 정령의 홀',slot:'weapon',cls:'spirit',atk:174,mp:360,mpr:5,tier:8,price:180000,craft:1},
  // 😈 악마 무기 (9단계): 악마의 뿔·타락한 깃털·타락한 심장으로 만든다
- w_mage9:{name:'마왕의 지팡이',slot:'weapon',cls:'mage',atk:218,mp:450,mpr:6,tier:9,price:500000,craft:1},
- w_sword9:{name:'타락천사의 대검',slot:'weapon',cls:'sword',atk:230,def:52,hp:480,tier:9,price:500000,craft:1},
- w_archer9:{name:'악마 날개 장궁',slot:'weapon',cls:'archer',atk:224,spd:.7,luck:22,tier:9,price:500000,craft:1},
- w_ranger9:{name:'지옥불 캐논',slot:'weapon',cls:'ranger',atk:215,mp:210,hp:280,tier:9,price:500000,craft:1},
- w_msword9:{name:'마신의 마검',slot:'weapon',cls:'msword',atk:230,mp:390,tier:9,price:500000,craft:1},
- w_ninja9:{name:'악마 발톱 쿠나이',slot:'weapon',cls:'ninja',atk:231,spd:.45,tier:9,price:500000,craft:1},
- w_spirit9:{name:'악마 정령의 홀',slot:'weapon',cls:'spirit',atk:218,mp:450,mpr:6,tier:9,price:500000,craft:1}
+ w_mage9:{name:'마왕의 지팡이',slot:'weapon',cls:'mage',atk:400,mp:576,mpr:8,tier:9,price:500000,craft:1},
+ w_sword9:{name:'타락천사의 대검',slot:'weapon',cls:'sword',atk:423,def:67,hp:608,tier:9,price:500000,craft:1},
+ w_archer9:{name:'악마 날개 장궁',slot:'weapon',cls:'archer',atk:412,spd:0.75,luck:29,tier:9,price:500000,craft:1},
+ w_ranger9:{name:'지옥불 캐논',slot:'weapon',cls:'ranger',atk:396,mp:272,hp:352,tier:9,price:500000,craft:1},
+ w_msword9:{name:'마신의 마검',slot:'weapon',cls:'msword',atk:423,mp:496,tier:9,price:500000,craft:1},
+ w_ninja9:{name:'악마 발톱 쿠나이',slot:'weapon',cls:'ninja',atk:425,spd:0.55,tier:9,price:500000,craft:1},
+ w_spirit9:{name:'악마 정령의 홀',slot:'weapon',cls:'spirit',atk:400,mp:576,mpr:8,tier:9,price:500000,craft:1}
 };
 const STATNAME={atk:'공격',def:'방어',hp:'체력',mp:'마나',spd:'속도',hpr:'체력회복',mpr:'마나회복',luck:'행운',gold:'골드획득%'};
 const ENEMIES={
@@ -5607,7 +5607,7 @@ addEventListener('resize',()=>{if(!$('tut').classList.contains('hidden'))tutShow
 // 게임에서 오류가 나면 관리자 알림으로 보낸다 (버그 찾기용, 1분에 한 번)
 let CERR_T=0;function cerr(m){try{if(Date.now()-CERR_T<60000||!NET.sock)return;CERR_T=Date.now();NET.sock.emit('cerr',{m:String(m).slice(0,300)});}catch(e){}}
 addEventListener('error',ev=>cerr((ev.message||'error')+' @'+(ev.lineno||0)+':'+(ev.colno||0)));addEventListener('unhandledrejection',ev=>cerr('promise: '+((ev.reason&&ev.reason.message)||ev.reason)));
-const PATCH={v:'2026-12-04g',title:'📜 패치노트 · 12월 4일',lines:['🏦 도박 은행이 문을 닫았어요 · 예금은 전부 돌려주고 빚은 없던 일로 해요 (마을 아래쪽 은행 입구도 없어졌어요)','🪙 동전 올인을 누르면 경고창이 떠요','👵 Lv50 이상은 꽃집 할머니에게 맞으면 한 방에 쓰러져요… 꽃밭 조심!','🎵 천상 지역에 천사 노래, 타락한 구름바다·성소에 악마 노래가 나와요','😈 악마 무기 7종 (9단계) · 빛의 대장장이 오리엘 · 악마의 뿔 250 + 타락한 깃털 60 + 타락한 심장 3 + 50만 G','😇 대천사 세라핌이 퀘스트를 줘요 (어둠의 정찰 → 끝없는 소환 → 타락한 형제)','🧭 길안내가 새 사냥터와 NPC 퀘스트(대천사·설산·해저)도 자동으로 알려 줘요','🪽 타락한 천사가 「타락한 성소」 보스방으로 옮겨 갔어요 · 타락한 구름바다 제단 위쪽 문으로 들어가요','😈 악마의 뿔 등 재료가 안 주워지고 화면이 멈추던 버그 수정 (천상 지역에서 빈 장비가 떨어지던 문제)','📶 공격·피해 신호를 묶어 보내서 여럿이 싸울 때 렉이 줄었어요','🛠 타락한 천사와 싸울 때 몹이 멈추거나 순간이동하던 문제 수정 (보스 공격 신호를 묶어서 보내요)','🩸 흡혈의 구슬 재료 변경: 모기 피 3000개 + 🦟 모기 침 60개 + 3000만 G (모기 침은 모기에게서 2% 확률로만 나와요)','📯 레드 드래곤을 잡았는데 뿔이 사라진 경우 다시 돌려줘요','🌑 천상 마을 서쪽 문 너머에 「타락한 구름바다」가 열렸어요 · 😈 작은 악마 Lv210 · 🪽 타락한 천사 Lv230 (아주 강해요! 여럿이 도전하세요) · 드랍: 😈 악마의 뿔 · 🪶 타락한 깃털 · 🖤 타락한 심장','🔮 구슬 장인 사피라가 구슬을 만들어 줘요 · ☠ 독 · 🔥 화염 · ❄ 서리 · 🩸 흡혈 · ⚡ 번개 · 🌑 암흑 · 🔮 골렘 · 만든 구슬은 소모품이라 거래할 수 있고, 「사용하기」를 누르고 두 번 확인하면 낀 무기에 영구히 발라져요 (되돌릴 수 없어요)','⭐ 레벨 제한이 Lv240으로 늘었어요','🪙 동전 던지기 승률은 행운이 아무리 높아도 최대 60%예요','🎯 저격수 공격력을 원래대로 되돌렸어요','🤝 거래창이 안 열리던 문제 · 🪪 알 수 없는 물건도 거래할 수 있게 · 📜 동승 중 귀환서']}; // 최신 2개만 보여 준다
+const PATCH={v:'2026-12-04h',title:'📜 패치노트 · 12월 4일',lines:['😈 악마 무기 대폭 강화: 강화 안 한 악마 무기가 +8 거미 무기보다 세요','🏦 도박 은행이 문을 닫았어요 · 예금은 돌려주고 남은 빚은 골드에서 갚아요 (마을 아래쪽 은행 입구도 없어졌어요)','🪙 동전 올인을 누르면 경고창이 떠요','👵 Lv50 이상은 꽃집 할머니에게 맞으면 한 방에 쓰러져요… 꽃밭 조심!','🎵 천상 지역에 천사 노래, 타락한 구름바다·성소에 악마 노래가 나와요','😈 악마 무기 7종 (9단계) · 빛의 대장장이 오리엘 · 악마의 뿔 250 + 타락한 깃털 60 + 타락한 심장 3 + 50만 G','😇 대천사 세라핌이 퀘스트를 줘요 (어둠의 정찰 → 끝없는 소환 → 타락한 형제)','🧭 길안내가 새 사냥터와 NPC 퀘스트(대천사·설산·해저)도 자동으로 알려 줘요','🪽 타락한 천사가 「타락한 성소」 보스방으로 옮겨 갔어요 · 타락한 구름바다 제단 위쪽 문으로 들어가요','😈 악마의 뿔 등 재료가 안 주워지고 화면이 멈추던 버그 수정 (천상 지역에서 빈 장비가 떨어지던 문제)','📶 공격·피해 신호를 묶어 보내서 여럿이 싸울 때 렉이 줄었어요','🛠 타락한 천사와 싸울 때 몹이 멈추거나 순간이동하던 문제 수정 (보스 공격 신호를 묶어서 보내요)','🩸 흡혈의 구슬 재료 변경: 모기 피 3000개 + 🦟 모기 침 60개 + 3000만 G (모기 침은 모기에게서 2% 확률로만 나와요)','📯 레드 드래곤을 잡았는데 뿔이 사라진 경우 다시 돌려줘요','🌑 천상 마을 서쪽 문 너머에 「타락한 구름바다」가 열렸어요 · 😈 작은 악마 Lv210 · 🪽 타락한 천사 Lv230 (아주 강해요! 여럿이 도전하세요) · 드랍: 😈 악마의 뿔 · 🪶 타락한 깃털 · 🖤 타락한 심장','🔮 구슬 장인 사피라가 구슬을 만들어 줘요 · ☠ 독 · 🔥 화염 · ❄ 서리 · 🩸 흡혈 · ⚡ 번개 · 🌑 암흑 · 🔮 골렘 · 만든 구슬은 소모품이라 거래할 수 있고, 「사용하기」를 누르고 두 번 확인하면 낀 무기에 영구히 발라져요 (되돌릴 수 없어요)','⭐ 레벨 제한이 Lv240으로 늘었어요','🪙 동전 던지기 승률은 행운이 아무리 높아도 최대 60%예요','🎯 저격수 공격력을 원래대로 되돌렸어요','🤝 거래창이 안 열리던 문제 · 🪪 알 수 없는 물건도 거래할 수 있게 · 📜 동승 중 귀환서']}; // 최신 2개만 보여 준다
 function patchNote(){let seen='';try{seen=localStorage.getItem('dpm_patch')||'';}catch(e){}if(seen===PATCH.v)return;try{localStorage.setItem('dpm_patch',PATCH.v);}catch(e){}setTimeout(()=>{if(!P)return;if(dlgState){setTimeout(patchNote2,4000);return;}patchNote2();},1800);}
 function patchNote2(){if(!P||dlgState)return;dialog(PATCH.title,[PATCH.lines]);}
 function startGame(isNew){
@@ -5628,8 +5628,8 @@ function startGame(isNew){
  if(P.dead||!(P.hp>0)){P.dead=false;calc();P.hp=P.st.hp;P.mp=P.st.mp;} // 죽은 채로 저장됐으면 마을에서 살려서 시작
  if(!P.flags.bankFix1){P.flags.bankFix1=1;const B=P.bank;if(B&&(B.loan>0||P.labor)){B.loan=0;B.prin=0;delete B.lt;P.labor=0;$('laborBox')&&$('laborBox').classList.add('hidden');setTimeout(()=>dialog('🏦 은행 오류 복구',['대출 이자 계산에 문제가 있어서, 지금 남아 있던 빚을 모두 정리했어요.','강제 노동 중이었다면 풀려났어요. 불편을 드려 미안해요!']),1800);}}
  if(!P.flags.bankGone){P.flags.bankGone=1;const B=P.bank;let dep=0,loan=0;if(B){dep=Math.max(0,Math.floor(B.dep||0));loan=Math.max(0,Math.floor(B.loan||0));}
-  P.gold+=dep;P.bank={dep:0,loan:0,t:Date.now()};P.labor=0;$('laborBox')&&$('laborBox').classList.add('hidden');
-  if(dep||loan)setTimeout(()=>dialog('🏦 은행 폐업',['도박 은행이 문을 닫았어요.',dep?`맡겨 둔 예금 ${dep.toLocaleString()}G는 전부 돌려받았어요.`:'맡긴 돈은 없었어요.',loan?`남아 있던 빚 ${loan.toLocaleString()}G는 없던 일이 됐어요. 강제 노동도 풀려요.`:'빚도 없어요.']),1800);save(true);}
+  P.gold+=dep;const pay=Math.min(P.gold,loan);P.gold-=pay;P.bank={dep:0,loan:0,t:Date.now()};P.labor=0;$('laborBox')&&$('laborBox').classList.add('hidden');
+  if(dep||loan)setTimeout(()=>dialog('🏦 은행 폐업',['도박 은행이 문을 닫았어요.',dep?`맡겨 둔 예금 ${dep.toLocaleString()}G는 전부 돌려받았어요.`:'맡긴 돈은 없었어요.',loan?`남아 있던 빚 ${loan.toLocaleString()}G 중 ${pay.toLocaleString()}G는 골드에서 갚았어요${loan>pay?' (모자란 만큼은 없던 일로 해요)':''}. 강제 노동도 풀려요.`:'빚도 없어요.']),1800);save(true);}
  mineWipe();setTimeout(attendCheck,2500);
  if(inJail())enterMap('police',11.5*TS,4*TS);
  if(blocked(P.x,P.y,8)){P.x=map.start.x;P.y=map.start.y;}
