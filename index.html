@@ -4888,7 +4888,7 @@ function renderMenu(){
  }else if(menuTab==='gamble'){
   const luck=P.st.luck;
   h=`<div>💰 <b id="gGold">${P.gold.toLocaleString()}</b> G ${luck?`· 🍀 행운 +${luck}%`:''}</div>
-  <div class="row" style="display:block"><b style="color:#ffe9a8">🪙 동전 던지기</b><small>앞면이면 2배! 승률 ${coinOdds().toFixed(0)}%</small><div class="coin" id="coin">🪙</div><div style="display:flex;gap:4px;flex-wrap:wrap">${[10,50,100,500].map(v=>`<button class="btn gold" data-bet="${v}">${v}G</button>`).join('')}<button class="btn red" data-bet="all">올인!</button></div><div id="gRes" style="margin-top:6px;min-height:20px"></div></div>
+  <div class="row" style="display:block"><b style="color:#ffe9a8">🪙 동전 던지기</b><small>앞면이면 2배! 승률 ${coinOdds().toFixed(0)}% · 🏦 은행 예금도 걸려요</small><div class="coin" id="coin">🪙</div><div style="display:flex;gap:4px;flex-wrap:wrap">${[10,50,100,500].map(v=>`<button class="btn gold" data-bet="${v}">${v}G</button>`).join('')}<button class="btn red" data-bet="all">올인!</button></div><div id="gRes" style="margin-top:6px;min-height:20px"></div></div>
   <div class="row" style="display:block"><b style="color:#ffe9a8">📦 랜덤 장비 상자 — 300G</b><small>꽝 25% · 일반 45% · 희귀 22% · 영웅 7% · <span class="r4">전설 1%</span></small><div style="margin-top:6px"><button class="btn gold" id="gBox" ${P.gold<300?'disabled':''}>상자 열기</button> <span id="gBoxRes"></span></div></div>
   <div style="color:#b7a6d9;font-size:12px;margin-top:6px">🔨 장비 강화는 대장장이 볼프에게 · 🎰 슬롯머신·빙글판은 카지노 안에서!</div>`;
  }
@@ -4960,7 +4960,8 @@ function renderMenu(){
  {const sm=$('sellAllM');if(sm)sm.onclick=()=>{const own=Object.keys(MATS).filter(k=>P.mats[k]>0&&MATP[k]),v=G2(own.reduce((a,k)=>a+MATP[k]*P.mats[k],0));if(!own.length)return;
    dialog('⚠ 재료 모두 팔기',[`재료를 전부 팔아요.\n받는 돈: ${v.toLocaleString()}G\n\n판 재료는 되돌릴 수 없어요. 제작이나 강화에 쓸 재료도 함께 팔려요.`],[{t:'정말 모두 팔기',c:'gold',f:()=>{const g=own.reduce((a,k)=>a+G2(MATP[k]*P.mats[k]),0);own.forEach(k=>P.mats[k]=0);P.gold+=g;INVSEL='';sfx('coin');toast('💰 재료를 팔아 '+g.toLocaleString()+'G를 받았어요');save(true);renderMenu();}},{t:'취소',f:()=>renderMenu()}]);};}
  B.querySelectorAll('[data-sell]').forEach(b=>b.onclick=()=>{const i=+b.dataset.sell,e=P.bag[i],it=ITEMS[e.id];P.gold+=G2(1)*Math.floor(it.price*.4*EARN*(1+e.plus*.3));P.bag.splice(i,1);sfx('coin');renderMenu();});
- B.querySelectorAll('[data-bet]').forEach(b=>b.onclick=()=>coinFlip(b.dataset.bet));
+ B.querySelectorAll('[data-bet]').forEach(b=>b.onclick=()=>{if(b.dataset.bet!=='all'){coinFlip(b.dataset.bet);return;}bankSettle();const tot=P.gold+((P.bank&&P.bank.dep)||0);
+  dialog('⚠️ 올인 경고',['정말 올인할까요?',`가진 골드 ${P.gold.toLocaleString()}G + 은행 예금 ${((P.bank&&P.bank.dep)||0).toLocaleString()}G = 총 ${tot.toLocaleString()}G 를 전부 겁니다.`,'뒷면이 나오면 전부 잃고, 되돌릴 수 없어요!'],[{t:'올인!',c:'red',f:()=>coinFlip('all')},{t:'취소'}]);});
  const gb=$('gBox');if(gb)gb.onclick=openBox;
  B.querySelectorAll('[data-enh]').forEach(b=>b.onclick=()=>enhance(b.dataset.enh));
  const ms=$('mSave');if(ms)ms.onclick=()=>{save();ms.textContent='✅ 저장됨';};
@@ -5408,8 +5409,8 @@ setInterval(drawMap,200);
 // ================= 도박 =================
 let gambling=false;
 function coinFlip(bet){
- if(gambling)return;let v=bet==='all'?P.gold:+bet;if(v<=0||P.gold<v){$('gRes').textContent='골드가 부족해!';return;}
- gambling=true;P.gold-=v;const c=$('coin');c.classList.add('flip');$('gRes').textContent='빙글빙글…';sfx('shoot');
+ if(gambling)return;bankSettle();const dep=(P.bank&&P.bank.dep)||0;let v=bet==='all'?P.gold+dep:+bet;if(v<=0||P.gold+dep<v){$('gRes').textContent='골드가 부족해!';return;}
+ gambling=true;{const g=Math.min(P.gold,v);P.gold-=g;if(v>g)P.bank.dep-=v-g;}const c=$('coin');c.classList.add('flip');$('gRes').textContent='빙글빙글…';sfx('shoot');
  setTimeout(()=>{c.classList.remove('flip');const win=Math.random()*100<coinOdds();
   if(win){P.gw=(P.gw||0)+1;P.gold+=v*2;c.textContent='🌕';$('gRes').innerHTML=`<span style="color:#7dff7d">앞면! +${v}G 획득 🎉</span>`;sfx('win');}
   else{c.textContent='🌑';$('gRes').innerHTML=`<span style="color:#ff8a8a">뒷면… ${v}G 잃음</span>`;sfx('lose');saveLoss();}
@@ -5607,7 +5608,7 @@ addEventListener('resize',()=>{if(!$('tut').classList.contains('hidden'))tutShow
 // 게임에서 오류가 나면 관리자 알림으로 보낸다 (버그 찾기용, 1분에 한 번)
 let CERR_T=0;function cerr(m){try{if(Date.now()-CERR_T<60000||!NET.sock)return;CERR_T=Date.now();NET.sock.emit('cerr',{m:String(m).slice(0,300)});}catch(e){}}
 addEventListener('error',ev=>cerr((ev.message||'error')+' @'+(ev.lineno||0)+':'+(ev.colno||0)));addEventListener('unhandledrejection',ev=>cerr('promise: '+((ev.reason&&ev.reason.message)||ev.reason)));
-const PATCH={v:'2026-12-04e',title:'📜 패치노트 · 12월 4일',lines:['👵 Lv50 이상은 꽃집 할머니에게 맞으면 한 방에 쓰러져요… 꽃밭 조심!','🎵 천상 지역에 천사 노래, 타락한 구름바다·성소에 악마 노래가 나와요','😈 악마 무기 7종 (9단계) · 빛의 대장장이 오리엘 · 악마의 뿔 250 + 타락한 깃털 60 + 타락한 심장 3 + 50만 G','😇 대천사 세라핌이 퀘스트를 줘요 (어둠의 정찰 → 끝없는 소환 → 타락한 형제)','🧭 길안내가 새 사냥터와 NPC 퀘스트(대천사·설산·해저)도 자동으로 알려 줘요','🪽 타락한 천사가 「타락한 성소」 보스방으로 옮겨 갔어요 · 타락한 구름바다 제단 위쪽 문으로 들어가요','😈 악마의 뿔 등 재료가 안 주워지고 화면이 멈추던 버그 수정 (천상 지역에서 빈 장비가 떨어지던 문제)','📶 공격·피해 신호를 묶어 보내서 여럿이 싸울 때 렉이 줄었어요','🛠 타락한 천사와 싸울 때 몹이 멈추거나 순간이동하던 문제 수정 (보스 공격 신호를 묶어서 보내요)','🩸 흡혈의 구슬 재료 변경: 모기 피 3000개 + 🦟 모기 침 60개 + 3000만 G (모기 침은 모기에게서 2% 확률로만 나와요)','📯 레드 드래곤을 잡았는데 뿔이 사라진 경우 다시 돌려줘요','🌑 천상 마을 서쪽 문 너머에 「타락한 구름바다」가 열렸어요 · 😈 작은 악마 Lv210 · 🪽 타락한 천사 Lv230 (아주 강해요! 여럿이 도전하세요) · 드랍: 😈 악마의 뿔 · 🪶 타락한 깃털 · 🖤 타락한 심장','🔮 구슬 장인 사피라가 구슬을 만들어 줘요 · ☠ 독 · 🔥 화염 · ❄ 서리 · 🩸 흡혈 · ⚡ 번개 · 🌑 암흑 · 🔮 골렘 · 만든 구슬은 소모품이라 거래할 수 있고, 「사용하기」를 누르고 두 번 확인하면 낀 무기에 영구히 발라져요 (되돌릴 수 없어요)','⭐ 레벨 제한이 Lv240으로 늘었어요','🪙 동전 던지기 승률은 행운이 아무리 높아도 최대 60%예요','🎯 저격수 공격력을 원래대로 되돌렸어요','🤝 거래창이 안 열리던 문제 · 🪪 알 수 없는 물건도 거래할 수 있게 · 📜 동승 중 귀환서']}; // 최신 2개만 보여 준다
+const PATCH={v:'2026-12-04f',title:'📜 패치노트 · 12월 4일',lines:['🪙 동전 던지기에 은행 예금도 걸려요 (주머니 골드를 먼저 쓰고, 올인은 경고창이 떠요)','👵 Lv50 이상은 꽃집 할머니에게 맞으면 한 방에 쓰러져요… 꽃밭 조심!','🎵 천상 지역에 천사 노래, 타락한 구름바다·성소에 악마 노래가 나와요','😈 악마 무기 7종 (9단계) · 빛의 대장장이 오리엘 · 악마의 뿔 250 + 타락한 깃털 60 + 타락한 심장 3 + 50만 G','😇 대천사 세라핌이 퀘스트를 줘요 (어둠의 정찰 → 끝없는 소환 → 타락한 형제)','🧭 길안내가 새 사냥터와 NPC 퀘스트(대천사·설산·해저)도 자동으로 알려 줘요','🪽 타락한 천사가 「타락한 성소」 보스방으로 옮겨 갔어요 · 타락한 구름바다 제단 위쪽 문으로 들어가요','😈 악마의 뿔 등 재료가 안 주워지고 화면이 멈추던 버그 수정 (천상 지역에서 빈 장비가 떨어지던 문제)','📶 공격·피해 신호를 묶어 보내서 여럿이 싸울 때 렉이 줄었어요','🛠 타락한 천사와 싸울 때 몹이 멈추거나 순간이동하던 문제 수정 (보스 공격 신호를 묶어서 보내요)','🩸 흡혈의 구슬 재료 변경: 모기 피 3000개 + 🦟 모기 침 60개 + 3000만 G (모기 침은 모기에게서 2% 확률로만 나와요)','📯 레드 드래곤을 잡았는데 뿔이 사라진 경우 다시 돌려줘요','🌑 천상 마을 서쪽 문 너머에 「타락한 구름바다」가 열렸어요 · 😈 작은 악마 Lv210 · 🪽 타락한 천사 Lv230 (아주 강해요! 여럿이 도전하세요) · 드랍: 😈 악마의 뿔 · 🪶 타락한 깃털 · 🖤 타락한 심장','🔮 구슬 장인 사피라가 구슬을 만들어 줘요 · ☠ 독 · 🔥 화염 · ❄ 서리 · 🩸 흡혈 · ⚡ 번개 · 🌑 암흑 · 🔮 골렘 · 만든 구슬은 소모품이라 거래할 수 있고, 「사용하기」를 누르고 두 번 확인하면 낀 무기에 영구히 발라져요 (되돌릴 수 없어요)','⭐ 레벨 제한이 Lv240으로 늘었어요','🪙 동전 던지기 승률은 행운이 아무리 높아도 최대 60%예요','🎯 저격수 공격력을 원래대로 되돌렸어요','🤝 거래창이 안 열리던 문제 · 🪪 알 수 없는 물건도 거래할 수 있게 · 📜 동승 중 귀환서']}; // 최신 2개만 보여 준다
 function patchNote(){let seen='';try{seen=localStorage.getItem('dpm_patch')||'';}catch(e){}if(seen===PATCH.v)return;try{localStorage.setItem('dpm_patch',PATCH.v);}catch(e){}setTimeout(()=>{if(!P)return;if(dlgState){setTimeout(patchNote2,4000);return;}patchNote2();},1800);}
 function patchNote2(){if(!P||dlgState)return;dialog(PATCH.title,[PATCH.lines]);}
 function startGame(isNew){
