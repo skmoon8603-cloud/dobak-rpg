@@ -1024,14 +1024,14 @@ let casinoBusy=false;
 function slotHtml(){return `<div>💰 <b id="cGold">${P.gold.toLocaleString()}</b> G</div><div style="display:flex;justify-content:center;gap:8px;margin:10px 0;padding:12px;background:linear-gradient(#b71c1c,#7f0000);border:4px solid #ffd740;border-radius:12px">${[0,1,2].map(i=>`<div id="reel${i}" style="width:64px;height:64px;font-size:40px;line-height:64px;text-align:center;background:#fff;border-radius:8px;box-shadow:inset 0 0 8px #000">7️⃣</div>`).join('')}</div>${betBox('slotBet',100)}<button class="btn gold" id="slotGo" style="width:100%;font-size:16px">🎰 레버 당기기!</button><div id="slotRes" style="min-height:24px;text-align:center;margin-top:6px;font-size:15px"></div><small style="color:#b7a6d9">세 개 같으면: 🍒×3 🍋×5 🔔×8 ⭐×10 💎×20 7️⃣×50 · 두 개 같으면 ×1.5</small>`;}
 function betBind(B){B.querySelectorAll('[data-bx]').forEach(b=>b.onclick=()=>{const[id,k]=b.dataset.bx.split(':');const el=$(id);let v=Math.floor(+el.value||0);v=k==='2'?v*2:k==='h'?Math.floor(v/2):P.gold;el.value=Math.max(10,Math.min(P.gold,v));});B.querySelectorAll('input[type=number]').forEach(i=>i.onkeydown=e=>e.stopPropagation());}
 function casinoWin(bet,mult){const win=Math.round(bet*mult);P.gold+=win;if(win>bet)P.casinoWon=(P.casinoWon||0)+(win-bet);save(true);return win;}
-function slotBind(B){betBind(B);$('slotGo').onclick=()=>{if(casinoBusy)return;const bet=betVal('slotBet');if(!bet)return;casinoBusy=true;P.gold-=bet;$('cGold').textContent=P.gold.toLocaleString();$('slotRes').textContent='';
+function slotBind(B){betBind(B);$('slotGo').onclick=()=>{if(casinoBusy||!needNet())return;const bet=betVal('slotBet');if(!bet)return;casinoBusy=true;P.gold-=bet;$('cGold').textContent=P.gold.toLocaleString();$('slotRes').textContent='';
  const res=[slotPick(),slotPick(),slotPick()];const t0=performance.now();sfx('coin');
  const tick=()=>{const t=performance.now()-t0;for(let i=0;i<3;i++){const el=$('reel'+i);if(!el)return;if(t<700+i*450)el.textContent=SLOT[ri(0,5)][0];else if(el.dataset.done!=='1'){el.dataset.done='1';el.textContent=res[i][0];sfx('hit');}}
   if(t<700+2*450+100){requestAnimationFrame(tick);return;}
   let mult=0;if(res[0]===res[1]&&res[1]===res[2])mult=res[0][2];else if(res[0]===res[1]||res[1]===res[2]||res[0]===res[2])mult=1.3;
   if(mult){const w=casinoWin(bet,mult);$('slotRes').innerHTML=`<span style="color:${mult>=10?'#ff4081':'#7dff7d'}">${mult>=10?'🎉 대박! ':''}${w.toLocaleString()}G 획득! (×${mult})</span>`;sfx('win');if(res[0][0]==='7️⃣'&&mult===50){P.flags.s777=1;flashA=.5;toast('7️⃣7️⃣7️⃣ 잭팟!!');}}
   else{$('slotRes').innerHTML='<span style="color:#ff8a8a">꽝…</span>';sfx('lose');saveLoss();}
-  $('cGold').textContent=P.gold.toLocaleString();for(let i=0;i<3;i++){const el=$('reel'+i);if(el)el.dataset.done='';}casinoBusy=false;};requestAnimationFrame(tick);};}
+  $('cGold').textContent=P.gold.toLocaleString();for(let i=0;i<3;i++){const el=$('reel'+i);if(el)el.dataset.done='';}casinoBusy=false;};stakeGo(0,()=>requestAnimationFrame(tick));};}
 // 빙글판: 0(초록) + 1~36 (홀수 검정 · 짝수 흰색)
 const RN=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
 const rcol=n=>n===0?'green':n%2?'black':'white';
@@ -1045,7 +1045,7 @@ function roulHtml(){return `<div>💰 <b id="cGold">${P.gold.toLocaleString()}</
  <div style="display:flex;gap:4px;flex-wrap:wrap"><button class="btn" data-rb="black" style="background:#212121;color:#fff">⚫ 검은색 ×2</button><button class="btn" data-rb="white" style="background:#f5f5f5;color:#212121">⚪ 흰색 ×2</button><span>🔢 숫자 <input id="roulNum" type="number" min="0" max="36" value="7" style="width:56px;padding:6px"></span><button class="btn gold" data-rb="num">숫자에 걸기 ×36</button></div>
  <div id="roulRes" style="min-height:24px;text-align:center;margin-top:6px;font-size:15px"></div><small style="color:#b7a6d9">0(초록)이 나오면 검은색·흰색 모두 진다 · 홀수=검은색, 짝수=흰색</small>`;}
 function roulBind(B){betBind(B);const cv=$('roulCv');if(cv)drawRoul(cv.getContext('2d'),roulAng);
- B.querySelectorAll('[data-rb]').forEach(b=>b.onclick=()=>{if(casinoBusy)return;const bet=betVal('roulBet');if(!bet)return;const kind=b.dataset.rb;let num=Math.floor(+$('roulNum').value);if(kind==='num'&&!(num>=0&&num<=36)){toast('0~36 숫자를 골라 주세요');return;}
+ B.querySelectorAll('[data-rb]').forEach(b=>b.onclick=()=>{if(casinoBusy||!needNet())return;const bet=betVal('roulBet');if(!bet)return;const kind=b.dataset.rb;let num=Math.floor(+$('roulNum').value);if(kind==='num'&&!(num>=0&&num<=36)){toast('0~36 숫자를 골라 주세요');return;}
   casinoBusy=true;P.gold-=bet;$('cGold').textContent=P.gold.toLocaleString();$('roulRes').textContent='빙글빙글…';sfx('coin');
   const res=RN[ri(0,RN.length-1)],idx=RN.indexOf(res),sw=Math.PI*2/RN.length;const start=roulAng,target=-idx*sw+Math.PI*2*(5+Math.floor(Math.random()*2));const end=start+((target-start%(Math.PI*2))+Math.PI*2*6);const t0=performance.now(),D=3600;
   const step=()=>{const t=Math.min(1,(performance.now()-t0)/D),e2=1-Math.pow(1-t,3);roulAng=start+(end-start)*e2;const c=$('roulCv');if(!c){casinoBusy=false;return;}
@@ -1053,7 +1053,7 @@ function roulBind(B){betBind(B);const cv=$('roulCv');if(cv)drawRoul(cv.getContex
    let mult=0;if(kind==='num'&&res===num)mult=28;else if(kind!=='num'&&rcol(res)===kind)mult=1.9;const cn={green:'초록',black:'검은색',white:'흰색'}[rcol(res)];
    if(mult){const w=casinoWin(bet,mult);$('roulRes').innerHTML=`<span style="color:${mult>2?'#ff4081':'#7dff7d'}">${res} (${cn})! ${mult>2?'🎉 잭팟!! ':''}${w.toLocaleString()}G 획득</span>`;sfx('win');if(mult>2){P.flags.jackpot=1;flashA=.5;toast('🎰 숫자 적중! 잭팟!!');}}
    else{$('roulRes').innerHTML=`<span style="color:#ff8a8a">${res} (${cn})… 꽝</span>`;sfx('lose');saveLoss();}
-   $('cGold').textContent=P.gold.toLocaleString();casinoBusy=false;};requestAnimationFrame(step);});}
+   $('cGold').textContent=P.gold.toLocaleString();casinoBusy=false;};stakeGo(0,()=>requestAnimationFrame(step));});}
 function makeHouse(){
  const w=11,h=9,t=grid(w,h,'H');rect(t,0,0,w,2,'K');rect(t,1,2,w-2,h-3,'o');
  return{name:'수상한 집',key:'house',w,h,t,safe:1,dark:1,
@@ -1560,6 +1560,15 @@ function snap(){const d=Object.assign({},P);for(const k of['st','dash','say','sa
 function save(silent){let ok=true;if(!NET.srv){try{localStorage.setItem(SAVEKEY,JSON.stringify(snap()));}catch(e){ok=false;}} // 서버 계정으로 하는 중이면 이 기기 저장(옛 백업)은 쓰지 않는다
  if(NET.token&&!NET.stopped&&NET.srv){NET.dirty=true;ok=true;}
  if(!silent)log(ok?(NET.token?'💾 저장되었습니다 (서버)':'💾 저장되었습니다'):'⚠ 이 브라우저에서는 저장할 수 없어요');return ok;}
+// 📶 인터넷이 끊기면 게임을 멈춘다 (와이파이 끄고 도박해서 이긴 것만 저장하는 꼼수 방지)
+const netOk=()=>navigator.onLine!==false&&!!(NET.sock&&NET.sock.connected)&&!!NET.token&&!NET.stopped;
+const OFFL={t:0,on:false};
+setInterval(()=>{if(!NET.playing||NET.stopped||!P){return;}const ok=netOk();if(ok){OFFL.t=0;if(OFFL.on){OFFL.on=false;const b=document.getElementById('offBox');if(b)b.remove();paused=false;toast('📶 다시 연결됐어요');}return;}
+ if(!OFFL.t)OFFL.t=Date.now();if(!OFFL.on&&Date.now()-OFFL.t>3000){OFFL.on=true;paused=true;let b=document.getElementById('offBox');if(!b){b=document.createElement('div');b.id='offBox';b.style.cssText='position:fixed;inset:0;z-index:99999;background:#000c;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font:16px Galmuri11,sans-serif;padding:20px';b.innerHTML='<div>📶 인터넷 연결이 끊겼어요<br><small style="color:#bbb">인터넷이 연결돼 있어야 게임을 할 수 있어요.<br>다시 연결되면 자동으로 이어져요.</small></div>';document.body.appendChild(b);}}},500);
+// 도박·강화: 건 돈을 서버에 먼저 저장한 다음에만 결과를 보여 준다 (저장이 안 되면 결과 없이 서버 저장 상태로 되돌림)
+async function saveSure(){if(!netOk())return false;NET.dirty=true;NET.lastKey='';try{await netFlushWait();}catch(e){return false;}return !NET.dirty&&!NET.stopped&&!!NET.token;}
+async function stakeGo(ms,fn){const t0=performance.now();const ok=await saveSure();if(!ok){gambling=false;casinoBusy=false;dialog('📶 연결 끊김',['인터넷 연결이 끊겨서 결과를 볼 수 없어요.','서버에 저장된 상태로 다시 불러올게요.']);setTimeout(()=>location.reload(),1800);return;}setTimeout(fn,Math.max(0,ms-(performance.now()-t0)));}
+const needNet=()=>{if(netOk())return true;toast('📶 인터넷에 연결돼 있어야 할 수 있어요');return false;};
 function saveLoss(){save(true);try{netFlush();}catch(e){}} // 도박에서 잃으면 바로 서버까지 저장
 function hasSave(){try{return !!localStorage.getItem(SAVEKEY);}catch(e){return false;}}
 function applySave(d){if(!d||!d.race||!RACES[d.race]||!CLASSES[d.cls])return false;P=Object.assign(newPlayer(d.name,d.race,d.cls),d);fixPlayer();return true;}
@@ -5263,7 +5272,7 @@ async function admWealth(hf){const box=$('admWhoBox');if(!box)return;box.textCon
  const f=v=>(+v||0).toLocaleString(),landV=n=>{let t=0;for(let k=0;k<Math.min(99,n|0);k++)t+=Math.round(10000*Math.pow(1.5,k));return t;};
  const L=r.j.list.map(u=>{const hv=(u.homes||[]).reduce((a,k)=>a+((HOUSES[k]&&HOUSES[k].p)||0),0)+landV(u.land),vv=(u.veh||[]).reduce((a,k)=>a+((VEH[k]&&VEH[k].price)||0),0);return Object.assign(u,{hv,vv,all:(u.gold||0)+(u.dep||0)+hv+vv});}).sort((a,b)=>b.all-a.all);
  const sum=L.reduce((a,u)=>a+u.all,0);
- box.innerHTML=(hf?`<b>🏰 ${HOUSES[hf].n} 보유자 ${L.length}명</b>`:`<b>💰 전체 돈 순위</b> <small>(주머니 + 은행 + 집·땅 + 탈것 · ${f(r.j.total)}명 · 합계 ${f(sum)}G)</small>`)+(hf&&!L.length?'<div>아무도 없어요</div>':'')+L.slice(0,300).map((u,i)=>`<div style="padding:3px 0;border-bottom:1px solid #ffffff14"><b>${i+1}.</b> ${esc(u.name)}${u.nick?' <small>('+esc(u.nick)+')</small>':''} Lv${u.lv} · <b style="color:#ffd740">${f(u.all)}G</b><br><small>주머니 ${f(u.gold)} · 은행 ${f(u.dep)} · 집·땅 ${f(u.hv)}${u.homes&&u.homes.length?' ('+u.homes.map(k=>HOUSES[k]?HOUSES[k].n:k).join(',')+')':''} · 탈것 ${f(u.vv)}${u.veh&&u.veh.length?' ('+u.veh.map(k=>VEH[k]?VEH[k].name:k).join(',')+')':''}${u.loan?' · 빚 '+f(u.loan):''}</small></div>`).join('');}
+ box.innerHTML=(hf?`<b>🏰 ${HOUSES[hf].n} 보유자 ${L.length}명</b>`:`<b>💰 전체 돈 순위</b> <small>(주머니 + 은행 + 집·땅 + 탈것 · ${f(r.j.total)}명 · 합계 ${f(sum)}G)</small>`)+(hf&&!L.length?'<div>아무도 없어요</div>':'')+L.slice(0,300).map((u,i)=>`<div style="padding:3px 0;border-bottom:1px solid #ffffff14"><b>${i+1}.</b> ${esc(u.name)}${u.nick?' <small>('+esc(u.nick)+')</small>':''} Lv${u.lv} · <b style="color:#ffd740">${f(u.all)}G</b><br><small>주머니 ${f(u.gold)} · 은행 ${f(u.dep)} · 집·땅 ${f(u.hv)}${u.homes&&u.homes.length?' ('+u.homes.map(k=>HOUSES[k]?HOUSES[k].n:k).join(',')+')':''} · 탈것 ${f(u.vv)}${u.veh&&u.veh.length?' ('+u.veh.map(k=>VEH[k]?VEH[k].name:k).join(',')+')':''}${u.loan?' · 빚 '+f(u.loan):''}${u.gw?' · 🪙동전 승 '+f(u.gw)+'회':''}${u.cw?' · 🎰카지노 순이익 '+f(u.cw):''}</small></div>`).join('');}
 async function admAlerts(){const box=$('admWhoBox');if(!box)return;box.textContent='불러오는 중…';let r=null;try{r=await netApi('/api/rpg/admin/alerts');}catch(e){}if(!r||!r.ok){box.textContent='불러오지 못했어요';return;}
  const L=r.j.list||[],tm=t=>{const d=new Date(t);return (d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');};
  box.innerHTML=`<div style="color:#ffd740">⚠ 의심 기록 ${L.length}건 <small style="color:#b7a6d9">(저장할 때 골드·레벨·펫이 갑자기 크게 늘거나, 가진 것보다 많이 거래하려 한 경우)</small></div>`+(L.map(a=>`<div style="border-bottom:1px solid #3a2a5a;padding:3px 0">${tm(a.t)} · <b>${esc(String(a.n||'?'))}</b> <small style="color:#9a8cc4">${esc(String(a.u||'').replace(/^u-/,''))}</small><br>${esc(String(a.msg||''))}</div>`).join('')||'<div style="color:#777">기록이 없어요</div>')+(L.length?'<button class="btn" id="admAlClr" style="margin-top:6px">기록 지우기</button>':'');
@@ -5424,20 +5433,20 @@ setInterval(drawMap,200);
 // ================= 도박 =================
 let gambling=false;
 function coinFlip(bet){
- if(gambling)return;bankSettle();const dep=(P.bank&&P.bank.dep)||0;let v=bet==='all'?P.gold+dep:+bet;if(v<=0||P.gold+dep<v){$('gRes').textContent='골드가 부족해!';return;}
+ if(gambling||!needNet())return;bankSettle();const dep=(P.bank&&P.bank.dep)||0;let v=bet==='all'?P.gold+dep:+bet;if(v<=0||P.gold+dep<v){$('gRes').textContent='골드가 부족해!';return;}
  gambling=true;{const g=Math.min(P.gold,v);P.gold-=g;if(v>g)P.bank.dep-=v-g;}const c=$('coin');c.classList.add('flip');$('gRes').textContent='빙글빙글…';sfx('shoot');
- setTimeout(()=>{c.classList.remove('flip');const win=Math.random()*100<coinOdds();
+ stakeGo(900,()=>{c.classList.remove('flip');const win=Math.random()*100<coinOdds();
   if(win){P.gw=(P.gw||0)+1;P.gold+=v*2;c.textContent='🌕';$('gRes').innerHTML=`<span style="color:#7dff7d">앞면! +${v}G 획득 🎉</span>`;sfx('win');}
   else{c.textContent='🌑';$('gRes').innerHTML=`<span style="color:#ff8a8a">뒷면… ${v}G 잃음</span>`;sfx('lose');saveLoss();}
-  $('gGold').textContent=P.gold.toLocaleString();gambling=false;setTimeout(()=>{if(menuTab==='gamble'&&!$('menu').classList.contains('hidden')){const r=$('gRes').innerHTML,ct=c.textContent;renderMenu();$('gRes').innerHTML=r;$('coin').textContent=ct;}},50);},900);
+  $('gGold').textContent=P.gold.toLocaleString();gambling=false;setTimeout(()=>{if(menuTab==='gamble'&&!$('menu').classList.contains('hidden')){const r=$('gRes').innerHTML,ct=c.textContent;renderMenu();$('gRes').innerHTML=r;$('coin').textContent=ct;}},50);});
 }
-function openBox(){
+function openBox(){if(!needNet())return;
  if(gambling||P.gold<300)return;if(bagStacks().length>=BAGMAX){$('gBoxRes').textContent='가방이 가득 찼어!';return;}
  gambling=true;P.gold-=300;$('gBoxRes').textContent='📦 덜컹덜컹…';sfx('shoot');
- setTimeout(()=>{const r=Math.random()*100-P.st.luck*.3;let res;
+ stakeGo(900,()=>{const r=Math.random()*100-P.st.luck*.3;let res;
   if(r<1)res='r4';else if(r<8)res=pickItem(3);else if(r<30)res=pickItem(2);else if(r<75)res=pickItem(1);else res=null;
   let msg;if(!res){msg='<span style="color:#ff8a8a">꽝! 빈 상자다…</span>';sfx('lose');saveLoss();}else{P.bag.push({id:res,plus:0});const it=ITEMS[res];msg=`<span class="r${it.tier}">${it.tier===4?'🌟 전설!! ':''}${it.name}</span> 획득!`;sfx('win');if(it.tier>=3)toast('🎰 '+it.name+'!');}
-  gambling=false;renderMenu();$('gBoxRes').innerHTML=msg;},900);
+  gambling=false;renderMenu();$('gBoxRes').innerHTML=msg;});
 }
 const MAXPLUS=20; // 강화 제한
 // +10부터는 100만 G 이상 + 아주 희귀한 재료 (드래곤 하트·아누비스의 심장·예티의 눈)
@@ -5488,12 +5497,12 @@ function smithDo(k){const e=P.eq[k];if(smithBusy||!e||e.plus>=MAXPLUS||NOENH.has
  smithAnim(it,res,()=>{if(res==='up'){e.plus++;if(e.plus>=7){P.flags.plus7=1;toast('🔥 +'+e.plus+' 강화 성공!');}if(e.plus>=10)P.flags.plus10=1;if(e.plus>=15)P.flags.plus15=1;if(e.plus>=20)P.flags.plus20=1;}else if(res==='break'){P.eq[k]=null;P.flags.broke=1;log('💥 '+nm+'이(가) 깨져 버렸다…');}
   smithBusy=false;calc();if(res==='up')save(true);else saveLoss();renderMenu();const m=$('smRes');if(m)m.innerHTML=res==='up'?`<span style="color:#7dff7d">${nm} +${e.plus}!</span>`:res==='keep'?(saved?'<span style="color:#82b1ff">🛡 깨질 뻔했지만 방지권이 막아 줬다!</span>':'<span style="color:#ccc">그대로 유지됐다</span>'):`<span style="color:#ff5252">${nm}이(가) 깨졌다…</span>`;const cv=$('anvilCv');if(cv)drawAnvil(cv.getContext('2d'),{t:0,ham:-1.1,sp:[],it:P.eq[k]?ITEMS[P.eq[k].id]:it,broke:res==='break',bk:res==='break'?1:0});});}
 function enhance(k){
- const e=P.eq[k];if(gambling||!e||e.plus>=MAXPLUS||!enhMatOk(e))return;const cost=enhCost(e);if(P.gold<cost)return;gambling=true;P.gold-=cost;{const m=enhMats(e);if(m)for(const k2 in m)P.mats[k2]-=m[k2];}const rate=enhRate(e);
+ const e=P.eq[k];if(gambling||!needNet()||!e||e.plus>=MAXPLUS||!enhMatOk(e))return;const cost=enhCost(e);if(P.gold<cost)return;gambling=true;P.gold-=cost;{const m=enhMats(e);if(m)for(const k2 in m)P.mats[k2]-=m[k2];}const rate=enhRate(e);
  $('gEnhRes').textContent='⚒ 깡! 깡! 깡!';sfx('hit');
- setTimeout(()=>{let msg;if(Math.random()*100<rate){e.plus++;msg=`<span style="color:#7dff7d">강화 성공! ${ITEMS[e.id].name} +${e.plus}</span>`;sfx('win');if(e.plus>=7){P.flags.plus7=1;toast('🔥 +'+e.plus+' 강화 성공!');}}
+ stakeGo(700,()=>{let msg;if(Math.random()*100<rate){e.plus++;msg=`<span style="color:#7dff7d">강화 성공! ${ITEMS[e.id].name} +${e.plus}</span>`;sfx('win');if(e.plus>=7){P.flags.plus7=1;toast('🔥 +'+e.plus+' 강화 성공!');}}
   else if(e.plus>=3){e.plus--;msg=`<span style="color:#ff8a8a">강화 실패… +${e.plus}로 떨어졌다</span>`;sfx('lose');saveLoss();}
   else{msg='<span style="color:#ffb3b3">강화 실패! (하락 없음)</span>';sfx('lose');saveLoss();}
-  gambling=false;calc();renderMenu();$('gEnhRes').innerHTML=msg;},700);
+  gambling=false;calc();renderMenu();$('gEnhRes').innerHTML=msg;});
 }
 
 // ================= 타이틀 / 생성 =================
@@ -5623,7 +5632,7 @@ addEventListener('resize',()=>{if(!$('tut').classList.contains('hidden'))tutShow
 // 게임에서 오류가 나면 관리자 알림으로 보낸다 (버그 찾기용, 1분에 한 번)
 let CERR_T=0;function cerr(m){try{if(Date.now()-CERR_T<60000||!NET.sock)return;CERR_T=Date.now();NET.sock.emit('cerr',{m:String(m).slice(0,300)});}catch(e){}}
 addEventListener('error',ev=>cerr((ev.message||'error')+' @'+(ev.lineno||0)+':'+(ev.colno||0)));addEventListener('unhandledrejection',ev=>cerr('promise: '+((ev.reason&&ev.reason.message)||ev.reason)));
-const PATCH={v:'2026-12-04j',title:'📜 패치노트 · 12월 4일',lines:['🎁 모든 사람의 은행 빚을 없앴어요 (강제 노동도 풀려요)','🏦 도박 은행이 다시 문을 열었어요 (이자는 서버 시간으로 계산해요)','🚫 같은 기기에서 접속한 계정(부계정)끼리는 거래·경매 입찰을 할 수 없어요','🔮 구슬 제작 비용 10배','😈 악마 무기 대폭 강화: 강화 안 한 악마 무기가 +8 거미 무기보다 세요','🪙 동전 올인을 누르면 경고창이 떠요','👵 Lv50 이상은 꽃집 할머니에게 맞으면 한 방에 쓰러져요… 꽃밭 조심!','🎵 천상 지역에 천사 노래, 타락한 구름바다·성소에 악마 노래가 나와요','😈 악마 무기 7종 (9단계) · 빛의 대장장이 오리엘 · 악마의 뿔 250 + 타락한 깃털 60 + 타락한 심장 3 + 50만 G','😇 대천사 세라핌이 퀘스트를 줘요 (어둠의 정찰 → 끝없는 소환 → 타락한 형제)','🧭 길안내가 새 사냥터와 NPC 퀘스트(대천사·설산·해저)도 자동으로 알려 줘요','🪽 타락한 천사가 「타락한 성소」 보스방으로 옮겨 갔어요 · 타락한 구름바다 제단 위쪽 문으로 들어가요','😈 악마의 뿔 등 재료가 안 주워지고 화면이 멈추던 버그 수정 (천상 지역에서 빈 장비가 떨어지던 문제)','📶 공격·피해 신호를 묶어 보내서 여럿이 싸울 때 렉이 줄었어요','🛠 타락한 천사와 싸울 때 몹이 멈추거나 순간이동하던 문제 수정 (보스 공격 신호를 묶어서 보내요)','🩸 흡혈의 구슬 재료 변경: 모기 피 3000개 + 🦟 모기 침 60개 + 3000만 G (모기 침은 모기에게서 2% 확률로만 나와요)','📯 레드 드래곤을 잡았는데 뿔이 사라진 경우 다시 돌려줘요','🌑 천상 마을 서쪽 문 너머에 「타락한 구름바다」가 열렸어요 · 😈 작은 악마 Lv210 · 🪽 타락한 천사 Lv230 (아주 강해요! 여럿이 도전하세요) · 드랍: 😈 악마의 뿔 · 🪶 타락한 깃털 · 🖤 타락한 심장','🔮 구슬 장인 사피라가 구슬을 만들어 줘요 · ☠ 독 · 🔥 화염 · ❄ 서리 · 🩸 흡혈 · ⚡ 번개 · 🌑 암흑 · 🔮 골렘 · 만든 구슬은 소모품이라 거래할 수 있고, 「사용하기」를 누르고 두 번 확인하면 낀 무기에 영구히 발라져요 (되돌릴 수 없어요)','⭐ 레벨 제한이 Lv240으로 늘었어요','🪙 동전 던지기 승률은 행운이 아무리 높아도 최대 60%예요','🎯 저격수 공격력을 원래대로 되돌렸어요','🤝 거래창이 안 열리던 문제 · 🪪 알 수 없는 물건도 거래할 수 있게 · 📜 동승 중 귀환서']}; // 최신 2개만 보여 준다
+const PATCH={v:'2026-12-05a',title:'📜 패치노트 · 12월 5일',lines:['📶 인터넷이 끊기면 게임이 멈춰요 · 다시 연결되면 이어서 해요','🎲 동전·상자·강화·슬롯·빙글판은 건 돈이 서버에 저장된 뒤에 결과가 나와요 (연결이 끊기면 결과 없이 되돌려요)','🔑 설정에서 비밀번호를 바꿀 수 있어요','🎁 모든 사람의 은행 빚을 없앴어요 (강제 노동도 풀려요)','🏦 도박 은행이 다시 문을 열었어요 (이자는 서버 시간으로 계산해요)','🚫 같은 기기에서 접속한 계정(부계정)끼리는 거래·경매 입찰을 할 수 없어요','🔮 구슬 제작 비용 10배','😈 악마 무기 대폭 강화: 강화 안 한 악마 무기가 +8 거미 무기보다 세요','🪙 동전 올인을 누르면 경고창이 떠요','👵 Lv50 이상은 꽃집 할머니에게 맞으면 한 방에 쓰러져요… 꽃밭 조심!','🎵 천상 지역에 천사 노래, 타락한 구름바다·성소에 악마 노래가 나와요','😈 악마 무기 7종 (9단계) · 빛의 대장장이 오리엘 · 악마의 뿔 250 + 타락한 깃털 60 + 타락한 심장 3 + 50만 G','😇 대천사 세라핌이 퀘스트를 줘요 (어둠의 정찰 → 끝없는 소환 → 타락한 형제)','🧭 길안내가 새 사냥터와 NPC 퀘스트(대천사·설산·해저)도 자동으로 알려 줘요','🪽 타락한 천사가 「타락한 성소」 보스방으로 옮겨 갔어요 · 타락한 구름바다 제단 위쪽 문으로 들어가요','😈 악마의 뿔 등 재료가 안 주워지고 화면이 멈추던 버그 수정 (천상 지역에서 빈 장비가 떨어지던 문제)','📶 공격·피해 신호를 묶어 보내서 여럿이 싸울 때 렉이 줄었어요','🛠 타락한 천사와 싸울 때 몹이 멈추거나 순간이동하던 문제 수정 (보스 공격 신호를 묶어서 보내요)','🩸 흡혈의 구슬 재료 변경: 모기 피 3000개 + 🦟 모기 침 60개 + 3000만 G (모기 침은 모기에게서 2% 확률로만 나와요)','📯 레드 드래곤을 잡았는데 뿔이 사라진 경우 다시 돌려줘요','🌑 천상 마을 서쪽 문 너머에 「타락한 구름바다」가 열렸어요 · 😈 작은 악마 Lv210 · 🪽 타락한 천사 Lv230 (아주 강해요! 여럿이 도전하세요) · 드랍: 😈 악마의 뿔 · 🪶 타락한 깃털 · 🖤 타락한 심장','🔮 구슬 장인 사피라가 구슬을 만들어 줘요 · ☠ 독 · 🔥 화염 · ❄ 서리 · 🩸 흡혈 · ⚡ 번개 · 🌑 암흑 · 🔮 골렘 · 만든 구슬은 소모품이라 거래할 수 있고, 「사용하기」를 누르고 두 번 확인하면 낀 무기에 영구히 발라져요 (되돌릴 수 없어요)','⭐ 레벨 제한이 Lv240으로 늘었어요','🪙 동전 던지기 승률은 행운이 아무리 높아도 최대 60%예요','🎯 저격수 공격력을 원래대로 되돌렸어요','🤝 거래창이 안 열리던 문제 · 🪪 알 수 없는 물건도 거래할 수 있게 · 📜 동승 중 귀환서']}; // 최신 2개만 보여 준다
 function patchNote(){let seen='';try{seen=localStorage.getItem('dpm_patch')||'';}catch(e){}if(seen===PATCH.v)return;try{localStorage.setItem('dpm_patch',PATCH.v);}catch(e){}setTimeout(()=>{if(!P)return;if(dlgState){setTimeout(patchNote2,4000);return;}patchNote2();},1800);}
 function patchNote2(){if(!P||dlgState)return;dialog(PATCH.title,[PATCH.lines]);}
 function startGame(isNew){
