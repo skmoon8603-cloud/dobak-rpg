@@ -279,6 +279,10 @@ function burst(x,y,col,n,sp,g){for(let i=0;i<n;i++){const a=rnd(0,6.28),v=rnd(sp
 function epic(name,col){ULT={t:1.25,max:1.25,name,col};vfx({k:'rune',x:P.x,y:P.y,r:64,life:1.1,max:1.1,color:col});vfx({k:'shock',x:P.x,y:P.y-6,r:190,life:.55,max:.55,color:col});vfx({k:'flash',x:P.x,y:P.y-10,r:110,life:.35,max:.35,color:col});burst(P.x,P.y-10,col,36,300);shake=Math.max(shake,.3);sfx('ult');}
 function vfx(o){fx.push(o);const c=Object.assign({},o);if(c.pts)c.pts=c.pts.slice(0,12).map(q=>({x:Math.round(q.x),y:Math.round(q.y)}));vis({t:'f',o:c});}
 function netEv(d){if(NET.sock&&NET.sock.connected)NET.sock.emit('ev',d);}
+// 기기 표시(부계정 확인용) · 이 창의 저장 id · 서버 시계 (폰 시계를 바꿔도 은행 이자가 안 붙게)
+const DEVID=(()=>{let v='';try{v=localStorage.getItem('rpgDv')||'';if(!/^[a-z0-9]{12,32}$/.test(v)){v=(Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)).slice(0,20);localStorage.setItem('rpgDv',v);}}catch(e){v='';}return v;})();
+const SAVESID=Math.random().toString(36).slice(2,12);
+const SRVT={at:0,pf:0};const srvNow=()=>SRVT.at?SRVT.at+(performance.now()-SRVT.pf):Date.now();
 const NET={host:true,hostMap:null,dead:new Set(),checking:true,on:false,base:SERVER,token:null,uid:'',nick:'',cloud:null,dirty:false,busy:false,fail:0,guest:false,sock:null,live:false,playing:false,others:new Map()};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // ================= 배경음악 =================
@@ -636,13 +640,13 @@ const CONS={hp:['체력 물약','❤ 최대 체력의 35% 회복 · 쿨타임 10
 
 // ===== 구슬: 구슬 장인 사피라가 만들어 주고, 사용하면 낀 무기에 특성이 영구히 붙는다 =====
 const ORBS={
- poison:{n:'독의 구슬',ic:'☠',col:'#9cff57',d:'일반 공격에 맞은 적이 5초 동안 독에 중독돼 계속 피해를 입어요 (또 맞으면 5초가 다시 시작)',m:{poisongland:500,sfang:100},g:10000000},
- flame:{n:'화염의 구슬',ic:'🔥',col:'#ff7043',d:'일반 공격이 맞으면 작은 불꽃이 터져 주변 적에게도 피해를 줘요 (맞은 적은 +20%, 주변 적은 45%)',m:{dscale:300,dtooth:80,dheart:20},g:10000000},
- frost:{n:'서리의 구슬',ic:'❄',col:'#4fc3f7',d:'일반 공격에 맞은 적이 2초 동안 느려지고, 10% 확률로 잠깐 얼어붙어요 (보스는 얼지 않고 느려지기만)',m:{yfur:300,yhand:80,yeye:8},g:10000000},
- vamp:{n:'흡혈의 구슬',ic:'🩸',col:'#e53935',d:'일반 공격으로 준 피해의 4%만큼 체력을 되찾아요 (한 번에 최대 체력의 1%까지)',m:{mblood:3000,mstinger:60},g:30000000},
- thunder:{n:'번개의 구슬',ic:'⚡',col:'#ffee58',d:'일반 공격이 16% 확률로 번개가 되어 140% 피해 + 주변 적 3명에게 번개가 튀어요',m:{gshard:250,gheart:25,rainbow:30},g:10000000},
- dark:{n:'암흑의 구슬',ic:'🌑',col:'#b388ff',d:'일반 공격이 적의 방어력을 60% 무시해요',m:{imphorn:400,fdfeather:40},g:12000000},
- golem:{n:'골렘의 구슬',ic:'🔮',col:'#00e5ff',d:'무기 공격력이 12% 올라요',m:{gorb:1,gshard:100},g:5000000}};
+ poison:{n:'독의 구슬',ic:'☠',col:'#9cff57',d:'일반 공격에 맞은 적이 5초 동안 독에 중독돼 계속 피해를 입어요 (또 맞으면 5초가 다시 시작)',m:{poisongland:500,sfang:100},g:100000000},
+ flame:{n:'화염의 구슬',ic:'🔥',col:'#ff7043',d:'일반 공격이 맞으면 작은 불꽃이 터져 주변 적에게도 피해를 줘요 (맞은 적은 +20%, 주변 적은 45%)',m:{dscale:300,dtooth:80,dheart:20},g:100000000},
+ frost:{n:'서리의 구슬',ic:'❄',col:'#4fc3f7',d:'일반 공격에 맞은 적이 2초 동안 느려지고, 10% 확률로 잠깐 얼어붙어요 (보스는 얼지 않고 느려지기만)',m:{yfur:300,yhand:80,yeye:8},g:100000000},
+ vamp:{n:'흡혈의 구슬',ic:'🩸',col:'#e53935',d:'일반 공격으로 준 피해의 4%만큼 체력을 되찾아요 (한 번에 최대 체력의 1%까지)',m:{mblood:3000,mstinger:60},g:300000000},
+ thunder:{n:'번개의 구슬',ic:'⚡',col:'#ffee58',d:'일반 공격이 16% 확률로 번개가 되어 140% 피해 + 주변 적 3명에게 번개가 튀어요',m:{gshard:250,gheart:25,rainbow:30},g:100000000},
+ dark:{n:'암흑의 구슬',ic:'🌑',col:'#b388ff',d:'일반 공격이 적의 방어력을 60% 무시해요',m:{imphorn:400,fdfeather:40},g:120000000},
+ golem:{n:'골렘의 구슬',ic:'🔮',col:'#00e5ff',d:'무기 공격력이 12% 올라요',m:{gorb:1,gshard:100},g:50000000}};
 for(const k in ORBS)CONS['orb'+k]=[ORBS[k].n,ORBS[k].ic+' 무기에 바르는 구슬 · 사용하면 낀 무기에 영구히 붙고 되돌릴 수 없어요 · '+ORBS[k].d,0,ORBS[k].ic];
 const orbTag=o=>ORBS[o]?' '+ORBS[o].ic:(o?' 🔮':'');
 let ORBON='';
@@ -839,6 +843,7 @@ house(20,38,6,'B');house(38,38,6,'R');house(48,38,6,'U');
   {x:55.5*TS,y:4.7*TS,name:'하얀 문',type:'skydoor',invisible:1,lines:['…굳게 닫혀 있다.','문 너머에서 희미한 빛이 새어 나온다. 아직은 열 수 없을 것 같다.']},
   {x:30*TS,y:28.4*TS,name:'마을 표지판',type:'sign',sign:'village'},
   {x:24.5*TS,y:18.7*TS,name:'의뢰 게시판',type:'board',color:'#795548',hat:'#5d4037',hatType:'',board:1},
+  {x:28.2*TS,y:51.9*TS,type:'prop',w:62,h:26,stand:12,bg:'#8f7118',edge:'#5d4037',lines:[['↑ 은행 입구',10,'#fffde7']]},
   {x:14.8*TS,y:34.3*TS,type:'prop',w:96,h:28,stand:16,bg:'#8b5a2b',edge:'#5d3a1a',wood:1,lines:[['← 들어오는 곳',11,'#fff3e0']]},
   {x:AUCX*TS,y:AUCY*TS,name:'경매인 하몬',type:'auction',color:'#4a148c',hat:'#ffd740',hatType:'wiz',beard:1},
   {x:40.5*TS,y:33.4*TS,name:'요리사 쿡',type:'cook',color:'#fafafa',hat:'#fff',hatType:'cap'},
@@ -856,7 +861,7 @@ house(20,38,6,'B');house(38,38,6,'R');house(48,38,6,'U');
  npcs.forEach(n=>{const tx=Math.floor(n.x/TS),ty=Math.floor((n.y-4)/TS);if(['#','r'].includes(t[ty][tx]))t[ty][tx]='.';});
  t[21][0]=t[22][0]='M';
  return{name:'평화의 마을',key:'village',w,h,t,safe:1,
-  portals:[{look:'gate',x:59*TS+8,y:22*TS,to:'field',tx:2*TS,ty:16*TS+16,label:'들판'},{x:41.5*TS,y:41.9*TS,to:'house',tx:5.5*TS,ty:6.2*TS,door:1},{x:51.5*TS,y:19.9*TS,to:'police',tx:7*TS,ty:7.4*TS,door:1},{x:23.5*TS,y:32.9*TS,to:'cafe',tx:6*TS,ty:7.4*TS,door:1},{x:23.5*TS,y:41.9*TS,to:'plain',tx:1500*TS,ty:1500*TS,door:1},{x:11.5*TS,y:32.9*TS,to:'casino',tx:8*TS,ty:8*TS,door:1},{look:'mine',x:TS+6,y:22*TS,to:'mine',tx:22*TS,ty:26.6*TS,label:'⛏ 광산'}],
+  portals:[{look:'gate',x:59*TS+8,y:22*TS,to:'field',tx:2*TS,ty:16*TS+16,label:'들판'},{x:41.5*TS,y:41.9*TS,to:'house',tx:5.5*TS,ty:6.2*TS,door:1},{x:51.5*TS,y:19.9*TS,to:'police',tx:7*TS,ty:7.4*TS,door:1},{x:30.5*TS,y:48.9*TS,to:'bank',tx:7*TS,ty:7.4*TS,door:1},{x:23.5*TS,y:32.9*TS,to:'cafe',tx:6*TS,ty:7.4*TS,door:1},{x:23.5*TS,y:41.9*TS,to:'plain',tx:1500*TS,ty:1500*TS,door:1},{x:11.5*TS,y:32.9*TS,to:'casino',tx:8*TS,ty:8*TS,door:1},{look:'mine',x:TS+6,y:22*TS,to:'mine',tx:22*TS,ty:26.6*TS,label:'⛏ 광산'}],
   npcs,
   labels:[{x:10*TS,y:6*TS-4,t:'촌장의 집'},{x:22*TS,y:6*TS-4,t:'📚 마법 도서관'},{x:38*TS,y:6*TS-4,t:'🛒 상점'},{x:49*TS,y:6*TS-4,t:'⚒ 대장간'},{x:11.5*TS,y:16*TS-4,t:'🛏 여관'},{x:11*TS,y:29*TS-4,t:'도박장'},{x:45*TS,y:16*TS-4,t:'⚜ 전직의 전당'},{x:51.5*TS,y:16*TS-4,t:'🚓 파출소'},{x:39*TS,y:29*TS-4,t:'🍳 요리점'},{x:23*TS,y:29*TS-4,t:'☕ 카페'},{x:30.5*TS,y:45*TS-4,t:'🏦 은행 (입구는 아래)'},{x:23*TS,y:38*TS-4,t:'🌾 바람이 새어 나오는 집'}],
   spawns:[],start:{x:30*TS,y:25*TS}};
@@ -908,16 +913,16 @@ function makeBank(){const w=14,h=10,t=grid(w,h,'H');rect(t,0,0,w,2,'G');rect(t,1
   labels:[{x:7*TS,y:2*TS+4,t:'🏦 도박 은행'}],spawns:[],start:{x:7*TS,y:7.4*TS}};}
 const DAY=86400000,DEP_MAX=10000000000; // 예금 100억까지
 const loanMax=()=>Math.max(100000,P.lv*50000);
-function bankSettle(){if(!P||P.flags.bankGone)return 0;const B=P.bank||(P.bank={dep:0,loan:0,t:Date.now()});
- if(!(B.t>0)||B.t>Date.now()+60000)B.t=Date.now(); // t가 없거나 이상하면(0·NaN·미래) 지금으로 → 이자 폭주 방지
- if(P.labor){B.t=Date.now();return 0;} // 강제 노동 중에는 이자가 더 붙지 않는다 (광산에서 갚는 중)
- const n=Math.floor((Date.now()-B.t)/DAY);if(n<=0)return 0;
+function bankSettle(){if(!P)return 0;const B=P.bank||(P.bank={dep:0,loan:0,t:srvNow()});
+ if(!(B.t>0)||B.t>srvNow()+60000)B.t=srvNow(); // t가 없거나 이상하면(0·NaN·미래) 지금으로 → 이자 폭주 방지
+ if(P.labor){B.t=srvNow();return 0;} // 강제 노동 중에는 이자가 더 붙지 않는다 (광산에서 갚는 중)
+ const n=Math.floor((srvNow()-B.t)/DAY);if(n<=0)return 0;
  const d0=B.dep,l0=B.loan;
  if(B.dep>0)B.dep=Math.min(DEP_MAX,Math.floor(B.dep*Math.pow(1.05,n)));
  if(B.loan>0){const cap=Math.max(B.loan,(B.prin||B.loan)*2);B.loan=Math.min(cap,Math.ceil(B.loan*Math.pow(1.06,n)));} // 빌린 원금의 2배를 넘게 갚지는 않게
  B.t+=n*DAY;
  if(d0||l0)log(`🏦 은행 ${n}일치 이자: 예금 +${(B.dep-d0).toLocaleString()}G${B.loan?` · 대출 이자 +${(B.loan-l0).toLocaleString()}G`:''}`);return n;}
-function bankHtml(){bankSettle();const B=P.bank,left=DAY-((Date.now()-B.t)%DAY),hh=Math.floor(left/3600000),mm=Math.floor(left%3600000/60000);
+function bankHtml(){bankSettle();const B=P.bank,left=DAY-((srvNow()-B.t)%DAY),hh=Math.floor(left/3600000),mm=Math.floor(left%3600000/60000);
  return `<div>💰 지갑 <b>${P.gold.toLocaleString()}</b> G</div>
  <div class="row" style="display:block"><b style="color:#7dff7d">💵 예금 ${B.dep.toLocaleString()} G</b><small>하루에 5%씩 이자가 붙어요 (예금은 ${DEP_MAX.toLocaleString()}G까지)</small></div>
  <div class="row" style="display:block"><b style="color:${B.loan?'#ff8a80':'#ccc'}">💳 대출 ${B.loan.toLocaleString()} G</b><small>하루에 6%씩 이자가 불어나요 · 빌릴 수 있는 한도 ${loanMax().toLocaleString()}G (레벨 × 5만)</small></div>
@@ -2383,7 +2388,7 @@ function aucHtml(){if(!NET.token||!NET.srv)return'<div>서버 계정으로 접�
  else{const L=AUCV.list.filter(r=>r.s===NET.uid||r.b===NET.uid);if(!L.length)h+='<div style="color:#b7a6d9">올리거나 입찰한 경매가 없어요</div>';
   for(const r of L){const mine=r.s===NET.uid;h+=row(`<div class="t">${aucName(r.it)}<small>${mine?'내가 올림':'내가 최고 입찰'} · ⏰ <span class="aucT" data-e="${r.end}">${fmtS(aucLeft(r))}</span> 남음</small><small>${r.bid?`현재 ${r.bid.toLocaleString()} G · ${esc(r.bn)}`:`시작가 ${r.start.toLocaleString()} G · 입찰 없음`}</small></div>`,mine&&!r.bid?`<button class="btn" data-acan="${r.id}">취소</button>`:'');}}
  return h;}
-function aucErr(e){return{low:'다른 사람이 먼저 더 높게 입찰했어요. 새로고침해 주세요',gone:'이미 끝난 경매예요',self:'내 물건에는 입찰할 수 없어요',top:'이미 최고 입찰자예요',max:'경매는 한 사람당 10개까지 올릴 수 있어요',has_bid:'입찰이 들어온 경매는 취소할 수 없어요',too_many_requests:'너무 빨라요. 잠시 뒤에 해 주세요'}[e]||'잠시 뒤에 다시 해 주세요';}
+function aucErr(e){return{low:'다른 사람이 먼저 더 높게 입찰했어요. 새로고침해 주세요',gone:'이미 끝난 경매예요',self:'내 물건에는 입찰할 수 없어요',alt:'같은 기기에서 접속한 계정(부계정)의 물건에는 입찰할 수 없어요',top:'이미 최고 입찰자예요',max:'경매는 한 사람당 10개까지 올릴 수 있어요',has_bid:'입찰이 들어온 경매는 취소할 수 없어요',too_many_requests:'너무 빨라요. 잠시 뒤에 해 주세요'}[e]||'잠시 뒤에 다시 해 주세요';}
 function aucBind(B){const on=(a,f)=>B.querySelectorAll('['+a+']').forEach(b=>b.onclick=()=>f(b.getAttribute(a)));
  on('data-av',v=>{AUCV.v=v;renderMenu();});on('data-arf',()=>aucLoad());on('data-adur',v=>{const p=$('aucP'),q=$('aucN');if(p&&AUCV.sel)AUCV.sel.price=+p.value;if(q&&AUCV.sel)AUCV.sel.n=+q.value;AUCV.dur=+v;renderMenu();});on('data-acx',()=>{AUCV.sel=null;renderMenu();});
  on('data-asel',v=>{const[k,id]=v.split(':');if(k==='g'){const e=P.bag[+id];if(!e)return;AUCV.sel={k,i:+id,id:e.id,plus:e.plus|0,max:1};}else{const src=k==='m'?P.mats:P.pots;AUCV.sel={k,id,max:src[id]|0};}renderMenu();});
@@ -2398,7 +2403,7 @@ function aucBind(B){const on=(a,f)=>B.querySelectorAll('['+a+']').forEach(b=>b.o
   AUCV.sel=null;AUCV.v='mine';sfx('coin');toast('🔨 경매에 올렸어요! ('+AUC_DUR.find(d=>d[0]===AUCV.dur)[1]+')');save(true);try{netFlush();}catch(e){}aucLoad();});
  on('data-abid',async id=>{if(AUCV.busy)return;if(hasLoan()){toast('💳 돈을 빌린 상태에서는 경매장을 쓸 수 없어요');return;}const r0=AUCV.list.find(x=>x.id===id);if(!r0)return;const amt=Math.floor(+(($('ab_'+id)||{}).value)||0);
   if(amt<aucNeed(r0)){toast(`최소 ${aucNeed(r0).toLocaleString()} G 이상 입찰해야 해요`);return;}if(P.gold<amt){toast('💰 골드가 모자라요');return;}
-  AUCV.busy=1;const r=await netApi('/api/rpg/auc/bid',{id,amt,n:P.name}).catch(()=>({}));AUCV.busy=0;
+  AUCV.busy=1;const r=await netApi('/api/rpg/auc/bid',{id,amt,n:P.name,dv:DEVID}).catch(()=>({}));AUCV.busy=0;
   if(!r.ok){toast('🔨 '+aucErr(r.j&&r.j.error));aucLoad();return;}
   P.gold-=amt;sfx('coin');toast(`🔨 ${amt.toLocaleString()} G 입찰! (더 높은 입찰이 오면 돌려받아요)`);save(true);try{netFlush();}catch(e){}aucLoad();});
  on('data-acan',async id=>{const r=await netApi('/api/rpg/auc/cancel',{id}).catch(()=>({}));if(!r.ok){toast('🔨 '+aucErr(r.j&&r.j.error));return;}toast('경매를 취소했어요 · 물건은 곧 돌아와요');aucLoad();});}
@@ -4387,7 +4392,7 @@ async function rankTalk(n){
  if(dlgState||!$('menu').classList.contains('hidden')||!P||P.dead)return;
  if(!j||!Array.isArray(j.gold)){dialog(n.name,['허허, 지금은 소식이 닿질 않는구먼. 잠시 뒤에 다시 물어보게.']);return;}
  RK.d=j;RK.g=gt;openMenu('rank');}
-const RKCAT=[['pw','💪 강함'],['lv','⭐ 레벨'],['gold','💰 돈'],['pv','⚔ 결투'],['guild','🛡 길드']];
+const RKCAT=[['pw','💪 강함'],['lv','⭐ 레벨'],['gold','💰 돈'],['debt','💸 빚'],['pv','⚔ 결투'],['guild','🛡 길드']];
 function rankHtml(){const j=RK.d||{},c=RK.c,md=i=>['🥇','🥈','🥉'][i]||(i+1);const who=a=>esc(a.name)+(a.nick&&a.nick!==a.name?` <span style="opacity:.6">(${esc(a.nick)})</span>`:'');
  let h='<div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px">'+RKCAT.map(([k,t])=>`<button class="btn${k===c?' gold':''}" data-rk="${k}" style="flex:1 0 30%;padding:6px 2px;font-size:12px">${t}</button>`).join('')+'</div>';
  const desc={pw:'공격력·방어력·체력을 합친 전투력 순위',lv:'레벨 순위',gold:'가진 돈 순위',debt:'은행 빚이 많은 순위 (갚을 돈)',pv:'결투 승리 순위',guild:'길드 레벨·포인트 순위'}[c];
@@ -4887,7 +4892,7 @@ function renderMenu(){
  }else if(menuTab==='gamble'){
   const luck=P.st.luck;
   h=`<div>💰 <b id="gGold">${P.gold.toLocaleString()}</b> G ${luck?`· 🍀 행운 +${luck}%`:''}</div>
-  <div class="row" style="display:block"><b style="color:#ffe9a8">🪙 동전 던지기</b><small>앞면이면 2배! 승률 ${coinOdds().toFixed(0)}%</small><div class="coin" id="coin">🪙</div><div style="display:flex;gap:4px;flex-wrap:wrap">${[10,50,100,500].map(v=>`<button class="btn gold" data-bet="${v}">${v}G</button>`).join('')}<button class="btn red" data-bet="all">올인!</button></div><div id="gRes" style="margin-top:6px;min-height:20px"></div></div>
+  <div class="row" style="display:block"><b style="color:#ffe9a8">🪙 동전 던지기</b><small>앞면이면 2배! 승률 ${coinOdds().toFixed(0)}% · 🏦 은행 예금도 걸려요</small><div class="coin" id="coin">🪙</div><div style="display:flex;gap:4px;flex-wrap:wrap">${[10,50,100,500].map(v=>`<button class="btn gold" data-bet="${v}">${v}G</button>`).join('')}<button class="btn red" data-bet="all">올인!</button></div><div id="gRes" style="margin-top:6px;min-height:20px"></div></div>
   <div class="row" style="display:block"><b style="color:#ffe9a8">📦 랜덤 장비 상자 — 300G</b><small>꽝 25% · 일반 45% · 희귀 22% · 영웅 7% · <span class="r4">전설 1%</span></small><div style="margin-top:6px"><button class="btn gold" id="gBox" ${P.gold<300?'disabled':''}>상자 열기</button> <span id="gBoxRes"></span></div></div>
   <div style="color:#b7a6d9;font-size:12px;margin-top:6px">🔨 장비 강화는 대장장이 볼프에게 · 🎰 슬롯머신·빙글판은 카지노 안에서!</div>`;
  }
@@ -4959,8 +4964,8 @@ function renderMenu(){
  {const sm=$('sellAllM');if(sm)sm.onclick=()=>{const own=Object.keys(MATS).filter(k=>P.mats[k]>0&&MATP[k]),v=G2(own.reduce((a,k)=>a+MATP[k]*P.mats[k],0));if(!own.length)return;
    dialog('⚠ 재료 모두 팔기',[`재료를 전부 팔아요.\n받는 돈: ${v.toLocaleString()}G\n\n판 재료는 되돌릴 수 없어요. 제작이나 강화에 쓸 재료도 함께 팔려요.`],[{t:'정말 모두 팔기',c:'gold',f:()=>{const g=own.reduce((a,k)=>a+G2(MATP[k]*P.mats[k]),0);own.forEach(k=>P.mats[k]=0);P.gold+=g;INVSEL='';sfx('coin');toast('💰 재료를 팔아 '+g.toLocaleString()+'G를 받았어요');save(true);renderMenu();}},{t:'취소',f:()=>renderMenu()}]);};}
  B.querySelectorAll('[data-sell]').forEach(b=>b.onclick=()=>{const i=+b.dataset.sell,e=P.bag[i],it=ITEMS[e.id];P.gold+=G2(1)*Math.floor(it.price*.4*EARN*(1+e.plus*.3));P.bag.splice(i,1);sfx('coin');renderMenu();});
- B.querySelectorAll('[data-bet]').forEach(b=>b.onclick=()=>{if(b.dataset.bet!=='all'){coinFlip(b.dataset.bet);return;}
-  dialog('⚠️ 올인 경고',['정말 올인할까요?',`가진 골드 ${P.gold.toLocaleString()}G 를 전부 겁니다.`,'뒷면이 나오면 전부 잃고, 되돌릴 수 없어요!'],[{t:'올인!',c:'red',f:()=>coinFlip('all')},{t:'취소'}]);});
+ B.querySelectorAll('[data-bet]').forEach(b=>b.onclick=()=>{if(b.dataset.bet!=='all'){coinFlip(b.dataset.bet);return;}bankSettle();const tot=P.gold+((P.bank&&P.bank.dep)||0);
+  dialog('⚠️ 올인 경고',['정말 올인할까요?',`가진 골드 ${P.gold.toLocaleString()}G + 은행 예금 ${((P.bank&&P.bank.dep)||0).toLocaleString()}G = 총 ${tot.toLocaleString()}G 를 전부 겁니다.`,'뒷면이 나오면 전부 잃고, 되돌릴 수 없어요!'],[{t:'올인!',c:'red',f:()=>coinFlip('all')},{t:'취소'}]);});
  const gb=$('gBox');if(gb)gb.onclick=openBox;
  B.querySelectorAll('[data-enh]').forEach(b=>b.onclick=()=>enhance(b.dataset.enh));
  const ms=$('mSave');if(ms)ms.onclick=()=>{save();ms.textContent='✅ 저장됨';};
@@ -5408,8 +5413,8 @@ setInterval(drawMap,200);
 // ================= 도박 =================
 let gambling=false;
 function coinFlip(bet){
- if(gambling)return;let v=bet==='all'?P.gold:+bet;if(v<=0||P.gold<v){$('gRes').textContent='골드가 부족해!';return;}
- gambling=true;P.gold-=v;const c=$('coin');c.classList.add('flip');$('gRes').textContent='빙글빙글…';sfx('shoot');
+ if(gambling)return;bankSettle();const dep=(P.bank&&P.bank.dep)||0;let v=bet==='all'?P.gold+dep:+bet;if(v<=0||P.gold+dep<v){$('gRes').textContent='골드가 부족해!';return;}
+ gambling=true;{const g=Math.min(P.gold,v);P.gold-=g;if(v>g)P.bank.dep-=v-g;}const c=$('coin');c.classList.add('flip');$('gRes').textContent='빙글빙글…';sfx('shoot');
  setTimeout(()=>{c.classList.remove('flip');const win=Math.random()*100<coinOdds();
   if(win){P.gw=(P.gw||0)+1;P.gold+=v*2;c.textContent='🌕';$('gRes').innerHTML=`<span style="color:#7dff7d">앞면! +${v}G 획득 🎉</span>`;sfx('win');}
   else{c.textContent='🌑';$('gRes').innerHTML=`<span style="color:#ff8a8a">뒷면… ${v}G 잃음</span>`;sfx('lose');saveLoss();}
@@ -5607,7 +5612,7 @@ addEventListener('resize',()=>{if(!$('tut').classList.contains('hidden'))tutShow
 // 게임에서 오류가 나면 관리자 알림으로 보낸다 (버그 찾기용, 1분에 한 번)
 let CERR_T=0;function cerr(m){try{if(Date.now()-CERR_T<60000||!NET.sock)return;CERR_T=Date.now();NET.sock.emit('cerr',{m:String(m).slice(0,300)});}catch(e){}}
 addEventListener('error',ev=>cerr((ev.message||'error')+' @'+(ev.lineno||0)+':'+(ev.colno||0)));addEventListener('unhandledrejection',ev=>cerr('promise: '+((ev.reason&&ev.reason.message)||ev.reason)));
-const PATCH={v:'2026-12-04h',title:'📜 패치노트 · 12월 4일',lines:['😈 악마 무기 대폭 강화: 강화 안 한 악마 무기가 +8 거미 무기보다 세요','🏦 도박 은행이 문을 닫았어요 · 예금은 돌려주고 남은 빚은 골드에서 갚아요 (마을 아래쪽 은행 입구도 없어졌어요)','🪙 동전 올인을 누르면 경고창이 떠요','👵 Lv50 이상은 꽃집 할머니에게 맞으면 한 방에 쓰러져요… 꽃밭 조심!','🎵 천상 지역에 천사 노래, 타락한 구름바다·성소에 악마 노래가 나와요','😈 악마 무기 7종 (9단계) · 빛의 대장장이 오리엘 · 악마의 뿔 250 + 타락한 깃털 60 + 타락한 심장 3 + 50만 G','😇 대천사 세라핌이 퀘스트를 줘요 (어둠의 정찰 → 끝없는 소환 → 타락한 형제)','🧭 길안내가 새 사냥터와 NPC 퀘스트(대천사·설산·해저)도 자동으로 알려 줘요','🪽 타락한 천사가 「타락한 성소」 보스방으로 옮겨 갔어요 · 타락한 구름바다 제단 위쪽 문으로 들어가요','😈 악마의 뿔 등 재료가 안 주워지고 화면이 멈추던 버그 수정 (천상 지역에서 빈 장비가 떨어지던 문제)','📶 공격·피해 신호를 묶어 보내서 여럿이 싸울 때 렉이 줄었어요','🛠 타락한 천사와 싸울 때 몹이 멈추거나 순간이동하던 문제 수정 (보스 공격 신호를 묶어서 보내요)','🩸 흡혈의 구슬 재료 변경: 모기 피 3000개 + 🦟 모기 침 60개 + 3000만 G (모기 침은 모기에게서 2% 확률로만 나와요)','📯 레드 드래곤을 잡았는데 뿔이 사라진 경우 다시 돌려줘요','🌑 천상 마을 서쪽 문 너머에 「타락한 구름바다」가 열렸어요 · 😈 작은 악마 Lv210 · 🪽 타락한 천사 Lv230 (아주 강해요! 여럿이 도전하세요) · 드랍: 😈 악마의 뿔 · 🪶 타락한 깃털 · 🖤 타락한 심장','🔮 구슬 장인 사피라가 구슬을 만들어 줘요 · ☠ 독 · 🔥 화염 · ❄ 서리 · 🩸 흡혈 · ⚡ 번개 · 🌑 암흑 · 🔮 골렘 · 만든 구슬은 소모품이라 거래할 수 있고, 「사용하기」를 누르고 두 번 확인하면 낀 무기에 영구히 발라져요 (되돌릴 수 없어요)','⭐ 레벨 제한이 Lv240으로 늘었어요','🪙 동전 던지기 승률은 행운이 아무리 높아도 최대 60%예요','🎯 저격수 공격력을 원래대로 되돌렸어요','🤝 거래창이 안 열리던 문제 · 🪪 알 수 없는 물건도 거래할 수 있게 · 📜 동승 중 귀환서']}; // 최신 2개만 보여 준다
+const PATCH={v:'2026-12-04i',title:'📜 패치노트 · 12월 4일',lines:['🏦 도박 은행이 다시 문을 열었어요 (이자는 서버 시간으로 계산해요)','🚫 같은 기기에서 접속한 계정(부계정)끼리는 거래·경매 입찰을 할 수 없어요','🔮 구슬 제작 비용 10배','😈 악마 무기 대폭 강화: 강화 안 한 악마 무기가 +8 거미 무기보다 세요','🪙 동전 올인을 누르면 경고창이 떠요','👵 Lv50 이상은 꽃집 할머니에게 맞으면 한 방에 쓰러져요… 꽃밭 조심!','🎵 천상 지역에 천사 노래, 타락한 구름바다·성소에 악마 노래가 나와요','😈 악마 무기 7종 (9단계) · 빛의 대장장이 오리엘 · 악마의 뿔 250 + 타락한 깃털 60 + 타락한 심장 3 + 50만 G','😇 대천사 세라핌이 퀘스트를 줘요 (어둠의 정찰 → 끝없는 소환 → 타락한 형제)','🧭 길안내가 새 사냥터와 NPC 퀘스트(대천사·설산·해저)도 자동으로 알려 줘요','🪽 타락한 천사가 「타락한 성소」 보스방으로 옮겨 갔어요 · 타락한 구름바다 제단 위쪽 문으로 들어가요','😈 악마의 뿔 등 재료가 안 주워지고 화면이 멈추던 버그 수정 (천상 지역에서 빈 장비가 떨어지던 문제)','📶 공격·피해 신호를 묶어 보내서 여럿이 싸울 때 렉이 줄었어요','🛠 타락한 천사와 싸울 때 몹이 멈추거나 순간이동하던 문제 수정 (보스 공격 신호를 묶어서 보내요)','🩸 흡혈의 구슬 재료 변경: 모기 피 3000개 + 🦟 모기 침 60개 + 3000만 G (모기 침은 모기에게서 2% 확률로만 나와요)','📯 레드 드래곤을 잡았는데 뿔이 사라진 경우 다시 돌려줘요','🌑 천상 마을 서쪽 문 너머에 「타락한 구름바다」가 열렸어요 · 😈 작은 악마 Lv210 · 🪽 타락한 천사 Lv230 (아주 강해요! 여럿이 도전하세요) · 드랍: 😈 악마의 뿔 · 🪶 타락한 깃털 · 🖤 타락한 심장','🔮 구슬 장인 사피라가 구슬을 만들어 줘요 · ☠ 독 · 🔥 화염 · ❄ 서리 · 🩸 흡혈 · ⚡ 번개 · 🌑 암흑 · 🔮 골렘 · 만든 구슬은 소모품이라 거래할 수 있고, 「사용하기」를 누르고 두 번 확인하면 낀 무기에 영구히 발라져요 (되돌릴 수 없어요)','⭐ 레벨 제한이 Lv240으로 늘었어요','🪙 동전 던지기 승률은 행운이 아무리 높아도 최대 60%예요','🎯 저격수 공격력을 원래대로 되돌렸어요','🤝 거래창이 안 열리던 문제 · 🪪 알 수 없는 물건도 거래할 수 있게 · 📜 동승 중 귀환서']}; // 최신 2개만 보여 준다
 function patchNote(){let seen='';try{seen=localStorage.getItem('dpm_patch')||'';}catch(e){}if(seen===PATCH.v)return;try{localStorage.setItem('dpm_patch',PATCH.v);}catch(e){}setTimeout(()=>{if(!P)return;if(dlgState){setTimeout(patchNote2,4000);return;}patchNote2();},1800);}
 function patchNote2(){if(!P||dlgState)return;dialog(PATCH.title,[PATCH.lines]);}
 function startGame(isNew){
@@ -5627,10 +5632,7 @@ function startGame(isNew){
  enterMap('village',30*TS,25*TS); // 새로고침하면 항상 마을에서 시작
  if(P.dead||!(P.hp>0)){P.dead=false;calc();P.hp=P.st.hp;P.mp=P.st.mp;} // 죽은 채로 저장됐으면 마을에서 살려서 시작
  if(!P.flags.bankFix1){P.flags.bankFix1=1;const B=P.bank;if(B&&(B.loan>0||P.labor)){B.loan=0;B.prin=0;delete B.lt;P.labor=0;$('laborBox')&&$('laborBox').classList.add('hidden');setTimeout(()=>dialog('🏦 은행 오류 복구',['대출 이자 계산에 문제가 있어서, 지금 남아 있던 빚을 모두 정리했어요.','강제 노동 중이었다면 풀려났어요. 불편을 드려 미안해요!']),1800);}}
- if(!P.flags.bankGone){P.flags.bankGone=1;const B=P.bank;let dep=0,loan=0;if(B){dep=Math.max(0,Math.floor(B.dep||0));loan=Math.max(0,Math.floor(B.loan||0));}
-  P.gold+=dep;const pay=Math.min(P.gold,loan);P.gold-=pay;P.bank={dep:0,loan:0,t:Date.now()};P.labor=0;$('laborBox')&&$('laborBox').classList.add('hidden');
-  if(dep||loan)setTimeout(()=>dialog('🏦 은행 폐업',['도박 은행이 문을 닫았어요.',dep?`맡겨 둔 예금 ${dep.toLocaleString()}G는 전부 돌려받았어요.`:'맡긴 돈은 없었어요.',loan?`남아 있던 빚 ${loan.toLocaleString()}G 중 ${pay.toLocaleString()}G는 골드에서 갚았어요${loan>pay?' (모자란 만큼은 없던 일로 해요)':''}. 강제 노동도 풀려요.`:'빚도 없어요.']),1800);save(true);}
- mineWipe();setTimeout(attendCheck,2500);
+ bankSettle();mineWipe();setTimeout(attendCheck,2500);
  if(inJail())enterMap('police',11.5*TS,4*TS);
  if(blocked(P.x,P.y,8)){P.x=map.start.x;P.y=map.start.y;}
  NET.srv=!!(NET.on&&NET.token&&!NET.stopped);paused=false;NET.playing=true;netConnect();if(isNew)save(true);
@@ -5643,7 +5645,7 @@ function startGame(isNew){
 function netLogout(){NET.token=null;NET.cloud=null;NET.uid='';NET.live=false;try{localStorage.removeItem('dobakrpg_session');}catch(e){}if(NET.sock){try{NET.sock.disconnect();}catch(e){}NET.sock=null;}NET.others.clear();}
 async function netApi(path,body){const o={method:body?'POST':'GET',cache:'no-store',headers:{}};if(NET.token)o.headers.Authorization='Bearer '+NET.token;if(body){o.headers['Content-Type']='application/json';o.body=JSON.stringify(body);}
  const r=await fetch(NET.base+path,o);let j=null;try{j=await r.json();}catch(e){}return{status:r.status,ok:r.ok,j:j||{}};}
-async function netCloud(){const r=await netApi('/api/rpg/save');if(r.status===401){netLogout();return false;}if(!r.ok)return false;NET.uid=r.j.id;NET.admin=!!r.j.admin;NET.grants=Array.isArray(r.j.grants)?r.j.grants:[];NET.nick=r.j.nick||'';NET.cloud=r.j.save||null;NET.saveT=+r.j.t||0;NET.cloudOk=true;return true;}
+async function netCloud(){const r=await netApi('/api/rpg/save');if(r.status===401){netLogout();return false;}if(!r.ok)return false;if(+r.j.now>0){SRVT.at=+r.j.now;SRVT.pf=performance.now();}NET.uid=r.j.id;NET.admin=!!r.j.admin;NET.grants=Array.isArray(r.j.grants)?r.j.grants:[];NET.nick=r.j.nick||'';NET.cloud=r.j.save||null;NET.saveT=+r.j.t||0;NET.cloudOk=true;return true;}
 const AUTHERR={exists:'이미 있는 아이디예요',bad_username:'아이디는 2~20자로 해주세요',bad_password:'비밀번호는 6자 이상이어야 해요',bad_login:'아이디 또는 비밀번호가 틀렸어요',locked:'5번 틀려서 5분 동안 잠겼어요',too_many_requests:'잠시 후 다시 시도해 주세요'};
 async function netAuth(kind){const msg=$('lMsg'),u=$('lId').value.trim(),pw=$('lPw').value;if(u.length<2){msg.textContent=AUTHERR.bad_username;return;}if(pw.length<6){msg.textContent=AUTHERR.bad_password;return;}
  msg.style.color='#c9b3ff';msg.textContent='서버에 연결하는 중…';
@@ -5656,7 +5658,7 @@ function netStop(why){if(NET.stopped)return;NET.stopped=true;NET.dirty=false;try
  setTimeout(()=>dialog('⚠ 저장 멈춤',[why+'\n\n이 기기의 예전 데이터가 서버의 최신 데이터를 덮어쓰지 않도록 이 기기에서는 저장을 멈췄어요.\n새로고침하면 서버에 있는 최신 데이터로 이어서 할 수 있어요.'],[{t:'🔄 새로고침',c:'gold',f:()=>location.reload()}]),300);}
 async function netFlush(keep){if(!NET.srv)return;if(NET.busy&&NET.dirty){NET.again=keep?2:Math.max(NET.again||0,1);return;}if(!NET.token||!NET.dirty||NET.busy||!P||NET.stopped)return;NET.busy=true;NET.dirty=false;const d=snap();
  {const ky=JSON.stringify(Object.assign({},d,{x:0,y:0,hp:0,mp:0,fx:0,fy:0}));if(!keep&&ky===NET.lastKey&&Date.now()-(NET.lastT||0)<120000){NET.busy=false;return;}NET.pendKey=ky;}
- try{const body0=JSON.stringify({save:d,base:NET.saveT||0});const r=await fetch(NET.base+'/api/rpg/save',{method:'POST',keepalive:!!keep&&body0.length<60000,headers:{'Content-Type':'application/json',Authorization:'Bearer '+NET.token},body:body0});
+ try{const body0=JSON.stringify({save:d,base:NET.saveT||0,sid:SAVESID});const r=await fetch(NET.base+'/api/rpg/save',{method:'POST',keepalive:!!keep&&body0.length<60000,headers:{'Content-Type':'application/json',Authorization:'Bearer '+NET.token},body:body0});
   if(r.ok){NET.cloud=d;NET.fail=0;NET.lastKey=NET.pendKey;NET.lastT=Date.now();try{const j=await r.json();if(j&&j.t)NET.saveT=j.t;}catch(e){}}else if(r.status===409){netStop('다른 기기에서 이 계정으로 더 최근에 저장했어요.');}else if(r.status===401){log('⚠ 로그인이 만료됐어요. 타이틀에서 다시 로그인해 주세요');NET.token=null;}else{NET.dirty=true;if(gameT-(NET.warnT||-99)>30){NET.warnT=gameT;log('⚠ 서버 저장이 안 되고 있어요 ('+r.status+'). 계속 다시 시도할게요');toast('⚠ 서버 저장 실패 — 다시 시도 중');}}
  }catch(e){NET.dirty=true;if(!(NET.fail++%10))log('⚠ 서버 저장에 실패했어요. 다시 시도할게요');}
  NET.busy=false;if(NET.again){const k=NET.again===2;NET.again=0;if(NET.dirty)netFlush(k);}}
@@ -5668,12 +5670,12 @@ async function netFresh(take){try{if(take){const r=await netApi('/api/rpg/takeov
 const SIG={k:'',g:0};
 setInterval(()=>{if(!P||!map||!NET.playing||!NET.token||NET.stopped)return;const B=P.bank||{};const k=[P.lv,P.cls,P.job,P.job3,P.sp,P.ap,JSON.stringify(P.eq),P.bag.map(x=>x.id+(x.plus||0)).join(),JSON.stringify(P.mats),JSON.stringify(P.pots),B.dep,B.loan,(P.titles||[]).length,P.ride].join('|');
  const big=Math.abs((P.gold||0)-SIG.g)>=Math.max(20000,SIG.g*.05);if(k!==SIG.k||big){const first=!SIG.k;SIG.k=k;SIG.g=P.gold||0;if(!first){save(true);netFlush();}}},2000);
-addEventListener('visibilitychange',()=>{if(document.hidden&&P&&map&&NET.playing){save(true);netFlush(true);}});
-function netFlushNow(){if(!NET.srv||!NET.token||!P||NET.stopped)return;try{const d=snap(),body=JSON.stringify(NET.busy?{save:d}:{save:d,base:NET.saveT||0});fetch(NET.base+'/api/rpg/save',{method:'POST',keepalive:body.length<60000,headers:{'Content-Type':'application/json',Authorization:'Bearer '+NET.token},body});NET.dirty=false;}catch(e){}} // 저장 중이어도 마지막 상태를 꼭 보낸다
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&P&&map&&NET.playing){save(true);netFlush(true);}});
+function netFlushNow(){if(!NET.srv||!NET.token||!P||NET.stopped)return;try{const d=snap(),body=JSON.stringify({save:d,base:NET.saveT||0,sid:SAVESID});fetch(NET.base+'/api/rpg/save',{method:'POST',keepalive:body.length<60000,headers:{'Content-Type':'application/json',Authorization:'Bearer '+NET.token},body});NET.dirty=false;}catch(e){}} // 저장 중이어도 마지막 상태를 꼭 보낸다
 addEventListener('pagehide',()=>{if(P&&map&&NET.playing){save(true);netFlushNow();}});
 function netConnect(){if(!NET.token||NET.sock)return;
  const go=()=>{if(NET.sock||!window.io)return;let chW=0,chP='';try{chW=+sessionStorage.getItem('rpgCh')||0;chP=sessionStorage.getItem('rpgChPw')||'';}catch(e){}
- const k=window.io(NET.base+'/rpg',{auth:{token:NET.token,ch:chW,pw:chP,v:PATCH.v},transports:['websocket','polling']});NET.sock=k;
+ const k=window.io(NET.base+'/rpg',{auth:{token:NET.token,ch:chW,pw:chP,v:PATCH.v,dv:DEVID},transports:['websocket','polling']});NET.sock=k;
   k.on('ch',d=>{if(!d)return;NET.ch=+d.ch||0;try{sessionStorage.setItem('rpgCh',String(NET.ch));}catch(e){}if(d.moved){ // 서버를 옮기면 저장하고 새로고침해서 깨끗하게 다시 들어간다
    toast('📡 서버 '+NET.ch+'(으)로 옮기는 중… 잠시 새로고침할게요');if(P&&P.rideOn)P.rideOn=null;try{sessionStorage.setItem('rpgAuto','1');}catch(e){}paused=true;try{save(true);}catch(e){}Promise.resolve().then(()=>netFlushWait()).catch(()=>{}).finally(()=>setTimeout(()=>location.reload(),700));}});
   k.on('takeover',async()=>{if(!P||!map||!NET.playing||NET.stopped)return;save(true);NET.again=0;for(let i=0;i<20&&NET.busy;i++)await new Promise(f=>setTimeout(f,100));await netFlush(true);NET.stopped=true;NET.dirty=false;try{k.disconnect();}catch(e){}NET.sock=null;NET.live=false;dialog('📱 다른 기기에서 접속',['다른 기기에서 이 계정으로 이어하기를 눌렀어요.\n\n여기까지의 진행은 서버에 저장했고, 이 기기에서는 저장을 멈췄어요.\n이 기기에서 계속하려면 새로고침해 주세요.'],[{t:'🔄 새로고침',c:'gold',f:()=>location.reload()}]);});
