@@ -292,7 +292,7 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 // ================= 배경음악 =================
 // 지역별 배경음악 파일
 const TRACKS={village:'village2.mp3',field:'field.mp3',plain:'field.mp3',sea:'sea.mp3',abyss:'levi.mp3',volcano:'dragon.mp3',lair:'dragon.mp3',desert:'desvillage.mp3',palace:'desvillage.mp3',dunes:'desertmid.mp3',sandstorm:'desertmid.mp3',anubislair:'anubisboss.mp3',snowvil:'village2.mp3',snowfield:'field.mp3',
- ruins:'history.mp3',grotto:'sea.mp3',mount:'castle.mp3',spiderden:'drums.mp3',clonearena:'drums.mp3',yetilair:'drums.mp3',skygate:'angel.mp3',heaven:'angel.mp3',darksky:'demon.mp3',fallenlair:'demon.mp3',
+ ruins:'history.mp3',grotto:'sea.mp3',mount:'castle.mp3',spiderden:'drums.mp3',clonearena:'drums.mp3',yetilair:'drums.mp3',skygate:'angel.mp3',heaven:'angel.mp3',darksky:'demon.mp3',fallenlair:'demon.mp3',hellgate:'demon.mp3',
  house:'village2.mp3',bank:'village2.mp3',casino:'village2.mp3',cafe:'village2.mp3',police:'village2.mp3'};
 // 목록에 없는 지역도 항상 음악이 나오게: 레이드·결투장은 전투 북소리, 나머지는 성의 역사
 const trackOf=k=>TRACKS[k]||(/^hm/.test(k)?'village2.mp3':/^raid|^arena/.test(k)?'drums.mp3':'castle.mp3');
@@ -442,7 +442,7 @@ SKILLS.godbow=[{name:'궁극의 화살',ic:'💠',lv:100,mp:45,cd:9,desc:'1초 �
 SKILLS.boweye=[{name:'화살 세례',ic:'🌧',lv:100,mp:45,cd:9,desc:'하늘로 화살을 난사해 넓은 곳에 화살 30발이 쏟아진다'},{name:'섬광 연사',ic:'🏹',lv:100,mp:30,cd:6,desc:'정면으로 화살 20발을 순식간에 연사'},{name:'바람 질주',ic:'🍃',lv:100,mp:25,cd:18,desc:'8초간 빨라지고 1.5초 무적'}];
 SKILLS.gatling=[{name:'유탄 발사기',ic:'💣',lv:100,mp:30,cd:6,desc:'폭발하는 유탄 5발 (기본 공격은 개틀링 난사)'},{name:'탄막 전개',ic:'🔥',lv:100,mp:35,cd:20,desc:'6초간 개틀링 연사 속도 2배 + 3초간 받는 피해 감소'},{name:'폭탄 포탑',ic:'💣',lv:100,mp:40,cd:18,desc:'근처 적에게 폭탄을 던지는 포탑 설치 (폭발 범위 피해 · 최대 1개)'}];
 SKILLS.headhunter=[{name:'관통 저격',ic:'🚀',lv:100,mp:40,cd:8,desc:'모든 것을 꿰뚫는 치명 저격 3연발 (기본 공격은 4배 헤드샷)'},{name:'처형',ic:'💀',lv:100,mp:35,cd:7,desc:'조준한 적 저격 · 체력 30% 이하면 엄청난 피해'},{name:'위장',ic:'🫥',lv:100,mp:25,cd:18,desc:'4초간 무적 · 다음 기본 공격 반드시 치명타'}];
-SKILLS.dumbledore=[{name:'화염 장벽',ic:'🔥',lv:100,mp:40,cd:8,desc:'지정한 곳에 5초간 타오르는 거대한 불의 벽'},{name:'수호 사슴',ic:'🦌',lv:100,mp:40,cd:8,desc:'빛나는 파란 사슴이 돌진하며 적을 꿰뚫고 날려 버림 + 체력 15% 회복'},{name:'불사조의 가호',ic:'🐦‍🔥',lv:100,mp:50,cd:40,desc:'체력 전부 회복 + 6초 무적'}];
+SKILLS.dumbledore=[{name:'화염 장벽',ic:'🔥',lv:100,mp:40,cd:8,desc:'지정한 곳에 5초간 타오르는 거대한 불의 벽'},{name:'수호 사슴',ic:'🦌',lv:100,mp:40,cd:8,desc:'빛나는 파란 사슴이 돌진하며 적을 꿰뚫고 날려 버림 + 체력 15% 회복'},{name:'불사조의 가호',ic:'🐦‍🔥',lv:100,mp:50,cd:40,desc:'체력 40% 회복 + 6초 무적'}];
 SKILLS.voldemort=[{name:'죽음의 주문',ic:'💚',lv:100,mp:50,cd:9,desc:'초록색 죽음의 저주 광선 · 모든 것을 꿰뚫는 엄청난 피해'},{name:'죽음을 먹는 자',ic:'💀',lv:100,mp:42,cd:10,desc:'저주의 장판 3초 뒤 초록 대폭발'},{name:'영혼 그릇',ic:'🐍',lv:100,mp:40,cd:45,desc:'10초 안에 쓰러지면 체력 50%로 한 번 되살아난다'}];
 SKILLS.swordemp=[{name:'마도검',ic:'🗡',lv:100,mp:45,cd:8,desc:'주변의 모든 적에게 마도검 참격을 3번 쏟아붓는다'},{name:'차원 붕괴',ic:'🌌',lv:100,mp:45,cd:10,desc:'지정한 곳의 적을 빨아들인 뒤 차원째 터뜨린다'},{name:'마검제 각성',ic:'✨',lv:100,mp:40,cd:28,desc:'10초간 피해 2배 · 빨라짐'}];
 SKILLS.spiritgod=[{name:'마그마 정령 소환',ic:'🌋',lv:100,mp:40,cd:9,desc:'폭발하는 용암탄을 던지는 마그마 정령 (화상)'},{name:'번개 정령 소환',ic:'🌩',lv:100,mp:40,cd:9,desc:'적 여럿에게 튀는 낙뢰를 떨어뜨리는 번개 정령'},{name:'정령신의 축복',ic:'✨',lv:100,mp:35,cd:24,desc:'모든 정령 체력 회복 · 10초간 정령 공격 속도 2배 · 체력 20% 회복'}];
@@ -529,6 +529,7 @@ const ITEMS={
  w_spirit4:{name:'심해 정령의 홀',slot:'weapon',cls:'spirit',atk:32,mp:70,tier:4,price:6000,craft:1},
  w_spirit5:{name:'용혼의 정령홀',slot:'weapon',cls:'spirit',atk:72,mp:160,mpr:2,tier:5,price:30000,craft:1},
  w_msword4:{name:'심연의 마검',slot:'weapon',cls:'msword',atk:33,mp:70,tier:4,price:6000,craft:1},
+ r_cerb:{name:'케르베로스 목걸이',slot:'acc',hp:400,atk:30,def:20,tier:9,price:3000000,craft:1,pct:.2},
  r4:{name:'황금 주사위',slot:'acc',luck:15,gold:50,atk:10,tier:4,price:5000},
  a_anubis:{name:'아누비스의 수의',slot:'armor',def:62,hp:750,mp:160,hpr:4,tier:6,price:80000,craft:1,heat:1,desc0:'망자의 힘이 깃든 황금 수의 · 모래열을 막아 준다'},
  a_yeti:{name:'예티 털 갑옷',slot:'armor',def:80,hp:1000,mp:200,hpr:5,tier:7,price:150000,craft:1,cold:1,desc0:'예티의 털로 짠 갑옷 · 추위를 막아 준다'},
@@ -608,23 +609,24 @@ gslime0:{name:'거대 슬라임',hp:422400,atk:1,def:20,spd:.7,r:96,exp:0,gold:[
  dummy:{name:'허수아비',hp:1e15,atk:0,def:0,spd:0,r:14,exp:0,gold:[0,0],aggro:0,noCC:1,ai:'dummy'},
  yeti:{name:'예티',hp:200000,atk:420,def:55,spd:1.6,r:40,exp:400000,split:1,gold:[120000,120000],aggro:800,boss:1,ai:'yeti'},
  imp:{name:'작은 악마',hp:42000,atk:500,def:90,spd:2.3,r:13,exp:13000,gold:[2000,2600],aggro:340,ai:'imp',fixed:1},
+ cerb:{name:'케르베로스',hp:16000000,atk:3000,def:260,spd:2.6,r:44,exp:1000000,split:1,gold:[1000000,1000000],aggro:900,boss:1,noCC:1,ai:'cerb',fixed:1},
  fangel:{name:'타락한 천사',hp:9000000,atk:2700,def:230,spd:2.4,r:34,exp:420000,split:1,gold:[400000,400000],aggro:900,boss:1,noCC:1,ai:'fangel',fixed:1},
  titan:{name:'태고의 골렘',hp:2200000,atk:1800,def:170,spd:.75,r:46,exp:150000,split:1,gold:[150000,150000],aggro:800,boss:1,noCC:1,ai:'titan'},
  fallen:{name:'타락천사',hp:40000000,atk:3200,def:200,spd:2.6,r:34,exp:3000000,split:1,gold:[500000,500000],aggro:900,boss:1,noCC:1,ai:'fallen',phases:3}
 };
-const ELV={imp:210,fangel:230,titan:200,fallen:400,raidboss:200,tiger:200,mosq:170,hopper:175,spider:190,spiderling:185,snowman:150,yeti:160,gslime0:150,gslime1:150,gslime2:150,gslime3:150,gslime4:150,gslime5:150,gslime6:150,firespirit:58,firelizard:62,lavacrab:66,golem:72,dragon:80,slime:1,wolf:3,goblin:5,skeleton:8,darkmage:9,lich:12,orc:13,direwolf:14,wraith:16,marlin:28,crab:35,leviathan:42,scorpion:100,centipede:110,mummy:120,anubis:130};for(const k in ELV)ENEMIES[k].lv=ELV[k];
+const ELV={cerb:250,imp:210,fangel:230,titan:200,fallen:400,raidboss:200,tiger:200,mosq:170,hopper:175,spider:190,spiderling:185,snowman:150,yeti:160,gslime0:150,gslime1:150,gslime2:150,gslime3:150,gslime4:150,gslime5:150,gslime6:150,firespirit:58,firelizard:62,lavacrab:66,golem:72,dragon:80,slime:1,wolf:3,goblin:5,skeleton:8,darkmage:9,lich:12,orc:13,direwolf:14,wraith:16,marlin:28,crab:35,leviathan:42,scorpion:100,centipede:110,mummy:120,anubis:130};for(const k in ELV)ENEMIES[k].lv=ELV[k];
 const ATK_MUL=1.4; // 몬스터 공격력 전체 배율
-const MATS={mblood:['모기 피','🩸','산 모기가 빨아 둔 피. 요리 재료'],sleg:['작은 다리','🦵','메뚜기·거미의 작은 다리. 바삭하게 튀기면 별미'],seye:['거미 눈','👁','거대 거미 아라크네의 눈. 아주 귀하다'],silk:['거미줄','🕸','산의 거대 거미가 뿜는 질긴 줄'],sfang:['거미 독니','🦷','거대 거미 아라크네의 독니'],aheart2:['아라크네의 심장','💜','거대 거미의 심장. 아주 드물다'],dhorn:['레드 드래곤의 뿔','📯','화염 드래곤을 쓰러뜨린 증표. 불면 깊은 소리가 울린다… (아직 아무 일도 일어나지 않는다)'],dscale:['드래곤 비늘','🔴','화염 드래곤의 단단한 비늘'],dtooth:['드래곤 이빨','🦷','용암도 씹어 먹는 이빨'],dheart:['드래곤 하트','❤️‍🔥','아직도 뜨겁게 뛰고 있다'],conch:['수상한 고동','🐚','어디에 쓰는 걸까… 귀에 대면 노랫소리가 들린다'],fish:['물고기','🐟','낚시로 잡았다'],bigfish:['큰 물고기','🐠','팔면 꽤 값이 나간다'],goldfish:['황금 잉어','🎏','전설의 물고기!'],bone:['모르간의 뼈','🦴','리치 모르간이 남긴 뼈'],slime:['슬라임의 점액','🟢','끈적끈적하다'],hide:['가죽','🟫','늑대의 가죽'],bone2:['뼈','🦴','평범한 뼈'],heart:['고블린의 심장','💗','아주 드물게 나온다'],flesh:['고블린의 살점','🥩','…먹을 수 있을까?'],scale:['비늘','🐟','바다 생물의 반짝이는 비늘'],horn:['청새치 뿔','📯','단단하고 뾰족하다'],ltooth:['큰 이빨','🦷','레비아탄의 이빨'],poisongland:['독샘','🟣','사막 전갈의 독주머니'],centleg:['지네 다리','🦿','사막 지네의 날카로운 다리'],ahide:['아누비스의 가죽','🟫','검게 빛나는 자칼의 가죽'],aheart:['아누비스의 심장','🖤','아직도 차갑게 뛰고 있다'],aspear:['아누비스의 창','🔱','황금빛 창. 너무 무거워 아무도 들 수 없다… 대장장이라면 무기로 다시 벼려 줄지도?'],yhand:['예티의 손','🖐','얼음처럼 차갑고 커다란 손'],yfur:['예티의 털','🤍','눈보다 하얀 털. 아무리 추워도 따뜻하다'],yeye:['예티의 눈','👁','푸르게 빛나는 눈. 아주 드물게 나온다'],rainbow:['무지개 꽃','🌈','천상의 구름 위에서만 피는 꽃. 아직 어디에 쓰는지 아무도 모른다'],gorb:['골렘의 구슬','🔮','골렘의 코어 깊은 곳에서 굳은 구슬. 아직 쓰는 법이 알려지지 않았다'],gshard:['골렘 파편','🪨','태고의 골렘에서 떨어져 나온 돌 조각. 희미하게 푸른 빛이 난다'],gheart:['골렘의 심장','💠','태고의 골렘 가슴에서 뛰던 코어. 아직도 따뜻하다'],ytalis:['예티의 부적','🧿','설산마을 이장이 준 부적. 잠든 예티 앞에 들이대면 예티가 깨어난다 (팔 수 없다)'],skykey:['하늘의 열쇠','🗝','메인퀘스트 2장 보상. 다섯 수호자의 봉인을 다시 잠근 증표. 하늘 어딘가의 문을 여는 열쇠 같다… 아직 아무 일도 일어나지 않는다 (팔 수 없다)'],mstinger:['모기 침','🦟','산 모기의 가늘고 단단한 침. 아주 드물게 나온다'],imphorn:['악마의 뿔','😈','작은 악마의 구부러진 뿔. 아직 열기가 남아 있다'],fdfeather:['타락한 깃털','🪶','검게 물든 천사의 깃털. 만지면 차갑다'],fheart:['타락한 심장','🖤','타락한 천사의 가슴에서 뛰던 검은 심장. 아주 드물게 나온다']};
+const MATS={ctooth:['케르베로스의 이빨','🦷','지옥문을 지키던 개의 송곳니. 아직도 뜨겁다'],mblood:['모기 피','🩸','산 모기가 빨아 둔 피. 요리 재료'],sleg:['작은 다리','🦵','메뚜기·거미의 작은 다리. 바삭하게 튀기면 별미'],seye:['거미 눈','👁','거대 거미 아라크네의 눈. 아주 귀하다'],silk:['거미줄','🕸','산의 거대 거미가 뿜는 질긴 줄'],sfang:['거미 독니','🦷','거대 거미 아라크네의 독니'],aheart2:['아라크네의 심장','💜','거대 거미의 심장. 아주 드물다'],dhorn:['레드 드래곤의 뿔','📯','화염 드래곤을 쓰러뜨린 증표. 불면 깊은 소리가 울린다… (아직 아무 일도 일어나지 않는다)'],dscale:['드래곤 비늘','🔴','화염 드래곤의 단단한 비늘'],dtooth:['드래곤 이빨','🦷','용암도 씹어 먹는 이빨'],dheart:['드래곤 하트','❤️‍🔥','아직도 뜨겁게 뛰고 있다'],conch:['수상한 고동','🐚','어디에 쓰는 걸까… 귀에 대면 노랫소리가 들린다'],fish:['물고기','🐟','낚시로 잡았다'],bigfish:['큰 물고기','🐠','팔면 꽤 값이 나간다'],goldfish:['황금 잉어','🎏','전설의 물고기!'],bone:['모르간의 뼈','🦴','리치 모르간이 남긴 뼈'],slime:['슬라임의 점액','🟢','끈적끈적하다'],hide:['가죽','🟫','늑대의 가죽'],bone2:['뼈','🦴','평범한 뼈'],heart:['고블린의 심장','💗','아주 드물게 나온다'],flesh:['고블린의 살점','🥩','…먹을 수 있을까?'],scale:['비늘','🐟','바다 생물의 반짝이는 비늘'],horn:['청새치 뿔','📯','단단하고 뾰족하다'],ltooth:['큰 이빨','🦷','레비아탄의 이빨'],poisongland:['독샘','🟣','사막 전갈의 독주머니'],centleg:['지네 다리','🦿','사막 지네의 날카로운 다리'],ahide:['아누비스의 가죽','🟫','검게 빛나는 자칼의 가죽'],aheart:['아누비스의 심장','🖤','아직도 차갑게 뛰고 있다'],aspear:['아누비스의 창','🔱','황금빛 창. 너무 무거워 아무도 들 수 없다… 대장장이라면 무기로 다시 벼려 줄지도?'],yhand:['예티의 손','🖐','얼음처럼 차갑고 커다란 손'],yfur:['예티의 털','🤍','눈보다 하얀 털. 아무리 추워도 따뜻하다'],yeye:['예티의 눈','👁','푸르게 빛나는 눈. 아주 드물게 나온다'],rainbow:['무지개 꽃','🌈','천상의 구름 위에서만 피는 꽃. 아직 어디에 쓰는지 아무도 모른다'],gorb:['골렘의 구슬','🔮','골렘의 코어 깊은 곳에서 굳은 구슬. 아직 쓰는 법이 알려지지 않았다'],gshard:['골렘 파편','🪨','태고의 골렘에서 떨어져 나온 돌 조각. 희미하게 푸른 빛이 난다'],gheart:['골렘의 심장','💠','태고의 골렘 가슴에서 뛰던 코어. 아직도 따뜻하다'],ytalis:['예티의 부적','🧿','설산마을 이장이 준 부적. 잠든 예티 앞에 들이대면 예티가 깨어난다 (팔 수 없다)'],skykey:['하늘의 열쇠','🗝','메인퀘스트 2장 보상. 다섯 수호자의 봉인을 다시 잠근 증표. 하늘 어딘가의 문을 여는 열쇠 같다… 아직 아무 일도 일어나지 않는다 (팔 수 없다)'],mstinger:['모기 침','🦟','산 모기의 가늘고 단단한 침. 아주 드물게 나온다'],imphorn:['악마의 뿔','😈','작은 악마의 구부러진 뿔. 아직 열기가 남아 있다'],fdfeather:['타락한 깃털','🪶','검게 물든 천사의 깃털. 만지면 차갑다'],fheart:['타락한 심장','🖤','타락한 천사의 가슴에서 뛰던 검은 심장. 아주 드물게 나온다']};
 const MATC={dscale:'#d32f2f',dtooth:'#fff8e1',dheart:'#ff1744',bone:'#f1ede0',slime:'#5fd35f',hide:'#8a5a2b',bone2:'#f1ede0',heart:'#ff5c8a',flesh:'#d9534f',scale:'#6fd3ff',horn:'#cfd8dc',ltooth:'#fffde7',burger:'#e0a030',yhand:'#b3e5fc',yfur:'#ffffff',yeye:'#00e5ff',ytalis:'#4fc3f7',ahide:'#3e2723',aheart:'#455a64',aspear:'#ffca28'};
 // 몬스터별 드랍: [재료, 최소, 최대, 확률]
-const DROPS={imp:[['imphorn',1,2,.7]],fangel:[['fdfeather',3,6,1],['fheart',1,1,.25]],titan:[['gshard',2,4,1],['gheart',1,1,.3],['gorb',1,1,.01]],spider:[['silk',3,6,1],['sfang',1,2,1],['sleg',4,8,1],['seye',1,1,.3],['aheart2',1,1,.1]],mosq:[['mblood',1,2,.6],['mstinger',1,1,.02]],hopper:[['sleg',1,2,.6]],yeti:[['yfur',2,5,1],['yhand',1,2,1],['yeye',1,1,.1]],anubis:[['ahide',1,5,1],['aspear',1,1,.2],['aheart',1,1,.1]],scorpion:[['poisongland',1,2,.6]],centipede:[['centleg',1,2,.6]],dragon:[['dscale',5,10,1],['dtooth',1,2,1],['dheart',1,1,.3]],firespirit:[['scale',1,2,.3]],golem:[['bone2',3,5,1]],slime:[['slime',5,5,1]],wolf:[['hide',2,3,1],['bone2',1,1,1]],goblin:[['heart',1,1,.1],['flesh',3,3,1]],skeleton:[['bone2',5,5,1]],marlin:[['horn',1,1,.2],['scale',1,3,1]],crab:[['burger',1,1,1]],leviathan:[['scale',10,13,1],['ltooth',3,4,1]]};
+const DROPS={cerb:[['ctooth',2,4,1],['imphorn',30,60,1],['fheart',1,1,.3]],imp:[['imphorn',1,2,.7]],fangel:[['fdfeather',3,6,1],['fheart',1,1,.25]],titan:[['gshard',2,4,1],['gheart',1,1,.3],['gorb',1,1,.01]],spider:[['silk',3,6,1],['sfang',1,2,1],['sleg',4,8,1],['seye',1,1,.3],['aheart2',1,1,.1]],mosq:[['mblood',1,2,.6],['mstinger',1,1,.02]],hopper:[['sleg',1,2,.6]],yeti:[['yfur',2,5,1],['yhand',1,2,1],['yeye',1,1,.1]],anubis:[['ahide',1,5,1],['aspear',1,1,.2],['aheart',1,1,.1]],scorpion:[['poisongland',1,2,.6]],centipede:[['centleg',1,2,.6]],dragon:[['dscale',5,10,1],['dtooth',1,2,1],['dheart',1,1,.3]],firespirit:[['scale',1,2,.3]],golem:[['bone2',3,5,1]],slime:[['slime',5,5,1]],wolf:[['hide',2,3,1],['bone2',1,1,1]],goblin:[['heart',1,1,.1],['flesh',3,3,1]],skeleton:[['bone2',5,5,1]],marlin:[['horn',1,1,.2],['scale',1,3,1]],crab:[['burger',1,1,1]],leviathan:[['scale',10,13,1],['ltooth',3,4,1]]};
 // 대장장이 제작법: [만들 장비, {재료:개수}, 골드]
-const RECIPES=[['w_{cls}9',{imphorn:250,fdfeather:60,fheart:3},500000],['a_hide',{hide:8,bone2:4},200],['r_slime',{slime:30},150],['a_bone',{bone2:20,hide:5},500],['r_heart',{heart:3,flesh:10},800],
+const RECIPES=[['w_{cls}9',{imphorn:250,fdfeather:60,fheart:3},500000],['r_cerb',{ctooth:8,imphorn:150},3000000],['a_hide',{hide:8,bone2:4},200],['r_slime',{slime:30},150],['a_bone',{bone2:20,hide:5},500],['r_heart',{heart:3,flesh:10},800],
  ['r_lich',{bone:6},1500],['r_horn',{horn:4,scale:6},1500],['w_{cls}5',{dscale:50,dtooth:13,dheart:3},0],['a_dragon',{dscale:100,dheart:5},0],['a_scale',{scale:35,hide:20,horn:3,ltooth:2},4000],['w_{cls}4',{ltooth:12,scale:45,horn:8,bone:4},9000],['w_{cls}6',{ahide:40,aheart:2,aspear:1},50000],['w_{cls}7',{yfur:60,yhand:15,yeye:2},100000],['a_anubis',{ahide:60,aheart:2},80000],['a_yeti',{yfur:80,yhand:20,yeye:1},150000],['w_{cls}8',{silk:80,sfang:20,seye:3},180000],['a_spider',{silk:100,sleg:60,aheart2:1},220000],['a_golem',{gshard:60,gheart:2},300000]];
 const EARN=1; // 일반 수입 배율 (원래대로)
 const MINE_K=.5,MINE_ORD=.25,LABOR_MUL=3; // 탄광 가격은 절반, 빚 없는 일반인은 거기서 또 4분의 1
 const earnG=v=>Math.floor(v*EARN+Math.random()); // 소수는 확률로 올림
-const MATP={dscale:300,dtooth:1500,dheart:6000,bone:50,slime:2,hide:6,bone2:4,heart:60,flesh:3,scale:25,horn:80,ltooth:150,fish:12,bigfish:60,goldfish:400,poisongland:600,centleg:800,ahide:3000,aheart:20000,yfur:3500,yhand:8000,yeye:30000}; // 재료 판매가 (아누비스의 창은 못 팜)
+const MATP={ctooth:500000,dscale:300,dtooth:1500,dheart:6000,bone:50,slime:2,hide:6,bone2:4,heart:60,flesh:3,scale:25,horn:80,ltooth:150,fish:12,bigfish:60,goldfish:400,poisongland:600,centleg:800,ahide:3000,aheart:20000,yfur:3500,yhand:8000,yeye:30000}; // 재료 판매가 (아누비스의 창은 못 팜)
 for(const k in MATP)MATP[k]=Math.max(1,Math.round(MATP[k]*EARN));
 const CONS={hp:['체력 물약','❤ 최대 체력의 35% 회복 · 쿨타임 10초 · 단축키 Z · 결투장에서는 못 씀',25,'❤'],mp:['마나 물약','💧 최대 마나의 35% 회복 · 쿨타임 10초 · 단축키 X · 결투장에서는 못 씀',25,'💧'],haste:['신속 물약','💨 30초간 이동·공격 속도 증가 (공격 간격 35% 짧아짐) · 쿨타임 없음',60,'💨'],scroll:['귀환서','📜 어디서든 마을로 돌아온다 · 보스 결계·드래곤 전투 중에는 못 씀',80,'📜'],seascroll:['바다마을 귀환권','🌊 어디서든 해저마을로 돌아간다 · 보스 결계·드래곤 전투 중에는 못 씀 (해저마을 상점)',150,'🌊'],desertscroll:['사막마을 귀환권','🏜 어디서든 오아시스 마을로 돌아간다 · 보스 결계 중에는 못 씀 (사막 상점)',150,'🏜'],hscroll:['천상 귀환서','✨ 어디서든 천상 마을 빛의 샘으로 돌아간다 · 2세계가 열린 사람만 · 보스전 중에는 못 씀 (천상 상점)',3000,'✨'],snowscroll:['설산마을 귀환권','❄ 어디서든 설산마을 모닥불 앞으로 돌아간다 · 보스전 중에는 못 씀 (설산마을 방한복 상인)',300,'❄'],slimejelly:['슬라임 젤리','🍮 체력 25% 회복 · 체력 물약과 쿨타임 공유(10초) · 요리사 쿡',0,'🍮'],
  grillfish:['생선구이','🐟 체력 40% · 마나 30% 회복 · 체력 물약과 쿨타임 공유 · 요리사 쿡',0,'🐟'],
@@ -789,9 +791,10 @@ const SQUESTS=[
 // 설산마을 이장의 퀘스트 (P.yq: i 몇 번째, s 진행 상태, c 따라간 발자국 수 / 처치 수)
 // 😇 대천사 세라핌의 퀘스트 (천상 마을, 2세계)
 const AQUESTS=[
- {name:'어둠의 정찰',tgt:'imp',n:30,gold:3000000,exp:600000,talk:['…드디어 말해 줄 때가 되었구나.','마을 서쪽 문 너머 「타락한 구름바다」에 작은 악마들이 들끓고 있다. 빛이 닿지 않는 곳에서 어둠이 자라고 있지.','작은 악마 30마리를 쓰러뜨리고 돌아오너라. 놈들은 불꽃을 세 갈래로 쏘니 옆으로 피하거라.'],done:'돌아왔구나. 네 몸에서 악마의 열기가 느껴진다…\n\n허나 놈들은 끝없이 나온다. 무언가가 계속 불러내고 있는 게야.'},
- {name:'끝없는 소환',tgt:'imp',n:80,gold:6000000,exp:1500000,talk:['악마들을 불러내는 자가 누구인지 알아야 한다.','작은 악마 80마리를 더 쓰러뜨리거라. 놈들의 수가 줄면, 부르는 자가 모습을 드러낼 것이다.','악마의 뿔을 모아 두거라. 빛의 대장장이 오리엘이 악마의 무기를 벼려 줄 것이다.'],done:'…역시 그랬구나. 구름바다 제단 위, 「타락한 성소」에서 날개 여섯 장의 그림자가 보였다고 한다.\n\n그는… 한때 나의 형제였다.'},
- {name:'타락한 형제',tgt:'fangel',n:1,gold:15000000,exp:4000000,give:{fheart:1},talk:['타락한 천사는 원래 빛의 대천사였다. 어둠을 너무 오래 바라보다 스스로 어둠이 되었지.','그는 깃털을 부채처럼 쏘고, 하늘에서 내리꽂히며, 반쯤 쓰러지면 악마들을 불러낸다.','혼자서는 어렵다. 동료와 함께 「타락한 성소」로 가거라. 부디… 그를 쉬게 해 다오.'],done:'…느껴진다. 형제의 날개가 마침내 고요해졌구나.\n\n고맙다, 아래 세상의 영웅이여. 그가 남긴 심장을 네게 주마. 오리엘에게 가져가면 악마의 무기를 만들 수 있을 게다.'}];
+ {name:'어둠의 정찰',tgt:'imp',n:30,gold:1000000,exp:300000,talk:['…드디어 말해 줄 때가 되었구나.','마을 서쪽 문 너머 「타락한 구름바다」에 작은 악마들이 들끓고 있다. 빛이 닿지 않는 곳에서 어둠이 자라고 있지.','작은 악마 30마리를 쓰러뜨리고 돌아오너라. 놈들은 불꽃을 세 갈래로 쏘니 옆으로 피하거라.'],done:'돌아왔구나. 네 몸에서 악마의 열기가 느껴진다…\n\n허나 놈들은 끝없이 나온다. 무언가가 계속 불러내고 있는 게야.'},
+ {name:'끝없는 소환',tgt:'imp',n:80,gold:2000000,exp:750000,talk:['악마들을 불러내는 자가 누구인지 알아야 한다.','작은 악마 80마리를 더 쓰러뜨리거라. 놈들의 수가 줄면, 부르는 자가 모습을 드러낼 것이다.','악마의 뿔을 모아 두거라. 빛의 대장장이 오리엘이 악마의 무기를 벼려 줄 것이다.'],done:'…역시 그랬구나. 구름바다 제단 위, 「타락한 성소」에서 날개 여섯 장의 그림자가 보였다고 한다.\n\n그는… 한때 나의 형제였다.'},
+ {name:'타락한 형제',tgt:'fangel',n:1,gold:5000000,exp:2000000,give:{fheart:1},talk:['타락한 천사는 원래 빛의 대천사였다. 어둠을 너무 오래 바라보다 스스로 어둠이 되었지.','그는 깃털을 부채처럼 쏘고, 하늘에서 내리꽂히며, 반쯤 쓰러지면 악마들을 불러낸다.','혼자서는 어렵다. 동료와 함께 「타락한 성소」로 가거라. 부디… 그를 쉬게 해 다오.'],done:'…느껴진다. 형제의 날개가 마침내 고요해졌구나.\n\n고맙다, 아래 세상의 영웅이여. 그가 남긴 심장을 네게 주마. 오리엘에게 가져가면 악마의 무기를 만들 수 있을 게다.'},
+ {name:'지옥문의 파수꾼',tgt:'cerb',n:1,gold:3000000,exp:1500000,give:{ctooth:2},talk:['형제가 쓰러진 뒤, 구름바다 오른쪽 아래 끝에서 땅이 갈라졌다.','그 틈은 「지옥문」으로 이어진다. 문을 지키는 것은 머리 셋 달린 개, 케르베로스다.','세 머리가 불·독·어둠을 내뿜고, 붉은 선을 따라 달려든다. 반쯤 쓰러지면 세 머리를 모아 지옥 광선을 쏜다. 선 밖으로 피하거라.'],done:'…지옥문이 잠잠해졌구나.\n\n케르베로스의 이빨을 가져가거라. 오리엘에게 악마의 뿔과 함께 가져가면 공격력과 방어력을 크게 높여 주는 목걸이를 만들어 줄 것이다.'}];
 const YQUESTS=[
  {name:'예티의 발자국',track:1,gold:30000,exp:150000,talk:['어이쿠, 이 추운 곳까지 어떻게 올라왔나? 나는 이 설산마을의 이장이라네.','요즘 밤마다 마을 오른쪽 눈밭에 사람 키만 한 발자국이 찍혀 있다네. 창고의 고기도 몽땅 사라지고 말이야.','자네가 그 발자국을 끝까지 따라가 주겠나? 발자국에 다가가면 노랗게 빛날 걸세. 끝에 무엇이 있는지만 보고 오게.'],done:'뭐라고? 발자국 끝에 거대한 예티가 잠들어 있었다고…?!\n\n역시 전설은 사실이었군. 이걸 받게. 우리 마을에 대대로 내려오는 「예티의 부적」일세.\n\n잠든 예티 앞에서 부적을 들이대면 놈이 깨어날 걸세. 단단히 준비하고 가게!'},
  {name:'설산의 주인',tgt:'yeti',n:1,gold:80000,exp:300000,talk:['예티는 눈덩이를 던지고, 눈사람을 스무 마리나 불러낸다고 하네.','그리고… 놈과 싸울 때는 탈것이 아무 소용 없다네. 직접 걸어서 싸워야 해.','부디 살아서 돌아오게!'],done:'자네가… 정말로 예티를 쓰러뜨렸군!\n\n이제 마을 창고도 안전하겠어. 고맙네, 설산의 영웅이여!\n\n(예티는 부적만 있으면 언제든 다시 깨울 수 있어요)'}];
@@ -913,7 +916,7 @@ function drawPlain(){const vw=W/SC,vh=H/SC,x0=Math.floor(cam.x/TS)-1,y0=Math.flo
  const t2=gameT*12;for(let i=0;i<3;i++){const cx=(Math.floor(cam.x/900)+i)*900+((t2+i*317)%900),cy=cam.y+80+i*170;ctx.fillStyle='rgba(0,0,0,.06)';ctx.beginPath();ctx.ellipse(cx,cy+vh*.4,120,40,0,0,7);ctx.fill();}}
 function makeBank(){const w=14,h=10,t=grid(w,h,'H');rect(t,0,0,w,2,'G');rect(t,1,2,w-2,h-3,'o');
  return{name:'🏦 은행',key:'bank',w,h,t,safe:1,portals:[{x:7*TS,y:8.7*TS,to:'village',tx:30.5*TS,ty:49.8*TS,label:'나가기'}],
-  npcs:[{x:7*TS,y:4.4*TS,name:'은행원 머니',type:'bank',color:'#263238',hat:'#ffd740',hatType:'cap'},{x:3*TS,y:4.4*TS,name:'경비원',type:'talk',color:'#37474f',hat:'#999',hatType:'helm',lines:['은행에서는 정숙해 주세요.','맡긴 돈은 하루에 5%씩, 빌린 돈은 하루에 6%씩 불어납니다.']}],
+  npcs:[{x:7*TS,y:4.4*TS,name:'은행원 머니',type:'bank',color:'#263238',hat:'#ffd740',hatType:'cap'},{x:3*TS,y:4.4*TS,name:'경비원',type:'talk',color:'#37474f',hat:'#999',hatType:'helm',lines:['은행에서는 정숙해 주세요.','맡긴 돈은 하루에 2%씩, 빌린 돈은 하루에 6%씩 불어납니다.']}],
   labels:[{x:7*TS,y:2*TS+4,t:'🏦 도박 은행'}],spawns:[],start:{x:7*TS,y:7.4*TS}};}
 const DAY=86400000,DEP_MAX=10000000000; // 예금 100억까지
 const loanMax=()=>Math.max(100000,P.lv*50000);
@@ -922,13 +925,13 @@ function bankSettle(){if(!P)return 0;const B=P.bank||(P.bank={dep:0,loan:0,t:srv
  if(P.labor){B.t=srvNow();return 0;} // 강제 노동 중에는 이자가 더 붙지 않는다 (광산에서 갚는 중)
  const n=Math.floor((srvNow()-B.t)/DAY);if(n<=0)return 0;
  const d0=B.dep,l0=B.loan;
- if(B.dep>0)B.dep=Math.min(DEP_MAX,Math.floor(B.dep*Math.pow(1.05,n)));
+ if(B.dep>0)B.dep=Math.min(DEP_MAX,Math.floor(B.dep*Math.pow(1.02,n)));
  if(B.loan>0){const cap=Math.max(B.loan,(B.prin||B.loan)*2);B.loan=Math.min(cap,Math.ceil(B.loan*Math.pow(1.06,n)));} // 빌린 원금의 2배를 넘게 갚지는 않게
  B.t+=n*DAY;
  if(d0||l0)log(`🏦 은행 ${n}일치 이자: 예금 +${(B.dep-d0).toLocaleString()}G${B.loan?` · 대출 이자 +${(B.loan-l0).toLocaleString()}G`:''}`);return n;}
 function bankHtml(){bankSettle();const B=P.bank,left=DAY-((srvNow()-B.t)%DAY),hh=Math.floor(left/3600000),mm=Math.floor(left%3600000/60000);
  return `<div>💰 지갑 <b>${P.gold.toLocaleString()}</b> G</div>
- <div class="row" style="display:block"><b style="color:#7dff7d">💵 예금 ${B.dep.toLocaleString()} G</b><small>하루에 5%씩 이자가 붙어요 (예금은 ${DEP_MAX.toLocaleString()}G까지)</small></div>
+ <div class="row" style="display:block"><b style="color:#7dff7d">💵 예금 ${B.dep.toLocaleString()} G</b><small>하루에 2%씩 이자가 붙어요 (예금은 ${DEP_MAX.toLocaleString()}G까지)</small></div>
  <div class="row" style="display:block"><b style="color:${B.loan?'#ff8a80':'#ccc'}">💳 대출 ${B.loan.toLocaleString()} G</b><small>하루에 6%씩 이자가 불어나요 · 빌릴 수 있는 한도 ${loanMax().toLocaleString()}G (레벨 × 5만)</small></div>
  <div style="font-size:12px;color:#b7a6d9">⏰ 다음 이자까지 ${hh}시간 ${mm}분</div>${B.loan>0&&B.lt?(()=>{const r=Math.max(0,LOAN_DUE-(Date.now()-B.lt)),dd=Math.floor(r/DAY),h2=Math.floor(r%DAY/3600000);return `<div style="font-size:12px;color:#ff8a80;margin-top:4px">⚠ 갚을 기한 ${dd}일 ${h2}시간 남음 · 넘기면 예금·지갑을 다 가져가고, 모자라면 광산에서 다 갚을 때까지 일해야 해요</div>`;})():''}
  <div style="display:flex;gap:4px;align-items:center;margin:8px 0">금액 <input id="bkAmt" type="number" min="1" step="100" value="1000" style="width:120px;padding:6px"> G</div>
@@ -1535,7 +1538,7 @@ function newPlayer(name,race,cls){
   q:{i:0,s:'none',c:0},flags:{},kills:0};
 }
 // 무기 위력: 내 레벨에 맞는 등급 무기를 끼면 ×1 (지금과 같은 난이도), 더 좋은 무기면 세지고 낮은 등급이면 약해진다
-const TIERP={1:1,2:1.3,3:1.7,4:2.2,5:3,6:3.6,7:4.3,8:5.1};
+const TIERP={1:1,2:1.3,3:1.7,4:2.2,5:3,6:3.6,7:4.3,8:5.1,9:5.9}; // 9: 악마 무기 (없어서 피해가 NaN이 되던 버그)
 function tierRef(lv){const T=[[1,1],[10,1],[20,1.3],[35,1.7],[55,2.2],[85,3]];if(lv>=85)return 3;for(let i=1;i<T.length;i++)if(lv<=T[i][0]){const a=T[i-1],b=T[i];return a[1]+(b[1]-a[1])*(lv-a[0])/(b[0]-a[0]);}return 1;}
 function wFacOf(id,lv){const it=ITEMS[id];const t=it&&it.slot==='weapon'?it.tier||1:1;return Math.max(.5,Math.min(1.6,Math.pow(TIERP[t]/tierRef(lv),.6)));}
 function calc(){
@@ -1545,8 +1548,10 @@ function calc(){
  if(P.eq.weapon&&P.eq.weapon.orb&&(P.eq.weapon.orb==='golem'||P.eq.weapon.orb===true))s.atk*=1.12; // 🔮 골렘의 구슬: 무기 공격력 +12%
  if(P.cls==='msword')s.atk*=1.3; // 마검사 공격력 +30% 버프
  if(P.cls==='ranger'&&P.job!=='sniper')s.atk*=1.45; // 레인저 공격력 +45% 버프 (저격수는 원래대로)
+ if(P.job==='sniper')s.atk*=.7; // 저격수 공격력 -30% 너프 (12-06)
  const j=P.job;if(j==='dark')s.atk*=1.25;if(j==='white'){s.hp*=1.25;s.hpr+=3;s.mpr+=2;}if(j==='magicbow'){s.mp+=50;s.mpr+=1;}if(j==='expert')s.atk*=1.2;if(j==='peak'){s.hp*=1.25;s.def+=10;}if(j==='assault'){s.hp*=1.2;s.spd+=.3;}if(j==='msorder'){s.atk*=1.2;s.hp*=1.15;}if(j==='ninjutsu'){s.atk*=1.15;s.spd+=.3;}
  if(P.job3){s.atk*=1.15;s.hp*=1.15;}
+ if(P.eq.acc&&ITEMS[P.eq.acc.id]&&ITEMS[P.eq.acc.id].pct){const q=ITEMS[P.eq.acc.id].pct;s.atk*=1+q;s.def*=1+q;} // 케르베로스 목걸이: 공격력·방어력 +20%
  {const F=foodOn();if(F){if(F.atk)s.atk*=1+F.atk;if(F.def)s.def*=1+F.def;if(F.spd)s.spd*=1+F.spd;}}
  if(P.monN)s.hp*=Math.pow(.995,P.monN);if((P.smU||0)>Date.now())s.atk*=1.1;if((P.dogU||0)>Date.now()){s.atk*=1.1;s.def*=1.1;} // 강아지 애정 버프 (음식과 따로)
  s.hp=Math.round(s.hp);s.mp=Math.round(s.mp);s.atk=Math.round(s.atk);s.def=Math.round(s.def);
@@ -1554,7 +1559,7 @@ function calc(){
  const pt=P.pts||{def:0,patk:0,matk:0};s.def+=pt.def;s.patk=s.atk+pt.patk;s.matk=s.atk+pt.matk;s.hatk=s.atk+2*Math.min(pt.patk,pt.matk)+Math.round(Math.abs(pt.patk-pt.matk)/3); // 반반 직업: 물리·마법을 고르게 찍어야 강하다
  P.st=s;P.pw=Math.round(Math.max(s.patk,s.matk,s.hatk)*5+s.def*3+s.hp/2);P.wf=wFacOf(P.eq.weapon&&P.eq.weapon.id,P.lv);P.hp=Math.min(P.hp,s.hp);P.mp=Math.min(P.mp,s.mp);
 }
-const CAP=240; // 레벨 제한 (관리자 제외)
+const CAP=260; // 레벨 제한 (관리자 제외)
 const coinOdds=()=>Math.min(60,35+(P.st.luck||0)*.7); // 동전 던지기 승률 (행운을 풀로 해도 최대 60%)
 const atCap=()=>P.lv>=CAP&&!P.flags.admin;
 const need=lv=>Math.floor(30*Math.pow(lv,1.6));
@@ -1647,11 +1652,22 @@ function makeDarkSky(){const w=72,h=56,t=grid(w,h,'.');const R=mulberry(2003);
  rect(t,1,48,40,3,',');rect(t,35,17,3,32,',');
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const dx=(x-36.5)/13,dy=(y-11)/7.5;if(dx*dx+dy*dy<1)t[y][x]=',';}
  for(let i=0;i<10;i++){const a=i/10*Math.PI*2+.3,px2=Math.round(36.5+Math.cos(a)*13.6),py2=Math.round(11+Math.sin(a)*8.2);if(py2>2&&py2<h-1&&!(px2>=35&&px2<=37&&py2>=17))t[py2][px2]='L';}
+ for(let y=45;y<54;y++)for(let x=60;x<71;x++)t[y][x]=x>=64&&x<=69&&y>=47&&y<=51?',':(t[y][x]==='#'||t[y][x]==='~'?'.':t[y][x]);rect(t,40,49,25,2,',');
  return{name:'🌑 타락한 구름바다',key:'darksky',w,h,t,heav:2,tier:5,pal:DARKPAL,
-  portals:[{x:1.4*TS,y:49.5*TS,to:'heaven',tx:4*TS,ty:23*TS,label:'✨ 천상 마을',look:'gate'},{x:36.5*TS,y:8*TS,to:'fallenlair',tx:17*TS,ty:25*TS,label:'🪽 타락한 성소 (보스방)',look:'gate'}],
-  npcs:[],labels:[{x:36.5*TS,y:2.8*TS,t:'🪽 타락한 천사의 제단 — 위 문이 보스방'},{x:6*TS,y:46.6*TS,t:'← 천상 마을'}],
+  portals:[{x:1.4*TS,y:49.5*TS,to:'heaven',tx:4*TS,ty:23*TS,label:'✨ 천상 마을',look:'gate'},{x:36.5*TS,y:8*TS,to:'fallenlair',tx:17*TS,ty:25*TS,label:'🪽 타락한 성소 (보스방)',look:'gate'},{x:67*TS,y:49*TS,to:'hellgate',tx:18*TS,ty:25*TS,label:'🔥 지옥문 (케르베로스 · Lv250)',look:'gate'}],
+  npcs:[],labels:[{x:36.5*TS,y:2.8*TS,t:'🪽 타락한 천사의 제단 — 위 문이 보스방'},{x:63*TS,y:53.4*TS,t:'🔥 지옥문 →'},{x:6*TS,y:46.6*TS,t:'← 천상 마을'}],
   spawns:[{type:'imp',zone:[4,40,32,47],max:7,pack:3},{type:'imp',zone:[40,20,68,42],max:9,pack:3},{type:'imp',zone:[4,4,28,30],max:7,pack:2}],
   start:{x:5*TS,y:49.5*TS}};}
+// 🔥 지옥문: 케르베로스만 있는 보스방
+const HELLPAL=['#2a1414','#301616','#241010','#3a1a18'];
+function makeHellGate(){const w=36,h=30,t=grid(w,h,'.');const R=mulberry(2006);
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const dx=(x-18)/16,dy=(y-14)/12;if(dx*dx+dy*dy>1)t[y][x]='V';else if(R()<.025)t[y][x]='O';}
+ lavaBlob(t,6,7,3,2);lavaBlob(t,30,7,3,2);lavaBlob(t,5,20,2.5,2);lavaBlob(t,31,20,2.5,2);
+ rect(t,16,24,5,6,',');rect(t,16,h-1,5,1,'V');for(let y=20;y<25;y++)for(let x=16;x<21;x++)if(t[y][x]==='O')t[y][x]='.';
+ for(let y=6;y<17;y++)for(let x=11;x<26;x++)if(t[y][x]==='O')t[y][x]='.';
+ return{name:'🔥 지옥문',key:'hellgate',w,h,t,heav:2,tier:5,volc:1,deep:1,pal:HELLPAL,
+  portals:[{x:18*TS,y:(h-1.6)*TS,to:'darksky',tx:66*TS,ty:47.6*TS,label:'나가기 (타락한 구름바다)',look:'gate'}],
+  npcs:[],labels:[{x:18*TS,y:2.6*TS,t:'— 지옥문 · 케르베로스의 둥지 —'}],spawns:[],boss:{type:'cerb',x:18*TS,y:11*TS},start:{x:18*TS,y:25*TS}};}
 // 🪽 타락한 성소: 타락한 천사만 있는 보스방 (악마는 천사가 불러낼 때만 나온다)
 function makeFallenLair(){const w=34,h=30,t=grid(w,h,'.');const R=mulberry(2005);
  border(t,'#');rect(t,0,0,w,2,'#');
@@ -1699,7 +1715,7 @@ function makeHeaven(){const w=60,h=48,t=grid(w,h,'.');const R=mulberry(2002);
   portals:[{x:30*TS,y:(h-1.4)*TS,to:'skygate',tx:17*TS,ty:5*TS,label:'천상문 (1세계로)',look:'gate'},{x:1.4*TS,y:23*TS,to:'darksky',tx:5*TS,ty:49.5*TS,label:'🌑 타락한 구름바다',look:'gate'}],
   npcs,labels:[{x:30*TS,y:1.8*TS,t:'⛪ 빛의 대성당'},{x:5.5*TS,y:20.6*TS,t:'← 타락한 구름바다 (위험!)'},{x:10*TS,y:6.8*TS,t:'🛍 천상 상점'},{x:47*TS,y:6.8*TS,t:'⚒ 빛의 대장간'},{x:11*TS,y:26.8*TS,t:'📚 천상 도서관'},{x:30*TS,y:16.6*TS,t:'✨ 빛의 광장'}],
   spawns:[],start:{x:30*TS,y:42*TS}};}
-function buildMap(k){return k==='fallenlair'?makeFallenLair():k==='darksky'?makeDarkSky():k==='skygate'?makeSkyGate():k==='heaven'?makeHeaven():k.startsWith('hm')?makeHome(k):k==='cafe'?makeCafe():k==='mount'?makeMount():k==='spiderden'?makeSpiderDen():k.startsWith('raid')?makeRaid(k):k==='snowvil'?makeSnowVil():k==='snowfield'?makeSnowField():k==='yetilair'?makeYetiLair():k==='clonearena'?makeCloneArena():k==='desert'?makeDesert():k==='palace'?makePalace():k==='dunes'?makeDunes():k==='sandstorm'?makeSandstorm():k==='anubislair'?makeAnubisLair():k==='shaft1'?makeShaft():k==='mine'?makeMine():k==='bank'?makeBank():k==='casino'?makeCasino():k==='plain'?makePlain():k==='police'?makePolice():k==='volcano'?makeVolcano():k==='lair'?makeLair():k==='grotto'?makeGrotto():k.startsWith('arena')?makeArena(k):k==='sea'?makeSea():k==='abyss'?makeAbyss():k==='house'?makeHouse():k==='village'?makeVillage():k==='field'?makeField():k==='ruins'?makeRuins():makeDungeon();}
+function buildMap(k){return k==='hellgate'?makeHellGate():k==='fallenlair'?makeFallenLair():k==='darksky'?makeDarkSky():k==='skygate'?makeSkyGate():k==='heaven'?makeHeaven():k.startsWith('hm')?makeHome(k):k==='cafe'?makeCafe():k==='mount'?makeMount():k==='spiderden'?makeSpiderDen():k.startsWith('raid')?makeRaid(k):k==='snowvil'?makeSnowVil():k==='snowfield'?makeSnowField():k==='yetilair'?makeYetiLair():k==='clonearena'?makeCloneArena():k==='desert'?makeDesert():k==='palace'?makePalace():k==='dunes'?makeDunes():k==='sandstorm'?makeSandstorm():k==='anubislair'?makeAnubisLair():k==='shaft1'?makeShaft():k==='mine'?makeMine():k==='bank'?makeBank():k==='casino'?makeCasino():k==='plain'?makePlain():k==='police'?makePolice():k==='volcano'?makeVolcano():k==='lair'?makeLair():k==='grotto'?makeGrotto():k.startsWith('arena')?makeArena(k):k==='sea'?makeSea():k==='abyss'?makeAbyss():k==='house'?makeHouse():k==='village'?makeVillage():k==='field'?makeField():k==='ruins'?makeRuins():makeDungeon();}
 function getMap(k){if(!MAPS[k]){MAPS[k]=buildMap(k);if(!MAPS[k].inf)prerender(MAPS[k]);}return MAPS[k];}
 // 길안내용: 그림은 그리지 않고 지도 모양(출구)만 만든다 (모든 지도를 그려 두면 폰 메모리가 모자라다)
 const RAWM={};function mapInfo(k){if(MAPS[k])return MAPS[k];if(!RAWM[k]){try{RAWM[k]=buildMap(k);}catch(e){RAWM[k]={portals:[]};}}return RAWM[k];}
@@ -1712,7 +1728,7 @@ function dragonIntro(){CUT.t=CUT.max=4.6;CUT.name='Lv80 화염 드래곤';CUT.su
 function enterMap(k,x,y){
  if(k==='casino'&&!window._casNote){window._casNote=1;setTimeout(()=>{if(P&&map&&map.key==='casino')toast('🎲 카지노는 게임 골드로만 즐기는 놀이예요 · 현금으로 사거나 바꿀 수 없어요');},600);}
  if(k==='sandstorm'&&P&&P.flags&&P.flags.sandmaze){const fk0=map?map.key:'';if(fk0==='dunes'){k='anubislair';x=14*TS;y=26*TS;toast('🌀 이미 깬 미로 — 바로 아누비스의 동굴로!');}else if(fk0==='anubislair'){k='dunes';x=56*TS;y=20*TS;}}
- if((k==='skygate'||k==='heaven'||k==='darksky'||k==='fallenlair')&&P&&(!skyOk()||((k==='heaven'||k==='darksky'||k==='fallenlair')&&!P.flags.w2&&!isAdm()))){k='village';x=55.5*TS;y=6.6*TS;setTimeout(()=>toast('🚪 천상문은 200레벨부터 열 수 있어요'),300);}
+ if((k==='skygate'||k==='heaven'||k==='darksky'||k==='fallenlair'||k==='hellgate')&&P&&(!skyOk()||((k==='heaven'||k==='darksky'||k==='fallenlair'||k==='hellgate')&&!P.flags.w2&&!isAdm()))){k='village';x=55.5*TS;y=6.6*TS;setTimeout(()=>toast('🚪 천상문은 200레벨부터 열 수 있어요'),300);}
  if(k==='yetilair'&&P&&!(P.mats&&P.mats.ytalis)){k='snowfield';x=null;y=null;toast('🧿 예티의 부적이 있어야 들어갈 수 있어요');}
  if((k==='snowvil'||k==='snowfield'||k==='yetilair')&&P&&P.flags)P.flags.snowvil=1;
  const fromKey=map?map.key:'';if(k==='anubislair'&&!(P.flags&&P.flags.sandmaze)){P.flags.sandmaze=1;delete MAPS.sandstorm;toast('🌀 미로를 빠져나왔다! 이제 모래폭풍 미로가 사라진다');}if(k==='shaft1'&&NET.sock)setTimeout(()=>{if(NET.sock&&map&&map.key==='shaft1')NET.sock.emit('rock:sync');},700);
@@ -1940,12 +1956,12 @@ function killEnemy(e){ // 방장(또는 혼자일 때)만 부른다
  netEv(info);rewardKill(info);
 }
 // 몬스터가 죽으면 근처에 있던 모두가 경험치·골드·퀘스트를 받는다
-const BOSSDROP={fangel:'드랍: 🪶 타락한 깃털 3~6개 · 🖤 타락한 심장 25%',titan:'드랍: 🪨 골렘 파편 2~4개 · 💠 골렘의 심장 30% · 🔮 골렘의 구슬 1%',tiger:'주간 보상 (한 주에 한 번): 💰 1,000만 G · ❤️‍🔥 드래곤 하트·🖤 아누비스의 심장·👁 예티의 눈 3개씩 · 칭호',spider:'드랍: 🕸 거미줄 3~6개 · 🦷 거미 독니 1~2개 · 🦵 작은 다리 4~8개 · 👁 거미 눈 30% · 💜 아라크네의 심장 10%',raidboss:'주간 보상 (한 주에 한 번): 💰 1,000만 G · ❤️‍🔥 드래곤 하트·🖤 아누비스의 심장·👁 예티의 눈 3개씩 · 칭호',dragon:'드랍: 🔴 드래곤 비늘 5~10개 · 🦷 드래곤 이빨 1~2개 · ❤️‍🔥 드래곤 하트 30%',lich:'드랍: 🦴 모르간의 뼈 2~3개 · 🧥 모르간의 망토 10% · 내 직업 무기 · 행운의 부적',leviathan:'드랍: 🐟 비늘 10~13개 · 🦷 큰 이빨 3~4개 · 💧 스킬 「물방울 쏘기」 30%',anubis:'드랍: 🟫 아누비스의 가죽 1~5개 · 🔱 아누비스의 창 20% · 🖤 아누비스의 심장 10%',yeti:'드랍: 🤍 예티의 털 2~5개 · 🖐 예티의 손 1~2개 · 👁 예티의 눈 10%'};
+const BOSSDROP={cerb:'드랍: 🦷 케르베로스의 이빨 2~4개 · 😈 악마의 뿔 30~60개 · 🖤 타락한 심장 30%',fangel:'드랍: 🪶 타락한 깃털 3~6개 · 🖤 타락한 심장 25%',titan:'드랍: 🪨 골렘 파편 2~4개 · 💠 골렘의 심장 30% · 🔮 골렘의 구슬 1%',tiger:'주간 보상 (한 주에 한 번): 💰 1,000만 G · ❤️‍🔥 드래곤 하트·🖤 아누비스의 심장·👁 예티의 눈 3개씩 · 칭호',spider:'드랍: 🕸 거미줄 3~6개 · 🦷 거미 독니 1~2개 · 🦵 작은 다리 4~8개 · 👁 거미 눈 30% · 💜 아라크네의 심장 10%',raidboss:'주간 보상 (한 주에 한 번): 💰 1,000만 G · ❤️‍🔥 드래곤 하트·🖤 아누비스의 심장·👁 예티의 눈 3개씩 · 칭호',dragon:'드랍: 🔴 드래곤 비늘 5~10개 · 🦷 드래곤 이빨 1~2개 · ❤️‍🔥 드래곤 하트 30%',lich:'드랍: 🦴 모르간의 뼈 2~3개 · 🧥 모르간의 망토 10% · 내 직업 무기 · 행운의 부적',leviathan:'드랍: 🐟 비늘 10~13개 · 🦷 큰 이빨 3~4개 · 💧 스킬 「물방울 쏘기」 30%',anubis:'드랍: 🟫 아누비스의 가죽 1~5개 · 🔱 아누비스의 창 20% · 🖤 아누비스의 심장 10%',yeti:'드랍: 🤍 예티의 털 2~5개 · 🖐 예티의 손 1~2개 · 👁 예티의 눈 10%'};
 // 몬스터 레벨이 내 레벨보다 낮을수록 경험치·골드가 줄어든다 (2레벨 차이까지는 100%, 그 뒤로 1레벨마다 -10%, 최소 10%)
 const lvMul=mobLv=>{const d=P.lv-mobLv;return d<=2?1:Math.max(.1,1-(d-2)*.1);};
 function rewardKill(i){
  const b=ENEMIES[i.t];if(!b)return;
- if(!i.ok&&(i.t==='fallen'||i.t==='titan'||i.t==='fangel'))bossDeathFx(i);
+ if(!i.ok&&(i.t==='fallen'||i.t==='titan'||i.t==='fangel'||i.t==='cerb'))bossDeathFx(i);
  if(i.adm){if(!i.ok)addText(i.x,i.y-70,'관리자 소환 보스 · 보상 없음','#b0bec5',12);return;} // 관리자가 소환한 보스는 경험치·골드·드랍이 없다
  if(i.ok&&i.t==='titan'&&map&&map.key==='skygate'&&P&&P.flags&&!P.flags.w2){P.flags.w2=1;save(true);setTimeout(()=>{flashA=.5;dialog('✨ 천상문',['골렘이 무너지자 문 너머로 빛의 계단이 나타났다!','이제 위쪽 문으로 2세계 「천상」에 갈 수 있어요.']);},2000);}
  for(let k=0;k<14;k++)parts.push({x:i.x,y:i.y,vx:rnd(-110,110),vy:rnd(-150,30),g:300,life:rnd(.3,.6),color:i.t==='slime'?'#5fd35f':'#ddd',s:3});
@@ -2003,7 +2019,7 @@ function hurtPlayer(d){if(BFRZ)return;
  if(P.hp<=0)die();
 }
 const CUT={t:0,max:0,name:'',sub:'',line:''};
-const BIN={fangel:['Lv230 타락한 천사','빛을 버리고 어둠의 날개를 얻은 자','…너도 이 어둠에 물들게 될 것이다','#b388ff'],lich:['Lv12 리치 모르간','던전 가장 깊은 곳의 어둠','하필... 지금이라니...','#b388ff'],leviathan:['Lv42 레비아탄','깊은 바다의 지배자','치시시시시식','#4fc3f7'],dragon:['Lv80 화염 드래곤','불타는 화산의 지배자','쿠와와왕!!','#ff7043'],spider:['Lv190 거대 거미 아라크네','산 꼭대기 동굴의 주인','사삭사삭...','#ce93d8'],yeti:['Lv160 예티','만년설에 잠들어 있던 설산의 주인','크르릉...','#e1f5fe'],titan:['Lv200 태고의 골렘','대지가 잊어버린 오래된 수호자','쿠구구구구…','#4dd0e1'],fallen:['Lv400 타락천사','빛과 어둠을 모두 삼킨 자','…드디어 왔구나, 시련을 마친 자여.','#e1bee7']};
+const BIN={cerb:['Lv250 케르베로스','지옥문을 지키는 머리 셋 달린 개','크르르르… 컹! 컹! 컹!!','#ff5252'],fangel:['Lv230 타락한 천사','빛을 버리고 어둠의 날개를 얻은 자','…너도 이 어둠에 물들게 될 것이다','#b388ff'],lich:['Lv12 리치 모르간','던전 가장 깊은 곳의 어둠','하필... 지금이라니...','#b388ff'],leviathan:['Lv42 레비아탄','깊은 바다의 지배자','치시시시시식','#4fc3f7'],dragon:['Lv80 화염 드래곤','불타는 화산의 지배자','쿠와와왕!!','#ff7043'],spider:['Lv190 거대 거미 아라크네','산 꼭대기 동굴의 주인','사삭사삭...','#ce93d8'],yeti:['Lv160 예티','만년설에 잠들어 있던 설산의 주인','크르릉...','#e1f5fe'],titan:['Lv200 태고의 골렘','대지가 잊어버린 오래된 수호자','쿠구구구구…','#4dd0e1'],fallen:['Lv400 타락천사','빛과 어둠을 모두 삼킨 자','…드디어 왔구나, 시련을 마친 자여.','#e1bee7']};
 let BFRZ=null;
 function binSeen(t){return !!(P.flags.bi&&P.flags.bi[t]);}
 function binMark(t){if(!P.flags.bi)P.flags.bi={};P.flags.bi[t]=1;save(true);}
@@ -2018,7 +2034,7 @@ function die(){if(P.horcrux>0&&!(map&&map.pvp)){P.horcrux=0;P.hp=Math.round(P.st
 function respawnTown(){const k=map&&map.key;const DES=new Set(['desert','palace','dunes','sandstorm','anubislair','clonearena']),SEA=new Set(['sea','abyss','grotto']);
  if(DES.has(k)||P.map&&DES.has(P.map))return{k:'desert',x:21*TS,y:20*TS,name:'오아시스 마을'};
  if(SEA.has(k)||P.map&&SEA.has(P.map))return{k:'sea',x:9*TS,y:15*TS,name:'해저마을'};
- if(k==='heaven'||k==='skygate'||k==='darksky'||k==='fallenlair'||P.map==='heaven'||P.map==='skygate'||P.map==='darksky'||P.map==='fallenlair')return P.flags.w2&&(k==='heaven'||k==='darksky'||k==='fallenlair'||P.map==='heaven'||P.map==='darksky'||P.map==='fallenlair')?{k:'heaven',x:30*TS,y:24*TS,name:'천상 마을 (빛의 샘)'}:{k:'village',x:55.5*TS,y:6.6*TS,name:'평화의 마을 (하얀 문 앞)'};
+ if(k==='heaven'||k==='skygate'||k==='darksky'||k==='fallenlair'||k==='hellgate'||P.map==='heaven'||P.map==='skygate'||P.map==='darksky'||P.map==='fallenlair'||P.map==='hellgate')return P.flags.w2&&(k==='heaven'||k==='darksky'||k==='fallenlair'||k==='hellgate'||P.map==='heaven'||P.map==='darksky'||P.map==='fallenlair'||P.map==='hellgate')?{k:'heaven',x:30*TS,y:24*TS,name:'천상 마을 (빛의 샘)'}:{k:'village',x:55.5*TS,y:6.6*TS,name:'평화의 마을 (하얀 문 앞)'};
  const SNOW=new Set(['snowvil','snowfield','yetilair']);if(SNOW.has(k)||P.map&&SNOW.has(P.map))return{k:'snowvil',x:8*TS,y:10*TS,name:'설산마을 (모닥불 앞)'};
  return{k:'village',x:30*TS,y:25*TS,name:'평화의 마을'};}
 function useItem(k){if(/^orb/.test(k)&&ORBS[k.slice(3)]){useOrb(k.slice(3));return;}if(/scroll$/.test(k)&&P&&P.rideOn){if(NET.sock)NET.sock.emit('ride:off');P.rideOn=null;}if(/scroll$/.test(k)&&P&&gameT-(P.pkHit||-99)<10){toast('⚔ 공격받은 뒤 10초 동안은 귀환서를 쓸 수 없어요 ('+Math.ceil(10-(gameT-P.pkHit))+'초)');return;}if(map&&map.pvp){toast('결투 중에는 쓸 수 없어요');return;}if(P.dead||!(P.pots[k]>0))return;
@@ -2144,7 +2160,7 @@ function cookBind(B){B.querySelectorAll('[data-cook]').forEach(b=>b.onclick=()=>
 const HOUSES={tent:{n:'텐트',ic:'⛺',p:7e5,w:96,h:70,iw:7,ih:6,i:0},container:{n:'컨테이너',ic:'📦',p:3e6,w:128,h:74,iw:9,ih:7,i:1},cabin:{n:'오두막',ic:'🛖',p:1e7,w:140,h:106,iw:11,ih:8,i:2},small:{n:'작은 집',ic:'🏠',p:3e7,w:168,h:126,iw:13,ih:9,i:3},mansion:{n:'저택',ic:'🏡',p:1e8,w:236,h:166,iw:17,ih:11,i:4},grand:{n:'대저택',ic:'🏰',p:1e9,w:316,h:208,iw:23,ih:13,i:5}};
 const CHEST_CAP=[10,20,35,60,100,200]; // 집이 비쌀수록 상자 칸이 많다
 const HFEAT=['🛏 침낭 · 🍳 모닥불 냄비','🛏 침대 · 🍳 부엌 · 식탁 · 전등','+ 벽난로 · 화분 · 러그','+ TV · 소파','+ 🪜 2층 (침실 2개) · 피아노 · 책장 · 샹들리에','+ 🪜 넓은 2층 (침실 3개) · 황금 동상 · 수족관'];
-const CROPS={potato:{n:'감자',p:2000,s:700,g:180,y:[1,3],c:'#c8a165'},carrot:{n:'당근',p:5000,s:1800,g:300,y:[1,3],c:'#ff7043'},tomato:{n:'토마토',p:15000,s:5000,g:600,y:[1,3],c:'#e53935'},corn:{n:'옥수수',p:40000,s:13000,g:1200,y:[1,3],c:'#fdd835'},strawberry:{n:'딸기',p:100000,s:30000,g:1800,y:[1,4],c:'#ec407a'},watermelon:{n:'수박',p:300000,s:100000,g:3600,y:[1,3],c:'#43a047'},pumpkin:{n:'호박',p:800000,s:250000,g:7200,y:[1,3],c:'#fb8c00'},goldapple:{n:'황금사과',p:3000000,s:900000,g:14400,y:[1,2],c:'#ffd740'}};
+const CROPS={potato:{n:'감자',p:2000,s:630,g:216,y:[1,3],c:'#c8a165'},carrot:{n:'당근',p:5000,s:1620,g:360,y:[1,3],c:'#ff7043'},tomato:{n:'토마토',p:15000,s:4500,g:720,y:[1,3],c:'#e53935'},corn:{n:'옥수수',p:40000,s:11700,g:1440,y:[1,3],c:'#fdd835'},strawberry:{n:'딸기',p:100000,s:27000,g:2160,y:[1,4],c:'#ec407a'},watermelon:{n:'수박',p:300000,s:90000,g:4320,y:[1,3],c:'#43a047'},pumpkin:{n:'호박',p:800000,s:225000,g:8640,y:[1,3],c:'#fb8c00'},goldapple:{n:'황금사과',p:3000000,s:810000,g:17280,y:[1,2],c:'#ffd740'}};
 for(const k in CROPS){const c=CROPS[k];MATS[k]=[c.n,'🌱',`밭에서 기른 ${c.n}. 다시 심으면 ${c.y[0]}~${c.y[1]}개로 불어나요 · 요리 재료`];MATP[k]=c.s;}
 // 작물 요리 [결과, 재료, 수수료] + 효과
 [['bakedpotato','감자구이','🥔 체력 35% 회복 · 체력 물약과 쿨타임 공유',{potato:3},200,{hp:.35,cd:'hp'}],
@@ -2772,7 +2788,7 @@ function castInner(id,pt){if(CUT.t>0)return;if(map&&map.pvp&&(gameT<(P.pvStart||
   case 'headhunter2':{P.inv=Math.max(P.inv,4);P.hhCrit=1;burst(P.x,P.y-10,'#9e9e9e',40,200);vfx({k:'shock',x:P.x,y:P.y,r:110,life:.5,max:.5,color:'#757575'});toast('🫥 위장!');break;}
   case 'dumbledore0':{const px2=-d.y,py2=d.x,dm=dmgOf(.803,lv),bd=dmgOf(1.268,lv);for(let k=-4;k<=4;k++){const x=a.px+px2*k*32,y=a.py+py2*k*32;zone({x,y,r:36,dur:6,tick:.35,dmg:dm,color:'#ff6d00',eff:{burn:3}});timers.push({t:Math.abs(k)*.05,f:()=>{vfx({k:'pillar',x,y,w:18,life:.7,max:.7,color:'#ff6d00'});vfx({k:'flame',x,y,r:20,life:6,max:6,color:'#ff6d00'});burst(x,y-10,'#ffab40',8,180,-120);explode(x,y,44,bd,'#ff6d00',{burn:3});}});}shake=.45;flashA=.2;toast('🔥 화염 장벽!');break;}
   case 'dumbledore1':{const sp=560;shoot({x:P.x-d.x*10,y:P.y-6-d.y*10,vx:d.x*sp,vy:d.y*sp,dmg:dmgOf(3.575,lv),pierce:99,life:1.15,r:30,color:'#82b1ff',kind:'stag',eff:{slow:2}});vfx({k:'flash',x:P.x+d.x*20,y:P.y-10+d.y*20,r:120,life:.45,max:.45,color:'#82b1ff'});vfx({k:'shock',x:P.x,y:P.y-6,r:160,life:.5,max:.5,color:'#b3e5fc'});burst(P.x+d.x*20,P.y-10,'#82b1ff',40,260);flashA=.3;addText(P.x,P.y-60,'수호령이여, 나와라!','#82b1ff',16);const h=Math.round(P.st.hp*.15);P.hp=Math.min(P.st.hp,P.hp+h);addText(P.x,P.y-30,'+'+h,'#7dff7d',13);break;}
-  case 'dumbledore2':{P.hp=P.st.hp;P.mp=Math.min(P.st.mp,P.mp+P.st.mp*.3);P.holy=6;toast('🐦‍🔥 불사조의 가호!');vfx({k:'pillar',x:P.x,y:P.y,w:34,life:1.1,max:1.1,color:'#ff9100'});for(let i=0;i<70;i++){const s2=i%2?1:-1;parts.push({x:P.x+s2*rnd(0,20),y:P.y-10,vx:s2*rnd(60,260),vy:rnd(-260,-40),life:rnd(.6,1.3),color:['#ff9100','#ffd740','#ff3d00','#ffffff'][i%4],s:rnd(3,6)|0,g:-60});}break;}
+  case 'dumbledore2':{P.hp=Math.min(P.st.hp,P.hp+P.st.hp*.4);P.mp=Math.min(P.st.mp,P.mp+P.st.mp*.15);P.holy=6;toast('🐦‍🔥 불사조의 가호!');vfx({k:'pillar',x:P.x,y:P.y,w:34,life:1.1,max:1.1,color:'#ff9100'});for(let i=0;i<70;i++){const s2=i%2?1:-1;parts.push({x:P.x+s2*rnd(0,20),y:P.y-10,vx:s2*rnd(60,260),vy:rnd(-260,-40),life:rnd(.6,1.3),color:['#ff9100','#ffd740','#ff3d00','#ffffff'][i%4],s:rnd(3,6)|0,g:-60});}break;}
   case 'voldemort0':{vfx({k:'line',x:P.x,y:P.y-6,ang,len:600,life:.35,max:.35,color:'#00e676'});flashA=.3;fan(1,0,{sp:1500,dmg:dmgOf(9,lv),pierce:99,life:.45,r:12,color:'#00e676',kind:'orb',glow:1});const pts=[{x:P.x,y:P.y-10}];for(let i=1;i<=8;i++)pts.push({x:P.x+Math.cos(ang)*i*80+rnd(-18,18),y:P.y-10+Math.sin(ang)*i*80+rnd(-18,18)});vfx({k:'bolt',pts,life:.5,max:.5,color:'#00e676'});vfx({k:'beam',x:P.x,y:P.y-8,ang,len:660,w:22,life:.4,max:.4,color:'#00c853'});vfx({k:'flash',x:P.x+d.x*20,y:P.y-8+d.y*20,r:90,life:.35,max:.35,color:'#69f0ae'});for(let i=0;i<20;i++){const q=rnd(0,640);parts.push({x:P.x+Math.cos(ang)*q,y:P.y-8+Math.sin(ang)*q,vx:rnd(-50,50),vy:rnd(-90,-20),life:rnd(.4,.9),color:i%2?'#00e676':'#b9f6ca',s:3});}addText(P.x,P.y-60,'죽음의 주문!','#00e676',16);shake=.45;break;}
   case 'voldemort1':{const dm=dmgOf(7,lv);vfx({k:'rune',x:a.px,y:a.py,r:140,life:3,max:3,color:'#00e676'});zone({x:a.px,y:a.py,r:140,dur:3,tick:.5,dmg:dmgOf(.8,lv),color:'#1b5e20',eff:{slow:1},end:z=>{explode(z.x,z.y,160,dm,'#00e676',{});vfx({k:'shock',x:z.x,y:z.y,r:230,life:.6,max:.6,color:'#00e676'});vfx({k:'pillar',x:z.x,y:z.y,w:60,life:.8,max:.8,color:'#00c853'});burst(z.x,z.y,'#69f0ae',50,340);shake=.6;flashA=.35;}});break;}
   case 'voldemort2':{P.horcrux=10;burst(P.x,P.y-10,'#1b5e20',50,240);for(let i=0;i<7;i++)vfx({k:'flash',x:P.x+Math.cos(i*.9)*50,y:P.y-10+Math.sin(i*.9)*30,r:26,life:1,max:1,color:'#00e676'});vfx({k:'shock',x:P.x,y:P.y,r:140,life:.6,max:.6,color:'#00e676'});toast('🐍 영혼 그릇! 10초 안에 쓰러지면 되살아나요');break;}
@@ -2916,7 +2932,7 @@ function hitTarget(T,atk){if(T.me)hurtPlayer(atk);else{const l=NETQ.dmg.get(T.ui
 // 결투장: 상대 플레이어를 몬스터처럼 맞힐 수 있게 그림자 대상을 만든다
 const PVB={name:'상대',lv:1,r:12,exp:0,gold:[0,0],aggro:0};
 const safeAt=x=>!!map&&(map.safe===1||(map.safeX!=null&&x<map.safeX*TS));
-const PK_ALWAYS=['왕정훈 본계'];const pkForced=()=>!!P&&PK_ALWAYS.includes(P.name);
+const PK_ALWAYS=[];const pkForced=()=>!!P&&PK_ALWAYS.includes(P.name);
 const pkOn=()=>!!P&&(!!P.pk||pkForced())&&!!map&&!map.pvp&&!P.dead;
 function openPk(){const seen=new Set();if(pkOn())for(const[uid,o]of NET.others){if(!o.pk||(typeof inParty==='function'&&inParty(uid)))continue;seen.add(uid);let e=enemies.find(q=>q.pv&&q.uid===uid);if(!e){e={pv:1,uid,id:'pv'+uid,type:'slime',b:PVB,x:o.x,y:o.y,r:12,hp:1e9,max:1e9,def:0,atk:0,spd:0,slow:0,root:0,burn:0,hitT:0,anim:0,wander:{x:0,y:0,t:0}};enemies.push(e);}e.x=o.x;e.y=o.y;}
  enemies=enemies.filter(e=>!e.pv||seen.has(e.uid));}
@@ -3011,6 +3027,7 @@ function updateEnemy(e,dt){
  if(e.b.ai==='titan'){titanAI(e,dt,d,sp,T);return;}
  if(e.b.ai==='imp'){impAI(e,dt,d,sp,T);return;}
  if(e.b.ai==='fangel'){fangelAI(e,dt,d,sp,T);return;}
+ if(e.b.ai==='cerb'){cerbAI(e,dt,d,sp,T);return;}
  if(e.b.ai==='fallen'){fallenAI(e,dt,d,sp,T);return;}
  if(e.b.ai==='raid'){raidAI(e,dt,d,sp,T);return;}
  if(e.b.ai==='tiger'){tigerAI(e,dt,d,sp,T);return;}
@@ -3165,6 +3182,81 @@ function freezeT(q,sec){if(q.me){if(!(P.inv>0||P.dash)){P.frz=Math.max(P.frz||0,
 function snowBall(e,x,y,a,v,r,dmg,o){eShot(Object.assign({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r,life:2.6,dmg,color:'#f5fbff'},o||{}));}
 // ===== 태고의 골렘 · 타락천사 (만들어만 둔 보스 — 맵에는 아직 없음, 관리자 /골렘 /타락천사 로 시험 소환) =====
 function bindT(q,sec){if(q.me){if(!(P.inv>0||P.dash)){P.frz=Math.max(P.frz||0,sec);addText(P.x,P.y-42,'⛓ 속박!','#ff5252',12);}}else netEv({k:'frz',to:q.uid,s:sec});}
+// 🐕‍🦺 케르베로스: 머리 셋 달린 지옥의 개 (Lv250)
+function cerbHeads(e){const l=e.face||(P.x<e.x?-1:1);return[[e.x+l*36,e.y-100],[e.x+l*54,e.y-86],[e.x+l*68,e.y-68]];}
+function cerbLineHit(x,y,ang,len,w,dmg){const cx=Math.cos(ang),cy=Math.sin(ang);for(const q of allTargets()){const rx=q.x-x,ry=(q.y-14)-y,a=rx*cx+ry*cy;if(a<0||a>len)continue;if(Math.abs(-rx*cy+ry*cx)<w)hitTarget(q,dmg);}}
+function cerbAI(e,dt,d,sp,T){bossBar(e);
+ if(!T){e.st=null;return;}if(d<e.b.aggro)e.aggroed=true;if(!e.aggroed)return;
+ const rage=e.hp<e.max*.5,n=norm(T.x-e.x,T.y-e.y),A=e.atk;
+ if(rage&&!e.raged){e.raged=1;e.ep=(e.ep||0)+1;e.st={k:'roar',t:2,max:2};bTalk(e,'크르르르… 아우우우우우!!','#ff5252',17);shake=1.1;flashA=.35;try{playRoar();}catch(x){}
+  bfx({k:'shock',x:e.x,y:e.y-40,r:520,life:1,max:1,color:'#ff3d00'});bHit(e.x,e.y,260,A*.6);for(let k=0;k<32;k++){const a=k/32*Math.PI*2;eShot({x:e.x,y:e.y-50,vx:Math.cos(a)*300,vy:Math.sin(a)*300,r:9,life:1.8,dmg:A*.35,color:'#ff3d00'});}return;}
+ if(e.st){const S=e.st;S.t-=dt;
+  if(S.k==='charge'){S.el=(S.el||0)+dt;if(S.el>=S.aim&&S.el<S.aim+S.run){moveEnt(e,S.dx*1250*dt,S.dy*1250*dt);if(Math.random()<.8)parts.push({x:e.x+rnd(-30,30),y:e.y-rnd(0,8),vx:-S.dx*rnd(40,120),vy:-rnd(20,60),g:80,life:rnd(.3,.6),color:Math.random()<.5?'#ff6d00':'#5d4037',s:ri(2,4)});
+    for(const q of allTargets()){const k=q.me?'me':q.uid;if(S.hit.has(k))continue;if(Math.hypot(q.x-e.x,q.y-e.y)<74){S.hit.add(k);hitTarget(q,A*1.6);}}}
+   if(S.el>=S.aim+S.run&&!S.end){S.end=1;bfx({k:'shock',x:e.x,y:e.y,r:260,life:.5,max:.5,color:'#ff6d00'});explodeFx(e.x,e.y,120,'#ff3d00');shake=.7;sfx('boom');bHit(e.x,e.y,150,A*.8);}}
+  if(S.t<=0)e.st=null;return;}
+ e.face=n.x<0?-1:1;
+ if(d>250)moveEnt(e,n.x*sp,n.y*sp);else if(d<110)moveEnt(e,-n.x*sp*.5,-n.y*sp*.5);
+ e.pt-=dt;if(e.pt>0)return;
+ const list=rage?['breath','charge','hellfire','bite','howl','inferno','charge','breath','hellfire','bite','inferno']:['breath','charge','bite','hellfire','breath','howl','charge','bite'];
+ let pat=list[e.ph%list.length];e.ph++;if(pat==='bite'&&d>230)pat='charge';const tg=allTargets();
+ if(pat==='breath'){ // 세 머리가 각자 불꽃·독·어둠을 내뿜는다
+  const V=rage?6:5,cols=['#ff3d00','#76ff03','#d500f9'];e.st={k:'breath',t:.4+V*.28+.3,max:1.8};bTalk(e,'컹! 컹! 컹!','#ff8a65',15);
+  for(let v=0;v<V;v++)bTm(e,.4+v*.28,()=>{const H=cerbHeads(e),t2=allTargets();for(let h=0;h<3;h++){const q=(t2.length?t2:[T])[(h+v)%(t2.length||1)]||T,a0=Math.atan2(q.y-14-H[h][1],q.x-H[h][0]);for(let k=-1;k<=1;k++){const a=a0+k*.16+rnd(-.04,.04);eShot({x:H[h][0],y:H[h][1],vx:Math.cos(a)*360,vy:Math.sin(a)*360,r:8,life:1.6,dmg:A*.3,color:cols[h]});}}sfx('shoot');});
+  e.pt=rage?.6:.85;}
+ else if(pat==='charge'){ // 돌진: 붉은 선을 따라 달려든다
+  const L=Math.min(d+130,480),S={k:'charge',t:2,aim:.85,run:L/1250,dx:n.x,dy:n.y,hit:new Set()};e.st=S;bTalk(e,'크아앙!','#ff5252',16);bfx({k:'line',x:e.x,y:e.y-20,ang:Math.atan2(n.y,n.x),len:L,life:.85,max:.85,color:'#ff1744'});e.pt=rage?.5:.8;}
+ else if(pat==='bite'){ // 세 번 물어뜯기
+  e.st={k:'bite',t:1.8,max:1.8};bTalk(e,'콱! 콱! 콱!','#ffab91',15);
+  for(let k=0;k<3;k++){const q=T,bx=q.x+rnd(-14,14),by=q.y+rnd(-10,10);bTm(e,k*.45,()=>bfx({k:'warn',x:bx,y:by,r:80,life:.42,max:.42,color:'#ff1744'}));bTm(e,k*.45+.42,()=>{explodeFx(bx,by,70,'#b71c1c');sfx('hit');shake=.4;bHit(bx,by,84,A*1.4);});}
+  e.pt=.7;}
+ else if(pat==='hellfire'){ // 지옥불: 발밑에서 불기둥이 솟고 용암이 남는다
+  const W=rage?3:2;e.st={k:'roar',t:1.4,max:1.4};bTalk(e,'지옥불이여!','#ff6d00',15);
+  for(let w=0;w<W;w++)for(let k=0;k<(tg.length||1)*3+3;k++){let tx,ty;if(k<tg.length*3&&tg.length){const q=tg[k%tg.length];tx=q.x+rnd(-55,55);ty=q.y+rnd(-40,40);}else{tx=e.x+rnd(-360,360);ty=e.y+rnd(-260,300);}
+   const dl=w*1.1+k*.06;bTm(e,dl,()=>bfx({k:'warn',x:tx,y:ty,r:66,life:.9,max:.9,color:'#ff6d00'}));bTm(e,dl+.9,()=>{bfx({k:'pillar',x:tx,y:ty,w:22,life:.45,max:.45,color:'#ff3d00'});explodeFx(tx,ty,60,'#ff6d00');bHit(tx,ty,68,A*1.1);if(Math.random()<.35)addHz(tx,ty,40,3,A*.12);});}
+  e.pt=.9;}
+ else if(pat==='howl'){ // 울부짖음: 충격파 + 사방으로 불덩이
+  e.st={k:'roar',t:1.5,max:1.5};bTalk(e,'아우우우우!','#ffccbc',16);bTm(e,.5,()=>{try{playRoar();}catch(x){}shake=.9;bfx({k:'shock',x:e.x,y:e.y-30,r:420,life:.7,max:.7,color:'#ff3d00'});bHit(e.x,e.y,200,A*.7);const N=rage?30:22;for(let k=0;k<N;k++){const a=k/N*Math.PI*2+(e.ph%2)*.1;eShot({x:e.x,y:e.y-50,vx:Math.cos(a)*280,vy:Math.sin(a)*280,r:9,life:2,dmg:A*.4,color:'#ff6d00'});}});
+  e.pt=.8;}
+ else if(pat==='inferno'){ // 세 머리가 하나로 모은 지옥 광선
+  const ang=Math.atan2(T.y-14-(e.y-86),T.x-e.x);e.st={k:'breath',t:2,max:2};bTalk(e,'…크르르르르르','#ff1744',16);bfx({k:'line',x:e.x,y:e.y-86,ang,len:760,life:1,max:1,color:'#ff1744'});
+  bTm(e,1,()=>{bfx({k:'beam',x:e.x,y:e.y-86,ang,len:760,w:34,life:.7,max:.7,color:'#ff3d00'});shake=1;sfx('boom');cerbLineHit(e.x,e.y-86,ang,760,40,A*2);});
+  e.pt=1;}}
+function drawCerb(e,x,y,t,hit){x=Math.round(x);y=Math.round(y);const l=e.face||(P.x<x?-1:1),rg=e.raged,C=c=>hit?'#ffffff':c,S=e.st&&e.st.k;
+ const Q=(dx,dy,w,h,c)=>px(l>0?x+dx:x-dx-w,y+dy,w,h,C(c));
+ const B=rg?'#3d1b1b':'#2a2020',B2=rg?'#8a3a2a':'#6a5050',B3='#140b0b',BL=rg?'#6d3030':'#4d3a3a',FAR='#1a1212',F1=rg?'#ff3d00':'#ff6d00',F2='#ffd740';
+ ctx.fillStyle='rgba(0,0,0,.38)';ctx.beginPath();ctx.ellipse(x+l*4,y,66,13,0,0,7);ctx.fill();
+ glowAt(x,y-64,150,rg?'#ff1744':'#b71c1c',rg?.3:.2);
+ const run=S==='charge'?3:1,wk=t*(e.st?6:5)*run,live=isLive();
+ const leg=(dx,ph,far)=>{const lift=Math.max(0,Math.sin(wk+ph))*4|0,sw=Math.round(Math.cos(wk+ph)*3),c=far?FAR:B;Q(dx-2+sw,-36,13,19,c);Q(dx+sw,-19-lift,9,16,c);Q(dx-1+sw,-4-lift,13,4,far?'#0e0707':'#1a0f0f');if(!far){Q(dx-2+sw,-36,2,14,B2);for(let k=0;k<3;k++)Q(dx+2+sw+k*4,-1-lift,2,2,'#d7ccc8');}};
+ leg(-40,Math.PI,1);leg(12,0,1); // 먼 쪽 다리
+ // 꼬리 (끝에 불꽃)
+ const tw=Math.round(Math.sin(t*4)*3);Q(-58,-58,12,7,B);Q(-64,-65+(tw>>1),8,7,B);Q(-68,-74+tw,7,9,B);Q(-70,-84+tw,7,10,F1);Q(-69,-90+tw,5,7,F2);Q(-68,-93+tw,3,3,'#fff8e1');
+ if(Math.random()<.35&&live)parts.push({x:x-l*66,y:y-88+tw,vx:rnd(-10,10),vy:-rnd(20,50),life:.5,color:Math.random()<.5?F1:F2,s:2});
+ // 몸통: 엉덩이 · 허리 · 넓은 가슴
+ Q(-50,-62,32,34,B);Q(-48,-66,28,4,B);Q(-22,-58,26,28,B);Q(0,-70,36,44,B);Q(2,-74,30,4,B);Q(4,-28,28,4,B);
+ Q(-46,-66,24,2,B2);Q(-20,-58,22,2,B2);Q(4,-74,26,2,B2);Q(34,-66,2,30,B2);
+ Q(-44,-32,22,3,BL);Q(-18,-32,20,3,BL);for(let i=0;i<3;i++)Q(-14+i*6,-52,2,16,B3);Q(-46,-46,18,2,B3);Q(8,-44,22,2,B3);
+ // 등 가시 (화나면 불꽃)
+ for(let i=0;i<8;i++){const fy=Math.round(Math.sin(t*9+i)*1.5);Q(-44+i*8,-70+(i>5?-6:0)+fy,4,4,'#3e2723');Q(-43+i*8,-73+(i>5?-6:0)+fy,2,3,rg?F1:'#5d4037');}
+ if(rg&&Math.random()<.55&&live)parts.push({x:x+l*rnd(-44,20),y:y-72,vx:rnd(-15,15),vy:-rnd(30,70),life:rnd(.4,.8),color:Math.random()<.6?F1:F2,s:ri(2,3)});
+ leg(-32,Math.PI*.5,0);leg(22,Math.PI*1.5,0); // 가까운 쪽 다리
+ // 머리 셋 (뒤 → 앞 순서)
+ const HD=[[0,-118,8,-96,0],[22,-102,22,-86,1],[40,-82,32,-70,2]];
+ for(const[hx0,hy0,nx,ny,i]of HD){const far=i===0,c=far?FAR:B,c2=far?'#140c0c':'#1a0f0f',hl=far?'#33231f':B2,hy=hy0+Math.round(Math.sin(t*3+i*2.1)*1.5),hx=hx0;
+  Q(nx,ny,13,(i===2?14:22),c);Q(nx,ny,2,(i===2?14:22),hl); // 목
+  Q(nx-2,ny+(i===2?6:14),17,5,'#4e342e');for(let k=0;k<4;k++)Q(nx-1+k*4,ny+(i===2?4:12),2,2,'#cfd8dc'); // 가시 목걸이
+  let op=0;if(S==='breath')op=4+((Math.sin(t*20+i)>0)?1:0);else if(S==='bite')op=Math.sin(t*14+i*2)>0?6:0;else if(S==='roar')op=6;else op=Math.sin(t*2.5+i)>.6?1:0;
+  Q(hx,hy,20,15,c);Q(hx+2,hy-1,16,1,c);Q(hx-3,hy+6,4,8,c);Q(hx-5,hy+9,3,4,c); // 머리통 · 볼털
+  Q(hx+1,hy-7,6,7,c);Q(hx+2,hy-10,4,3,c);Q(hx+3,hy-12,2,2,c);Q(hx+3,hy-6,2,4,'#5d2a2a');Q(hx+9,hy-6,4,6,c2); // 귀
+  Q(hx+18,hy+4,15,7,c);Q(hx+18,hy+4,14,1,hl);Q(hx+2,hy,12,1,hl);Q(hx+31,hy+3,3,4,'#050505'); // 주둥이 · 코
+  if(op>0){Q(hx+17,hy+11,14,op,'#3d0000');Q(hx+19,hy+11+Math.max(0,op-2),8,2,'#d81b60');if(S==='breath'){const fc=['#d500f9','#76ff03','#ff3d00'][i];Q(hx+28,hy+11,5,op,fc);Q(hx+32,hy+11+(op>>1)-1,3,2,'#ffffff');}}
+  else if(i===2)Q(hx+20,hy+12,3,3+(Math.sin(t*6)>0?1:0),'#d81b60');
+  Q(hx+16,hy+11+op,15,4,c2);for(let k=0;k<4;k++)Q(hx+20+k*3,hy+11,1,2,'#fff8e1');Q(hx+29,hy+11,2,3,'#fff8e1');Q(hx+18,hy+10+op,1,2,'#fff8e1');Q(hx+27,hy+10+op,2,2,'#fff8e1');
+  Q(hx+11,hy+2,8,2,'#050505');Q(hx+13,hy+4,4,2,hit?'#fff':(rg?'#ffff00':'#ff1744'));Q(hx+14,hy+4,1,1,'#ffffff');
+  if(!hit)glowAt(l>0?x+hx+15:x-hx-15,y+hy+5,7,'#ff1744',.75);
+  if(rg&&Math.random()<.25&&live)parts.push({x:x+l*(hx-2),y:y+hy+4,vx:-l*rnd(10,30),vy:-rnd(20,50),life:.5,color:F1,s:2});}
+}
 function bTm(e,t,f){const ep=e.ep||0;timers.push({t,f:()=>{if(!e.dead&&(e.ep||0)===ep&&enemies.includes(e))f();}});}
 function bHit(x,y,r,dmg,fn){for(const q of allTargets())if(Math.hypot(q.x-x,q.y-y)<r){hitTarget(q,dmg);if(fn)fn(q);}}
 function segD(qx,qy,x,y,ang,len){const dx=Math.cos(ang),dy=Math.sin(ang),t=clamp((qx-x)*dx+(qy-y)*dy,0,len);return Math.hypot(qx-(x+dx*t),qy-(y+dy*t));}
@@ -3382,6 +3474,7 @@ function fallenKill(q){ // 천지개벽: 맞으면 즉사 (무적·대쉬로도 
 function bossDeathFx(i){if(i.t==='fallen'){explodeFx(i.x,i.y,320,'#ffffff');explodeFx(i.x,i.y,230,'#ff1744');flashA=.8;shake=1.4;addText(i.x,i.y-170,'이것이… 인간의 힘인가…','#ffe9a8',16);
   for(let k=0;k<70;k++){const a=Math.random()*Math.PI*2,v=rnd(80,320);parts.push({x:i.x,y:i.y-60,vx:Math.cos(a)*v,vy:Math.sin(a)*v-60,g:120,life:rnd(.8,1.6),color:k%2?'#ffffff':'#ff1744',s:k%5?3:5});}}
  else if(i.t==='fangel'){explodeFx(i.x,i.y,260,'#b388ff');explodeFx(i.x,i.y,180,'#ffffff');flashA=.7;shake=1.2;addText(i.x,i.y-170,'빛이… 보인다…','#e1bee7',16);for(let k=0;k<60;k++){const a=Math.random()*Math.PI*2,v=rnd(70,280);parts.push({x:i.x,y:i.y-60,vx:Math.cos(a)*v,vy:Math.sin(a)*v-50,g:100,life:rnd(.8,1.6),color:k%2?'#ffffff':'#7e57c2',s:k%5?3:5});}}
+ else if(i.t==='cerb'){explodeFx(i.x,i.y,280,'#ff3d00');explodeFx(i.x,i.y,180,'#ffd740');flashA=.7;shake=1.3;addText(i.x,i.y-170,'끼잉… 끼이잉…','#ffccbc',16);for(let k=0;k<70;k++){const a=Math.random()*Math.PI*2,v=rnd(80,300);parts.push({x:i.x,y:i.y-50,vx:Math.cos(a)*v,vy:Math.sin(a)*v-60,g:160,life:rnd(.8,1.5),color:['#ff3d00','#ffd740','#3e2723','#ff6d00'][k%4],s:k%5?3:5});}}
  else if(i.t==='titan'){shake=1.2;flashA=.3;addText(i.x,i.y-170,'쿠구구… 구…','#d7ccc8',15);for(let k=0;k<60;k++)parts.push({x:i.x+rnd(-60,60),y:i.y-rnd(0,140),vx:rnd(-160,160),vy:rnd(-200,-20),g:520,life:rnd(.7,1.3),color:k%3?'#8d8a80':(k%2?'#5f5b52':'#4dd0e1'),s:rnd(4,9)|0});}}
 function yetiSummon(e,n){let c=enemies.filter(q=>q.type==='snowman').length;if(c>=20)return 0;let made=0;for(let i=0;i<n&&c<20;i++){const a=i/n*Math.PI*2+rnd(-.2,.2),rr=rnd(110,220);let mx=e.x+Math.cos(a)*rr,my=e.y+Math.sin(a)*rr*.7;if(blocked(mx,my,14)){mx=e.x+rnd(-40,40);my=e.y+50;}if(blocked(mx,my,14))continue;const m=spawnEnemy('snowman',mx,my);m.summon=1;m.aggroed=true;puff(mx,my,'#ffffff');c++;made++;}return made;}
 function snowmanAI(e,dt,d,sp,T){if(!e.aggroed||!T){e.wander.t-=dt;if(e.wander.t<=0){e.wander.t=rnd(1,2);const a=rnd(0,7);e.wander.x=Math.cos(a);e.wander.y=Math.sin(a);}moveEnt(e,e.wander.x*sp*.4,e.wander.y*sp*.4);return;}
@@ -4250,6 +4343,7 @@ function drawEnemy(e){
  else if(T==='fallen'){drawFallen(e,x,y,t,hit);}
  else if(T==='imp'){drawImp(e,x,y,t,hit);}
  else if(T==='fangel'){drawFangel(e,x,y,t,hit);}
+ else if(T==='cerb'){drawCerb(e,x,y,t,hit);}
  else if(T==='skeleton'||e.summon){drawHuman(x,y,{skin:C('#e8e4d8'),hair:'#e8e4d8',outfit:C('#cfc9b8'),hatType:'',left:P.x<x,walk:t*8,weapon:'sword'});px(x-4,y-26,3,3,'#200');px(x+1,y-26,3,3,'#200');}
  else if(T==='darkmage'){drawHuman(x,y,{skin:'#222',hair:'#4a148c',outfit:C(col||'#4a148c'),hat:'#38006b',hatType:'hood',left:P.x<x,walk:t*4,weapon:'staff'});px(x-3,y-25,2,2,'#e040fb');px(x+2,y-25,2,2,'#e040fb');}
  else if(T==='marlin'){const l=e.face||1,w=Math.sin(t*10)*2,bc=C(e.tel?'#ff5252':'#1e88e5');if(e.tel){ctx.globalAlpha=.5;px(x+l*14-(l<0?60:0),y-11,60,3,'#ff3d3d');ctx.globalAlpha=1;}
@@ -4398,7 +4492,7 @@ function interact(){
  if(n.type==='furn'){furnUse(n);return;}
  if(n.type==='spiritnpc'){spiritTalk(n);return;}
  if(n.type==='foreman'){foremanTalk(n);return;}
- if(n.type==='bank'){dialog(n.name,['어서 오세요, 도박 은행입니다!','돈을 맡기시면 하루에 5% 이자를 드리고, 빌리시면 하루에 6% 이자를 받습니다.','빌린 돈은 일주일 안에 다 갚으셔야 해요. 못 갚으면… 광산행입니다.'],[{t:'🏦 은행 업무',c:'gold',f:()=>openMenu('bank')},{t:'나가기'}]);return;}
+ if(n.type==='bank'){dialog(n.name,['어서 오세요, 도박 은행입니다!','돈을 맡기시면 하루에 2% 이자를 드리고, 빌리시면 하루에 6% 이자를 받습니다.','빌린 돈은 일주일 안에 다 갚으셔야 해요. 못 갚으면… 광산행입니다.'],[{t:'🏦 은행 업무',c:'gold',f:()=>openMenu('bank')},{t:'나가기'}]);return;}
  if(n.type==='slot'){openMenu('slot');return;}
  if(n.type==='roul'){openMenu('roul');return;}
  if(n.type==='cook'){dialog(n.name,['어서 와! 나는 요리사 쿡이야.','몬스터 재료를 가져오면 맛있는 음식이랑 물약을 만들어 주지. 비싼 재료일수록 효과도 끝내준다고!'],[{t:'🍳 요리하기',c:'gold',f:()=>openMenu('cook')},{t:'나가기'}]);return;}
@@ -4740,7 +4834,7 @@ Object.assign(CONSPR,{orbpoison:['drop','#76ff03'],orbflame:['flame','#ff6d00'],
 function consSpr(k){return CONSPR[k]||(/수프|탕|국|스튜/.test((CONS[k]||[''])[0])?['bowl','#ffb74d']:/커피|라떼|차|음료|스무디/.test((CONS[k]||[''])[0])?['cup','#8d6e63']:['meat','#ff8a65']);}
 const MATSPR={rainbow:['flower','#f48fb1'],gorb:['gem','#00e5ff'],gshard:['gem','#9e9a8e'],gheart:['heart','#4dd0e1'],mblood:['drop','#c62828'],sleg:['leg','#8d6e63'],seye:['eye','#d50000'],silk:['web','#eeeeee'],sfang:['fang','#7b1fa2'],aheart2:['heart','#9c27b0'],dhorn:['horn','#d84315'],dscale:['scale','#e53935'],dtooth:['fang','#ff7043'],dheart:['heart','#ff3d00'],conch:['shell','#f8bbd0'],fish:['fish','#4fc3f7'],bigfish:['fish','#1e88e5'],goldfish:['fish','#ffd740'],
  bone:['bone','#b39ddb'],slime:['slime','#66bb6a'],hide:['hide','#8d6e63'],bone2:['bone','#eeeeee'],heart:['heart','#ec407a'],flesh:['meat','#e57373'],scale:['scale','#4fc3f7'],horn:['horn','#90caf9'],ltooth:['fang','#e0e0e0'],poisongland:['drop','#9c27b0'],centleg:['leg','#ff7043'],ahide:['hide','#37474f'],aheart:['heart','#424242'],aspear:['spear','#ffc107'],
- mstinger:['fang','#bdbdbd'],imphorn:['horn','#e53935'],fdfeather:['wind','#7e57c2'],fheart:['heart','#37174d'],yhand:['hand','#e0f7fa'],yfur:['hide','#f5f5f5'],yeye:['eye','#00b0ff'],ytalis:['charm','#00bcd4'],skykey:['key','#ffd740']};
+ mstinger:['fang','#bdbdbd'],imphorn:['horn','#e53935'],ctooth:['fang','#ff3d00'],fdfeather:['wind','#7e57c2'],fheart:['heart','#37174d'],yhand:['hand','#e0f7fa'],yfur:['hide','#f5f5f5'],yeye:['eye','#00b0ff'],ytalis:['charm','#00bcd4'],skykey:['key','#ffd740']};
 Object.assign(SPR,{
  dmsword:['..........kk', '.........k2k', '........k21k', '.......k213k', '..k...k213k.', '..kk.k213k..', '...kkk13k...', '...kyk3k....', '..k3kkk.....', '.k3k.kk.....', 'k3k...k.....', 'kk..........'],
  dmstaff:['.k......k...', 'kgk....kgk..', '.kgk..kgk...', '..kgkkgk....', '...krrk.....', '...krwk.....', '....kk......', '...k3k......', '..k3k.......', '.k3k........', 'k3k.........', 'kk..........'],
@@ -4836,7 +4930,7 @@ function wDps(it,plus){if(!P||!P.st||it.slot!=='weapon'||(it.cls&&it.cls!==P.cls
 function itemDesc(it,plus){const m=1+.15*(plus||0);const d=wDps(it,plus);const cur=P&&P.eq&&P.eq.weapon&&ITEMS[P.eq.weapon.id];const cd=d&&cur&&cur!==it?wDps(cur,P.eq.weapon.plus||0):0;const df=cd?d-cd:0;
  const dt=d?` · <span style="color:#ff8a65">⚔ DPS ${d.toLocaleString()}</span>${df?` <span style="color:${df>0?'#7dff7d':'#ff8a80'}">(지금 무기보다 ${df>0?'+':''}${df.toLocaleString()} · ${df>0?'+':''}${Math.round(df/cd*1000)/10}%)</span>`:''}`:'';
  const wid=it.slot==='weapon'&&P?Object.keys(ITEMS).find(q=>ITEMS[q]===it):null;const wf=wid?wFacOf(wid,P.lv):0;
- return Object.keys(STATNAME).filter(k=>it[k]).map(k=>STATNAME[k]+' +'+(k==='spd'?it[k]:fmtA(Math.round(it[k]*m*10)/10))).join(' · ')+(wf?` · <span style="color:${wf>1.001?'#7dff7d':wf<.999?'#ff8a80':'#ddd'}">무기 위력 ×${wf.toFixed(2)}</span>`:'')+dt;}
+ return Object.keys(STATNAME).filter(k=>it[k]).map(k=>STATNAME[k]+' +'+(k==='spd'?it[k]:fmtA(Math.round(it[k]*m*10)/10))).join(' · ')+(it.pct?` · <span style="color:#ff8a65">공격력·방어력 +${Math.round(it.pct*100)}%</span>`:'')+(wf?` · <span style="color:${wf>1.001?'#7dff7d':wf<.999?'#ff8a80':'#ddd'}">무기 위력 ×${wf.toFixed(2)}</span>`:'')+dt;}
 function itemName(e,noIc){const it=ITEMS[e.id];if(!it)return '❓ 알 수 없는 물건('+esc(String(e.id).slice(0,16))+')';return `${noIc?'':itIcon(e.id,18)+' '}<span class="r${it.tier}">${it.name}${e.plus?' +'+e.plus:''}${orbTag(e.orb)}</span>`;}
 function renderMenu(){
  if(TR.id&&(menuTab==='guild'||menuTab==='party'))menuTab='trade';
@@ -5137,7 +5231,7 @@ function guideScan(){if(HUNTC)return HUNTC;const seen=new Set(),Q=['village'].co
   for(const sp of m.spawns||[]){const E=ENEMIES[sp.type];if(!E||!E.lv)continue;if(!mob[sp.type])mob[sp.type]=k;if(!E.boss&&!E.summonOnly&&!E.evt&&!hunt.some(h=>h[1]===sp.type))hunt.push([k,sp.type]);}
   if(m.boss&&ENEMIES[m.boss.type]&&!mob[m.boss.type])mob[m.boss.type]=k;}
  hunt.sort((a,b)=>ENEMIES[a[1]].lv-ENEMIES[b[1]].lv);return HUNTC={hunt,mob};}
-const SKYMAP=new Set(['heaven','darksky','fallenlair']);
+const SKYMAP=new Set(['heaven','darksky','fallenlair','hellgate']);
 const mapOk=k=>!(SKYMAP.has(k)&&!P.flags.w2)&&!(k==='skygate'&&P.lv<200);
 const mobMap=t=>QMAP[t]||guideScan().mob[t]||null;
 function huntPick(){const L=guideScan().hunt.filter(h=>mapOk(h[0]));let best=L[0]||['field','slime'];for(const h of L){const e=ENEMIES[h[1]];if(e&&e.lv<=P.lv+2)best=h;}return best;}
@@ -5352,6 +5446,7 @@ const ADM_REG=[['basic','기본·상점',{w:[1,2,3],i:['a1','a2','a3','r1','r2',
  ['yeti','설산·예티',{w:[7],i:['a_yeti','a_snow'],m:['yhand','yfur','yeye','ytalis'],c:['snowscroll']}],
  ['mount','산·거미',{w:[8],i:['a_spider'],m:['mblood','mstinger','sleg','seye','silk','sfang','aheart2'],c:['legfry','bloodsoup','eyejelly','mountfeast']}],
  ['sky','천상·골렘',{i:['a_golem'],m:['gshard','gheart','gorb','rainbow','skykey'],c:['hscroll']}],
+ ['hell','지옥문·케르베로스',{i:['r_cerb'],m:['ctooth']}],
  ['dsky','타락한 구름바다·구슬',{w:[9],m:['imphorn','fdfeather','fheart'],c:Object.keys(ORBS).map(k=>'orb'+k)}],
  ['veh','탈것',{v:Object.keys(VEH)}]];
 // 새로 생긴 아이템·재료·소모품은 어느 지역에도 안 넣어도 「기타」에 자동으로 나온다 (관리자가 항상 줄 수 있게)
@@ -5467,7 +5562,7 @@ function vcNet(k){k.on('vc',async d=>{if(!d||!d.from||d.from===NET.uid)return;co
    else if(d.t==='ice'&&d.c)await q.pc.addIceCandidate(d.c);}catch(e){}vcBtn();});}
 // ================= 지도 =================
 const mapName=k=>String(k).startsWith('hm')?(String(k).slice(0,9)===homeKey()?'우리 집':'이웃집'):String(k).startsWith('arena')?'결투장':MAPN[k]||k;
-const MAPN={fallenlair:'타락한 성소',darksky:'타락한 구름바다',skygate:'천상문',heaven:'천상 마을',snowvil:'설산마을',snowfield:'설원',yetilair:'예티의 얼음 동굴',clonearena:'분신의 시련',desert:'오아시스 마을',palace:'사막 궁전',dunes:'사막',sandstorm:'모래폭풍 지대',anubislair:'아누비스의 무덤',shaft1:'제 1갱도',mine:'아오지 탄광',bank:'은행',casino:'카지노',plain:'끝없는 평야',police:'파출소',volcano:'불타는 화산',lair:'화염 드래곤의 둥지',grotto:'비밀의 해저 동굴',sea:'해저마을',abyss:'레비아탄의 둥지',village:'평화의 마을',field:'바람의 들판',dungeon:'모르간의 던전',ruins:'저주받은 폐허',house:'수상한 집'};
+const MAPN={hellgate:'지옥문',fallenlair:'타락한 성소',darksky:'타락한 구름바다',skygate:'천상문',heaven:'천상 마을',snowvil:'설산마을',snowfield:'설원',yetilair:'예티의 얼음 동굴',clonearena:'분신의 시련',desert:'오아시스 마을',palace:'사막 궁전',dunes:'사막',sandstorm:'모래폭풍 지대',anubislair:'아누비스의 무덤',shaft1:'제 1갱도',mine:'아오지 탄광',bank:'은행',casino:'카지노',plain:'끝없는 평야',police:'파출소',volcano:'불타는 화산',lair:'화염 드래곤의 둥지',grotto:'비밀의 해저 동굴',sea:'해저마을',abyss:'레비아탄의 둥지',village:'평화의 마을',field:'바람의 들판',dungeon:'모르간의 던전',ruins:'저주받은 폐허',house:'수상한 집'};
 let whoList=null,whoT=0;
 function mapGuideHtml(){const lines=[];for(const pt of map.portals){if(pt.need&&!P.flags[pt.need])continue;if(pt.door||!pt.to)continue;const m2=getMap(pt.to);const mobs=[...new Set(m2.spawns.map(z=>ENEMIES[z.type].name+' Lv'+ENEMIES[z.type].lv))];lines.push(`◆ <b>${pt.label||mapName(pt.to)}</b> → ${m2.name}${mobs.length?' · '+mobs.join(', '):''}${m2.boss?' · 👑 '+ENEMIES[m2.boss.type].name+' Lv'+ENEMIES[m2.boss.type].lv:''}`);}
  if(map.key==='field')lines.push('🌊 <b>호수</b> → 해저마을 (Lv23 이상) · 청새치 Lv28, 꽃게 Lv35, 레비아탄 Lv42');
@@ -5646,7 +5741,11 @@ function applyGrants(){const list=NET.grants;NET.grants=[];P.gotG=Array.isArray(
    if(g.apDown>0){let n=Math.round(g.apDown);const u=Math.min(n,P.ap||0);P.ap-=u;n-=u;while(n>0){const k=['patk','matk','def'].sort((a,b)=>P.pts[b]-P.pts[a])[0];if(P.pts[k]<=0)break;P.pts[k]--;n--;}}
    if(g.spDown>0){let n=Math.round(g.spDown);const u=Math.min(n,P.sp||0);P.sp-=u;n-=u;while(n>0){const k=Object.keys(P.skl).sort((a,b)=>P.skl[b]-P.skl[a])[0];if(!k||P.skl[k]<=1)break;P.skl[k]--;n--;}}
    if(g.goldMul!=null)P.gold=Math.max(0,Math.floor(P.gold*Math.min(2,Math.max(0,+g.goldMul))));
-   if(g.recalc){const usedSp=Object.values(P.skl).reduce((a,b)=>a+Math.max(0,b-1),0),usedAp=(P.pts.def||0)+(P.pts.patk||0)+(P.pts.matk||0);P.sp=Math.max(0,P.lv-1+(P.flags.scroll||0)-usedSp);P.ap=Math.max(0,3*(P.lv-1)-usedAp);autoLearn(true);}
+   if(g.recalc){ // 레벨에 맞게 능력치·스킬 포인트를 다시 맞춘다 (레벨을 내리면 찍은 것도 많은 것부터 회수)
+    if(!P.pts)P.pts={def:0,patk:0,matk:0};const capAp=3*(P.lv-1),capSp=P.lv-1+(P.flags.scroll||0);
+    let usedAp=(P.pts.def||0)+(P.pts.patk||0)+(P.pts.matk||0);while(usedAp>capAp){const k=['patk','matk','def'].sort((a,b)=>(P.pts[b]||0)-(P.pts[a]||0))[0];if(!(P.pts[k]>0))break;P.pts[k]--;usedAp--;}
+    let usedSp=Object.values(P.skl).reduce((a,b)=>a+Math.max(0,b-1),0);while(usedSp>capSp){const k=Object.keys(P.skl).sort((a,b)=>P.skl[b]-P.skl[a])[0];if(!k||P.skl[k]<=1)break;P.skl[k]--;usedSp--;}
+    P.sp=Math.max(0,capSp-usedSp);P.ap=Math.max(0,capAp-usedAp);autoLearn(true);}
    calc();P.hp=Math.min(P.hp,P.st.hp);P.mp=Math.min(P.mp,P.st.mp);
    setTimeout(()=>{toast('⚖ 운영자가 캐릭터를 조정했어요');log('⚖ 운영자 조정: Lv'+P.lv+' · 남은 스킬/능력치 포인트 '+P.sp+'/'+P.ap+' · '+P.gold.toLocaleString()+'G');},900);}
   if(lv>P.lv&&lv<=999){const up=lv-P.lv;P.lv=lv;P.exp=0;P.sp+=up;P.ap=(P.ap||0)+3*up;calc();P.hp=P.st.hp;P.mp=P.st.mp;autoLearn(true);setTimeout(()=>{toast('🎁 운영자 선물: Lv'+lv+'!');log('🎁 레벨 '+lv+' · 스킬 포인트 +'+up+' · 능력치 포인트 +'+3*up);},900);}
@@ -5695,13 +5794,14 @@ addEventListener('resize',()=>{if(!$('tut').classList.contains('hidden'))tutShow
 // 게임에서 오류가 나면 관리자 알림으로 보낸다 (버그 찾기용, 1분에 한 번)
 let CERR_T=0;function cerr(m){try{if(Date.now()-CERR_T<60000||!NET.sock)return;CERR_T=Date.now();NET.sock.emit('cerr',{m:String(m).slice(0,300)});}catch(e){}}
 addEventListener('error',ev=>cerr((ev.message||'error')+' @'+(ev.lineno||0)+':'+(ev.colno||0)));addEventListener('unhandledrejection',ev=>cerr('promise: '+((ev.reason&&ev.reason.message)||ev.reason)));
-const PATCH={v:'2026-12-05d',title:'📜 패치노트 · 12월 5일',lines:['⚙ 계정 메뉴(비번 변경 등)는 설정 안으로, 전체화면 버튼은 설정 안에만 있어요','🏫 평일 수업 시간(9시~ 월·목·금 15시, 화·수 16시)에는 게임에 들어올 수 없어요 · 그 시간이 되면 저장하고 나가져요','🟩 진짜 도트 그래픽: 화면의 모든 픽셀이 같은 크기로 바뀌었어요','🌼 꽃과 풀이 바람에 살랑이고, 밟으면 옆으로 눕고 꽃잎이 날려요 · 꽃밭엔 나비가 날아요','💧 물이 반짝이고 물결이 흘러요 · 걸으면 발밑에 먼지가 일어요 · 가만히 있으면 숨을 쉬어요','🤸 구르기를 하면 한 바퀴 데굴 굴러요 (다른 사람 화면에서도 보여요)','🗡 가방·장비창의 무기·갑옷 그림이 캐릭터가 실제로 든 모습과 똑같아졌어요','📶 인터넷이 끊기면 게임이 멈춰요 · 다시 연결되면 이어서 해요','🎲 동전·상자·강화·슬롯·빙글판은 건 돈이 서버에 저장된 뒤에 결과가 나와요 (연결이 끊기면 결과 없이 되돌려요)','🔑 설정에서 비밀번호를 바꿀 수 있어요','🎁 모든 사람의 은행 빚을 없앴어요 (강제 노동도 풀려요)','🏦 도박 은행이 다시 문을 열었어요 (이자는 서버 시간으로 계산해요)','🚫 같은 기기에서 접속한 계정(부계정)끼리는 거래·경매 입찰을 할 수 없어요','🔮 구슬 제작 비용 10배','😈 악마 무기 대폭 강화: 강화 안 한 악마 무기가 +8 거미 무기보다 세요','🪙 동전 올인을 누르면 경고창이 떠요','👵 Lv50 이상은 꽃집 할머니에게 맞으면 한 방에 쓰러져요… 꽃밭 조심!','🎵 천상 지역에 천사 노래, 타락한 구름바다·성소에 악마 노래가 나와요','😈 악마 무기 7종 (9단계) · 빛의 대장장이 오리엘 · 악마의 뿔 250 + 타락한 깃털 60 + 타락한 심장 3 + 50만 G','😇 대천사 세라핌이 퀘스트를 줘요 (어둠의 정찰 → 끝없는 소환 → 타락한 형제)','🧭 길안내가 새 사냥터와 NPC 퀘스트(대천사·설산·해저)도 자동으로 알려 줘요','🪽 타락한 천사가 「타락한 성소」 보스방으로 옮겨 갔어요 · 타락한 구름바다 제단 위쪽 문으로 들어가요','😈 악마의 뿔 등 재료가 안 주워지고 화면이 멈추던 버그 수정 (천상 지역에서 빈 장비가 떨어지던 문제)','📶 공격·피해 신호를 묶어 보내서 여럿이 싸울 때 렉이 줄었어요','🛠 타락한 천사와 싸울 때 몹이 멈추거나 순간이동하던 문제 수정 (보스 공격 신호를 묶어서 보내요)','🩸 흡혈의 구슬 재료 변경: 모기 피 3000개 + 🦟 모기 침 60개 + 3000만 G (모기 침은 모기에게서 2% 확률로만 나와요)','📯 레드 드래곤을 잡았는데 뿔이 사라진 경우 다시 돌려줘요','🌑 천상 마을 서쪽 문 너머에 「타락한 구름바다」가 열렸어요 · 😈 작은 악마 Lv210 · 🪽 타락한 천사 Lv230 (아주 강해요! 여럿이 도전하세요) · 드랍: 😈 악마의 뿔 · 🪶 타락한 깃털 · 🖤 타락한 심장','🔮 구슬 장인 사피라가 구슬을 만들어 줘요 · ☠ 독 · 🔥 화염 · ❄ 서리 · 🩸 흡혈 · ⚡ 번개 · 🌑 암흑 · 🔮 골렘 · 만든 구슬은 소모품이라 거래할 수 있고, 「사용하기」를 누르고 두 번 확인하면 낀 무기에 영구히 발라져요 (되돌릴 수 없어요)','⭐ 레벨 제한이 Lv240으로 늘었어요','🪙 동전 던지기 승률은 행운이 아무리 높아도 최대 60%예요','🎯 저격수 공격력을 원래대로 되돌렸어요','🤝 거래창이 안 열리던 문제 · 🪪 알 수 없는 물건도 거래할 수 있게 · 📜 동승 중 귀환서']}; // 최신 2개만 보여 준다
+const PATCH={v:'2026-12-06a',title:'📜 패치노트 · 12월 6일',lines:['🔥 새 보스 「Lv250 케르베로스」: 타락한 구름바다 오른쪽 아래 「지옥문」에 머리 셋 달린 개가 나타났어요 (보스만 있는 곳)','🦷 케르베로스 드랍: 케르베로스의 이빨 · 악마의 뿔 30~60개 · 타락한 심장 30%','📿 케르베로스 목걸이 제작: 이빨 8개 + 악마의 뿔 150개 → 공격력·방어력 +20%','👼 대천사의 새 퀘스트 「지옥문의 파수꾼」','⭐ 최고 레벨 260으로','🗡 악마 무기 위력이 제대로 들어가지 않던 버그 수정 (이제 거미 무기보다 강해요)','⚖ 밸런스: 불사조의 가호 회복 40%로 · 저격수 공격력 -30% · 대천사 퀘스트 보상 감소 · 은행 예금 이자 하루 2% · 농사 조금 너프 (자라는 시간 +20%, 파는 값 -10%)','⚙ 계정 메뉴(비번 변경 등)는 설정 안으로, 전체화면 버튼은 설정 안에만 있어요','🏫 평일 수업 시간(9시~ 월·목·금 15시, 화·수 16시)에는 게임에 들어올 수 없어요 · 그 시간이 되면 저장하고 나가져요','🟩 진짜 도트 그래픽: 화면의 모든 픽셀이 같은 크기로 바뀌었어요','🌼 꽃과 풀이 바람에 살랑이고, 밟으면 옆으로 눕고 꽃잎이 날려요 · 꽃밭엔 나비가 날아요','💧 물이 반짝이고 물결이 흘러요 · 걸으면 발밑에 먼지가 일어요 · 가만히 있으면 숨을 쉬어요','🤸 구르기를 하면 한 바퀴 데굴 굴러요 (다른 사람 화면에서도 보여요)','🗡 가방·장비창의 무기·갑옷 그림이 캐릭터가 실제로 든 모습과 똑같아졌어요','📶 인터넷이 끊기면 게임이 멈춰요 · 다시 연결되면 이어서 해요','🎲 동전·상자·강화·슬롯·빙글판은 건 돈이 서버에 저장된 뒤에 결과가 나와요 (연결이 끊기면 결과 없이 되돌려요)','🔑 설정에서 비밀번호를 바꿀 수 있어요','🎁 모든 사람의 은행 빚을 없앴어요 (강제 노동도 풀려요)','🏦 도박 은행이 다시 문을 열었어요 (이자는 서버 시간으로 계산해요)','🚫 같은 기기에서 접속한 계정(부계정)끼리는 거래·경매 입찰을 할 수 없어요','🔮 구슬 제작 비용 10배','😈 악마 무기 대폭 강화: 강화 안 한 악마 무기가 +8 거미 무기보다 세요','🪙 동전 올인을 누르면 경고창이 떠요','👵 Lv50 이상은 꽃집 할머니에게 맞으면 한 방에 쓰러져요… 꽃밭 조심!','🎵 천상 지역에 천사 노래, 타락한 구름바다·성소에 악마 노래가 나와요','😈 악마 무기 7종 (9단계) · 빛의 대장장이 오리엘 · 악마의 뿔 250 + 타락한 깃털 60 + 타락한 심장 3 + 50만 G','😇 대천사 세라핌이 퀘스트를 줘요 (어둠의 정찰 → 끝없는 소환 → 타락한 형제)','🧭 길안내가 새 사냥터와 NPC 퀘스트(대천사·설산·해저)도 자동으로 알려 줘요','🪽 타락한 천사가 「타락한 성소」 보스방으로 옮겨 갔어요 · 타락한 구름바다 제단 위쪽 문으로 들어가요','😈 악마의 뿔 등 재료가 안 주워지고 화면이 멈추던 버그 수정 (천상 지역에서 빈 장비가 떨어지던 문제)','📶 공격·피해 신호를 묶어 보내서 여럿이 싸울 때 렉이 줄었어요','🛠 타락한 천사와 싸울 때 몹이 멈추거나 순간이동하던 문제 수정 (보스 공격 신호를 묶어서 보내요)','🩸 흡혈의 구슬 재료 변경: 모기 피 3000개 + 🦟 모기 침 60개 + 3000만 G (모기 침은 모기에게서 2% 확률로만 나와요)','📯 레드 드래곤을 잡았는데 뿔이 사라진 경우 다시 돌려줘요','🌑 천상 마을 서쪽 문 너머에 「타락한 구름바다」가 열렸어요 · 😈 작은 악마 Lv210 · 🪽 타락한 천사 Lv230 (아주 강해요! 여럿이 도전하세요) · 드랍: 😈 악마의 뿔 · 🪶 타락한 깃털 · 🖤 타락한 심장','🔮 구슬 장인 사피라가 구슬을 만들어 줘요 · ☠ 독 · 🔥 화염 · ❄ 서리 · 🩸 흡혈 · ⚡ 번개 · 🌑 암흑 · 🔮 골렘 · 만든 구슬은 소모품이라 거래할 수 있고, 「사용하기」를 누르고 두 번 확인하면 낀 무기에 영구히 발라져요 (되돌릴 수 없어요)','⭐ 레벨 제한이 Lv240으로 늘었어요','🪙 동전 던지기 승률은 행운이 아무리 높아도 최대 60%예요','🎯 저격수 공격력을 원래대로 되돌렸어요','🤝 거래창이 안 열리던 문제 · 🪪 알 수 없는 물건도 거래할 수 있게 · 📜 동승 중 귀환서']}; // 최신 2개만 보여 준다
 function patchNote(){let seen='';try{seen=localStorage.getItem('dpm_patch')||'';}catch(e){}if(seen===PATCH.v)return;try{localStorage.setItem('dpm_patch',PATCH.v);}catch(e){}setTimeout(()=>{if(!P)return;if(dlgState){setTimeout(patchNote2,4000);return;}patchNote2();},1800);}
 function patchNote2(){if(!P||dlgState)return;dialog(PATCH.title,[PATCH.lines]);}
 function startGame(isNew){
  $('title').classList.add('hidden');$('hud').classList.remove('hidden');$('ctrl').classList.remove('hidden');
  if(String(P.map).startsWith('arena')){P.map='village';P.x=33.5*TS;P.y=19.6*TS;}
- fixPlayer();calc();if(isNew){P.hp=P.st.hp;P.mp=P.st.mp;}P.pk=pkForced()||!!P.pk;pkBtn();$('iHp').innerHTML=consIcon('hp',22);$('iMp').innerHTML=consIcon('mp',22);
+ fixPlayer();calc();if(isNew){P.hp=P.st.hp;P.mp=P.st.mp;}if(P.name==='왕정훈 본계'&&!P.flags.pkOff1){P.flags.pkOff1=1;P.pk=false;} // 12-06: PvP 강제 켬 해제 + 한 번 꺼 준다
+ P.pk=pkForced()||!!P.pk;pkBtn();$('iHp').innerHTML=consIcon('hp',22);$('iMp').innerHTML=consIcon('mp',22);
  if(NET.admin&&NET.token&&!P.flags.admin)adminGift();
  if(NET.admin&&NET.token&&!P.flags.eggs2){P.flags.eggs2=1;if(!P.pets)P.pets={};for(const t in PETS)for(let n=0;n<2;n++)P.pets[petNewKey(t)]={lv:0,xp:0};setTimeout(()=>{toast('🥚 관리자: 모든 보스알 2개씩 지급!');log('🥚 관리자 지급: 보스알 '+Object.keys(PETS).length*2+'개 (인벤토리 「보스」 칸)');},2600);save(true);}
  if(NET.token&&(NET.admin||NET.nick==='이태희')&&!(P.eq.weapon&&P.eq.weapon.id==='baton')&&!P.bag.some(x=>x.id==='baton')){P.bag.push({id:'baton',plus:0});setTimeout(()=>toast('🚓 경찰봉 지급! (인벤토리에서 장착)'),2200);}
