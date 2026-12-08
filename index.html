@@ -1610,7 +1610,7 @@ function calc(){
  const pt=P.pts||{def:0,patk:0,matk:0};s.def+=pt.def;s.patk=s.atk+pt.patk;s.matk=s.atk+pt.matk;s.hatk=s.atk+2*Math.min(pt.patk,pt.matk)+Math.round(Math.abs(pt.patk-pt.matk)/3); // 반반 직업: 물리·마법을 고르게 찍어야 강하다
  P.st=s;P.pw=Math.round(Math.max(s.patk,s.matk,s.hatk)*5+s.def*3+s.hp/2);P.wf=wFacOf(P.eq.weapon&&P.eq.weapon.id,P.lv);P.hp=Math.min(P.hp,s.hp);P.mp=Math.min(P.mp,s.mp);
 }
-const CAP=260; // 레벨 제한 (관리자 제외)
+const CAP=310; // 레벨 제한 (관리자 제외)
 const coinOdds=()=>Math.min(60,35+(P.st.luck||0)*.7); // 동전 던지기 승률 (행운을 풀로 해도 최대 60%)
 const atCap=()=>P.lv>=CAP&&!P.flags.admin;
 const need=lv=>Math.floor(30*Math.pow(lv,1.6));
@@ -5584,7 +5584,7 @@ function admGiveRender(){const R=ADM_REG.find(r=>r[0]===ADMG.reg)[2];const keys=
  const cart=Object.keys(ADMG.cart).map(k=>{const I=admKeyInfo(k);return `<div class="row" style="padding:4px 6px">${I.ic}<div class="t" style="font-size:12px">${I.nm}<small>${I.sub}</small></div>${I.one?'':`<input type="number" min="1" max="999" value="${ADMG.cart[k]}" data-acn="${k}" style="width:56px;padding:3px">`}<button class="btn" data-adel="${k}">✕</button></div>`;}).join('');
  dialog('🎁 '+ADMG.nm+' 님에게 지급',[' '],[{t:'닫기'}]);
  const T=document.querySelector('#dlg .txt');if(!T)return;
- T.innerHTML=`<div style="display:grid;grid-template-columns:auto 1fr;gap:4px;align-items:center;font-size:12px;margin-bottom:6px"><span>레벨</span><input id="agLv" type="number" min="1" max="200" placeholder="바꿀 레벨 (비우면 그대로)" value="${ADMG.lv||''}" style="padding:4px"><span>골드</span><input id="agGold" type="number" min="0" placeholder="더해 줄 골드" value="${ADMG.gold||''}" style="padding:4px"><span>🐾 보스</span><div style="display:flex;gap:4px"><select id="agPet" style="flex:1;padding:4px"><option value="">(안 줌)</option>${Object.keys(PETS).map(k=>`<option value="${k}" ${ADMG.pet===k?'selected':''}>${petName(k)}</option>`).join('')}</select><input id="agPetLv" type="number" min="0" max="20" placeholder="Lv (0=알)" value="${ADMG.petLv||''}" style="width:76px;padding:4px"></div></div>
+ T.innerHTML=`<div style="display:grid;grid-template-columns:auto 1fr;gap:4px;align-items:center;font-size:12px;margin-bottom:6px"><span>레벨</span><input id="agLv" type="number" min="1" max="${CAP}" placeholder="바꿀 레벨 (비우면 그대로)" value="${ADMG.lv||''}" style="padding:4px"><span>골드</span><input id="agGold" type="number" min="0" placeholder="더해 줄 골드" value="${ADMG.gold||''}" style="padding:4px"><span>🐾 보스</span><div style="display:flex;gap:4px"><select id="agPet" style="flex:1;padding:4px"><option value="">(안 줌)</option>${Object.keys(PETS).map(k=>`<option value="${k}" ${ADMG.pet===k?'selected':''}>${petName(k)}</option>`).join('')}</select><input id="agPetLv" type="number" min="0" max="20" placeholder="Lv (0=알)" value="${ADMG.petLv||''}" style="width:76px;padding:4px"></div></div>
  <div class="ivtabs" style="flex-wrap:wrap">${ADM_REG.map(r=>`<button class="ivt${ADMG.reg===r[0]?' on':''}" data-areg="${r[0]}" style="flex:none;padding:5px 8px">${r[1]}</button>`).join('')}</div>
  <div class="invg" style="max-height:190px;overflow:auto">${keys.map(chip).join('')}</div><div style="font-size:10px;color:#9a8cc4;margin:3px 0">눌러서 담기 · 무기는 받는 사람 직업에 맞는 무기로 들어가요</div>
  <div style="color:#7fe3ff;font-weight:bold;margin-top:6px">지급 목록</div>${cart||'<div style="font-size:11px;color:#777">아직 없어요</div>'}<button class="btn gold" id="agGo" style="width:100%;margin-top:6px">🎁 지급하기</button>`;
@@ -5915,7 +5915,7 @@ addEventListener('resize',()=>{if(!$('tut').classList.contains('hidden'))tutShow
 // 게임에서 오류가 나면 관리자 알림으로 보낸다 (버그 찾기용, 1분에 한 번)
 let CERR_T=0;function cerr(m){try{if(Date.now()-CERR_T<60000||!NET.sock)return;CERR_T=Date.now();NET.sock.emit('cerr',{m:String(m).slice(0,300)});}catch(e){}}
 addEventListener('error',ev=>cerr((ev.message||'error')+' @'+(ev.lineno||0)+':'+(ev.colno||0)));addEventListener('unhandledrejection',ev=>cerr('promise: '+((ev.reason&&ev.reason.message)||ev.reason)));
-const PATCH={v:'2026-12-09a',title:'📜 패치노트 · 12월 9일',lines:['🗝 케르베로스가 30% 확률로 「심연의 열쇠」를 떨어뜨려요 — 지옥문 위쪽 문으로 「타락천사의 방」에 들어갈 수 있어요','👿 Lv300 타락천사 · 대천사 세라핌의 새 퀘스트 · 🪽 천사의 날개 · 🦇 악마의 날개 (5%)']};
+const PATCH={v:'2026-12-09b',title:'📜 패치노트 · 12월 9일',lines:['🗝 케르베로스가 30% 확률로 「심연의 열쇠」를 떨어뜨려요 — 지옥문 위쪽 문으로 「타락천사의 방」에 들어갈 수 있어요','👿 Lv300 타락천사 · 세라핌의 새 퀘스트 · 🪽🦇 날개 (5%) · ⭐ 최대 레벨 310']};
 function patchNote(){let seen='';try{seen=localStorage.getItem('dpm_patch')||'';}catch(e){}if(seen===PATCH.v)return;try{localStorage.setItem('dpm_patch',PATCH.v);}catch(e){}setTimeout(()=>{if(!P)return;if(dlgState){setTimeout(patchNote2,4000);return;}patchNote2();},1800);}
 function patchNote2(){if(!P||dlgState)return;dialog(PATCH.title,[PATCH.lines]);}
 function startGame(isNew){
