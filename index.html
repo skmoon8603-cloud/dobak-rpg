@@ -297,7 +297,7 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 // ================= 배경음악 =================
 // 지역별 배경음악 파일
 const TRACKS={village:'village2.mp3',field:'field.mp3',plain:'field.mp3',sea:'sea.mp3',abyss:'levi.mp3',volcano:'dragon.mp3',lair:'dragon.mp3',desert:'desvillage.mp3',palace:'desvillage.mp3',dunes:'desertmid.mp3',sandstorm:'desertmid.mp3',anubislair:'anubisboss.mp3',snowvil:'village2.mp3',snowfield:'field.mp3',
- ruins:'history.mp3',grotto:'sea.mp3',mount:'castle.mp3',spiderden:'drums.mp3',clonearena:'drums.mp3',yetilair:'drums.mp3',skygate:'angel.mp3',heaven:'angel.mp3',darksky:'demon.mp3',fallenlair:'demon.mp3',hellgate:'demon.mp3',
+ ruins:'history.mp3',grotto:'sea.mp3',mount:'castle.mp3',spiderden:'drums.mp3',clonearena:'drums.mp3',yetilair:'drums.mp3',skygate:'angel.mp3',heaven:'angel.mp3',darksky:'demon.mp3',fallenlair:'demon.mp3',hellgate:'demon.mp3',fthrone:'demon.mp3',
  house:'village2.mp3',bank:'village2.mp3',casino:'village2.mp3',cafe:'village2.mp3',police:'village2.mp3'};
 // 목록에 없는 지역도 항상 음악이 나오게: 레이드·결투장은 전투 북소리, 나머지는 성의 역사
 const trackOf=k=>TRACKS[k]||(/^hm/.test(k)?'village2.mp3':/^raid|^arena/.test(k)?'drums.mp3':'castle.mp3');
@@ -638,10 +638,10 @@ gslime0:{name:'거대 슬라임',hp:422400,atk:1,def:20,spd:.7,r:96,exp:0,gold:[
 };
 const ELV={cerb:250,imp:210,fangel:230,titan:200,fallen:300,raidboss:200,tiger:200,mosq:170,hopper:175,spider:190,spiderling:185,snowman:150,yeti:160,gslime0:150,gslime1:150,gslime2:150,gslime3:150,gslime4:150,gslime5:150,gslime6:150,firespirit:58,firelizard:62,lavacrab:66,golem:72,dragon:80,slime:1,wolf:3,goblin:5,skeleton:8,darkmage:9,lich:12,orc:13,direwolf:14,wraith:16,marlin:28,crab:35,leviathan:42,scorpion:100,centipede:110,mummy:120,anubis:130};for(const k in ELV)ENEMIES[k].lv=ELV[k];
 const ATK_MUL=1.4; // 몬스터 공격력 전체 배율
-const MATS={ctooth:['케르베로스의 이빨','🦷','지옥문을 지키던 개의 송곳니. 아직도 뜨겁다'],mblood:['모기 피','🩸','산 모기가 빨아 둔 피. 요리 재료'],sleg:['작은 다리','🦵','메뚜기·거미의 작은 다리. 바삭하게 튀기면 별미'],seye:['거미 눈','👁','거대 거미 아라크네의 눈. 아주 귀하다'],silk:['거미줄','🕸','산의 거대 거미가 뿜는 질긴 줄'],sfang:['거미 독니','🦷','거대 거미 아라크네의 독니'],aheart2:['아라크네의 심장','💜','거대 거미의 심장. 아주 드물다'],dhorn:['레드 드래곤의 뿔','📯','화염 드래곤을 쓰러뜨린 증표. 불면 깊은 소리가 울린다… (아직 아무 일도 일어나지 않는다)'],dscale:['드래곤 비늘','🔴','화염 드래곤의 단단한 비늘'],dtooth:['드래곤 이빨','🦷','용암도 씹어 먹는 이빨'],dheart:['드래곤 하트','❤️‍🔥','아직도 뜨겁게 뛰고 있다'],conch:['수상한 고동','🐚','어디에 쓰는 걸까… 귀에 대면 노랫소리가 들린다'],fish:['물고기','🐟','낚시로 잡았다'],bigfish:['큰 물고기','🐠','팔면 꽤 값이 나간다'],goldfish:['황금 잉어','🎏','전설의 물고기!'],bone:['모르간의 뼈','🦴','리치 모르간이 남긴 뼈'],slime:['슬라임의 점액','🟢','끈적끈적하다'],hide:['가죽','🟫','늑대의 가죽'],bone2:['뼈','🦴','평범한 뼈'],heart:['고블린의 심장','💗','아주 드물게 나온다'],flesh:['고블린의 살점','🥩','…먹을 수 있을까?'],scale:['비늘','🐟','바다 생물의 반짝이는 비늘'],horn:['청새치 뿔','📯','단단하고 뾰족하다'],ltooth:['큰 이빨','🦷','레비아탄의 이빨'],poisongland:['독샘','🟣','사막 전갈의 독주머니'],centleg:['지네 다리','🦿','사막 지네의 날카로운 다리'],ahide:['아누비스의 가죽','🟫','검게 빛나는 자칼의 가죽'],aheart:['아누비스의 심장','🖤','아직도 차갑게 뛰고 있다'],aspear:['아누비스의 창','🔱','황금빛 창. 너무 무거워 아무도 들 수 없다… 대장장이라면 무기로 다시 벼려 줄지도?'],yhand:['예티의 손','🖐','얼음처럼 차갑고 커다란 손'],yfur:['예티의 털','🤍','눈보다 하얀 털. 아무리 추워도 따뜻하다'],yeye:['예티의 눈','👁','푸르게 빛나는 눈. 아주 드물게 나온다'],rainbow:['무지개 꽃','🌈','천상의 구름 위에서만 피는 꽃. 아직 어디에 쓰는지 아무도 모른다'],gorb:['골렘의 구슬','🔮','골렘의 코어 깊은 곳에서 굳은 구슬. 아직 쓰는 법이 알려지지 않았다'],gshard:['골렘 파편','🪨','태고의 골렘에서 떨어져 나온 돌 조각. 희미하게 푸른 빛이 난다'],gheart:['골렘의 심장','💠','태고의 골렘 가슴에서 뛰던 코어. 아직도 따뜻하다'],ytalis:['예티의 부적','🧿','설산마을 이장이 준 부적. 잠든 예티 앞에 들이대면 예티가 깨어난다 (팔 수 없다)'],skykey:['하늘의 열쇠','🗝','메인퀘스트 2장 보상. 다섯 수호자의 봉인을 다시 잠근 증표. 하늘 어딘가의 문을 여는 열쇠 같다… 아직 아무 일도 일어나지 않는다 (팔 수 없다)'],mstinger:['모기 침','🦟','산 모기의 가늘고 단단한 침. 아주 드물게 나온다'],imphorn:['악마의 뿔','😈','작은 악마의 구부러진 뿔. 아직 열기가 남아 있다'],fdfeather:['타락한 깃털','🪶','검게 물든 천사의 깃털. 만지면 차갑다'],fheart:['타락한 심장','🖤','타락한 수호자의 가슴에서 뛰던 검은 심장. 아주 드물게 나온다']};
+const MATS={hkey:['심연의 열쇠','🗝','케르베로스가 지키던 열쇠. 지옥문 위쪽 문을 열고 「타락천사의 방」에 들어갈 수 있다 (들어갈 때 1개 사용)'],awing:['천사의 날개','🪽','타락천사가 떨어뜨린 새하얀 날개. 아주 드물게 나온다'],dwing:['악마의 날개','🦇','타락천사가 떨어뜨린 검붉은 날개. 아주 드물게 나온다'],ctooth:['케르베로스의 이빨','🦷','지옥문을 지키던 개의 송곳니. 아직도 뜨겁다'],mblood:['모기 피','🩸','산 모기가 빨아 둔 피. 요리 재료'],sleg:['작은 다리','🦵','메뚜기·거미의 작은 다리. 바삭하게 튀기면 별미'],seye:['거미 눈','👁','거대 거미 아라크네의 눈. 아주 귀하다'],silk:['거미줄','🕸','산의 거대 거미가 뿜는 질긴 줄'],sfang:['거미 독니','🦷','거대 거미 아라크네의 독니'],aheart2:['아라크네의 심장','💜','거대 거미의 심장. 아주 드물다'],dhorn:['레드 드래곤의 뿔','📯','화염 드래곤을 쓰러뜨린 증표. 불면 깊은 소리가 울린다… (아직 아무 일도 일어나지 않는다)'],dscale:['드래곤 비늘','🔴','화염 드래곤의 단단한 비늘'],dtooth:['드래곤 이빨','🦷','용암도 씹어 먹는 이빨'],dheart:['드래곤 하트','❤️‍🔥','아직도 뜨겁게 뛰고 있다'],conch:['수상한 고동','🐚','어디에 쓰는 걸까… 귀에 대면 노랫소리가 들린다'],fish:['물고기','🐟','낚시로 잡았다'],bigfish:['큰 물고기','🐠','팔면 꽤 값이 나간다'],goldfish:['황금 잉어','🎏','전설의 물고기!'],bone:['모르간의 뼈','🦴','리치 모르간이 남긴 뼈'],slime:['슬라임의 점액','🟢','끈적끈적하다'],hide:['가죽','🟫','늑대의 가죽'],bone2:['뼈','🦴','평범한 뼈'],heart:['고블린의 심장','💗','아주 드물게 나온다'],flesh:['고블린의 살점','🥩','…먹을 수 있을까?'],scale:['비늘','🐟','바다 생물의 반짝이는 비늘'],horn:['청새치 뿔','📯','단단하고 뾰족하다'],ltooth:['큰 이빨','🦷','레비아탄의 이빨'],poisongland:['독샘','🟣','사막 전갈의 독주머니'],centleg:['지네 다리','🦿','사막 지네의 날카로운 다리'],ahide:['아누비스의 가죽','🟫','검게 빛나는 자칼의 가죽'],aheart:['아누비스의 심장','🖤','아직도 차갑게 뛰고 있다'],aspear:['아누비스의 창','🔱','황금빛 창. 너무 무거워 아무도 들 수 없다… 대장장이라면 무기로 다시 벼려 줄지도?'],yhand:['예티의 손','🖐','얼음처럼 차갑고 커다란 손'],yfur:['예티의 털','🤍','눈보다 하얀 털. 아무리 추워도 따뜻하다'],yeye:['예티의 눈','👁','푸르게 빛나는 눈. 아주 드물게 나온다'],rainbow:['무지개 꽃','🌈','천상의 구름 위에서만 피는 꽃. 아직 어디에 쓰는지 아무도 모른다'],gorb:['골렘의 구슬','🔮','골렘의 코어 깊은 곳에서 굳은 구슬. 아직 쓰는 법이 알려지지 않았다'],gshard:['골렘 파편','🪨','태고의 골렘에서 떨어져 나온 돌 조각. 희미하게 푸른 빛이 난다'],gheart:['골렘의 심장','💠','태고의 골렘 가슴에서 뛰던 코어. 아직도 따뜻하다'],ytalis:['예티의 부적','🧿','설산마을 이장이 준 부적. 잠든 예티 앞에 들이대면 예티가 깨어난다 (팔 수 없다)'],skykey:['하늘의 열쇠','🗝','메인퀘스트 2장 보상. 다섯 수호자의 봉인을 다시 잠근 증표. 하늘 어딘가의 문을 여는 열쇠 같다… 아직 아무 일도 일어나지 않는다 (팔 수 없다)'],mstinger:['모기 침','🦟','산 모기의 가늘고 단단한 침. 아주 드물게 나온다'],imphorn:['악마의 뿔','😈','작은 악마의 구부러진 뿔. 아직 열기가 남아 있다'],fdfeather:['타락한 깃털','🪶','검게 물든 천사의 깃털. 만지면 차갑다'],fheart:['타락한 심장','🖤','타락한 수호자의 가슴에서 뛰던 검은 심장. 아주 드물게 나온다']};
 const MATC={dscale:'#d32f2f',dtooth:'#fff8e1',dheart:'#ff1744',bone:'#f1ede0',slime:'#5fd35f',hide:'#8a5a2b',bone2:'#f1ede0',heart:'#ff5c8a',flesh:'#d9534f',scale:'#6fd3ff',horn:'#cfd8dc',ltooth:'#fffde7',burger:'#e0a030',yhand:'#b3e5fc',yfur:'#ffffff',yeye:'#00e5ff',ytalis:'#4fc3f7',ahide:'#3e2723',aheart:'#455a64',aspear:'#ffca28'};
 // 몬스터별 드랍: [재료, 최소, 최대, 확률]
-const DROPS={cerb:[['ctooth',2,4,1],['imphorn',30,60,1],['fheart',1,1,.3]],imp:[['imphorn',1,2,.7]],fangel:[['fdfeather',3,6,1],['fheart',1,1,.25]],titan:[['gshard',2,4,1],['gheart',1,1,.3],['gorb',1,1,.01]],spider:[['silk',3,6,1],['sfang',1,2,1],['sleg',4,8,1],['seye',1,1,.3],['aheart2',1,1,.1]],mosq:[['mblood',1,2,.6],['mstinger',1,1,.02]],hopper:[['sleg',1,2,.6]],yeti:[['yfur',2,5,1],['yhand',1,2,1],['yeye',1,1,.1]],anubis:[['ahide',1,5,1],['aspear',1,1,.2],['aheart',1,1,.1]],scorpion:[['poisongland',1,2,.6]],centipede:[['centleg',1,2,.6]],dragon:[['dscale',5,10,1],['dtooth',1,2,1],['dheart',1,1,.3]],firespirit:[['scale',1,2,.3]],golem:[['bone2',3,5,1]],slime:[['slime',5,5,1]],wolf:[['hide',2,3,1],['bone2',1,1,1]],goblin:[['heart',1,1,.1],['flesh',3,3,1]],skeleton:[['bone2',5,5,1]],marlin:[['horn',1,1,.2],['scale',1,3,1]],crab:[['burger',1,1,1]],leviathan:[['scale',10,13,1],['ltooth',3,4,1]]};
+const DROPS={fallen:[['imphorn',60,100,1],['fdfeather',6,12,1],['fheart',1,2,.6],['awing',1,1,.05],['dwing',1,1,.05]],cerb:[['ctooth',2,4,1],['imphorn',30,60,1],['fheart',1,1,.3]],imp:[['imphorn',1,2,.7]],fangel:[['fdfeather',3,6,1],['fheart',1,1,.25]],titan:[['gshard',2,4,1],['gheart',1,1,.3],['gorb',1,1,.01]],spider:[['silk',3,6,1],['sfang',1,2,1],['sleg',4,8,1],['seye',1,1,.3],['aheart2',1,1,.1]],mosq:[['mblood',1,2,.6],['mstinger',1,1,.02]],hopper:[['sleg',1,2,.6]],yeti:[['yfur',2,5,1],['yhand',1,2,1],['yeye',1,1,.1]],anubis:[['ahide',1,5,1],['aspear',1,1,.2],['aheart',1,1,.1]],scorpion:[['poisongland',1,2,.6]],centipede:[['centleg',1,2,.6]],dragon:[['dscale',5,10,1],['dtooth',1,2,1],['dheart',1,1,.3]],firespirit:[['scale',1,2,.3]],golem:[['bone2',3,5,1]],slime:[['slime',5,5,1]],wolf:[['hide',2,3,1],['bone2',1,1,1]],goblin:[['heart',1,1,.1],['flesh',3,3,1]],skeleton:[['bone2',5,5,1]],marlin:[['horn',1,1,.2],['scale',1,3,1]],crab:[['burger',1,1,1]],leviathan:[['scale',10,13,1],['ltooth',3,4,1]]};
 // 대장장이 제작법: [만들 장비, {재료:개수}, 골드]
 const RECIPES=[['w_{cls}9',{imphorn:250,fdfeather:60,fheart:3},500000],['r_cerb',{ctooth:8,imphorn:150},3000000],['a_hide',{hide:8,bone2:4},200],['r_slime',{slime:30},150],['a_bone',{bone2:20,hide:5},500],['r_heart',{heart:3,flesh:10},800],
  ['r_lich',{bone:6},1500],['r_horn',{horn:4,scale:6},1500],['w_{cls}5',{dscale:50,dtooth:13,dheart:3},0],['a_dragon',{dscale:100,dheart:5},0],['a_scale',{scale:35,hide:20,horn:3,ltooth:2},4000],['w_{cls}4',{ltooth:12,scale:45,horn:8,bone:4},9000],['w_{cls}6',{ahide:40,aheart:2,aspear:1},50000],['w_{cls}7',{yfur:60,yhand:15,yeye:2},100000],['a_anubis',{ahide:60,aheart:2},80000],['a_yeti',{yfur:80,yhand:20,yeye:1},150000],['w_{cls}8',{silk:80,sfang:20,seye:3},180000],['a_spider',{silk:100,sleg:60,aheart2:1},220000],['a_golem',{gshard:60,gheart:2},300000]];
@@ -817,7 +817,8 @@ const AQUESTS=[
  {name:'어둠의 정찰',tgt:'imp',n:30,gold:1000000,exp:300000,talk:['…드디어 말해 줄 때가 되었구나.','마을 서쪽 문 너머 「타락한 구름바다」에 작은 악마들이 들끓고 있다. 빛이 닿지 않는 곳에서 어둠이 자라고 있지.','작은 악마 30마리를 쓰러뜨리고 돌아오너라. 놈들은 불꽃을 세 갈래로 쏘니 옆으로 피하거라.'],done:'돌아왔구나. 네 몸에서 악마의 열기가 느껴진다…\n\n허나 놈들은 끝없이 나온다. 무언가가 계속 불러내고 있는 게야.'},
  {name:'끝없는 소환',tgt:'imp',n:80,gold:2000000,exp:750000,talk:['악마들을 불러내는 자가 누구인지 알아야 한다.','작은 악마 80마리를 더 쓰러뜨리거라. 놈들의 수가 줄면, 부르는 자가 모습을 드러낼 것이다.','악마의 뿔을 모아 두거라. 빛의 대장장이 오리엘이 악마의 무기를 벼려 줄 것이다.'],done:'…역시 그랬구나. 구름바다 제단 위, 「타락한 성소」에서 날개 여섯 장의 그림자가 보였다고 한다.\n\n그는… 한때 나의 형제였다.'},
  {name:'타락한 형제',tgt:'fangel',n:1,gold:5000000,exp:2000000,give:{fheart:1},talk:['타락한 수호자는 원래 빛의 대천사였다. 어둠을 너무 오래 바라보다 스스로 어둠이 되었지.','그는 깃털을 부채처럼 쏘고, 하늘에서 내리꽂히며, 반쯤 쓰러지면 악마들을 불러낸다.','혼자서는 어렵다. 동료와 함께 「타락한 성소」로 가거라. 부디… 그를 쉬게 해 다오.'],done:'…느껴진다. 형제의 날개가 마침내 고요해졌구나.\n\n고맙다, 아래 세상의 영웅이여. 그가 남긴 심장을 네게 주마. 오리엘에게 가져가면 악마의 무기를 만들 수 있을 게다.'},
- {name:'지옥문의 파수꾼',tgt:'cerb',n:1,gold:3000000,exp:1500000,give:{ctooth:2},talk:['형제가 쓰러진 뒤, 구름바다 오른쪽 아래 끝에서 땅이 갈라졌다.','그 틈은 「지옥문」으로 이어진다. 문을 지키는 것은 머리 셋 달린 개, 케르베로스다.','세 머리가 불·독·어둠을 내뿜고, 붉은 선을 따라 달려든다. 반쯤 쓰러지면 세 머리를 모아 지옥 광선을 쏜다. 선 밖으로 피하거라.'],done:'…지옥문이 잠잠해졌구나.\n\n케르베로스의 이빨을 가져가거라. 오리엘에게 악마의 뿔과 함께 가져가면 공격력과 방어력을 크게 높여 주는 목걸이를 만들어 줄 것이다.'}];
+ {name:'지옥문의 파수꾼',tgt:'cerb',n:1,gold:3000000,exp:1500000,give:{ctooth:2},talk:['형제가 쓰러진 뒤, 구름바다 오른쪽 아래 끝에서 땅이 갈라졌다.','그 틈은 「지옥문」으로 이어진다. 문을 지키는 것은 머리 셋 달린 개, 케르베로스다.','세 머리가 불·독·어둠을 내뿜고, 붉은 선을 따라 달려든다. 반쯤 쓰러지면 세 머리를 모아 지옥 광선을 쏜다. 선 밖으로 피하거라.'],done:'…지옥문이 잠잠해졌구나.\n\n케르베로스의 이빨을 가져가거라. 오리엘에게 악마의 뿔과 함께 가져가면 공격력과 방어력을 크게 높여 주는 목걸이를 만들어 줄 것이다.'},
+ {name:'타락천사',tgt:'fallen',n:1,gold:8000000,exp:3000000,give:{fheart:2},talk:['지옥문이 잠잠해진 뒤로, 밤마다 하늘이 운다. 빛과 어둠이 뒤섞인 울음이다.','케르베로스는 문을 지키던 게 아니었다. 문 너머의 방을 지키고 있었지. 그 방에… 「타락천사」가 있다.','케르베로스는 가끔 「심연의 열쇠」를 떨어뜨린다. 열쇠가 있어야 지옥문 위쪽 문을 열 수 있고, 들어갈 때마다 열쇠 하나가 사라진다.','타락천사는 쓰러질 듯하면 빛을 삼켜 다시 일어선다. 두 번이나. 세 번째에야 진짜 끝이다. 반드시 동료와 함께 가거라.'],done:'…하늘의 울음이 멎었다.\n\n허나 이상하구나. 타락천사가 쓰러진 자리 아래에서, 더 깊은 무언가의 숨소리가 들린다.\n\n…아직 끝이 아니다. 준비해 두거라, 아래 세상의 영웅이여.'}];
 const YQUESTS=[
  {name:'예티의 발자국',track:1,gold:30000,exp:150000,talk:['어이쿠, 이 추운 곳까지 어떻게 올라왔나? 나는 이 설산마을의 이장이라네.','요즘 밤마다 마을 오른쪽 눈밭에 사람 키만 한 발자국이 찍혀 있다네. 창고의 고기도 몽땅 사라지고 말이야.','자네가 그 발자국을 끝까지 따라가 주겠나? 발자국에 다가가면 노랗게 빛날 걸세. 끝에 무엇이 있는지만 보고 오게.'],done:'뭐라고? 발자국 끝에 거대한 예티가 잠들어 있었다고…?!\n\n역시 전설은 사실이었군. 이걸 받게. 우리 마을에 대대로 내려오는 「예티의 부적」일세.\n\n잠든 예티 앞에서 부적을 들이대면 놈이 깨어날 걸세. 단단히 준비하고 가게!'},
  {name:'설산의 주인',tgt:'yeti',n:1,gold:80000,exp:300000,talk:['예티는 눈덩이를 던지고, 눈사람을 스무 마리나 불러낸다고 하네.','그리고… 놈과 싸울 때는 탈것이 아무 소용 없다네. 직접 걸어서 싸워야 해.','부디 살아서 돌아오게!'],done:'자네가… 정말로 예티를 쓰러뜨렸군!\n\n이제 마을 창고도 안전하겠어. 고맙네, 설산의 영웅이여!\n\n(예티는 부적만 있으면 언제든 다시 깨울 수 있어요)'}];
@@ -1716,9 +1717,10 @@ function makeHellGate(){const w=36,h=30,t=grid(w,h,'.');const R=mulberry(2006);
  lavaBlob(t,6,7,3,2);lavaBlob(t,30,7,3,2);lavaBlob(t,5,20,2.5,2);lavaBlob(t,31,20,2.5,2);
  rect(t,16,24,5,6,',');rect(t,16,h-1,5,1,'V');for(let y=20;y<25;y++)for(let x=16;x<21;x++)if(t[y][x]==='O')t[y][x]='.';
  for(let y=6;y<17;y++)for(let x=11;x<26;x++)if(t[y][x]==='O')t[y][x]='.';
+ for(let y=2;y<7;y++)for(let x=15;x<22;x++)if(t[y][x]!=='V')t[y][x]='.'; // 위쪽 문 앞은 비워 둔다
  return{name:'🔥 지옥문',key:'hellgate',w,h,t,heav:2,tier:5,volc:1,deep:1,pal:HELLPAL,
-  portals:[{x:18*TS,y:(h-1.6)*TS,to:'darksky',tx:66*TS,ty:47.6*TS,label:'나가기 (타락한 구름바다)',look:'gate'}],
-  npcs:[],labels:[{x:18*TS,y:2.6*TS,t:'— 지옥문 · 케르베로스의 둥지 —'}],spawns:[],boss:{type:'cerb',x:18*TS,y:11*TS},start:{x:18*TS,y:25*TS}};}
+  portals:[{x:18*TS,y:(h-1.6)*TS,to:'darksky',tx:66*TS,ty:47.6*TS,label:'나가기 (타락한 구름바다)',look:'gate'},{x:18*TS,y:4.6*TS,to:'fthrone',tx:19*TS,ty:27*TS,label:'🗝 타락천사의 방',look:'gate',key:'hkey'}],
+  npcs:[],labels:[],spawns:[],boss:{type:'cerb',x:18*TS,y:11*TS},start:{x:18*TS,y:25*TS}};}
 // 🪽 타락한 성소: 타락한 수호자만 있는 보스방 (악마는 천사가 불러낼 때만 나온다)
 function makeFallenLair(){const w=34,h=30,t=grid(w,h,'.');const R=mulberry(2005);
  border(t,'#');rect(t,0,0,w,2,'#');
@@ -1728,6 +1730,11 @@ function makeFallenLair(){const w=34,h=30,t=grid(w,h,'.');const R=mulberry(2005)
  return{name:'🪽 타락한 성소',key:'fallenlair',w,h,t,heav:2,tier:5,pal:DARKPAL,
   portals:[{x:17*TS,y:(h-1.6)*TS,to:'darksky',tx:36.5*TS,ty:12*TS,label:'나가기 (타락한 구름바다)',look:'gate'}],
   npcs:[],labels:[],spawns:[],boss:{type:'fangel',x:17*TS,y:10*TS},start:{x:17*TS,y:25*TS}};}
+// 👿 타락천사의 방: 지옥문 위쪽 문 (🗝 심연의 열쇠 1개). 구조물 없이 타락천사만 있다
+function makeFThrone(){const w=38,h=32,t=grid(w,h,'.');border(t,'#');rect(t,0,0,w,2,'#');
+ return{name:'👿 타락천사의 방',key:'fthrone',w,h,t,heav:2,tier:5,pal:DARKPAL,
+  portals:[{x:19*TS,y:(h-1.6)*TS,to:'hellgate',tx:18*TS,ty:25*TS,label:'나가기 (지옥문)',look:'gate'}],
+  npcs:[],labels:[],spawns:[],boss:{type:'fallen',x:19*TS,y:11*TS},start:{x:19*TS,y:27*TS}};}
 function makeSkyGate(){const w=34,h=30,t=grid(w,h,'.');const R=mulberry(2001);
  border(t,'#');rect(t,0,0,w,2,'#');for(let y=2;y<h-1;y++)for(let x=1;x<w-1;x++){const dx=(x-17)/14,dy=(y-14)/11;if(dx*dx+dy*dy>1)t[y][x]='#';else if(R()<.05)t[y][x]='f';}
  rect(t,16,3,2,h-3,',');for(let y=0;y<h;y++)for(let x=0;x<w;x++){const dx=(x-17)/6,dy=(y-13)/5;if(dx*dx+dy*dy<1)t[y][x]=',';}
@@ -1766,7 +1773,7 @@ function makeHeaven(){const w=60,h=48,t=grid(w,h,'.');const R=mulberry(2002);
   portals:[{x:30*TS,y:(h-1.4)*TS,to:'skygate',tx:17*TS,ty:5*TS,label:'천상문 (1세계로)',look:'gate'},{x:1.4*TS,y:23*TS,to:'darksky',tx:5*TS,ty:49.5*TS,label:'🌑 타락한 구름바다',look:'gate'}],
   npcs,labels:[{x:30*TS,y:1.8*TS,t:'⛪ 빛의 대성당'},{x:5.5*TS,y:20.6*TS,t:'← 타락한 구름바다 (위험!)'},{x:10*TS,y:6.8*TS,t:'🛍 천상 상점'},{x:47*TS,y:6.8*TS,t:'⚒ 빛의 대장간'},{x:11*TS,y:26.8*TS,t:'📚 천상 도서관'},{x:30*TS,y:16.6*TS,t:'✨ 빛의 광장'}],
   spawns:[],start:{x:30*TS,y:42*TS}};}
-function buildMap(k){return k==='shaft0'?makeShaft0():k==='hellgate'?makeHellGate():k==='fallenlair'?makeFallenLair():k==='darksky'?makeDarkSky():k==='skygate'?makeSkyGate():k==='heaven'?makeHeaven():k.startsWith('hm')?makeHome(k):k==='cafe'?makeCafe():k==='mount'?makeMount():k==='spiderden'?makeSpiderDen():k.startsWith('raid')?makeRaid(k):k==='snowvil'?makeSnowVil():k==='snowfield'?makeSnowField():k==='yetilair'?makeYetiLair():k==='clonearena'?makeCloneArena():k==='desert'?makeDesert():k==='palace'?makePalace():k==='dunes'?makeDunes():k==='sandstorm'?makeSandstorm():k==='anubislair'?makeAnubisLair():k==='shaft1'?makeShaft():k==='mine'?makeMine():k==='bank'?makeBank():k==='casino'?makeCasino():k==='plain'?makePlain():k==='police'?makePolice():k==='volcano'?makeVolcano():k==='lair'?makeLair():k==='grotto'?makeGrotto():k.startsWith('arena')?makeArena(k):k==='sea'?makeSea():k==='abyss'?makeAbyss():k==='house'?makeHouse():k==='village'?makeVillage():k==='field'?makeField():k==='ruins'?makeRuins():makeDungeon();}
+function buildMap(k){return k==='fthrone'?makeFThrone():k==='shaft0'?makeShaft0():k==='hellgate'?makeHellGate():k==='fallenlair'?makeFallenLair():k==='darksky'?makeDarkSky():k==='skygate'?makeSkyGate():k==='heaven'?makeHeaven():k.startsWith('hm')?makeHome(k):k==='cafe'?makeCafe():k==='mount'?makeMount():k==='spiderden'?makeSpiderDen():k.startsWith('raid')?makeRaid(k):k==='snowvil'?makeSnowVil():k==='snowfield'?makeSnowField():k==='yetilair'?makeYetiLair():k==='clonearena'?makeCloneArena():k==='desert'?makeDesert():k==='palace'?makePalace():k==='dunes'?makeDunes():k==='sandstorm'?makeSandstorm():k==='anubislair'?makeAnubisLair():k==='shaft1'?makeShaft():k==='mine'?makeMine():k==='bank'?makeBank():k==='casino'?makeCasino():k==='plain'?makePlain():k==='police'?makePolice():k==='volcano'?makeVolcano():k==='lair'?makeLair():k==='grotto'?makeGrotto():k.startsWith('arena')?makeArena(k):k==='sea'?makeSea():k==='abyss'?makeAbyss():k==='house'?makeHouse():k==='village'?makeVillage():k==='field'?makeField():k==='ruins'?makeRuins():makeDungeon();}
 function getMap(k){if(!MAPS[k]){MAPS[k]=buildMap(k);if(!MAPS[k].inf)prerender(MAPS[k]);}return MAPS[k];}
 // 길안내용: 그림은 그리지 않고 지도 모양(출구)만 만든다 (모든 지도를 그려 두면 폰 메모리가 모자라다)
 const RAWM={};function mapInfo(k){if(MAPS[k])return MAPS[k];if(!RAWM[k]){try{RAWM[k]=buildMap(k);}catch(e){RAWM[k]={portals:[]};}}return RAWM[k];}
@@ -1779,7 +1786,7 @@ function dragonIntro(){CUT.t=CUT.max=4.6;CUT.name='Lv80 화염 드래곤';CUT.su
 function enterMap(k,x,y){
  if(k==='casino'&&!window._casNote){window._casNote=1;setTimeout(()=>{if(P&&map&&map.key==='casino')toast('🎲 카지노는 게임 골드로만 즐기는 놀이예요 · 현금으로 사거나 바꿀 수 없어요');},600);}
  if(k==='sandstorm'&&P&&P.flags&&P.flags.sandmaze){const fk0=map?map.key:'';if(fk0==='dunes'){k='anubislair';x=14*TS;y=26*TS;toast('🌀 이미 깬 미로 — 바로 아누비스의 동굴로!');}else if(fk0==='anubislair'){k='dunes';x=56*TS;y=20*TS;}}
- if((k==='skygate'||k==='heaven'||k==='darksky'||k==='fallenlair'||k==='hellgate')&&P&&(!skyOk()||((k==='heaven'||k==='darksky'||k==='fallenlair'||k==='hellgate')&&!P.flags.w2&&!isAdm()))){k='village';x=55.5*TS;y=6.6*TS;setTimeout(()=>toast('🚪 천상문은 200레벨부터 열 수 있어요'),300);}
+ if((k==='skygate'||k==='heaven'||k==='darksky'||k==='fallenlair'||k==='hellgate'||k==='fthrone')&&P&&(!skyOk()||((k==='heaven'||k==='darksky'||k==='fallenlair'||k==='hellgate'||k==='fthrone')&&!P.flags.w2&&!isAdm()))){k='village';x=55.5*TS;y=6.6*TS;setTimeout(()=>toast('🚪 천상문은 200레벨부터 열 수 있어요'),300);}
  if(k==='yetilair'&&P&&!(P.mats&&P.mats.ytalis)){k='snowfield';x=null;y=null;toast('🧿 예티의 부적이 있어야 들어갈 수 있어요');}
  if((k==='snowvil'||k==='snowfield'||k==='yetilair')&&P&&P.flags)P.flags.snowvil=1;
  const fromKey=map?map.key:'';if(k==='anubislair'&&!(P.flags&&P.flags.sandmaze)){P.flags.sandmaze=1;delete MAPS.sandstorm;toast('🌀 미로를 빠져나왔다! 이제 모래폭풍 미로가 사라진다');}if(k==='shaft1'&&NET.sock)setTimeout(()=>{if(NET.sock&&map&&map.key==='shaft1')NET.sock.emit('rock:sync');},700);
@@ -2010,7 +2017,7 @@ function killEnemy(e){ // 방장(또는 혼자일 때)만 부른다
  netEv(info);rewardKill(info);
 }
 // 몬스터가 죽으면 근처에 있던 모두가 경험치·골드·퀘스트를 받는다
-const BOSSDROP={cerb:'드랍: 🦷 케르베로스의 이빨 2~4개 · 😈 악마의 뿔 30~60개 · 🖤 타락한 심장 30%',fangel:'드랍: 🪶 타락한 깃털 3~6개 · 🖤 타락한 심장 25%',titan:'드랍: 🪨 골렘 파편 2~4개 · 💠 골렘의 심장 30% · 🔮 골렘의 구슬 1%',tiger:'주간 보상 (한 주에 한 번): 💰 1,000만 G · ❤️‍🔥 드래곤 하트·🖤 아누비스의 심장·👁 예티의 눈 3개씩 · 칭호',spider:'드랍: 🕸 거미줄 3~6개 · 🦷 거미 독니 1~2개 · 🦵 작은 다리 4~8개 · 👁 거미 눈 30% · 💜 아라크네의 심장 10%',raidboss:'주간 보상 (한 주에 한 번): 💰 1,000만 G · ❤️‍🔥 드래곤 하트·🖤 아누비스의 심장·👁 예티의 눈 3개씩 · 칭호',dragon:'드랍: 🔴 드래곤 비늘 5~10개 · 🦷 드래곤 이빨 1~2개 · ❤️‍🔥 드래곤 하트 30%',lich:'드랍: 🦴 모르간의 뼈 2~3개 · 🧥 모르간의 망토 10% · 내 직업 무기 · 행운의 부적',leviathan:'드랍: 🐟 비늘 10~13개 · 🦷 큰 이빨 3~4개 · 💧 스킬 「물방울 쏘기」 30%',anubis:'드랍: 🟫 아누비스의 가죽 1~5개 · 🔱 아누비스의 창 20% · 🖤 아누비스의 심장 10%',yeti:'드랍: 🤍 예티의 털 2~5개 · 🖐 예티의 손 1~2개 · 👁 예티의 눈 10%'};
+const BOSSDROP={fallen:'드랍: 😈 악마의 뿔 60~100개 · 🪶 타락한 깃털 6~12개 · 🖤 타락한 심장 60% · 🪽 천사의 날개 5% · 🦇 악마의 날개 5%',cerb:'드랍: 🦷 케르베로스의 이빨 2~4개 · 😈 악마의 뿔 30~60개 · 🖤 타락한 심장 30% · 🗝 심연의 열쇠 30%',fangel:'드랍: 🪶 타락한 깃털 3~6개 · 🖤 타락한 심장 25%',titan:'드랍: 🪨 골렘 파편 2~4개 · 💠 골렘의 심장 30% · 🔮 골렘의 구슬 1%',tiger:'주간 보상 (한 주에 한 번): 💰 1,000만 G · ❤️‍🔥 드래곤 하트·🖤 아누비스의 심장·👁 예티의 눈 3개씩 · 칭호',spider:'드랍: 🕸 거미줄 3~6개 · 🦷 거미 독니 1~2개 · 🦵 작은 다리 4~8개 · 👁 거미 눈 30% · 💜 아라크네의 심장 10%',raidboss:'주간 보상 (한 주에 한 번): 💰 1,000만 G · ❤️‍🔥 드래곤 하트·🖤 아누비스의 심장·👁 예티의 눈 3개씩 · 칭호',dragon:'드랍: 🔴 드래곤 비늘 5~10개 · 🦷 드래곤 이빨 1~2개 · ❤️‍🔥 드래곤 하트 30%',lich:'드랍: 🦴 모르간의 뼈 2~3개 · 🧥 모르간의 망토 10% · 내 직업 무기 · 행운의 부적',leviathan:'드랍: 🐟 비늘 10~13개 · 🦷 큰 이빨 3~4개 · 💧 스킬 「물방울 쏘기」 30%',anubis:'드랍: 🟫 아누비스의 가죽 1~5개 · 🔱 아누비스의 창 20% · 🖤 아누비스의 심장 10%',yeti:'드랍: 🤍 예티의 털 2~5개 · 🖐 예티의 손 1~2개 · 👁 예티의 눈 10%'};
 // 몬스터 레벨이 내 레벨보다 낮을수록 경험치·골드가 줄어든다 (2레벨 차이까지는 100%, 그 뒤로 1레벨마다 -10%, 최소 10%)
 const lvMul=mobLv=>{const d=P.lv-mobLv;return d<=2?1:Math.max(.1,1-(d-2)*.1);};
 function rewardKill(i){
@@ -2041,6 +2048,8 @@ function rewardKill(i){
  if(Math.random()<.1/3)pickups.push({k:Math.random()<.6?'potHp':'potMp',x:i.x,y:i.y,t:0});
  if(b.boss&&PETS[i.t]&&Math.random()<.005){P.pets[petNewKey(i.t)]={lv:0,xp:0};P.flags.egg=1;save(true);try{netFlush();}catch(e){}setTimeout(()=>{sfx('lvl');flashA=.3;dialog('🥚 보스알!',[petName(i.t)+'이(가) 알을 떨어뜨렸다! (0.5%)\n\n인벤토리 「보스」 칸에서 이 지역 재료를 먹이로 주면 깨어나요.\n먹이를 많이 주면 Lv'+PET_MAX+'까지 자라고, Lv'+PET_RIDE+'부터는 올라탈 수 있어요.']);},1500);log('🥚 '+petName(i.t)+'의 보스알을 얻었다!');save(true);}
  for(const d of DROPS[i.t]||[]){if(Math.random()>=d[3])continue;const n=ri(d[1],d[2]);pickups.push({k:CONS[d[0]]?'cons':'mat',id:d[0],n,x:i.x+rnd(-18,18),y:i.y+rnd(-6,18),t:0});}
+ if(i.t==='cerb'){const got=Math.random()<.3;if(got){P.mats.hkey=(P.mats.hkey||0)+1;save(true);} // 🗝 심연의 열쇠 30% (나와도 안 나와도 알려 준다)
+  timers.push({t:1.6,f:()=>{if(got){sfx('lvl');addText(P.x,P.y-60,'🗝 심연의 열쇠!','#ffd740',15);toast('🗝 심연의 열쇠를 얻었다! (30%)');log('🗝 심연의 열쇠 — 지옥문 위쪽 문으로 「타락천사의 방」에 들어갈 수 있어요 (들어갈 때 1개 사용, 지금 '+P.mats.hkey+'개)');}else{addText(P.x,P.y-60,'열쇠 없음…','#b0bec5',13);toast('🗝 이번엔 심연의 열쇠가 나오지 않았어요… (30%)');log('🗝 심연의 열쇠가 나오지 않았어요 (30% 확률)');}}});}
  const tier=map.tier||1;
  if(i.t==='lich'){if(ITEMS['w_'+P.cls+'3'])pickups.push({k:'item',id:'w_'+P.cls+'3',x:i.x-20,y:i.y,t:0});pickups.push({k:'item',id:'r3',x:i.x+20,y:i.y,t:0});pickups.push({k:'mat',id:'bone',n:Math.random()<.5?2:3,x:i.x+rnd(-30,30),y:i.y+26,t:0});if(Math.random()<.1)pickups.push({k:'item',id:'cloak',x:i.x,y:i.y-24,t:0});}
  else if(i.t==='leviathan'){if(!P.skl.special2&&Math.random()<.3)timers.push({t:1.2,f:()=>learnSpecial('special2')});}
@@ -2089,7 +2098,7 @@ function die(){if(P.horcrux>0&&!(map&&map.pvp)){P.horcrux=0;P.hp=Math.round(P.st
 function respawnTown(){const k=map&&map.key;const DES=new Set(['desert','palace','dunes','sandstorm','anubislair','clonearena']),SEA=new Set(['sea','abyss','grotto']);
  if(DES.has(k)||P.map&&DES.has(P.map))return{k:'desert',x:21*TS,y:20*TS,name:'오아시스 마을'};
  if(SEA.has(k)||P.map&&SEA.has(P.map))return{k:'sea',x:9*TS,y:15*TS,name:'해저마을'};
- if(k==='heaven'||k==='skygate'||k==='darksky'||k==='fallenlair'||k==='hellgate'||P.map==='heaven'||P.map==='skygate'||P.map==='darksky'||P.map==='fallenlair'||P.map==='hellgate')return P.flags.w2&&(k==='heaven'||k==='darksky'||k==='fallenlair'||k==='hellgate'||P.map==='heaven'||P.map==='darksky'||P.map==='fallenlair'||P.map==='hellgate')?{k:'heaven',x:30*TS,y:24*TS,name:'천상 마을 (빛의 샘)'}:{k:'village',x:55.5*TS,y:6.6*TS,name:'평화의 마을 (하얀 문 앞)'};
+ if(k==='heaven'||k==='skygate'||k==='darksky'||k==='fallenlair'||k==='hellgate'||k==='fthrone'||P.map==='heaven'||P.map==='skygate'||P.map==='darksky'||P.map==='fallenlair'||P.map==='hellgate'||P.map==='fthrone')return P.flags.w2&&(k==='heaven'||k==='darksky'||k==='fallenlair'||k==='hellgate'||k==='fthrone'||P.map==='heaven'||P.map==='darksky'||P.map==='fallenlair'||P.map==='hellgate'||P.map==='fthrone')?{k:'heaven',x:30*TS,y:24*TS,name:'천상 마을 (빛의 샘)'}:{k:'village',x:55.5*TS,y:6.6*TS,name:'평화의 마을 (하얀 문 앞)'};
  const SNOW=new Set(['snowvil','snowfield','yetilair']);if(SNOW.has(k)||P.map&&SNOW.has(P.map))return{k:'snowvil',x:8*TS,y:10*TS,name:'설산마을 (모닥불 앞)'};
  return{k:'village',x:30*TS,y:25*TS,name:'평화의 마을'};}
 function useItem(k){if(/^orb/.test(k)&&ORBS[k.slice(3)]){useOrb(k.slice(3));return;}if(/scroll$/.test(k)&&P&&P.rideOn){if(NET.sock)NET.sock.emit('ride:off');P.rideOn=null;}if(/scroll$/.test(k)&&P&&gameT-(P.pkHit||-99)<10){toast('⚔ 공격받은 뒤 10초 동안은 귀환서를 쓸 수 없어요 ('+Math.ceil(10-(gameT-P.pkHit))+'초)');return;}if(map&&map.pvp){toast('결투 중에는 쓸 수 없어요');return;}if(P.dead||!(P.pots[k]>0))return;
@@ -2961,7 +2970,9 @@ function update(dt){
   if(map.sealed){const[rx,ry,rw,rh]=map.bossRoom;P.x=clamp(P.x,rx*TS+9,(rx+rw)*TS-9);P.y=clamp(P.y,ry*TS+9,(ry+rh)*TS-9);}}
  // 포탈
  P.portalLock-=dt;
- if(P.portalLock<=0)for(const pt of map.portals)if((!pt.need||P.flags[pt.need])&&(pt.door?Math.abs(pt.x-P.x)<28&&Math.abs(pt.y-P.y)<26:Math.hypot(pt.x-P.x,pt.y-P.y)<(pt.look==='stairs'||pt.look==='stairsUp'?26:22))){if(lairLocked()||evtLocked()||(P.labor&&map.mine&&!getMap(pt.to).mine)||(P.cloneFight&&map.key==='clonearena')){if(gameT-(P.lockMsg||0)>2){P.lockMsg=gameT;toast(P.cloneFight&&map.key==='clonearena'?'🪞 분신을 모두 쓰러뜨리기 전에는 나갈 수 없어요!':P.labor&&map.mine?'⛓ 빚을 다 갚기 전에는 광산을 나갈 수 없어요!':evtLocked()?'🟢 거대 슬라임 이벤트 중에는 마을을 나갈 수 없어요!':'🔥 불의 결계가 출구를 막고 있다! 드래곤을 쓰러뜨려야 나갈 수 있어');}const k3=norm(P.x-pt.x,P.y-pt.y);P.x=pt.x+k3.x*26;P.y=pt.y+k3.y*26;break;}if(pt.minLv&&P.lv<pt.minLv&&!(P.flags&&P.flags.admin)){if(gameT-(P.lockMsg||0)>2){P.lockMsg=gameT;toast('⛰ Lv'+pt.minLv+'부터 들어갈 수 있어요');}const k4=norm(P.x-pt.x,P.y-pt.y);P.x=pt.x+k4.x*26;P.y=pt.y+k4.y*26;break;}enterMap(pt.to,pt.tx,pt.ty);return;}
+ if(P.portalLock<=0)for(const pt of map.portals)if((!pt.need||P.flags[pt.need])&&(pt.door?Math.abs(pt.x-P.x)<28&&Math.abs(pt.y-P.y)<26:Math.hypot(pt.x-P.x,pt.y-P.y)<(pt.look==='stairs'||pt.look==='stairsUp'?26:22))){if(lairLocked()||evtLocked()||(P.labor&&map.mine&&!getMap(pt.to).mine)||(P.cloneFight&&map.key==='clonearena')){if(gameT-(P.lockMsg||0)>2){P.lockMsg=gameT;toast(P.cloneFight&&map.key==='clonearena'?'🪞 분신을 모두 쓰러뜨리기 전에는 나갈 수 없어요!':P.labor&&map.mine?'⛓ 빚을 다 갚기 전에는 광산을 나갈 수 없어요!':evtLocked()?'🟢 거대 슬라임 이벤트 중에는 마을을 나갈 수 없어요!':'🔥 불의 결계가 출구를 막고 있다! 드래곤을 쓰러뜨려야 나갈 수 있어');}const k3=norm(P.x-pt.x,P.y-pt.y);P.x=pt.x+k3.x*26;P.y=pt.y+k3.y*26;break;}if(pt.key&&!isAdm()){const k5=norm(P.x-pt.x,P.y-pt.y);P.x=pt.x+k5.x*26;P.y=pt.y+k5.y*26; // 🗝 열쇠 문: 실수로 안 쓰게 한 번 물어본다
+  if(!(P.mats[pt.key]>0)){if(gameT-(P.lockMsg||0)>2){P.lockMsg=gameT;toast('🗝 '+MATS[pt.key][0]+'가 있어야 열려요 (케르베로스 30%)');}break;}
+  if(!dlgState){const mk=map.key,kk=pt.key;dialog('🗝 '+pt.label.replace(/^🗝\s*/,''),[MATS[kk][0]+' 1개를 써서 들어갈까요?\n(지금 '+P.mats[kk]+'개 · 들어갈 때마다 1개씩 사라져요)'],[{t:'들어가기',c:'gold',f:()=>{if(!map||map.key!==mk||P.dead||!(P.mats[kk]>0))return;P.mats[kk]--;toast('🗝 '+MATS[kk][0]+' 사용 · 남은 '+P.mats[kk]+'개');save(true);enterMap(pt.to,pt.tx,pt.ty);}},{t:'취소'}]);}break;}if(pt.minLv&&P.lv<pt.minLv&&!(P.flags&&P.flags.admin)){if(gameT-(P.lockMsg||0)>2){P.lockMsg=gameT;toast('⛰ Lv'+pt.minLv+'부터 들어갈 수 있어요');}const k4=norm(P.x-pt.x,P.y-pt.y);P.x=pt.x+k4.x*26;P.y=pt.y+k4.y*26;break;}enterMap(pt.to,pt.tx,pt.ty);return;}
  }
  // 투사체
  for(let i=projs.length-1;i>=0;i--){const p=projs[i];SKTAG=p.owner==='p'?p.sk||null:null;if(p.home){const t=nearest(p,260);if(t){const sp=Math.hypot(p.vx,p.vy),n=norm(t.x-p.x,t.y-6-p.y),c=norm(p.vx/sp+n.x*dt*9,p.vy/sp+n.y*dt*9);p.vx=c.x*sp;p.vy=c.y*sp;}}p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;let dead=p.life<=0;
@@ -4758,7 +4769,7 @@ function errQuestHtml(){const L=Object.keys(ERR);if(!P.er)P.er={};const act=L.fi
  if(!act.length)h+=`<div style="font-size:12px;color:#b7a6d9">머리 위에 노란 「!」가 뜬 주민에게 말을 걸면 부탁을 들어줄 수 있어요 (한 번만 하는 퀘스트)</div>`;
  for(const id of act){const E=ERR[id],st=errSt(id);h+=`<div class="row"><div class="t"><b style="color:#ffcc80">${E.nm}</b><small>${E.by} · 보상 ${E.g.toLocaleString()} G + 경험치</small></div><div style="font-size:12px;text-align:right">${st==='ready'?'✅ 보고하기':errProg(id)}</div></div>`;}return h;}
 function aChiefTalk(n){if(!P.aq||typeof P.aq!=='object')P.aq={i:0,s:'none',c:0};const q=P.aq;
- if(q.i>=AQUESTS.length){dialog(n.name,['형제를 쉬게 해 준 은혜는 잊지 않으마.','악마의 뿔과 타락한 깃털, 그리고 타락한 심장… 오리엘이 그것으로 악마의 무기를 벼려 줄 것이다.']);return;}
+ if(q.i>=AQUESTS.length){dialog(n.name,['형제를 쉬게 하고, 하늘의 울음까지 멎게 해 준 은혜는 잊지 않으마.','악마의 뿔과 타락한 깃털, 그리고 타락한 심장… 오리엘이 그것으로 악마의 무기를 벼려 줄 것이다.','…그리고 저 아래의 숨소리. 때가 되면 너를 다시 부르마.']);return;}
  const Q=AQUESTS[q.i],goal=`목표: ${ENEMIES[Q.tgt].name} ${Q.n}마리 처치`;
  if(q.s==='none'){const pre=(typeof n.lines==='function'?n.lines():n.lines||[]).slice(0,q.i?0:2);dialog(n.name,pre.concat(Q.talk,[`[퀘스트] ${Q.name}\n${goal}\n보상: ${Q.gold.toLocaleString()}G, 경험치 ${Q.exp.toLocaleString()}${Q.give?' · '+Object.keys(Q.give).map(k=>MATS[k][1]+' '+MATS[k][0]).join(', '):''}`]),[{t:'수락',c:'gold',f:()=>{q.s='active';q.c=0;log('📜 퀘스트 「'+Q.name+'」 시작');GUIDE.t=0;save(true);}},{t:'나중에'}]);}
  else if(q.s==='active')dialog(n.name,[`「${Q.name}」… ${ENEMIES[Q.tgt].name}을(를) 쓰러뜨리거라. (${q.c}/${Q.n})`]);
@@ -4829,6 +4840,7 @@ $('mClose').onclick=()=>{$('menu').classList.add('hidden');if(!dlgState)paused=f
 // ===== 픽셀 아이콘: 스킬·아이템 모양을 직접 그린다 (이모지 대신) =====
 // k 테두리 · 1 주색 · 2 밝은색 · 3 어두운색 · w 흰색 · y 금색 · b 갈색 · g 회색 · r 빨강 · . 투명
 const SPR={
+ wing:['..........kk','........kk2k','......kk212k','....kk21112k','..kk2111113k','.k211111133k','k2111113333k','k111k1133kk.','.kk.k113k...','....k13k....','.....kk.....','............'],
  key:['..kkkkk.....','.kyyyyyk....','kyy...yyk...','ky.....yk...','kyy...yyk...','.kyyyyyk....','...kyyk.....','...kyyk.....','...kyyyyk...','...kyyk.....','...kyyyyk...','....kkkk....'],
  sword:['..........kk','.........k2k','........k21k','.......k21k.','......k21k..','..k..k21k...','..kkk21k....','...kyk1k....','...kbyk.....','..kbk.yk....','.kbk...k....','.kk.........'],
  bigsword:['.........kkk','........k22k','.......k221k','......k221k.','.....k221k..','....k221k...','.k.k221k....','.kky21k.....','..kyyk......','.kbkyk......','kbk..k......','kk..........'],
@@ -4933,7 +4945,7 @@ Object.assign(CONSPR,{orbpoison:['drop','#76ff03'],orbflame:['flame','#ff6d00'],
 function consSpr(k){return CONSPR[k]||(/수프|탕|국|스튜/.test((CONS[k]||[''])[0])?['bowl','#ffb74d']:/커피|라떼|차|음료|스무디/.test((CONS[k]||[''])[0])?['cup','#8d6e63']:['meat','#ff8a65']);}
 const MATSPR={rainbow:['flower','#f48fb1'],gorb:['gem','#00e5ff'],gshard:['gem','#9e9a8e'],gheart:['heart','#4dd0e1'],mblood:['drop','#c62828'],sleg:['leg','#8d6e63'],seye:['eye','#d50000'],silk:['web','#eeeeee'],sfang:['fang','#7b1fa2'],aheart2:['heart','#9c27b0'],dhorn:['horn','#d84315'],dscale:['scale','#e53935'],dtooth:['fang','#ff7043'],dheart:['heart','#ff3d00'],conch:['shell','#f8bbd0'],fish:['fish','#4fc3f7'],bigfish:['fish','#1e88e5'],goldfish:['fish','#ffd740'],
  bone:['bone','#b39ddb'],slime:['slime','#66bb6a'],hide:['hide','#8d6e63'],bone2:['bone','#eeeeee'],heart:['heart','#ec407a'],flesh:['meat','#e57373'],scale:['scale','#4fc3f7'],horn:['horn','#90caf9'],ltooth:['fang','#e0e0e0'],poisongland:['drop','#9c27b0'],centleg:['leg','#ff7043'],ahide:['hide','#37474f'],aheart:['heart','#424242'],aspear:['spear','#ffc107'],
- mstinger:['fang','#bdbdbd'],imphorn:['horn','#e53935'],ctooth:['fang','#ff3d00'],fdfeather:['wind','#7e57c2'],fheart:['heart','#37174d'],yhand:['hand','#e0f7fa'],yfur:['hide','#f5f5f5'],yeye:['eye','#00b0ff'],ytalis:['charm','#00bcd4'],skykey:['key','#ffd740']};
+ mstinger:['fang','#bdbdbd'],imphorn:['horn','#e53935'],ctooth:['fang','#ff3d00'],fdfeather:['wind','#7e57c2'],fheart:['heart','#37174d'],yhand:['hand','#e0f7fa'],yfur:['hide','#f5f5f5'],yeye:['eye','#00b0ff'],ytalis:['charm','#00bcd4'],skykey:['key','#ffd740'],hkey:['rkey','#ff3d00'],awing:['wing','#fafafa'],dwing:['wing','#b0003a']};
 Object.assign(SPR,{
  dmsword:['..........kk', '.........k2k', '........k21k', '.......k213k', '..k...k213k.', '..kk.k213k..', '...kkk13k...', '...kyk3k....', '..k3kkk.....', '.k3k.kk.....', 'k3k...k.....', 'kk..........'],
  dmstaff:['.k......k...', 'kgk....kgk..', '.kgk..kgk...', '..kgkkgk....', '...krrk.....', '...krwk.....', '....kk......', '...k3k......', '..k3k.......', '.k3k........', 'k3k.........', 'kk..........'],
@@ -4957,6 +4969,7 @@ Object.assign(SPR,{
 for(const k in CROPS)MATSPR[k]=[CROPSPR[k],CROPS[k].c];
 Object.assign(CONSPR,{bakedpotato:['potato','#c8a165'],carrotjuice:['cup','#ff7043'],tomatostew:['bowl','#e53935'],cornsoup:['bowl','#fdd835'],strawcake:['berry','#ec407a'],melonpunch:['bowl','#f48fb1'],pumpkinstew:['bowl','#fb8c00'],goldpie:['apple','#ffd740']});
 
+SPR.rkey=SPR.key.map(r=>r.replace(/y/g,'1')); // 붉은 열쇠 (심연의 열쇠)
 const matSpr=k=>MATSPR[k]||['gem',themeCol((MATS[k]||[''])[0],'#b0bec5')];
 const VEHSPR={kick:['kick','#26c6da'],fixie:['bike','#ff4081'],moto:['moto','#e53935'],bonggu:['van','#fdd835'],lambo:['car','#ff9800'],heli:['heli','#43a047']};
 const vehSpr=k=>VEHSPR[k]||['car','#90a4ae'];
@@ -5337,7 +5350,7 @@ function guideScan(){if(HUNTC)return HUNTC;const seen=new Set(),Q=['village'].co
   for(const sp of m.spawns||[]){const E=ENEMIES[sp.type];if(!E||!E.lv)continue;if(!mob[sp.type])mob[sp.type]=k;if(!E.boss&&!E.summonOnly&&!E.evt&&!hunt.some(h=>h[1]===sp.type))hunt.push([k,sp.type]);}
   if(m.boss&&ENEMIES[m.boss.type]&&!mob[m.boss.type])mob[m.boss.type]=k;}
  hunt.sort((a,b)=>ENEMIES[a[1]].lv-ENEMIES[b[1]].lv);return HUNTC={hunt,mob};}
-const SKYMAP=new Set(['heaven','darksky','fallenlair','hellgate']);
+const SKYMAP=new Set(['heaven','darksky','fallenlair','hellgate','fthrone']);
 const mapOk=k=>!(SKYMAP.has(k)&&!P.flags.w2)&&!(k==='skygate'&&P.lv<200);
 const mobMap=t=>QMAP[t]||guideScan().mob[t]||null;
 function huntPick(){const L=guideScan().hunt.filter(h=>mapOk(h[0]));let best=L[0]||['field','slime'];for(const h of L){const e=ENEMIES[h[1]];if(e&&e.lv<=P.lv+2)best=h;}return best;}
@@ -5350,8 +5363,9 @@ function chainGoal(){const cand=[],reach=k=>!!map&&(k===map.key||!!mapRoute(map.
  for(const C of QCHAIN){const q=C.q(),L=C.L();if(!q||!C.ok()||q.i>=L.length)continue;const Q=L[q.i];
   const npc=()=>{const n=(mapInfo(C.map).npcs||[]).find(z=>z.type===C.npc);return n?{map:C.map,x:n.x,y:n.y+18}:null;};
   if(q.s==='clear'){const g=npc();if(g)cand.push(Object.assign(g,{pr:0,text:C.who+'에게 「'+Q.name+'」 보고하기'}));}
+  else if(q.s==='active'&&Q.tgt==='fallen'&&!(P.mats.hkey>0)&&!(map&&map.key==='fthrone')){if(mapOk('hellgate')&&reach('hellgate'))cand.push({pr:1,map:'hellgate',mob:'cerb',text:'「'+Q.name+'」 케르베로스에게서 🗝 심연의 열쇠 얻기 (30%)'});}
   else if(q.s==='active'&&Q.tgt){const mk=mobMap(Q.tgt);if(mk&&mapOk(mk)&&reach(mk))cand.push({pr:1,map:mk,mob:Q.tgt,text:'「'+Q.name+'」 '+ENEMIES[Q.tgt].name+' '+q.c+'/'+Q.n});}
-  else if(q.s==='none'&&(!Q.tgt||ENEMIES[Q.tgt].lv<=P.lv+30)){const g=npc();if(g)cand.push(Object.assign(g,{pr:2,text:C.who+'에게 퀘스트 「'+Q.name+'」 받기'}));}}
+  else if(q.s==='none'&&(!Q.tgt||ENEMIES[Q.tgt].lv<=P.lv+30||P.lv>=CAP)){const g=npc();if(g)cand.push(Object.assign(g,{pr:2,text:C.who+'에게 퀘스트 「'+Q.name+'」 받기'}));}}
  cand.sort((a,b)=>a.pr-b.pr);return cand.find(c=>reach(c.map))||null;}
 function guideGoal(){const q=P.q,Q=QUESTS[q.i];
  if(!Q||q.i>4||P.flags.boss){const cg=chainGoal();if(cg)return cg;const[mk,mob]=huntPick(),e=ENEMIES[mob];return{map:mk,mob,text:`Lv${P.lv} 추천 사냥터 · ${e.name} Lv${e.lv}`};}
@@ -5552,7 +5566,8 @@ const ADM_REG=[['basic','기본·상점',{w:[1,2,3],i:['a1','a2','a3','r1','r2',
  ['yeti','설산·예티',{w:[7],i:['a_yeti','a_snow'],m:['yhand','yfur','yeye','ytalis'],c:['snowscroll']}],
  ['mount','산·거미',{w:[8],i:['a_spider'],m:['mblood','mstinger','sleg','seye','silk','sfang','aheart2'],c:['legfry','bloodsoup','eyejelly','mountfeast']}],
  ['sky','천상·골렘',{i:['a_golem'],m:['gshard','gheart','gorb','rainbow','skykey'],c:['hscroll']}],
- ['hell','지옥문·케르베로스',{i:['r_cerb'],m:['ctooth']}],
+ ['hell','지옥문·케르베로스',{i:['r_cerb'],m:['ctooth','hkey']}],
+ ['fthrone','타락천사의 방',{m:['awing','dwing']}],
  ['dsky','타락한 구름바다·구슬',{w:[9],m:['imphorn','fdfeather','fheart'],c:Object.keys(ORBS).map(k=>'orb'+k)}],
  ['veh','탈것',{v:Object.keys(VEH)}]];
 // 새로 생긴 아이템·재료·소모품은 어느 지역에도 안 넣어도 「기타」에 자동으로 나온다 (관리자가 항상 줄 수 있게)
@@ -5668,7 +5683,7 @@ function vcNet(k){k.on('vc',async d=>{if(!d||!d.from||d.from===NET.uid)return;co
    else if(d.t==='ice'&&d.c)await q.pc.addIceCandidate(d.c);}catch(e){}vcBtn();});}
 // ================= 지도 =================
 const mapName=k=>String(k).startsWith('hm')?(String(k).slice(0,9)===homeKey()?'우리 집':'이웃집'):String(k).startsWith('arena')?'결투장':MAPN[k]||k;
-const MAPN={shaft0:'비밀 갱도',hellgate:'지옥문',fallenlair:'타락한 성소',darksky:'타락한 구름바다',skygate:'천상문',heaven:'천상 마을',snowvil:'설산마을',snowfield:'설원',yetilair:'예티의 얼음 동굴',clonearena:'분신의 시련',desert:'오아시스 마을',palace:'사막 궁전',dunes:'사막',sandstorm:'모래폭풍 지대',anubislair:'아누비스의 무덤',shaft1:'제 1갱도',mine:'아오지 탄광',bank:'은행',casino:'카지노',plain:'끝없는 평야',police:'파출소',volcano:'불타는 화산',lair:'화염 드래곤의 둥지',grotto:'비밀의 해저 동굴',sea:'해저마을',abyss:'레비아탄의 둥지',village:'평화의 마을',field:'바람의 들판',dungeon:'모르간의 던전',ruins:'저주받은 폐허',house:'수상한 집'};
+const MAPN={fthrone:'타락천사의 방',shaft0:'비밀 갱도',hellgate:'지옥문',fallenlair:'타락한 성소',darksky:'타락한 구름바다',skygate:'천상문',heaven:'천상 마을',snowvil:'설산마을',snowfield:'설원',yetilair:'예티의 얼음 동굴',clonearena:'분신의 시련',desert:'오아시스 마을',palace:'사막 궁전',dunes:'사막',sandstorm:'모래폭풍 지대',anubislair:'아누비스의 무덤',shaft1:'제 1갱도',mine:'아오지 탄광',bank:'은행',casino:'카지노',plain:'끝없는 평야',police:'파출소',volcano:'불타는 화산',lair:'화염 드래곤의 둥지',grotto:'비밀의 해저 동굴',sea:'해저마을',abyss:'레비아탄의 둥지',village:'평화의 마을',field:'바람의 들판',dungeon:'모르간의 던전',ruins:'저주받은 폐허',house:'수상한 집'};
 let whoList=null,whoT=0;
 function mapGuideHtml(){const lines=[];for(const pt of map.portals){if(pt.need&&!P.flags[pt.need])continue;if(pt.door||!pt.to)continue;const m2=getMap(pt.to);const mobs=[...new Set(m2.spawns.map(z=>ENEMIES[z.type].name+' Lv'+ENEMIES[z.type].lv))];lines.push(`◆ <b>${pt.label||mapName(pt.to)}</b> → ${m2.name}${mobs.length?' · '+mobs.join(', '):''}${m2.boss?' · 👑 '+ENEMIES[m2.boss.type].name+' Lv'+ENEMIES[m2.boss.type].lv:''}`);}
  if(map.key==='field')lines.push('🌊 <b>호수</b> → 해저마을 (Lv23 이상) · 청새치 Lv28, 꽃게 Lv35, 레비아탄 Lv42');
@@ -5900,7 +5915,7 @@ addEventListener('resize',()=>{if(!$('tut').classList.contains('hidden'))tutShow
 // 게임에서 오류가 나면 관리자 알림으로 보낸다 (버그 찾기용, 1분에 한 번)
 let CERR_T=0;function cerr(m){try{if(Date.now()-CERR_T<60000||!NET.sock)return;CERR_T=Date.now();NET.sock.emit('cerr',{m:String(m).slice(0,300)});}catch(e){}}
 addEventListener('error',ev=>cerr((ev.message||'error')+' @'+(ev.lineno||0)+':'+(ev.colno||0)));addEventListener('unhandledrejection',ev=>cerr('promise: '+((ev.reason&&ev.reason.message)||ev.reason)));
-const PATCH={v:'2026-12-08d',title:'📜 패치노트 · 12월 8일',lines:['👁 비밀번호 칸에 보기 버튼이 생겼어요','🔍 인벤토리·상점 등에 검색창이 생겼어요']};
+const PATCH={v:'2026-12-09a',title:'📜 패치노트 · 12월 9일',lines:['🗝 케르베로스가 30% 확률로 「심연의 열쇠」를 떨어뜨려요 — 지옥문 위쪽 문으로 「타락천사의 방」에 들어갈 수 있어요','👿 Lv300 타락천사 · 대천사 세라핌의 새 퀘스트 · 🪽 천사의 날개 · 🦇 악마의 날개 (5%)']};
 function patchNote(){let seen='';try{seen=localStorage.getItem('dpm_patch')||'';}catch(e){}if(seen===PATCH.v)return;try{localStorage.setItem('dpm_patch',PATCH.v);}catch(e){}setTimeout(()=>{if(!P)return;if(dlgState){setTimeout(patchNote2,4000);return;}patchNote2();},1800);}
 function patchNote2(){if(!P||dlgState)return;dialog(PATCH.title,[PATCH.lines]);}
 function startGame(isNew){
