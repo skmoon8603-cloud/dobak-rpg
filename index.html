@@ -491,7 +491,7 @@ for(const c of ['mage','sword','archer','ranger']){const a=SKILLS[c];delete a[4]
 // 12-07: 모든 직업 스킬 얻는 법을 마법사와 똑같이 — 앞 5개는 Lv1·4·7·9·11에 저절로, 나머지는 상점 스킬북 (Lv5 800G · Lv8 1,500G · Lv12 3,000G, 개수가 적으면 뒤쪽부터)
 for(const c of ['ninja','miner','spirit','msword']){const a=SKILLS[c];[1,4,7,9,11].forEach((lv,i)=>{if(a[i]){a[i].lv=lv;delete a[i].book;}});const rest=a.slice(5),L=[5,8,12].slice(3-rest.length),G=[800,1500,3000].slice(3-rest.length);rest.forEach((x,i)=>{x.lv=L[i];x.book=G[i];});}
 const skillsFor=cls=>SKILLS[cls].concat(SKILLS.common);
-const mySkills=()=>P&&P.flags&&P.flags.admin?Object.keys(SKILLS).filter(c=>c!=='common').flatMap(c=>SKILLS[c]):SKILLS[P.cls].concat(P.job&&SKILLS[P.job]?SKILLS[P.job]:[],P.job3&&SKILLS[P.job3]?SKILLS[P.job3]:[]);
+const mySkills=()=>SKILLS[P.cls].concat(P.job&&SKILLS[P.job]?SKILLS[P.job]:[],P.job3&&SKILLS[P.job3]?SKILLS[P.job3]:[]);
 // 장비: tier 1~4
 const ITEMS={
  w_novice1:{name:'나무 막대기',slot:'weapon',cls:'novice',atk:2,tier:1,price:10},
@@ -5903,7 +5903,11 @@ function startGame(isNew){
  if(NET.admin&&NET.token&&!(P.eq.weapon&&P.eq.weapon.id==='dalkong')&&!P.bag.some(x=>x.id==='dalkong')){P.bag.push({id:'dalkong',plus:0});setTimeout(()=>{toast('🐶 관리자의 달콩빔 지급! (인벤토리에서 장착)');},1500);}
  checkTitles();
  if(NET.token&&NET.grants&&NET.grants.length)applyGrants();
- if(P.flags&&P.flags.admin){for(const x of mySkills().concat(SKILLS.common))if(!P.skl[x.id]||P.skl[x.id]<5)P.skl[x.id]=5;} // 관리자: 모든 직업의 모든 스킬
+ if(P.flags&&P.flags.admin&&!P.flags.admMiner1){P.flags.admMiner1=1; // 12-08: 관리자 '모든 스킬' 없애고 광부(다이아 광부 → 지하의 지배자)로 전직
+  const keep=P.eq.weapon;changeCls('miner');P.job='diaminer';P.job3=P.lv>=100?'undergod':'';P.sp=0;
+  for(const x of mySkills())if(x.lv<=P.lv)P.skl[x.id]=5;P.eq.weapon=ITEMS.w_miner9?{id:'w_miner9',plus:0}:P.eq.weapon;if(keep&&keep.id!==P.eq.weapon.id&&!P.bag.some(b=>b===keep))P.bag.push(keep);
+  P.slots=P.slots.map(()=>null);['miner0','miner4','miner5','diaminer0','undergod1','undergod2'].filter(id=>P.skl[id]).slice(0,P.slots.length).forEach((id,i)=>P.slots[i]=id);calc();P.hp=P.st.hp;P.mp=P.st.mp;
+  setTimeout(()=>toast('⛏ 관리자 계정이 광부로 전직했어요'),2500);save(true);}
  patchNote();
  enterMap('village',30*TS,25*TS); // 새로고침하면 항상 마을에서 시작
  if(P.dead||!(P.hp>0)){P.dead=false;calc();P.hp=P.st.hp;P.mp=P.st.mp;} // 죽은 채로 저장됐으면 마을에서 살려서 시작
