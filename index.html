@@ -2032,7 +2032,7 @@ function rewardKill(i){
  if(i.t==='raidboss'&&P.raidW!==weekId()){P.raidW=weekId();P.gold+=10000000;for(const m of['dheart','aheart','yeye'])P.mats[m]=(P.mats[m]||0)+3;P.flags.raid=1;setTimeout(()=>{dialog('🌑 주간 레이드 클리어!',['심연의 군주를 쓰러뜨렸다!\n\n💰 10,000,000 G\n❤️‍🔥 드래곤 하트 ×3 · 🖤 아누비스의 심장 ×3 · 👁 예티의 눈 ×3\n\n(이번 주 보상은 받았어요. 다음 주 월요일에 다시 받을 수 있어요)']);sfx('win');},1500);save(true);try{netFlush();}catch(e){}}if(P.job==='dark')P.hp=Math.min(P.st.hp,P.hp+P.st.hp*.04);
  const rm=lvMul(b.lv||1);
  const nn=b.split?Math.max(1,i.n||1):1;if(nn>1)log(`🐉 ${nn}명이 함께 잡아 경험치를 ${nn}등분했어요`);
- const xm=Math.abs(P.lv-(b.lv||1))>=10?.5:1; // 레벨이 10 이상 차이 나는 몹은 경험치 절반
+ const xm=Math.abs(P.lv-(b.lv||1))>=Math.max(10,Math.round(Math.sqrt(b.lv||1)))?.5:1; // 레벨이 10 이상 차이 나는 몹은 경험치 절반
  let mg=1;if(P.mnGold>gameT){mg=2;P.mnGold=0;addText(i.x,i.y-44,'🟡 경험치·골드 2배!','#ffd740',13);} // 광부 채굴(금)
  gainExp(Math.max(1,Math.round(b.exp*rm/nn*xm*mg)));
  let g=(i.t==='dragon'?b.gold[0]:earnG(ri(b.gold[0],b.gold[1])*(1+P.st.gold/100)*rm))*mg;
