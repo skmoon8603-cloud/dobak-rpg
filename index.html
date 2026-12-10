@@ -3732,8 +3732,11 @@ function v3frame(vw,vh,fx,fy){
  V3.flat=!map.inf&&(map.h*TS<vh*1.6||map.w*TS<vw*1.3);V3.R=V3.flat?1e7:1.8*vh; // 작은 방은 휘지 않고 기울이기만
  let bY=1e9,bG=0;for(let g=0;g<6000;g+=3){v3p(g);if(V3Y<bY-.01){bY=V3Y;bG=g;if(V3Y<-12)break;}else break;}
  V3.gH=bG;V3.yH=bY;v3p(bG);const sH=V3S;let gb=0;for(;gb>-3000;gb-=3){v3p(gb);if(V3Y>vh+12)break;}V3.gB=gb;
- if(!map.inf&&map.w){const mw=map.w*TS,mh=map.h*TS,ya=bG,yb=mh+gb+12,xa=vw/2,xb=mw-vw/2;fy=ya<=yb?clamp(fy,ya,yb):Math.round((ya+yb)/2);fx=xa<=xb?clamp(fx,xa,xb):Math.round(mw/2);V3.cx=fx;V3.cy=fy;} // 맵 밖(빈 땅)이 덜 보이게
+ if(!map.inf&&map.w){const mw=map.w*TS,mh=map.h*TS,ya=bG,yb=mh+gb+12,xa=vw/2,xb=mw-vw/2;if(V3.flat)fy=ya<=yb?clamp(fy,ya,yb):Math.round((ya+yb)/2);else fy=Math.min(fy,yb);fx=xa<=xb?clamp(fx,xa,xb):Math.round(mw/2);V3.cx=fx;V3.cy=fy;} // 내 캐릭터는 가운데 · 가까운 쪽(아래)과 양옆만 맵 끝에서 멈춘다
  const hw=vw/2/Math.min(sH,1)+40;V3.ex=Math.floor(fx-hw);V3.ey=Math.floor(fy-bG-8);V3.ew=Math.ceil(hw*2);V3.eh=Math.ceil(bG-gb+8+110);}
+function v3void(c,x0,y0,w,h){const m=map;let f=m.dark||m.mine||m.volc||/hell|fthrone|fallen/.test(m.key||'')?'#0e0a16':m.heav===2?'#1a1030':m.heav?'#f4f6fb':m.sea?'#1d5a9e':m.snow?'#dde7f0':m.pal?m.pal[2]||m.pal[0]:null; // 맵 밖: 멀리 이어지는 숲(풀밭 맵) 또는 바닥색
+ if(!f){if(!V3.cp){const p=document.createElement('canvas');p.width=p.height=64;const g=p.getContext('2d'),P=(x,y,ww,hh,cc)=>{g.fillStyle=cc;g.fillRect(x,y,ww,hh);};P(0,0,64,64,'#1d4a19');for(const[a,b]of[[2,4],[34,0],[18,20],[50,26],[4,40],[36,44]]){P(a,b,22,16,'#2a6427');P(a+3,b-3,16,5,'#2a6427');P(a+4,b+2,8,5,'#3a8434');P(a,b+13,22,3,'#1a4217');}V3.cp=c.createPattern(p,'repeat');}f=V3.cp;}
+ c.fillStyle=f;c.fillRect(x0,y0,w,h);}
 function v3rgba(h,a){const n=parseInt(h.slice(1),16);return 'rgba('+(n>>16)+','+(n>>8&255)+','+(n&255)+','+a+')';}
 function v3sky(M){const m=map,cs=m.dark||m.mine?['#06040c','#0e0a16']:m.heav===2?['#120a22','#3a2350']:m.heav?['#8fcfff','#fff6dc']:m.volc||/hell|fthrone|fallen/.test(m.key||'')?['#1a0606','#6a1a10']:m.sea?['#06264d','#2a6fb0']:m.snow?['#9fbfdc','#eef5fb']:['#5fb6ee','#e2f4ff'];V3.hz=cs[1];
  const k=V3.kd,top=(V3.yH+3)*k+V3.oy;if(top<=0)return;M.setTransform(1,0,0,1,0,0);M.globalAlpha=1;M.globalCompositeOperation='source-over';const g=M.createLinearGradient(0,0,0,top);g.addColorStop(0,cs[0]);g.addColorStop(1,cs[1]);M.fillStyle=g;M.fillRect(0,0,cv.width,top+2);
@@ -3780,7 +3783,7 @@ function draw(){
  let sx=0,sy=0;if(shake>0){sx=Math.round(rnd(-3,3));sy=Math.round(rnd(-3,3));}
  const k=DPR*SC,MAIN=ctx,wcw=V3.on?V3.ew:Math.ceil(vw)+2,wch=V3.on?V3.eh:Math.ceil(vh)+2,cx0=V3.on?V3.ex:Math.floor(cam.x-sx),cy0=V3.on?V3.ey:Math.floor(cam.y-sy);
  if(V3.on){V3.kd=k;V3.ox=sx*k;V3.oy=sy*k;V3.sv=[cam.x,cam.y,W,H];cam.x=cx0;cam.y=cy0;W=wcw*SC;H=wch*SC;v3sky(MAIN);if(!map.inf&&!map.img3)prerender3(map);} // 3D: 화면보다 넓은 땅을 그린 뒤 휘어 붙인다
- ctx=wcGet(wcw,wch);WC.ox=cx0;WC.oy=cy0;LBLQ=[];ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.fillStyle=map.dark?'#0e0a16':'#1f3d18';ctx.fillRect(0,0,wcw,wch);
+ ctx=wcGet(wcw,wch);WC.ox=cx0;WC.oy=cy0;LBLQ=[];ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';if(V3.on){ctx.setTransform(1,0,0,1,-cx0,-cy0);v3void(ctx,cx0,cy0,wcw,wch);}else{ctx.fillStyle=map.dark?'#0e0a16':'#1f3d18';ctx.fillRect(0,0,wcw,wch);}
  ctx.setTransform(1,0,0,1,-cx0,-cy0);
  ctx.imageSmoothingEnabled=false;
  if(map.inf)drawPlain();else ctx.drawImage(V3.on&&map.img3?map.img3:map.img,0,0);drawSkids();drawFlora();
