@@ -424,8 +424,8 @@ SKILLS.miner=[
   {name:'채굴',ic:'⛏',lv:80,mp:30,cd:18,desc:'땅을 파서 광물을 캔다 (아오지 탄광 확률)\n🪨 돌: 다음 삽질이 관통 · ⚫ 석탄: 다음 삽질 화상 · ⚪ 은: 10초 피해 -30% · 🟡 금: 다음에 잡는 적 경험치·골드 2배 · 🔴 루비: 10초 이동·공격 속도 2배 · 🔷 사파이어: 체력 50% 보호막 + 피해 1.5배 · 💎 다이아: 체력 200% 보호막 + 피해 3배'},
   {name:'광차 돌진',ic:'🛒',lv:90,mp:16,cd:9,desc:'광차를 타고 앞으로 돌진하며 부딪친 적에게 큰 피해 (돌진 중 무적)'},
   {name:'낙반',ic:'🪨',lv:95,mp:24,cd:14,desc:'갱도 천장을 무너뜨려 바위 8개를 쏟아붓는다 (맞은 적 잠깐 묶임)'}];
-SKILLS.diaminer=[{name:'광물 소환',ic:'💎',lv:20,mp:26,cd:8,desc:'바라보는 쪽으로 광물 7개를 일직선으로 소환해 차례로 터뜨린다 (석탄 화상 · 마지막 다이아는 크게 폭발)'},{name:'파고캐고',ic:'🎁',lv:23,mp:35,cd:22,desc:'땅에서 다른 직업의 무기를 캐내 15초간 그 직업처럼 싸운다 (피해 2배) · 끝나면 다시 삽으로'}];
-SKILLS.undergod=[{name:'엄폐',ic:'🕳',lv:100,mp:30,cd:17,desc:'구멍을 파고 5초간 숨는다 — 무적 · 체력·마나 회복 (이동·공격·스킬 불가, 물약은 가능)'},{name:'지옥의 구덩이',ic:'🌋',lv:100,mp:50,cd:22,desc:'거대한 구덩이를 열어 적을 빠뜨린다 — 일반 몹은 빠져서 묶이고 큰 피해, 보스는 바로 큰 피해'},{name:'대광맥 폭발',ic:'💎',lv:100,mp:55,cd:25,desc:'발밑의 광맥을 터뜨려 보석 기둥이 세 겹으로 솟는다'}];
+SKILLS.diaminer=[{name:'지옥의 구덩이',ic:'🌋',lv:20,mp:50,cd:22,desc:'거대한 구덩이를 열어 적을 빠뜨린다 — 일반 몹은 빠져서 묶이고 큰 피해, 보스는 바로 큰 피해'},{name:'파고캐고',ic:'🎁',lv:23,mp:35,cd:22,desc:'땅에서 다른 직업의 무기를 캐내 15초간 그 직업처럼 싸운다 (피해 2배) · 끝나면 다시 삽으로'}];
+SKILLS.undergod=[{name:'엄폐',ic:'🕳',lv:100,mp:30,cd:17,desc:'구멍을 파고 5초간 숨는다 — 무적 · 체력·마나 회복 (이동·공격·스킬 불가, 물약은 가능)'},{name:'광물 소환',ic:'💎',lv:100,mp:26,cd:8,desc:'바라보는 쪽으로 광물 7개를 일직선으로 소환해 차례로 터뜨린다 (석탄 화상 · 마지막 다이아는 크게 폭발)'},{name:'대광맥 폭발',ic:'💎',lv:100,mp:55,cd:25,desc:'발밑의 광맥을 터뜨려 보석 기둥이 세 겹으로 솟는다'}];
 SKILLS.msword=[
   {name:'마력 베기',ic:'🔮',lv:1,mp:8,cd:2,desc:'베면서 마력 검기를 날린다'},
   {name:'화염검',ic:'🔥',lv:4,mp:12,cd:4,desc:'불타는 검으로 크게 벤다 (화상)'},
@@ -493,7 +493,7 @@ const JOBS3={
  voldemort:{from:'dark',name:'어둠의 군주',color:'#0b1a0b',hat:'#00e676',desc:'죽음의 주문 · 죽음을 먹는 자 · 영혼 그릇'},
  swordemp:{from:'msorder',name:'마도검제',color:'#311b92',hat:'#ffd740',desc:'마도검 · 차원 붕괴 · 마검제 각성'},
  shadowlord:{from:'ninjutsu',name:'그림자 군주',color:'#0d0d0d',hat:'#d50000',desc:'십자 대수리검 · 그림자 칼날 폭풍 · 그림자 은신'},
- undergod:{from:'diaminer',name:'지하의 지배자',color:'#3e2723',hat:'#ff6d00',desc:'엄폐 · 지옥의 구덩이 · 대광맥 폭발'},
+ undergod:{from:'diaminer',name:'지하의 지배자',color:'#3e2723',hat:'#ff6d00',desc:'엄폐 · 광물 소환 · 대광맥 폭발'},
  spiritgod:{from:'spiritking',name:'정령신',color:'#004d40',hat:'#ffd740',desc:'정령을 5마리까지 · 마그마·번개 정령 · 정령신의 축복'}};
 const JOB3OF={};for(const k in JOBS3)JOB3OF[JOBS3[k].from]=k;
 const jobName=o=>o.job3&&JOBS3[o.job3]?JOBS3[o.job3].name:o.job&&JOBS[o.job]?JOBS[o.job].name:CLASSES[o.cls].name;
@@ -1796,6 +1796,50 @@ function spawnBoss(){if(!map.boss||map.bossPend)return;const isDragon=map.boss.t
 function yetiIntro(){CUT.t=CUT.max=3.9;CUT.name='Lv160 예티';CUT.sub='만년설에 잠들어 있던 설산의 주인';shake=1;setTimeout(()=>{if(typeof playRoar==='function')playRoar();},700);setTimeout(()=>{flashA=.4;shake=.9;},2500);}
 function anubisIntro(){CUT.t=CUT.max=3.8;CUT.name='Lv130 아누비스';CUT.sub='망자를 다스리는 무덤의 지배자';shake=1;setTimeout(()=>{flashA=.4;shake=.8;},2400);}
 function dragonIntro(){CUT.t=CUT.max=4.6;CUT.name='Lv80 화염 드래곤';CUT.sub='불타는 화산의 지배자';shake=1.2;setTimeout(playRoar,900);setTimeout(()=>{flashA=.35;},2800);}
+// 🎬 스토리 컷씬: 처음 마을에 올 때 · 보스를 처음 잡을 때 — 위아래 검은 띠, 밑에 대사 자막 (터치하면 다음 · 건너뛰기)
+const SCN={on:false,cx:null,cy:null,tx:0,ty:0,key:null};
+const SPC={'리치 모르간':'#b39ddb','레비아탄':'#4fc3f7','화염 드래곤':'#ff7043','아누비스':'#ffd54f','공주 네페르':'#f48fb1','예티':'#b3e5fc','거대 거미 아라크네':'#ce93d8','태고의 골렘':'#bcaaa4','타락한 수호자':'#e0e0e0','케르베로스':'#ff5252','타락천사':'#ff1744','@':'#a5d6a7'};
+const SCENES={
+ village:{t:'프롤로그 · 욕망의 대륙',cam:[[30,27],[30,22],[30,5]],at:[0,0,1,2,-1],l:[
+  [null,'욕망이 곧 힘이 되는 땅, 욕망의 대륙.'],
+  [null,'골드와 경험치를 쫓는 모험가들이 오늘도 이곳에서 길을 나선다.'],
+  [null,'대륙 남쪽, 작은 분수가 흐르는 「평화의 마을」.'],
+  [null,'그런데 요즘, 북쪽 던전에서 차가운 바람이 불어오기 시작했다.'],
+  ['@','…여기가 평화의 마을이구나. 먼저 촌장님을 찾아가 보자.']]},
+ lich:{t:'제2장 · 망자의 왕',l:[['리치 모르간','크흐흐… 산 자 주제에… 감히 망자의 왕을…'],['리치 모르간','내가 쓰러져도… 이 대륙의 욕망은… 더 깊은 어둠을 깨울 것이다…'],[null,'모르간의 몸이 재가 되어 흩어졌다.'],[null,'던전을 덮던 냉기가 걷히고, 평화의 마을에 다시 아침이 찾아왔다.'],['@','더 깊은 어둠이라니… 이걸로 끝이 아닌 것 같아.']]},
+ leviathan:{t:'바다의 괴물',l:[['레비아탄','크르르… 바다는… 누구의 것도 아니다…'],[null,'거대한 몸이 천천히 깊은 바다 아래로 가라앉았다.'],[null,'거칠던 파도가 잔잔해지고, 해저마을에 다시 빛이 들었다.']]},
+ dragon:{t:'불꽃의 주인',l:[['화염 드래곤','이 불꽃은… 수백 년을 타올랐다…'],[null,'드래곤의 마지막 숨결이 하늘로 흩어지자, 화산이 처음으로 조용해졌다.'],['@','뜨거워… 그래도 해냈다!']]},
+ anubis:{t:'제4장 · 모래 위의 궁전',l:[['아누비스','망자의 저울이… 너에게로 기울었구나…'],[null,'무덤의 지배자가 모래가 되어 무너졌다.'],[null,'사막을 덮던 저주가 풀리고, 공주 네페르의 궁전에 다시 물이 흐르기 시작했다.'],['공주 네페르','고마워요, 모험가님. 이 사막은 당신을 잊지 않을 거예요.']]},
+ yeti:{t:'설원의 울음',l:[['예티','우오오오오…!'],[null,'눈보라를 부르던 울음이 멎었다.'],[null,'설산마을 사람들이 오랜만에 문을 열고 밖으로 나왔다.']]},
+ spider:{t:'거미의 둥지',l:[['거대 거미 아라크네','내 아이들이… 너를… 잊지 않을 거야…'],[null,'끈적한 거미줄이 끊어지자, 어두운 숲에 햇빛이 스며들었다.']]},
+ titan:{t:'제6장 · 천상문',l:[['태고의 골렘','…문지기의… 임무를… 마친다…'],[null,'수천 년 동안 문을 지키던 골렘이 조용히 무너졌다.'],[null,'그 너머로, 구름 위까지 이어지는 빛의 계단이 모습을 드러냈다.'],['@','하늘 위에… 마을이 있다고?']]},
+ fangel:{t:'제9장 · 타락한 성소',l:[['타락한 수호자','나는… 이 성소를 지키고 싶었을 뿐인데…'],['타락한 수호자','욕망이… 내 날개를 검게 물들였어…'],[null,'검게 물든 날개가 깃털이 되어 흩날렸다.'],[null,'성소 깊은 곳, 지옥으로 내려가는 문이 낮게 울리기 시작했다.']]},
+ cerb:{t:'제10장 · 지옥문의 파수꾼',l:[['케르베로스','크르르… 컹…!'],[null,'세 머리의 파수꾼이 쓰러지자 지옥문이 고요해졌다.'],[null,'그 위쪽, 굳게 닫힌 문 하나. 문에는 열쇠 구멍이 나 있다.'],['@','심연의 열쇠… 그게 있어야 저 문을 열 수 있겠어.']]},
+ fallen:{t:'제11장 · 타락천사',l:[['타락천사','빛도… 어둠도… 결국은 같은 욕망이었다…'],['타락천사','너도 언젠가… 알게 될 것이다…'],[null,'타락천사의 날개가 빛과 어둠으로 갈라지며 사라졌다.'],[null,'대천사 세라핌에게 이 소식을 전해야 한다.'],[null,'…하지만 욕망의 대륙 어딘가에서, 무언가가 아직 눈을 뜨고 있다.'],[null,'To be continued…']]}};
+function scnEl(){let r=$('scn');if(r)return r;const css=document.createElement('style');css.textContent=`#scn{position:fixed;inset:0;z-index:9000;display:none;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 42%,rgba(0,0,0,.55) 100%);font-family:Galmuri11,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+#scn .sb{position:absolute;left:0;right:0;background:#000;transition:height .7s ease}#scn .st{top:0;height:0}#scn .sbb{bottom:0;height:0;overflow:hidden}#scn.open .st{height:11vh}#scn.open .sbb{height:25vh}
+#scn .sn{position:absolute;left:6vw;top:2.4vh;font-weight:bold;font-size:clamp(14px,2.3vh,21px)}#scn .sx{position:absolute;left:6vw;right:6vw;top:6.6vh;color:#fff;font-size:clamp(15px,2.6vh,25px);line-height:1.55;white-space:pre-wrap;word-break:keep-all}
+#scn .sh{position:absolute;right:5vw;bottom:2.4vh;color:#ffe9a8;font-size:14px;animation:scnb 1s infinite}@keyframes scnb{50%{opacity:.15}}
+#scn .stt{position:absolute;left:4vw;right:4vw;top:40%;text-align:center;color:#ffe9a8;font-size:clamp(22px,4.6vh,44px);font-weight:bold;text-shadow:0 0 18px #a585e8,0 2px 0 #000;opacity:0;transition:opacity .9s;word-break:keep-all}
+body.scnon>*:not(#game):not(#scn):not(script):not(style){visibility:hidden!important}
+#scn .ssk{position:absolute;right:3vw;top:max(2.5vh,env(safe-area-inset-top));z-index:2;background:rgba(255,255,255,.12);color:#ddd;border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:6px 12px;font:12px Galmuri11,sans-serif}`;document.head.appendChild(css);
+ r=document.createElement('div');r.id='scn';r.innerHTML='<div class="sb st"></div><div class="sb sbb"><div class="sn"></div><div class="sx"></div><div class="sh">▼ 터치</div></div><div class="stt"></div><button class="ssk">건너뛰기 ▶▶</button>';document.body.appendChild(r);return r;}
+function storyScene(k,at,done){const S=SCENES[k];if(!S||SCN.on||!P){if(done)done();return;}
+ const r=scnEl(),nm=r.querySelector('.sn'),tx=r.querySelector('.sx'),tt=r.querySelector('.stt'),hint=r.querySelector('.sh'),sk=r.querySelector('.ssk');
+ const cams=(S.cam||[]).map(c=>({x:c[0]*TS,y:c[1]*TS})),home=at||cams[0]||{x:P.x,y:P.y};
+ SCN.on=true;document.body.classList.add('scnon');SCN.cx=SCN.tx=home.x;SCN.cy=SCN.ty=home.y;let i=-1,typing=null,full='',stage=S.t?0:1,tt0=null;
+ nm.textContent='';tx.textContent='';tt.textContent=S.t||'';hint.style.visibility='hidden';r.style.display='block';void r.offsetWidth;r.classList.add('open');if(S.t)setTimeout(()=>{if(SCN.on&&stage===0)tt.style.opacity=1;},250);
+ const tick=()=>{if(!SCN.on)return;SCN.cx+=(SCN.tx-SCN.cx)*.035;SCN.cy+=(SCN.ty-SCN.cy)*.035;requestAnimationFrame(tick);};requestAnimationFrame(tick);
+ const end=()=>{clearInterval(typing);clearTimeout(tt0);SCN.on=false;document.body.classList.remove('scnon');SCN.cx=null;SCN.key=null;r.onpointerdown=null;sk.onpointerdown=null;r.classList.remove('open');tt.style.opacity=0;nm.textContent='';tx.textContent='';hint.style.visibility='hidden';
+  setTimeout(()=>{if(!SCN.on)r.style.display='none';},700);if(P&&P.flags){P.flags['sc_'+k]=1;try{save(true);}catch(e){}}if(done)setTimeout(done,350);};
+ const show=()=>{i++;if(i>=S.l.length){end();return;}const L=S.l[i],sp=L[0]==='@'?P.name:L[0];nm.textContent=sp||'';nm.style.color=sp?(SPC[L[0]]||'#ffe9a8'):'';tx.style.fontStyle=sp?'normal':'italic';tx.style.color=sp?'#ffffff':'#d8cff0';
+  const ai=S.at?S.at[i]:null;if(ai===-1){SCN.tx=P.x;SCN.ty=P.y;}else if(ai!=null&&cams[ai]){SCN.tx=cams[ai].x;SCN.ty=cams[ai].y;}
+  full=L[1];tx.textContent='';hint.style.visibility='hidden';clearInterval(typing);let n=0;typing=setInterval(()=>{n++;tx.textContent=full.slice(0,n);if(n>=full.length){clearInterval(typing);typing=null;hint.style.visibility='visible';}},34);};
+ const next=()=>{if(stage===0){stage=1;clearTimeout(tt0);tt.style.opacity=0;setTimeout(()=>{if(SCN.on)show();},400);return;}if(typing){clearInterval(typing);typing=null;tx.textContent=full;hint.style.visibility='visible';return;}show();};
+ r.onpointerdown=e=>{e.stopPropagation();e.preventDefault();next();};sk.onpointerdown=e=>{e.stopPropagation();e.preventDefault();end();};
+ SCN.key=e=>{if(e.key==='Escape')end();else if(e.key===' '||e.key==='Enter'||e.key==='z'||e.key==='Z')next();};
+ if(stage===0)tt0=setTimeout(()=>{if(SCN.on&&stage===0)next();},2300);else show();}
+addEventListener('keydown',e=>{if(!SCN.on)return;e.stopPropagation();e.preventDefault();if(!e.repeat&&SCN.key)SCN.key(e);},true); // 컷씬 중에는 게임 키를 막는다
 function enterMap(k,x,y){
  if(k==='casino'&&!window._casNote){window._casNote=1;setTimeout(()=>{if(P&&map&&map.key==='casino')toast('🎲 카지노는 게임 골드로만 즐기는 놀이예요 · 현금으로 사거나 바꿀 수 없어요');},600);}
  if(k==='sandstorm'&&P&&P.flags&&P.flags.sandmaze){const fk0=map?map.key:'';if(fk0==='dunes'){k='anubislair';x=14*TS;y=26*TS;toast('🌀 이미 깬 미로 — 바로 아누비스의 동굴로!');}else if(fk0==='anubislair'){k='dunes';x=56*TS;y=20*TS;}}
@@ -2055,6 +2099,7 @@ function rewardKill(i){
  if(b.boss&&!i.ok){bdSend(true);const id=i.id,mk=map.key;setTimeout(()=>{if(!map||map.key!==mk||!P)return;const tot=BD.id===id?[...BD.m.values()].reduce((a,c)=>a+c,0):0,mine=BD.id===id?BD.m.get(bdMe())||0:0;const sh=tot>0?mine/tot:0;bdReset(null);
   if(sh<.05){log(`👑 보스 기여도 ${Math.round(sh*1000)/10}% — 5%가 안 돼서 보상을 못 받았어요`);toast(`👑 기여도 ${Math.round(sh*1000)/10}% · 5% 미만이라 보상 없음`);return;}
   rewardKill(Object.assign({},i,{ok:1,sh}));},1300);return;}
+ if(b.boss&&SCENES[i.t]&&!P.flags['sc_'+i.t]){const at={x:i.x,y:i.y-30},mk=map.key;setTimeout(()=>{if(P&&!P.dead&&map&&map.key===mk)storyScene(i.t,at);},900);} // 🎬 처음 잡으면 컷씬
  P.kills++;P.kc[i.t]=(P.kc[i.t]||0)+1;if(b.boss)mqCheck();if(!i.mirrorOnly){gqAdd('kill');if(b.boss)gqAdd('boss');}
  if((i.t==='tiger'||i.t==='raidboss')&&map&&map.raid)raidRankPost(i.t);
  if(i.t==='tiger'&&P.raidW2!==weekId()){P.raidW2=weekId();P.gold+=10000000;for(const m of['dheart','aheart','yeye'])P.mats[m]=(P.mats[m]||0)+3;setTimeout(()=>{dialog('🐯 백호 레이드 클리어!',['서쪽 숲의 주인, 백호를 쓰러뜨렸다!\n\n💰 10,000,000 G\n❤️‍🔥 드래곤 하트 ×3 · 🖤 아누비스의 심장 ×3 · 👁 예티의 눈 ×3\n\n(이번 주 백호 보상은 받았어요. 다음 주 월요일에 다시 받을 수 있어요)']);sfx('win');},1500);save(true);try{netFlush();}catch(e){}}
@@ -2097,7 +2142,7 @@ function gainExp(v){
   log('⭐ 스킬 포인트 +1 · 능력치 포인트 +3 (메뉴 → 상태)');if(atCap()){P.exp=0;log('🏔 최고 레벨 Lv'+CAP+' 달성!');}}
  if(atCap())P.exp=0;
 }
-function hurtPlayer(d){if(BFRZ)return;
+function hurtPlayer(d){if(BFRZ||SCN.on)return;
  if(P.inv>0||P.dash||P.dead)return;
  let v=Math.max(1,Math.round(d*rnd(.85,1.15)-P.st.def*.6));if(P.guard>0)v=Math.max(1,Math.round(v*.35));if(P.helm>gameT)v=Math.max(1,Math.round(v*.6));if(P.mnSilver>gameT)v=Math.max(1,Math.round(v*.7));
  if(P.shield>0){const ab=Math.min(P.shield,v);P.shield-=ab;v-=ab;addText(P.x,P.y-24,'보호막','#9be7ff',10);if(v<=0){P.inv=.3;return;}}
@@ -2794,7 +2839,7 @@ function castInner(id,pt){if(CUT.t>0)return;if(map&&map.pvp&&(gameT<(P.pvStart||
    else if(k==='sapphire'){P.shield=Math.round(P.st.hp*.5);P.shieldT=10;P.mnBoost=gameT+10;P.mnBoostM=1.5;toast('🔷 사파이어 — 보호막 + 10초간 피해 1.5배');}
    else{P.shield=Math.round(P.st.hp*2);P.shieldT=10;P.mnBoost=gameT+10;P.mnBoostM=3;flashA=.6;sfx('lvl');toast('💎 다이아몬드!!! 거대한 보호막 + 10초간 피해 3배');for(let i=0;i<60;i++)parts.push({x:P.x,y:P.y-10,vx:rnd(-220,220),vy:rnd(-260,40),g:200,life:rnd(.6,1.3),color:i%3?'#b9f6ff':'#ffffff',s:3});}
    break;}
-  case 'diaminer0':{const dm=dmgOf(2.8,lv),OR=['#212121','#cfd8dc','#ffd740','#ff1744','#448aff','#00e676','#b9f6ff']; // 광물 7개를 일직선으로 소환
+  case 'undergod1':{const dm=dmgOf(2.8,lv),OR=['#212121','#cfd8dc','#ffd740','#ff1744','#448aff','#00e676','#b9f6ff']; // 광물 7개를 일직선으로 소환
    for(let k=0;k<7;k++){const dl=k*.09,big=k===6,R=big?84:58,tx=P.x+d.x*(54+k*50),ty=P.y+d.y*(54+k*50),c=OR[k];
     vfx({k:'warn',x:tx,y:ty,r:R,life:.32+dl,max:.32+dl,color:c});vfx({k:'fall',x:tx,y:ty,life:.32+dl,max:.32+dl,color:c,s:big?15:10});
     timers.push({t:.32+dl,f:()=>{explode(tx,ty,R,big?dm*2:dm,c,k===0?{burn:3}:{});fx.push({k:'pillar',x:tx,y:ty,w:big?20:13,life:.45,max:.45,color:c});rockBreakFx({x:tx,y:ty+6},c);
@@ -2808,7 +2853,7 @@ function castInner(id,pt){if(CUT.t>0)return;if(map&&map.pvp&&(gameT<(P.pvStart||
     timers.push({t:dl,f:()=>{explode(tx,ty,56,dm,'#8d6e63',{root:.8});rockBreakFx({x:tx,y:ty+6},'#a1887f');shake=Math.max(shake,.22);sfx('boom');}});}break;}
   case 'diaminer1':{const pool=['sword','mage','archer','ranger','ninja','msword','spirit'];const c=pool[ri(0,pool.length-1)];P.digC=c;P.dig=gameT+15;rockBreakFx({x:P.x,y:P.y+4});burst(P.x,P.y-10,'#ffd740',30,160);toast(`🎁 ${CLASSES[c].name}의 무기를 캐냈다! 15초간 피해 2배`);break;}
   case 'undergod0':P.hole=gameT+5;P.inv=Math.max(P.inv,5);rockBreakFx({x:P.x,y:P.y+4});rockBreakFx({x:P.x,y:P.y+4});toast('🕳 엄폐! 5초간 무적 · 회복');break;
-  case 'undergod1':{const cx=a.px,cy=a.py,R=140;vfx({k:'warn',x:cx,y:cy,r:R,life:.5,max:.5,color:'#ff6d00'});timers.push({t:.5,f:()=>{explodeFx(cx,cy,R,'#3e2723');shake=.6;sfx('boom');zone({x:cx,y:cy,r:R*.9,dur:3,tick:.5,dmg:dmgOf(.5,lv),color:'#ff6d00'});
+  case 'diaminer0':{const cx=a.px,cy=a.py,R=140;vfx({k:'warn',x:cx,y:cy,r:R,life:.5,max:.5,color:'#ff6d00'});timers.push({t:.5,f:()=>{explodeFx(cx,cy,R,'#3e2723');shake=.6;sfx('boom');zone({x:cx,y:cy,r:R*.9,dur:3,tick:.5,dmg:dmgOf(.5,lv),color:'#ff6d00'});
     for(const e of enemies.slice()){if(e.dead||e.pv||Math.hypot(e.x-cx,e.y-cy)>R+e.r)continue;if(e.b&&e.b.boss)hurtEnemy(e,dmgOf(7,lv));else{hurtEnemy(e,dmgOf(4.5,lv),{root:3});e.pit=gameT+3;}}}});break;}
   case 'undergod2':{const dm=dmgOf(2.2,lv),cols=['#00e676','#448aff','#ff1744','#b9f6ff'];for(let r=0;r<3;r++){const n=8+r*4,R2=70+r*70;timers.push({t:r*.25,f:()=>{for(let k=0;k<n;k++){const t2=k/n*Math.PI*2+r*.3,x=P.x+Math.cos(t2)*R2,y=P.y+Math.sin(t2)*R2*.75;fx.push({k:'pillar',x,y,w:12,life:.45,max:.45,color:cols[(k+r)%4]});explode(x,y,48,dm,cols[(k+r)%4],{});}shake=.4;sfx('boom');}});}break;}
   case 'mage0':fan(1,0,{sp:400,dmg:dmgOf(2.3,lv),aoe:58,life:1.1,r:9,color:'#ff7b29',kind:'fire',eff:{burn:3}});break;
@@ -3779,7 +3824,7 @@ function draw(){
  v3rest();ctx=CTX0;LBLQ=null;ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle=map&&map.dark?'#0e0a16':'#1f3d18';ctx.fillRect(0,0,cv.width,cv.height);
  if(!map||!P)return;
  const vw=W/SC,vh=H/SC;
- {let fx2=P.x,fy2=P.y;if(CUT.t>0){const bo=(BFRZ&&BFRZ.e)||enemies.find(e=>e.intro>0&&e.b&&(e.b.evt||e.type==='fallen'))||enemies.find(e=>e.type==='dragon');if(bo){const k2=Math.min(1,(CUT.max-CUT.t)*1.5,CUT.t*1.5);fx2=P.x+(bo.x-P.x)*k2;fy2=P.y+(bo.y-80-P.y)*k2;}}
+ {let fx2=P.x,fy2=P.y;if(SCN.on&&SCN.cx!=null){fx2=SCN.cx;fy2=SCN.cy;}else if(CUT.t>0){const bo=(BFRZ&&BFRZ.e)||enemies.find(e=>e.intro>0&&e.b&&(e.b.evt||e.type==='fallen'))||enemies.find(e=>e.type==='dragon');if(bo){const k2=Math.min(1,(CUT.max-CUT.t)*1.5,CUT.t*1.5);fx2=P.x+(bo.x-P.x)*k2;fy2=P.y+(bo.y-80-P.y)*k2;}}
  V3.on=V3ON;if(V3.on)v3frame(vw,vh,Math.round(fx2),Math.round(fy2));
  cam.x=clamp(Math.round(fx2)-Math.round(vw/2),0,Math.max(0,Math.floor(map.w*TS-vw)));cam.y=clamp(Math.round(fy2)-Math.round(vh/2),0,Math.max(0,Math.floor(map.h*TS-vh)));} // 정수 위치로: 내 캐릭터가 화면에서 1픽셀씩 떨리지 않게
  if(map.w*TS<vw)cam.x=(map.w*TS-vw)/2;if(map.h*TS<vh)cam.y=(map.h*TS-vh)/2;
@@ -6020,7 +6065,7 @@ addEventListener('resize',()=>{if(!$('tut').classList.contains('hidden'))tutShow
 // 게임에서 오류가 나면 관리자 알림으로 보낸다 (버그 찾기용, 1분에 한 번)
 let CERR_T=0;function cerr(m){try{if(Date.now()-CERR_T<60000||!NET.sock)return;CERR_T=Date.now();NET.sock.emit('cerr',{m:String(m).slice(0,300)});}catch(e){}}
 addEventListener('error',ev=>cerr((ev.message||'error')+' @'+(ev.lineno||0)+':'+(ev.colno||0)));addEventListener('unhandledrejection',ev=>cerr('promise: '+((ev.reason&&ev.reason.message)||ev.reason)));
-const PATCH={v:'2026-12-10a',title:'📜 패치노트 · 12월 10일',lines:['🌳 나무·바위·집에 그림자와 입체감 · 🚪 문도 입체적으로','👿 타락천사 Lv290 · 체력·공격력 30% 낮춤 · ⭐ 최대 레벨 300']};
+const PATCH={v:'2026-12-10b',title:'📜 패치노트 · 12월 10일',lines:['🎬 보스를 처음 잡으면 스토리 컷씬이 나와요','🌳 나무·바위·집에 그림자와 입체감 · 🚪 문도 입체적으로']};
 function patchNote(){let seen='';try{seen=localStorage.getItem('dpm_patch')||'';}catch(e){}if(seen===PATCH.v)return;try{localStorage.setItem('dpm_patch',PATCH.v);}catch(e){}setTimeout(()=>{if(!P)return;if(dlgState){setTimeout(patchNote2,4000);return;}patchNote2();},1800);}
 function patchNote2(){if(!P||dlgState)return;dialog(PATCH.title,[PATCH.lines]);}
 function startGame(isNew){
@@ -6053,7 +6098,7 @@ function startGame(isNew){
  if(blocked(P.x,P.y,8)){P.x=map.start.x;P.y=map.start.y;}
  NET.srv=!!(NET.on&&NET.token&&!NET.stopped);paused=false;NET.playing=true;netConnect();if(isNew)save(true);
  setTimeout(async()=>{await guildLoad();const me=GLD.d&&GLD.d.me;if(me&&!me.did)toast('🛡 오늘 길드 출석을 아직 안 했어요 (메뉴 → 🛡 길드)');},6000);
- if(isNew)tutStart(()=>dialog('📜 이야기',[`${RACES[P.race].name} ${jobName(P)} ${P.name}, 평화의 마을에 도착했다.`,'최근 북쪽 던전에서 어둠의 리치 「모르간」이 깨어나 세상에 몬스터가 넘쳐나고 있다.','마을 북서쪽 「촌장의 집」 앞의 촌장을 찾아가 이야기를 들어보자.\n\n💡 마법 도서관에서 스킬북을 사면 새 스킬을 익힐 수 있어요. 대쉬(Shift/💨)로 공격을 피하세요!']));
+ if(isNew)tutStart(()=>storyScene('village',null,()=>dialog('📜 이야기',[`${RACES[P.race].name} ${jobName(P)} ${P.name}, 평화의 마을에 도착했다.`,'최근 북쪽 던전에서 어둠의 리치 「모르간」이 깨어나 세상에 몬스터가 넘쳐나고 있다.','마을 북서쪽 「촌장의 집」 앞의 촌장을 찾아가 이야기를 들어보자.\n\n💡 마법 도서관에서 스킬북을 사면 새 스킬을 익힐 수 있어요. 대쉬(Shift/💨)로 공격을 피하세요!'])));
 }
 
 // ================= 계정 · 서버 저장 · 실시간 =================
