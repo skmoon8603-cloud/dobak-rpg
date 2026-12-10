@@ -1835,15 +1835,24 @@ function spawnEnemy(type,x,y){const b=ENEMIES[type];const e={id:Math.random().to
 
 // ================= 입력 =================
 const keys={};
-addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(document.activeElement&&document.activeElement.tagName==='INPUT')return;keys[k]=true;
- if(paused){if((k===' '||k==='enter'||k==='e')&&dlgState&&!dlgState.opts){e.preventDefault();dlgNext();}return;}
- if(['1','2','3'].includes(k))useSkill(+k-1);
- if(k==='shift')doDash();
- if(k==='enter'){e.preventDefault();openChat();return;}
- if(k==='e')interact();if(k==='i')openMenu('equip');if(DODGE.t>0&&(k==='f'||k===' '||k==='shift')){doDodge();}if(k==='z')usePot('hp');if(k==='x')usePot('mp');if(k==='c')useQuick();
- if(k==='escape'||k==='m'||k==='tab'){e.preventDefault();openMenu();}
- if(k===' ')e.preventDefault();});
-addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;if(e.key==='Shift')stopSkid();});
+// ⌨ 키 설정 (PC): 설정에서 바꾸고 이 기기에 저장 · 방향키·Space·Esc·Tab 은 항상 그대로 동작
+const KEYDEF={up:'w',left:'a',down:'s',right:'d',attack:'j',sk1:'1',sk2:'2',sk3:'3',dash:'shift',dodge:'f',interact:'e',equip:'i',menu:'m',hp:'z',mp:'x',quick:'c',chat:'enter'};
+const KEYNAME={up:'위로 이동',left:'왼쪽 이동',down:'아래로 이동',right:'오른쪽 이동',attack:'공격',sk1:'스킬 1',sk2:'스킬 2',sk3:'스킬 3',dash:'대쉬',dodge:'회피',interact:'대화 · 상호작용',equip:'인벤토리',menu:'메뉴',hp:'체력 물약',mp:'마나 물약',quick:'퀵슬롯',chat:'채팅'};
+let KEYB=Object.assign({},KEYDEF);try{const o=JSON.parse(localStorage.getItem('dobakrpg_keys')||'{}');for(const a in o)if(KEYDEF[a]&&typeof o[a]==='string')KEYB[a]=o[a];}catch(e){}
+let KEYWAIT=null;const kAct=k=>{for(const a in KEYB)if(KEYB[a]===k)return a;return null;},kDown=a=>!!keys[KEYB[a]];
+const keyLabel=k=>({' ':'Space',shift:'Shift',enter:'Enter',control:'Ctrl',alt:'Alt',arrowup:'↑',arrowdown:'↓',arrowleft:'←',arrowright:'→',capslock:'CapsLock',backspace:'Backspace'}[k]||(k.length===1?k.toUpperCase():k));
+addEventListener('keydown',e=>{if(!KEYWAIT)return;e.preventDefault();e.stopPropagation();const k=e.key.toLowerCase(),a=KEYWAIT;KEYWAIT=null;
+ if(k!=='escape'&&!['tab','arrowup','arrowdown','arrowleft','arrowright'].includes(k)){const o=kAct(k);if(o&&o!==a)KEYB[o]=KEYB[a];KEYB[a]=k;try{localStorage.setItem('dobakrpg_keys',JSON.stringify(KEYB));}catch(e2){}toast('⌨ '+KEYNAME[a]+' → '+keyLabel(k)+(o&&o!==a?' (「'+KEYNAME[o]+'」와 바꿨어요)':''));}
+ renderMenu();},true);
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(document.activeElement&&document.activeElement.tagName==='INPUT')return;keys[k]=true;const a=kAct(k);
+ if(paused){if((k===' '||k==='enter'||a==='interact'||a==='chat')&&dlgState&&!dlgState.opts){e.preventDefault();dlgNext();}return;}
+ if(a==='sk1'||a==='sk2'||a==='sk3')useSkill(+a[2]-1);
+ if(a==='dash')doDash();
+ if(a==='chat'){e.preventDefault();openChat();return;}
+ if(a==='interact')interact();if(a==='equip')openMenu('equip');if(DODGE.t>0&&(a==='dodge'||k===' '||a==='dash')){doDodge();}if(a==='hp')usePot('hp');if(a==='mp')usePot('mp');if(a==='quick')useQuick();
+ if(k==='escape'||a==='menu'||k==='tab'){e.preventDefault();openMenu();}
+ if(k===' '||a==='attack')e.preventDefault();});
+addEventListener('keyup',e=>{const k=e.key.toLowerCase();keys[k]=false;if(k===KEYB.dash)stopSkid();});
 const mouse={x:0,y:0,down:false,t:-9};
 const joy={id:null,ox:0,oy:0,x:0,y:0,on:false};
 cv.addEventListener('pointerdown',e=>{
@@ -2728,7 +2737,7 @@ function behTick(mv){const now=gameT;if(mv.l<.3||P.dash||P.ram>0)return;if(P.skl
   else{BEH.acc=0;BEH.rotAt=now;}BEH.ang=a;}
  if(!P.skl.special1){if(BEH.dir&&d.x*BEH.dir.x+d.y*BEH.dir.y<-.6){BEH.bf=(now-BEH.bfAt<.9?BEH.bf:0)+1;BEH.bfAt=now;if(BEH.bf%10===0)addText(P.x,P.y-66,'↔ '+BEH.bf+'/50','#ffd75e',12);if(BEH.bf>=50){BEH.bf=0;learnSpecial('special1');}}BEH.dir=d;}}
 function getMove(){let mx=0,my=0;
- if(keys['a']||keys['arrowleft'])mx--;if(keys['d']||keys['arrowright'])mx++;if(keys['w']||keys['arrowup'])my--;if(keys['s']||keys['arrowdown'])my++;
+ if(kDown('left')||keys['arrowleft'])mx--;if(kDown('right')||keys['arrowright'])mx++;if(kDown('up')||keys['arrowup'])my--;if(kDown('down')||keys['arrowdown'])my++;
  if(joy.on){const dx=joy.x-joy.ox,dy=joy.y-joy.oy,l=Math.hypot(dx,dy);if(l>8){const k=Math.min(1,l/50);mx=dx/l*k;my=dy/l*k;}}
  return{x:mx,y:my,l:Math.hypot(mx,my)};}
 const ANGRY=['이놈! 내 꽃밭에 무슨 짓이냐!','아이고 내 꽃! 썩 물러가지 못해!','한 번만 더 해봐라, 지팡이 맛을 보여주마!','평생 가꾼 꽃을… 이 고얀 것!','촌장한테 다 이를 게야!!'];
@@ -2958,7 +2967,7 @@ function update(dt){
   else{moveEnt(P,mx/n*sp,my/n*sp);P.fx=mx/ml;P.fy=my/ml;}P.walk+=dt*10;if((P.dustT=(P.dustT||0)-dt)<=0&&!P.rideOn&&!petRiding()&&!(VEH[P.ride]&&!rideBan())){P.dustT=.26;const c=dustCol(P.x,P.y);for(let i=0;i<2;i++)parts.push({x:P.x+rnd(-5,5),y:P.y-1,vx:-P.fx*rnd(8,25)+rnd(-10,10),vy:-rnd(8,25),g:50,life:rnd(.25,.4),color:c,s:1});}}
  // 공격
  jailTick();laborTick();knightTick(dt);cloneTick();rideTick();spiritTick(dt);SKTAG=null;flowerTick(dt);if(P.spin>0){P.spin-=dt;P.fx=Math.sin(gameT*30)>0?1:-1;}
- P.acd-=dt;if((atkHeld||keys[' ']||keys['j']||mouse.down)&&P.acd<=0)basicAttack();
+ P.acd-=dt;if((atkHeld||keys[' ']||kDown('attack')||mouse.down)&&P.acd<=0)basicAttack();
  for(const k in P.cds)if(P.cds[k]>0)P.cds[k]=Math.max(0,P.cds[k]-dt);
  if(P.holy>0){P.holy-=dt;P.inv=Math.max(P.inv,.1);P.hp=Math.min(P.st.hp,P.hp+P.st.hp*.08*dt);}
  if(P.rapid>0){SKTAG=P.rapidSk||null;curKind='p';P.rapid-=dt;P.rapT=(P.rapT||0)-dt;if(P.rapT<=0){P.rapT=.08;const t=nearest(P,360);const d=t?norm(t.x-P.x,t.y-P.y):{x:P.fx,y:P.fy};const q=rnd(-.08,.08);shoot({vx:(d.x-d.y*q)*700,vy:(d.y+d.x*q)*700,dmg:dmgOf(.9,P.rapLv),life:.55,r:5,color:'#e8d39a',kind:'arrow'});if(Math.random()<.3)sfx('shoot');}}
@@ -5175,12 +5184,13 @@ function renderMenu(){
 <div class="row"><div class="t">전체화면<small>${IN_APP?'앱':'크롬'}에서 화면을 꽉 채워요 · 켜 두면 다음에도 첫 터치 때 자동으로 전체화면</small></div><button class="btn ${fsWant()?'gold':''}" id="setFs">${fsWant()?'⛶ 켬':'꺼짐'}</button></div>
 <div class="row"><div class="t">튜토리얼 (길안내)<small>할 일과 레벨에 맞는 사냥터를 노란 점선으로 알려 줘요</small></div><button class="btn ${guideWant()?'gold':''}" id="setGuide">${guideWant()?'🧭 켬':'꺼짐'}</button></div>
 <div class="row"><div class="t">퀘스트 알림<small>화면 왼쪽 위에 퀘스트·일일 의뢰 진행 상황을 계속 보여 줘요 (끄면 퀘스트 창에서만 봐요)</small></div><button class="btn ${P.flags.qshow?'gold':''}" id="setQ">${P.flags.qshow?'📜 켬':'꺼짐'}</button></div>
+${matchMedia('(pointer:fine)').matches?`<div style="font-weight:bold;color:#ffe9a8;margin:12px 0 6px">⌨ 키 설정 (PC)</div><div style="font-size:11px;color:#b7a6d9;margin-bottom:4px">버튼을 누른 뒤 원하는 키를 누르세요 · 이미 쓰는 키면 서로 바뀌어요 · 방향키·Space·Esc는 항상 그대로</div>`+Object.keys(KEYDEF).map(a=>`<div class="row" style="padding:3px 8px"><div class="t">${KEYNAME[a]}</div><button class="btn ${KEYWAIT===a?'gold':''}" data-kb="${a}" style="min-width:92px">${KEYWAIT===a?'키를 누르세요…':keyLabel(KEYB[a])}</button></div>`).join('')+`<button class="btn" id="kbReset" style="margin-top:4px">↺ 기본 키로 되돌리기</button>`:''}
 <div style="font-weight:bold;color:#ffe9a8;margin:12px 0 6px">⚔ PvP</div>
 <div class="row"><div class="t">PvP<small>켠 사람끼리는 마을에서도 서로 공격할 수 있어요 · 공격받은 뒤 10초는 못 꺼요</small></div><button class="btn ${P.pk?'red':''}" id="setPk">${P.pk?'⚔ 켬':'🕊 꺼짐'}</button></div>`+(NET.admin?`<div style="font-weight:bold;color:#ffe9a8;margin:12px 0 6px">👑 관리자</div><button class="btn gold" id="setAdm">👑 관리자 창 열기</button>`:'');
   h+=accountHtml();
  }else if(menuTab==='sys'){
   h=``+`<div style="margin-bottom:8px;font-size:12px;color:${NET.token?'#7dff7d':'#b7a6d9'}">${NET.token?'👤 '+esc(NET.nick)+' 계정 · 서버에 저장돼요'+(NET.live?' · 실시간 접속 중':''):'이 기기에만 저장돼요'}</div><button class="btn gold" id="mSave">💾 저장하기</button> <span style="font-size:11px;color:#b7a6d9">(5분마다, 그리고 맵을 옮길 때도 자동 저장돼요)</span><br><br><br><br><button class="btn red" id="mTitleBtn">타이틀로</button>
-  <br><br><div style="font-size:12px;color:#b7a6d9;line-height:1.7">PC: WASD/방향키 이동 · Space/클릭 공격(마우스 방향 조준) · 1~3 스킬 · Shift 대쉬 · E 대화 · Z/X 물약 · I 인벤토리 · M 메뉴 · Enter 채팅<br>폰: 왼쪽 화면을 누르고 드래그해서 이동 · 오른쪽 버튼으로 공격/스킬 (가까운 적 자동 조준)</div>`;
+  <br><br><div style="font-size:12px;color:#b7a6d9;line-height:1.7">PC: ${['up','left','down','right'].map(a=>keyLabel(KEYB[a])).join('')}/방향키 이동 · Space/${keyLabel(KEYB.attack)}/클릭 공격(마우스 방향 조준) · ${['sk1','sk2','sk3'].map(a=>keyLabel(KEYB[a])).join('·')} 스킬 · ${keyLabel(KEYB.dash)} 대쉬 · ${keyLabel(KEYB.interact)} 대화 · ${keyLabel(KEYB.hp)}/${keyLabel(KEYB.mp)} 물약 · ${keyLabel(KEYB.equip)} 인벤토리 · ${keyLabel(KEYB.menu)} 메뉴 · ${keyLabel(KEYB.chat)} 채팅 (설정에서 바꿀 수 있어요)<br>폰: 왼쪽 화면을 누르고 드래그해서 이동 · 오른쪽 버튼으로 공격/스킬 (가까운 적 자동 조준)</div>`;
  }else if(menuTab==='shop'){
   h=`<div>💰 ${P.gold.toLocaleString()} G</div>`;
   for(const k in CONS){const c=CONS[k];if(!c[2])continue;if(k==='seascroll'&&!map.sea)continue;if(k==='desertscroll'&&map.key!=='desert')continue;if(k==='snowscroll'&&map.key!=='snowvil')continue;h+=`<div class="row"><div class="t">${consIcon(k,20)} ${c[0]} <span style="color:#b7a6d9;font-size:11px">보유 ${P.pots[k]}</span><small>${c[1]}</small></div><button class="btn gold" data-buyp="${k}" ${P.gold<c[2]?'disabled':''}>${c[2]}G</button></div>`;}
@@ -5198,7 +5208,7 @@ function renderMenu(){
  B.innerHTML=h;placeInvD();if(menuTab==="rank")rankBind();
  if(SRCHT.has(menuTab)){B.insertAdjacentHTML('afterbegin',`<div style="position:sticky;top:0;z-index:3;background:inherit;padding:2px 0 6px"><input id="mSrch" type="search" placeholder="🔍 검색 (이름·설명)" value="${esc(MSQ[menuTab]||'')}" style="width:100%;box-sizing:border-box;padding:7px 9px;font-size:14px;border-radius:8px;border:1px solid #5a4a8a;background:#1a1430;color:#fff"></div>`);
   const si=$('mSrch');si.oninput=()=>{MSQ[menuTab]=si.value;srchApply(B);};srchApply(B);}
- if(menuTab==='set'){const sf=$('setFs');if(sf)sf.onclick=()=>{const on=!fsWant();try{localStorage.setItem('dobakrpg_fs',on?'1':'0');}catch(e){}if(on)fsEnter();else fsExit();toast(on?'⛶ 전체화면 켬':'전체화면 끔');setTimeout(renderMenu,250);};const sq=$('setQ');if(sq)sq.onclick=()=>{P.flags.qshow=P.flags.qshow?0:1;toast(P.flags.qshow?'📜 퀘스트 알림 켬':'퀘스트 알림 끔');save(true);renderMenu();};const sg=$('setGuide');if(sg)sg.onclick=()=>{P.flags.guide=guideWant()?0:1;GUIDE.t=0;toast(P.flags.guide?'🧭 튜토리얼(길안내) 켬':'튜토리얼(길안내) 끔');save(true);renderMenu();};const sp=$('setPk');if(sp)sp.onclick=()=>{pkToggle();renderMenu();};const sa=$('setAdm');if(sa)sa.onclick=()=>{menuTab='admin';renderMenu();};const sm=$('setMute');if(sm)sm.onclick=()=>{muted=!muted;try{localStorage.setItem('dobakrpg_mute',muted?'1':'0');}catch(e){}bgmUpdate();renderMenu();};
+ if(menuTab==='set'){B.querySelectorAll('[data-kb]').forEach(b=>b.onclick=()=>{KEYWAIT=b.dataset.kb;renderMenu();});const kr=$('kbReset');if(kr)kr.onclick=()=>{KEYB=Object.assign({},KEYDEF);KEYWAIT=null;try{localStorage.removeItem('dobakrpg_keys');}catch(e){}toast('⌨ 기본 키로 되돌렸어요');renderMenu();};const sf=$('setFs');if(sf)sf.onclick=()=>{const on=!fsWant();try{localStorage.setItem('dobakrpg_fs',on?'1':'0');}catch(e){}if(on)fsEnter();else fsExit();toast(on?'⛶ 전체화면 켬':'전체화면 끔');setTimeout(renderMenu,250);};const sq=$('setQ');if(sq)sq.onclick=()=>{P.flags.qshow=P.flags.qshow?0:1;toast(P.flags.qshow?'📜 퀘스트 알림 켬':'퀘스트 알림 끔');save(true);renderMenu();};const sg=$('setGuide');if(sg)sg.onclick=()=>{P.flags.guide=guideWant()?0:1;GUIDE.t=0;toast(P.flags.guide?'🧭 튜토리얼(길안내) 켬':'튜토리얼(길안내) 끔');save(true);renderMenu();};const sp=$('setPk');if(sp)sp.onclick=()=>{pkToggle();renderMenu();};const sa=$('setAdm');if(sa)sa.onclick=()=>{menuTab='admin';renderMenu();};const sm=$('setMute');if(sm)sm.onclick=()=>{muted=!muted;try{localStorage.setItem('dobakrpg_mute',muted?'1':'0');}catch(e){}bgmUpdate();renderMenu();};
   const vm=$('vmR'),vs=$('vsR');if(vm)vm.oninput=()=>{VOLM=+vm.value;$('vmN').textContent=VOLM;applyVol();};if(vs){vs.oninput=()=>{VOLS=+vs.value;$('vsN').textContent=VOLS;applyVol();};vs.onchange=()=>sfx('hit');}}
  B.querySelectorAll('[data-title]').forEach(b=>b.onclick=()=>{P.title=b.dataset.title;sfx('coin');renderMenu();});
  B.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{addPt(b.dataset.pt);renderMenu();});B.querySelectorAll('[data-pt10]').forEach(b=>b.onclick=()=>{addPt(b.dataset.pt10,10);renderMenu();});
