@@ -634,10 +634,10 @@ gslime0:{name:'거대 슬라임',hp:422400,atk:1,def:20,spd:.7,r:96,exp:0,gold:[
  hopper:{name:'메뚜기',hp:26000,atk:290,def:58,spd:1.7,r:13,exp:9000,gold:[1600,2100],aggro:320,ai:'hopper'},
  spiderling:{name:'새끼 거미',hp:30000,atk:240,def:40,spd:2.4,r:11,exp:5000,gold:[0,0],aggro:600,summonOnly:1,ai:'mummy'},
  spider:{name:'거대 거미 아라크네',hp:1100000,atk:800,def:85,spd:2.1,r:40,exp:135000,split:1,gold:[250000,250000],aggro:800,boss:1,ai:'spider'},
- raidboss:{name:'심연의 군주',hp:5000000,atk:2000,def:60,spd:2.7,r:30,exp:3000000,split:1,gold:[0,0],aggro:900,boss:1,noCC:1,ai:'raid'},
- tiger:{name:'백호',hp:5000000,atk:2600,def:60,spd:3.6,r:34,exp:3000000,split:1,gold:[0,0],aggro:900,boss:1,noCC:1,ai:'tiger'},
+ raidboss:{name:'심연의 군주',hp:5000000,atk:2000,def:60,spd:2.7,r:30,exp:0,split:1,gold:[0,0],aggro:900,boss:1,noCC:1,ai:'raid'},
+ tiger:{name:'백호',hp:5000000,atk:2600,def:60,spd:3.6,r:34,exp:0,split:1,gold:[0,0],aggro:900,boss:1,noCC:1,ai:'tiger'},
  dummy:{name:'허수아비',hp:1e15,atk:0,def:0,spd:0,r:14,exp:0,gold:[0,0],aggro:0,noCC:1,ai:'dummy'},
- yeti:{name:'예티',hp:650000,atk:680,def:70,spd:1.6,r:40,exp:400000,split:1,gold:[120000,120000],aggro:800,boss:1,ai:'yeti'},
+ yeti:{name:'예티',hp:550000,atk:680,def:70,spd:1.6,r:40,exp:400000,split:1,gold:[120000,120000],aggro:800,boss:1,ai:'yeti'},
  imp:{name:'작은 악마',hp:42000,atk:500,def:90,spd:2.3,r:13,exp:13000,gold:[2000,2600],aggro:340,ai:'imp',fixed:1},
  cerb:{name:'케르베로스',hp:11200000,atk:3000,def:260,spd:2.6,r:44,exp:1000000,split:1,gold:[1000000,1000000],aggro:900,boss:1,noCC:1,ai:'cerb',fixed:1},
  fangel:{name:'타락한 수호자',hp:9000000,atk:2700,def:230,spd:2.4,r:34,exp:420000,split:1,gold:[400000,400000],aggro:900,boss:1,noCC:1,ai:'fangel',fixed:1},
@@ -2118,7 +2118,7 @@ function rewardKill(i){
  const nn=b.split?Math.max(1,i.n||1):1;if(nn>1)log(`🐉 ${nn}명이 함께 잡아 경험치를 ${nn}등분했어요`);
  const xm=Math.abs(P.lv-(b.lv||1))>=Math.max(10,Math.round(Math.sqrt(b.lv||1)))?.5:1; // 레벨이 10 이상 차이 나는 몹은 경험치 절반
  let mg=1;if(P.mnGold>gameT){mg=2;P.mnGold=0;addText(i.x,i.y-44,'🟡 경험치·골드 2배!','#ffd740',13);} // 광부 채굴(금)
- gainExp(Math.max(1,Math.round(b.exp*rm/nn*xm*mg)));
+ if(b.exp>0)gainExp(Math.max(1,Math.round(b.exp*rm/nn*xm*mg))); // 레이드 보스는 경험치 없음
  let g=(i.t==='dragon'?b.gold[0]:earnG(ri(b.gold[0],b.gold[1])*(1+P.st.gold/100)*rm))*mg;
  if(b.boss&&i.sh!=null){const g2=Math.round(g*i.sh);if(g2>0){const coins=Math.min(8,Math.ceil(g2/8));for(let k=0;k<coins;k++)pickups.push({k:'gold',v:Math.ceil(g2/coins),x:i.x+rnd(-14,14),y:i.y+rnd(-10,10),t:0});}log(`👑 보스 기여도 ${Math.round(i.sh*100)}% → 골드 ${g2.toLocaleString()}G (전체 ${g.toLocaleString()}G 중)`);toast(`👑 기여도 ${Math.round(i.sh*100)}% · 골드 ${g2.toLocaleString()}G`);}
  else if(g>0){const coins=Math.min(6,Math.ceil(g/8));for(let k=0;k<coins;k++)pickups.push({k:'gold',v:Math.ceil(g/coins),x:i.x+rnd(-10,10),y:i.y+rnd(-10,10),t:0});}
@@ -6076,7 +6076,7 @@ addEventListener('resize',()=>{if(!$('tut').classList.contains('hidden'))tutShow
 // 게임에서 오류가 나면 관리자 알림으로 보낸다 (버그 찾기용, 1분에 한 번)
 let CERR_T=0;function cerr(m){try{if(Date.now()-CERR_T<60000||!NET.sock)return;CERR_T=Date.now();NET.sock.emit('cerr',{m:String(m).slice(0,300)});}catch(e){}}
 addEventListener('error',ev=>cerr((ev.message||'error')+' @'+(ev.lineno||0)+':'+(ev.colno||0)));addEventListener('unhandledrejection',ev=>cerr('promise: '+((ev.reason&&ev.reason.message)||ev.reason)));
-const PATCH={v:'2026-12-12a',title:'📜 패치노트 · 12월 12일',lines:['❄ 예티 강화: 체력 65만 · 공격력 680 · 방어력 70','🎬 보스를 처음 잡으면 스토리 컷씬이 나와요']};
+const PATCH={v:'2026-12-12b',title:'📜 패치노트 · 12월 12일',lines:['❄ 예티 강화: 체력 55만 · 공격력 680 · 방어력 70 · 레이드 보스 경험치 없음','🎬 보스를 처음 잡으면 스토리 컷씬이 나와요']};
 function patchNote(){let seen='';try{seen=localStorage.getItem('dpm_patch')||'';}catch(e){}if(seen===PATCH.v)return;try{localStorage.setItem('dpm_patch',PATCH.v);}catch(e){}setTimeout(()=>{if(!P)return;if(dlgState){setTimeout(patchNote2,4000);return;}patchNote2();},1800);}
 function patchNote2(){if(!P||dlgState)return;dialog(PATCH.title,[PATCH.lines]);}
 function startGame(isNew){
