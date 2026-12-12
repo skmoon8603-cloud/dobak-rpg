@@ -637,7 +637,7 @@ gslime0:{name:'거대 슬라임',hp:422400,atk:1,def:20,spd:.7,r:96,exp:0,gold:[
  raidboss:{name:'심연의 군주',hp:5000000,atk:2000,def:60,spd:2.7,r:30,exp:3000000,split:1,gold:[0,0],aggro:900,boss:1,noCC:1,ai:'raid'},
  tiger:{name:'백호',hp:5000000,atk:2600,def:60,spd:3.6,r:34,exp:3000000,split:1,gold:[0,0],aggro:900,boss:1,noCC:1,ai:'tiger'},
  dummy:{name:'허수아비',hp:1e15,atk:0,def:0,spd:0,r:14,exp:0,gold:[0,0],aggro:0,noCC:1,ai:'dummy'},
- yeti:{name:'예티',hp:200000,atk:420,def:55,spd:1.6,r:40,exp:400000,split:1,gold:[120000,120000],aggro:800,boss:1,ai:'yeti'},
+ yeti:{name:'예티',hp:650000,atk:680,def:70,spd:1.6,r:40,exp:400000,split:1,gold:[120000,120000],aggro:800,boss:1,ai:'yeti'},
  imp:{name:'작은 악마',hp:42000,atk:500,def:90,spd:2.3,r:13,exp:13000,gold:[2000,2600],aggro:340,ai:'imp',fixed:1},
  cerb:{name:'케르베로스',hp:11200000,atk:3000,def:260,spd:2.6,r:44,exp:1000000,split:1,gold:[1000000,1000000],aggro:900,boss:1,noCC:1,ai:'cerb',fixed:1},
  fangel:{name:'타락한 수호자',hp:9000000,atk:2700,def:230,spd:2.4,r:34,exp:420000,split:1,gold:[400000,400000],aggro:900,boss:1,noCC:1,ai:'fangel',fixed:1},
@@ -6076,7 +6076,7 @@ addEventListener('resize',()=>{if(!$('tut').classList.contains('hidden'))tutShow
 // 게임에서 오류가 나면 관리자 알림으로 보낸다 (버그 찾기용, 1분에 한 번)
 let CERR_T=0;function cerr(m){try{if(Date.now()-CERR_T<60000||!NET.sock)return;CERR_T=Date.now();NET.sock.emit('cerr',{m:String(m).slice(0,300)});}catch(e){}}
 addEventListener('error',ev=>cerr((ev.message||'error')+' @'+(ev.lineno||0)+':'+(ev.colno||0)));addEventListener('unhandledrejection',ev=>cerr('promise: '+((ev.reason&&ev.reason.message)||ev.reason)));
-const PATCH={v:'2026-12-10b',title:'📜 패치노트 · 12월 10일',lines:['🎬 보스를 처음 잡으면 스토리 컷씬이 나와요','🌳 나무·바위·집에 그림자와 입체감 · 🚪 문도 입체적으로']};
+const PATCH={v:'2026-12-12a',title:'📜 패치노트 · 12월 12일',lines:['❄ 예티 강화: 체력 65만 · 공격력 680 · 방어력 70','🎬 보스를 처음 잡으면 스토리 컷씬이 나와요']};
 function patchNote(){let seen='';try{seen=localStorage.getItem('dpm_patch')||'';}catch(e){}if(seen===PATCH.v)return;try{localStorage.setItem('dpm_patch',PATCH.v);}catch(e){}setTimeout(()=>{if(!P)return;if(dlgState){setTimeout(patchNote2,4000);return;}patchNote2();},1800);}
 function patchNote2(){if(!P||dlgState)return;dialog(PATCH.title,[PATCH.lines]);}
 function startGame(isNew){
