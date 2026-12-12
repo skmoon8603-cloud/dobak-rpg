@@ -1859,7 +1859,7 @@ function enterMap(k,x,y){
  if(TR.id){if(NET.sock)NET.sock.emit('tr:cancel',{id:TR.id});tradeReset();}
  if(VC.on){for(const u of [...VC.peers.keys()])vcDrop(u);setTimeout(()=>{if(VC.on&&NET.sock)NET.sock.emit('vc',{t:'hi'});vcBtn();},700);}
  if(map&&map.pvp&&!P.pvOver&&k!==map.key){P.pvl=(P.pvl||0)+1;netEv({k:'pvend'});toast('🏳 항복했어요');}
- unseal(map);$('boss').classList.add('hidden');if(fromKey!==k){NET.host=true;NET.hostMap=null;NET.dead.clear();} // 같은 맵에서 다시 시작하면 방장 여부는 그대로
+ unseal(map);$('boss').classList.add('hidden');if(fromKey!==k){NET.host=true;NET.hostMap=null;NET.dead.clear();}NET.esAt=Date.now(); // 같은 맵에서 다시 시작하면 방장 여부는 그대로
  if(map)for(const n of map.npcs)if(n.granny&&n.hx!=null){n.x=n.hx;n.y=n.hy;n.chase=0;n.mad=0;n.angry=0;}
  map=getMap(k);P.map=k;P.x=x!=null?x:map.start.x;P.y=y!=null?y:map.start.y;if(map.visit&&!String(fromKey||'').startsWith(k.slice(0,9)))setTimeout(()=>toast('🏠 '+map.owner+' 님의 집에 놀러 왔어요'),300);
  const same=fromKey===k&&NET.live;if(!same&&NET.live){NET.host=false;NET.hostMap=null;}if(!same){enemies=[];DYING=null;}projs=[];pickups=[];traps=[];timers=[];fx=[];parts=[];texts=[];zones=[];turrets=[];
@@ -6173,10 +6173,10 @@ function netConnect(){if(!NET.token||NET.sock)return;
   k.on('g:note',m=>{toast(String(m).slice(0,60));sfx('coin');guildLoad(true);});
   k.on('adm:alert',a=>{if(!NET.admin||!a)return;toast('⚠ 의심 기록: '+String(a.n||'?')+' · '+String(a.msg||'').slice(0,40));log('⚠ 의심 기록 · '+String(a.n||'?')+' · '+String(a.msg||''));});
   k.on('gift',g=>{if(!g||typeof g!=='object'||!P)return;NET.grants=[g];applyGrants();calc();save(true);if(menuTab&&!$('menu').classList.contains('hidden'))renderMenu();});
-  k.on('host',d=>{if(!d||!map||d.m!==map.key)return;const was=NET.host&&NET.hostMap===map.key;NET.host=!!d.h;NET.hostMap=map.key;
+  k.on('host',d=>{if(!d||!map||d.m!==map.key)return;NET.esAt=Date.now();const was=NET.host&&NET.hostMap===map.key;NET.host=!!d.h;NET.hostMap=map.key;
    if(d.h&&map.boss&&!was&&!enemies.some(e=>e.b&&e.b.boss&&!e.dead)){if(d.bd!=null&&d.bd<10000)map.bossDeadAt=Date.now()-d.bd;spawnBoss();} // 새로 방장이 된 사람이 보스를 불러낸다 (예전엔 보스가 안 나오는 일이 있었다)
    if(NET.host){if(enemies.some(e=>e.mirror))takeOver();}else if(!enemies.every(e=>e.mirror||e.dummy)){enemies=enemies.filter(e=>e.dummy);projs=projs.filter(q=>q.owner!=='e');$('boss').classList.add('hidden');}});
-  k.on('es',l=>{if(!l||!map||!P||(NET.host&&NET.hostMap===map.key))return;if(NET.hostMap!==map.key)return;if(Array.isArray(l))syncMirrors(l);else if(typeof l==='object')deltaMirrors(l);});
+  k.on('es',l=>{if(!l||!map||!P||(NET.host&&NET.hostMap===map.key))return;if(NET.hostMap!==map.key)return;NET.esAt=Date.now();if(Array.isArray(l))syncMirrors(l);else if(typeof l==='object')deltaMirrors(l);});
   k.on('ev',d=>{if(!d||!map||!P)return;
    if(d.k==='skd'){const o=NET.others.get(String(d.from));if(!o)return;if(!d.on){o.skid=0;o.sk=0;o.lastSk=null;return;}if(o.v==='fixie'){o.skid=1;o.skT=0;o.sk=1;o.skA=Number.isFinite(+d.a)?+d.a:(o.fx<0?Math.PI:0);const dd=Math.hypot(o.x-P.x,o.y-P.y);if(dd<600)skidSfx(Math.max(.15,1-dd/600));}return;}
    if(d.k==='bd'){if(!d.from||!d.id)return;if(BD.id!==d.id)bdReset(d.id);BD.m.set(String(d.from),Math.max(0,Math.min(1e12,+d.v||0)));return;}
@@ -6224,6 +6224,7 @@ let netLastMove=0;
 setInterval(()=>{const k=NET.sock;if(!k||!k.connected||!P||!map||!NET.playing)return;const mv=getMove();
  const SO={m:map.key,n:P.name,r:P.race,c:P.cls,j:P.job||'',l:P.lv,x:P.x,y:P.y,f:P.fx<0?-1:1,a:P.atkAnim>0?1:0,w:mv.l>0&&!paused?1:0,wp:P.eq.weapon?P.eq.weapon.id:'',ar:P.eq.armor?P.eq.armor.id:'',t:P.title||'',hp:P.dead?0:Math.max(1,Math.round(clamp(P.hp/P.st.hp*100,0,100))),v:P.rideOn||rideBan()?'':P.ride||'',hd:P.ride==='fixie'&&P.hd!=null?Math.round(P.hd*100)/100:0,sp:(petCur()?[[9,Math.round(PETST.x),Math.round(PETST.y)],[9,PTYPES.indexOf(pb(petCur()))*100+petOf(petCur()).lv*2+(petRiding()?1:0),199999]]:[]).concat(spirits.map(x=>[SPI.indexOf(x.t),Math.round(x.x),Math.round(x.y)])),wl:P.eq.weapon?P.eq.weapon.plus||0:0,pk:P.pk||pkForced()?1:0,pt:petCur()?[pb(petCur()),petOf(petCur()).lv,petRiding()?1:0,Math.round(PETST.x),Math.round(PETST.y)]:0,bg:(P.bigU||0)>Date.now()?1:0,rl:P.rollN||0};SO.x=Math.round(SO.x);SO.y=Math.round(SO.y);{const sg=JSON.stringify(SO),now=Date.now();if(sg!==NET.sLast||now-(NET.sT||0)>2000){NET.sLast=sg;NET.sT=now;k.volatile.emit('s',SO);}} // 그대로면 안 보냄 (2초마다 한 번은 보냄)
  if(VQ.length){const v=VQ.splice(0,30);VQ.length=0;k.emit('ev',{k:'sk',v});}
+ if(!(NET.host&&NET.hostMap===map.key)&&NET.others.size&&!document.hidden){const now=Date.now();if(now-(NET.esAt||(NET.esAt=now))>4500&&now-(NET.hdT||0)>5000){NET.hdT=now;k.emit('hostdead');}} // 방장 소식이 끊기면 서버에 알린다 (멈춘 보스 고치기)
  if(NET.host&&NET.hostMap===map.key){const L=enemies.filter(e=>!e.mirror&&!e.dead&&!e.pv&&!e.dummy).map(e=>[e.id,e.type,Math.round(e.x),Math.round(e.y),Math.round(e.hp),e.max,(e.strong?1:0)|(e.summon?2:0)|(e.slow>0?4:0)|(e.root>0?8:0)|(e.burn>0?16:0)|(e.aggroed?32:0)|(e.tel?64:0)|(e.fly>0?128:0)|(e.intro>0?256:0)|((e.pz||1)>=2||e.raged?512:0)|((e.pz||1)>=3?1024:0)|(e.adm?2048:0),Math.round(e.atk)]);
   // 전송량 줄이기: 1.5초마다 전체, 그 사이엔 바뀐 몬스터만
   const ES=NET.esS||(NET.esS={n:0,last:new Map(),mk:''});if(ES.mk!==map.key){ES.mk=map.key;ES.n=0;ES.last.clear();}
