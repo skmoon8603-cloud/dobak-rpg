@@ -1871,7 +1871,7 @@ function fixPlayer(){monReset();take2x();homeRefund();homeFix();if(!P.pets||type
  delete P.apAsk;delete P.lakeT;delete P.rideOn;delete P.rideAsk;if(!P.hq)P.hq={s:'none',c:0};if(!P.sq)P.sq={i:0,s:'none',c:0};if(!P.mq||typeof P.mq!=='object')P.mq={s:'none'};if(!P.yq||typeof P.yq!=='object')P.yq={i:0,s:'none',c:0};if(!P.aq||typeof P.aq!=='object')P.aq={i:0,s:'none',c:0};if(P.lv>=YETI_LV&&P.flags)P.flags.lv130=1;
  if(!Array.isArray(P.titles))P.titles=[];if(!Array.isArray(P.gt))P.gt=[];if(!P.kc)P.kc={};
  if(!P.mats)P.mats={bone:0};
- if(!Array.isArray(P.veh))P.veh=[];P.veh=P.veh.filter(k=>VEH[k]);if(!VEH[P.ride]||!P.veh.includes(P.ride))P.ride='';P.rideOn=null;
+ if(!Array.isArray(P.veh))P.veh=[];P.veh=P.veh.filter(k=>VEH[k]);if(!VEH[P.ride]||!P.veh.includes(P.ride))P.ride='';P.rideOn=null;if(P.ride&&P.petRide)P.petRide=false;
  if(!P.pots)P.pots={hp:0,mp:0};for(const k in CONS)P.pots[k]=P.pots[k]||0;
  if(!Array.isArray(P.slots))P.slots=Object.keys(P.skl);
  if(P.slots.length!==3){const k=P.slots.filter(Boolean).slice(0,3);P.slots=[k[0]||null,k[1]||null,k[2]||null];}
@@ -2266,7 +2266,7 @@ function petFeed(t,k,all){const p=petOf(t),F=PETS[pb(t)];if(!p||!F||!F.food[k]||
  save(true);}
 function petToggle(t){if(!petOf(t)||petOf(t).lv<1)return;if(P.petOn===t){P.petOn='';P.petRide=false;toast('들여보냈어요');}else{P.petOn=t;P.petRide=false;PETST.x=P.x-30;PETST.y=P.y;toast('🐾 '+petName(t)+'을(를) 데리고 다녀요');}calc();save(true);}
 function petRideToggle(t){const p=petOf(t);if(!p||p.lv<PET_RIDE){toast('Lv'+PET_RIDE+'부터 탈 수 있어요');return;}if(rideBan()&&!P.petRide){toast('여기서는 탈 수 없어요');return;}
- if(P.petOn!==t){P.petOn=t;P.petRide=false;PETST.x=P.x-30;PETST.y=P.y;}P.petRide=!P.petRide;if(P.petRide)P.rideOn=null;toast(P.petRide?'🐾 '+petName(t)+'에 올라탔어요 (속도 150%)':'내렸어요');calc();save(true);}
+ if(P.petOn!==t){P.petOn=t;P.petRide=false;PETST.x=P.x-30;PETST.y=P.y;}P.petRide=!P.petRide;if(P.petRide){P.rideOn=null;P.ride='';}toast(P.petRide?'🐾 '+petName(t)+'에 올라탔어요 (속도 150%)':'내렸어요');calc();save(true);}
 const PETST={x:0,y:0,t:0,fx:1,anim:0,wt:0,dir:1};
 function petDir(){if(Math.abs(P.fx)>.3)PETST.dir=P.fx<0?-1:1;return PETST.dir;}
 function petTick(dt){const t=petCur();if(!t||P.dead)return;const p=petOf(t);PETST.anim+=dt;if(P.moving)PETST.wt+=dt;
@@ -2809,7 +2809,7 @@ const VEH={kick:{name:'킥보드',ic:'🛴',price:150000,spd:.1,seats:0,up:4,ped
 const seatOff=(v,seat)=>v==='moto'?15:12+12*seat;
 const rideBan=()=>!!map&&(!!map.pvp||!!map.sealed||map.key==='yetilair'||!!map.raid||lairLocked()||inBossFight()); // 결투장·보스전에서는 탈것을 못 탄다
 const vehMul=()=>petRiding()?1.5:P.ride&&VEH[P.ride]&&!P.rideOn&&!rideBan()?1+VEH[P.ride].spd:1;
-function mount(id){if(!P.veh.includes(id))return;if(map&&map.pvp){toast('결투장에서는 탈 수 없어요');return;}if(P.ride!==id&&rideBan()){toast('🚫 보스전에서는 탈것을 탈 수 없어요');return;}if(P.rideOn){toast('먼저 내려 주세요');return;}P.ride=P.ride===id?'':id;sfx('lvl');toast(P.ride?`${VEH[id].ic} ${VEH[id].name} 탑승! 속도 +${Math.round(VEH[id].spd*100)}%${VEH[id].seats?` · 뒤에 ${VEH[id].seats}명 탈 수 있어요`:''}`:'탈것에서 내렸어요');renderMenu();save(true);}
+function mount(id){if(!P.veh.includes(id))return;if(map&&map.pvp){toast('결투장에서는 탈 수 없어요');return;}if(P.ride!==id&&rideBan()){toast('🚫 보스전에서는 탈것을 탈 수 없어요');return;}if(P.rideOn){toast('먼저 내려 주세요');return;}P.ride=P.ride===id?'':id;if(P.ride&&P.petRide){P.petRide=false;calc();}sfx('lvl');toast(P.ride?`${VEH[id].ic} ${VEH[id].name} 탑승! 속도 +${Math.round(VEH[id].spd*100)}%${VEH[id].seats?` · 뒤에 ${VEH[id].seats}명 탈 수 있어요`:''}`:'탈것에서 내렸어요');renderMenu();save(true);}
 function drawVehicle(x,y,id,f,ph,mov){ph=ph||0;if(mov&&(id==='moto'||id==='bonggu'||id==='lambo')&&Math.random()<.55){const ex=x-f*(id==='moto'?20:id==='bonggu'?31:34),ey=y-(id==='moto'?11:9);parts.push({x:ex,y:ey,vx:-f*rnd(20,55),vy:rnd(-30,-8),life:rnd(.5,.9),color:['#9e9e9e','#bdbdbd','#757575'][ri(0,2)],s:rnd(4,7)});}const W=(a,b,r)=>{ctx.fillStyle='#212121';ctx.beginPath();ctx.arc(a,b,r,0,7);ctx.fill();ctx.fillStyle='#9e9e9e';ctx.beginPath();ctx.arc(a,b,r*.4,0,7);ctx.fill();};
  ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(x,y+1,id==='kick'?16:id==='fixie'?20:28,6,0,0,7);ctx.fill();
  if(id==='kick'){px(x-13,y-5,26,3,'#e53935');W(x-10,y-1,3);W(x+10,y-1,3);px(x+f*11-1,y-28,2,24,'#90a4ae');px(x+f*11-5,y-29,10,2,'#37474f');}
@@ -4399,7 +4399,7 @@ function drawPlayer0(){
  drawChar({wpo:P.dig>gameT&&P.digC?{mage:'staff',sword:'sword',archer:'bow',ranger:'gun',msword:'sword',spirit:'staff',ninja:'sword'}[P.digC]:null,hole:P.hole>gameT?1:0,rollS:P.rollS,rollD:P.rollD,w:P.moving?1:0,orb:P.eq&&P.eq.weapon&&P.eq.weapon.orb?1:0,wl:P.eq&&P.eq.weapon?P.eq.weapon.plus||0:0,x:P.x,y:P.y,gd:P.gender,race:P.race,cls:P.cls,job:P.job,fx:P.fx,fy:P.fy,walk:gameT-(P.mvT||0)<.12?P.walk:0,atk:P.atkAnim>0,wp:P.eq&&P.eq.weapon?P.eq.weapon.id:'',ar:P.eq&&P.eq.armor?P.eq.armor.id:''});
  if(P.webN>0||P.webS>0){ctx.strokeStyle=P.webN>0?'rgba(255,255,255,.9)':'rgba(255,255,255,.5)';ctx.lineWidth=1;for(let i=0;i<8;i++){const a=i/8*6.283;ctx.beginPath();ctx.moveTo(P.x,P.y-16);ctx.lineTo(P.x+Math.cos(a)*18,P.y-16+Math.sin(a)*22);ctx.stroke();}for(const r of[7,13])  {ctx.beginPath();ctx.ellipse(P.x,P.y-16,r,r*1.2,0,0,7);ctx.stroke();}if(P.webN>0)label('🕸 화면을 눌러 끊기! '+P.webN,P.x,P.y-74,'#ff80ab');}
  const lup=(myV||pv)==='bonggu'?18:(myV||pv)?VEH[myV||pv].up:0;
- if(P.name)label(P.name+' Lv'+P.lv,P.x,P.y-46-lup,'#ffe9a8');if(P.guildN&&!map.pvp)label('🛡'+P.guildN,P.x,P.y+15,'#80d8ff');
+ if(P.name)label(P.name+' Lv'+P.lv,P.x,P.y-46-lup,'#ffe9a8');
  const tt=TITLES[P.title];if(tt&&P.name)label(ttl(tt),P.x,P.y-59-lup,tt[1]);
  if(P.say&&P.sayT>nowS())bubble(P.say,P.x,P.y-(tt?76:62));
  if(PR)ctx.restore();
@@ -4407,7 +4407,7 @@ function drawPlayer0(){
 function drawOther(o){if(o.bg){ctx.save();ctx.translate(o.x,o.y);ctx.scale(1.5,1.5);ctx.translate(-o.x,-o.y);try{drawOtherB(o);}finally{ctx.restore();}return;}drawOtherB(o);}
 function drawOtherB(o){const OPR=o.pt&&PETS[o.pt[0]]&&o.pt[2];if(OPR){o.pwt=(o.pwt||0)+(o.w?.016:0);if(Math.abs(o.fx)>.3||!o.pdir)o.pdir=o.fx<0?-1:1;const of=o.fx;o.fx=o.pdir*Math.max(.3,Math.abs(of));drawPet(o.pt[0],o.pt[1],o.x,o.y,o.pdir,true,o.pwt*5);rideSeat(o.pt[0],o.x,o.y);try{drawOther0(o);}finally{ctx.restore();o.fx=of;}return;}drawOther0(o);}
 function drawOther0(o){if(VEH[o.v]&&o.v!=='fixie')drawVehicle(o.x,o.y,o.v,o.fx<0?-1:1,o.walk,o.w);if(o.v==='fixie'&&o.hd==null)o.hd=o.fx<0?Math.PI:0;let rv=VEH[o.v]?o.v:'';if(!rv&&o.rd){for(const q of NET.others.values())if(VEH[q.v]&&Math.abs(q.x-o.x)<40&&Math.abs(q.y-o.y)<4){rv=q.v;break;}if(!rv&&P.ride&&!P.rideOn&&Math.abs(P.x-o.x)<40&&Math.abs(P.y-o.y)<4)rv=P.ride;}
- ctx.globalAlpha=.9;if(rv)drawRider(o,o.x,o.y,rv,!!o.w&&!o.rd,o.walk,!!o.rd&&!VEH[o.v]);else if(o.rd){drawChar(Object.assign({},o,{y:o.y-9,walk:0}));}else drawChar(o);ctx.globalAlpha=1;const pid=[...NET.others.entries()].find(e=>e[1]===o);if(pid&&inParty(pid[0])&&!map.pvp){px(o.x-16,o.y-72,32,4,'#300');px(o.x-16,o.y-72,32*clamp(o.php!=null?o.php:(o.hp||100),0,100)/100,4,'#ff5252');label('👥',o.x-(o.name.length*4+16),o.y-46,'#e1bee7');}if(o.vc){ctx.font='11px sans-serif';ctx.textAlign='center';ctx.fillText('🎙',o.x+(o.name.length*4+14),o.y-42);}if(o.pk&&!map.pvp){label('PvP',o.x+(o.name.length*4+20),o.y-46,'#ff5252');if(P.pk&&o.hp!=null){px(o.x-16,o.y-72,32,5,'#300');px(o.x-16,o.y-72,32*o.hp/100,5,'#ff5252');}}if(map.pvp&&o.hp!=null){px(o.x-16,o.y-72,32,5,'#300');px(o.x-16,o.y-72,32*o.hp/100,5,'#ff5252');}const lup=rv==='bonggu'?18:rv?VEH[rv].up:o.rd?9:0;label(o.name+' Lv'+o.lv,o.x,o.y-46-lup,'#9dffb0');if(o.gd&&!map.pvp)label('🛡'+o.gd,o.x,o.y+15,'#80d8ff');const tt=TITLES[o.tt];if(tt)label(ttl(tt),o.x,o.y-59-lup,tt[1]);if(o.say&&o.sayT>nowS())bubble(o.say,o.x,o.y-(tt?76:62));}
+ ctx.globalAlpha=.9;if(rv)drawRider(o,o.x,o.y,rv,!!o.w&&!o.rd,o.walk,!!o.rd&&!VEH[o.v]);else if(o.rd){drawChar(Object.assign({},o,{y:o.y-9,walk:0}));}else drawChar(o);ctx.globalAlpha=1;const pid=[...NET.others.entries()].find(e=>e[1]===o);if(pid&&inParty(pid[0])&&!map.pvp){px(o.x-16,o.y-72,32,4,'#300');px(o.x-16,o.y-72,32*clamp(o.php!=null?o.php:(o.hp||100),0,100)/100,4,'#ff5252');label('👥',o.x-(o.name.length*4+16),o.y-46,'#e1bee7');}if(o.vc){ctx.font='11px sans-serif';ctx.textAlign='center';ctx.fillText('🎙',o.x+(o.name.length*4+14),o.y-42);}if(o.pk&&!map.pvp){label('PvP',o.x+(o.name.length*4+20),o.y-46,'#ff5252');if(P.pk&&o.hp!=null){px(o.x-16,o.y-72,32,5,'#300');px(o.x-16,o.y-72,32*o.hp/100,5,'#ff5252');}}if(map.pvp&&o.hp!=null){px(o.x-16,o.y-72,32,5,'#300');px(o.x-16,o.y-72,32*o.hp/100,5,'#ff5252');}const lup=rv==='bonggu'?18:rv?VEH[rv].up:o.rd?9:0;label(o.name+' Lv'+o.lv,o.x,o.y-46-lup,'#9dffb0');const tt=TITLES[o.tt];if(tt)label(ttl(tt),o.x,o.y-59-lup,tt[1]);if(o.say&&o.sayT>nowS())bubble(o.say,o.x,o.y-(tt?76:62));}
 const SIGNS={};
 function signText(k){const v=SIGNS[k];return v&&v.t?v.t:'';}
 function behindProp(x,y,w,h){const near=q=>q&&Math.abs(q.x-x)<w&&q.y<y&&q.y>y-h;if(P&&near(P))return true;for(const o of NET.others.values())if(near(o))return true;return false;}
@@ -5610,7 +5610,7 @@ ${matchMedia('(pointer:fine)').matches?`<div style="font-weight:bold;color:#ffe9
  const ng=$('nGo');if(ng)ng.onclick=()=>{const v=($('nName').value||'').replace(/[^\p{L}\p{N} _\-]/gu,'').trim().slice(0,8),m=$('nMsg');if(v&&hasBad(v)){m.textContent='그 이름은 쓸 수 없어요';return;}if(!v){m.textContent='이름을 입력해 주세요 (한글·영어·숫자)';return;}if(v===P.name){m.textContent='지금 이름과 같아요';return;}if(P.gold<100){m.textContent='골드가 부족해요 (100G 필요)';return;}P.gold-=100;P.name=v;sfx('lvl');save(true);toast('✏ 이제 이름은 「'+v+'」!');$('mClose').click();};
  const bsc=$('bScroll');if(bsc)bsc.onclick=()=>{const sc=500*(1+(P.flags.scroll||0));if(P.gold<sc)return;P.gold-=sc;P.flags.scroll=(P.flags.scroll||0)+1;P.sp++;sfx('lvl');renderMenu();};
  B.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const it=ITEMS[b.dataset.buy];if(P.gold<it.price||!bagCanAdd(b.dataset.buy,0))return;P.gold-=it.price;P.bag.push({id:b.dataset.buy,plus:0});sfx('coin');log('🛒 '+it.name+' 구매 (가방 확인)');renderMenu();});
- B.querySelectorAll('[data-veh]').forEach(b=>b.onclick=()=>{const k=b.dataset.veh,V=VEH[k];if(!V||P.veh.includes(k)||P.gold<V.price)return;P.gold-=V.price;P.veh.push(k);P.ride=k;sfx('win');toast(`${V.ic} ${V.name} 구입! 바로 탑승했어요 (인벤토리에서 타기/내리기)`);renderMenu();save(true);});
+ B.querySelectorAll('[data-veh]').forEach(b=>b.onclick=()=>{const k=b.dataset.veh,V=VEH[k];if(!V||P.veh.includes(k)||P.gold<V.price)return;P.gold-=V.price;P.veh.push(k);P.ride=k;if(P.petRide){P.petRide=false;calc();}sfx('win');toast(`${V.ic} ${V.name} 구입! 바로 탑승했어요 (인벤토리에서 타기/내리기)`);renderMenu();save(true);});
  B.querySelectorAll('[data-mount]').forEach(b=>b.onclick=()=>mount(b.dataset.mount));
  B.querySelectorAll('[data-buyp]').forEach(b=>b.onclick=()=>{const k=b.dataset.buyp,c=CONS[k];if(!c||P.gold<c[2])return;P.gold-=c[2];P.pots[k]++;sfx('coin');renderMenu();});
  B.querySelectorAll('[data-quick]').forEach(b=>b.onclick=()=>{P.quick=P.quick===b.dataset.quick?'':b.dataset.quick;toast(P.quick?`⚡ 빠른 칸(C)에 ${CONS[P.quick][0]}을(를) 두었어요`:'⚡ 빠른 칸을 비웠어요');save(true);renderMenu();});
@@ -5896,7 +5896,7 @@ function partyNet(k){
  k.on('rock',d=>{if(!d)return;const m=getMap('shaft1');const r=m.npcs.find(q=>q.type==='rock'&&q.ri===+d.i);if(!r)return;const was=r.gone>Date.now();r.gone=Date.now()+Math.max(0,+d.ms||0);if(!was&&map&&map.key==='shaft1')rockBreakFx(r);});
  k.on('rock:ok',d=>{if(!d||!P)return;const r=rockAt(+d.i);if(!r)return;r.gone=Date.now()+Math.max(0,+d.ms||30000);mineGive(r,String(d.o));});
  k.on('rock:no',d=>{if(!d||!P)return;const r=rockAt(+d.i);if(!r)return;r.gone=Date.now()+Math.max(0,+d.ms||0);if(+d.ms>0&&gameT-(P.mineMsg||0)>1.5){P.mineMsg=gameT;toast('⛏ 다른 사람이 먼저 캤어요!');}});
- k.on('ride:ok',d=>{if(!d||!P)return;P.rideOn={uid:String(d.to),seat:Math.max(0,Math.min(1,+d.seat||0))};const o=NET.others.get(P.rideOn.uid);toast(`🛵 ${o?o.name:''} 님 뒤에 탔어요! (내리기 버튼/E로 내리기)`);sfx('lvl');});
+ k.on('ride:ok',d=>{if(!d||!P)return;P.rideOn={uid:String(d.to),seat:Math.max(0,Math.min(1,+d.seat||0))};if(P.petRide){P.petRide=false;calc();}const o=NET.others.get(P.rideOn.uid);toast(`🛵 ${o?o.name:''} 님 뒤에 탔어요! (내리기 버튼/E로 내리기)`);sfx('lvl');});
  k.on('ride:off',d=>{if(!P||!P.rideOn)return;P.rideOn=null;toast('🛵 '+((d&&d.why)||'내렸어요'));});
  k.on('ride:map',d=>{if(!d||!P||!P.rideOn||typeof d.m!=='string')return;try{enterMap(d.m,+d.x||0,+d.y||0);P.portalLock=1;}catch(e){}});
  k.on('jailed',d=>{if(!d||!P||map&&map.pvp)return;goJail(String(d.by||'경찰').slice(0,12),Math.max(5,Math.min(60,+d.s||30)));});
