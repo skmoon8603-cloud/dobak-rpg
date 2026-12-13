@@ -6607,7 +6607,7 @@ const EMO_SPR={'⚔':['sword','#cfd8dc'],'🗡':['sword','#cfd8dc'],'🛡':['shi
  '🚗':['car','#42a5f5'],'🚐':['van','#90a4ae'],'🚁':['heli','#66bb6a'],'🚲':['bike','#42a5f5'],'🐉':['phoenix','#ef5350'],'🔱':['spear','#ffd54f'],'🪓':['bigsword','#b0bec5'],'🗿':['skull','#9e9e9e']};
 const EMO_T=/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B50}\u{2B55}\u{231A}\u{231B}\u{23E9}-\u{23FA}\u{FE0F}\u{200D}]/u;
 function emoStrip(t){return EMO_T.test(t)?t.replace(EMO_RX,m=>EMO_KEEP.has(m[0])?m:'').replace(/^\s+/,'').replace(/ {2,}/g,' '):t;}
-function emoNode(n){const t=n.nodeValue;if(!t||!EMO_T.test(t))return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA|INPUT|OPTION|TITLE)$/.test(p.nodeName))return;
+function emoNode(n){const t=n.nodeValue;if(!t||!EMO_T.test(t))return;if(t.replace(EMO_RX,m=>EMO_KEEP.has([...m][0])?m:'')===t)return; // ★·♥ 같은 글자 기호만 있으면 그대로 (다시 바꾸면 끝없이 반복돼 멈춤)const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA|INPUT|OPTION|TITLE)$/.test(p.nodeName))return;
  const sole=t.trim().replace(EMO_RX,'').trim()==='';const f=document.createDocumentFragment();let last=0;EMO_RX.lastIndex=0;let m,drop=false;
  while((m=EMO_RX.exec(t))){const ch=[...m[0]][0];let pre=t.slice(last,m.index);if(drop)pre=pre.replace(/^ /,'');if(pre)f.appendChild(document.createTextNode(pre));last=m.index+m[0].length;drop=false;
   if(EMO_KEEP.has(ch)){f.appendChild(document.createTextNode(m[0]));continue;}const sp=EMO_SPR[ch]||(sole&&ch!=='️'&&ch!=='‍'?['star','#b0a8c8']:null);
