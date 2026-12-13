@@ -1113,7 +1113,7 @@ house(20,38,6,'B');house(38,38,6,'R');house(48,38,6,'U');
  npcs.forEach(n=>{const tx=Math.floor(n.x/TS),ty=Math.floor((n.y-4)/TS);if(['#','r'].includes(t[ty][tx]))t[ty][tx]='.';});
  t[21][0]=t[22][0]='M';
  return{name:'평화의 마을',key:'village',w,h,t,safe:1,
-  portals:[{look:'gate',x:59*TS+8,y:22*TS,to:'field',tx:2*TS,ty:16*TS+16,label:'들판'},{x:41.5*TS,y:41.9*TS,to:'house',tx:5.5*TS,ty:6.2*TS,door:1},{x:51.5*TS,y:19.9*TS,to:'police',tx:7*TS,ty:7.4*TS,door:1},{x:30.5*TS,y:48.9*TS,to:'bank',tx:7*TS,ty:7.4*TS,door:1},{x:23.5*TS,y:32.9*TS,to:'cafe',tx:6*TS,ty:7.4*TS,door:1},{x:23.5*TS,y:41.9*TS,to:'plain',tx:1500*TS,ty:1500*TS,door:1},{x:11.5*TS,y:32.9*TS,to:'casino',tx:8*TS,ty:8*TS,door:1},{look:'rift',x:55*TS,y:47*TS,to:'cosmos',tx:7*TS,ty:31*TS,label:'공간의 틈',need:'rift',adm:1},{look:'mine',x:TS+6,y:22*TS,to:'mine',tx:22*TS,ty:26.6*TS,label:'⛏ 광산'}],
+  portals:[{look:'gate',x:59*TS+8,y:22*TS,to:'field',tx:2*TS,ty:16*TS+16,label:'들판'},{x:41.5*TS,y:41.9*TS,to:'house',tx:5.5*TS,ty:6.2*TS,door:1},{x:51.5*TS,y:19.9*TS,to:'police',tx:7*TS,ty:7.4*TS,door:1},{x:30.5*TS,y:48.9*TS,to:'bank',tx:7*TS,ty:7.4*TS,door:1},{x:23.5*TS,y:32.9*TS,to:'cafe',tx:6*TS,ty:7.4*TS,door:1},{x:23.5*TS,y:41.9*TS,to:'plain',tx:1500*TS,ty:1500*TS,door:1},{x:11.5*TS,y:32.9*TS,to:'casino',tx:8*TS,ty:8*TS,door:1},{look:'rift',x:55*TS,y:47*TS,to:'cosmos',tx:7*TS,ty:31*TS,label:'공간의 틈',need:'rift'},{look:'mine',x:TS+6,y:22*TS,to:'mine',tx:22*TS,ty:26.6*TS,label:'⛏ 광산'}],
   npcs,
   labels:[{x:10*TS,y:6*TS-4,t:'촌장의 집'},{x:22*TS,y:6*TS-4,t:'📚 마법 도서관'},{x:38*TS,y:6*TS-4,t:'🛒 상점'},{x:49*TS,y:6*TS-4,t:'⚒ 대장간'},{x:11.5*TS,y:16*TS-4,t:'🛏 여관'},{x:11*TS,y:29*TS-4,t:'도박장'},{x:45*TS,y:16*TS-4,t:'⚜ 전직의 전당'},{x:51.5*TS,y:16*TS-4,t:'🚓 파출소'},{x:39*TS,y:29*TS-4,t:'🍳 요리점'},{x:23*TS,y:29*TS-4,t:'☕ 카페'},{x:30.5*TS,y:45*TS-4,t:'🏦 은행 (입구는 아래)'},{x:23*TS,y:38*TS-4,t:'🌾 바람이 새어 나오는 집'}],
   spawns:[],start:{x:30*TS,y:25*TS}};
@@ -1292,7 +1292,7 @@ function foremanTalk(n){const B=P.bank||{loan:0};
  else dialog(n.name,['안전모 꼭 쓰고 다녀라.','은행 빚을 일주일 안에 못 갚은 녀석들이 여기 끌려와서 일하지. 빚을 다 갚기 전엔 못 나가!',`지금까지 캔 횟수: ${(P.mined||0).toLocaleString()}번`],[{t:'알겠어요'}]);}
 function makeCasino(){const w=16,h=11,t=grid(w,h,'H');rect(t,0,0,w,2,'G');rect(t,1,2,w-2,h-3,'o');
  return{name:'🎰 카지노',key:'casino',w,h,t,safe:1,casino:1,portals:[{x:8*TS,y:9.7*TS,to:'village',tx:12.5*TS,ty:34.3*TS,label:'나가기'}],
-  npcs:[{x:3*TS,y:3.6*TS,name:'슬롯머신',type:'slot'},{x:5*TS,y:3.6*TS,name:'슬롯머신',type:'slot'},{x:7*TS,y:3.6*TS,name:'슬롯머신',type:'slot'},{x:11.5*TS,y:5.6*TS,name:'빙글판',type:'roul'},{x:13.6*TS,y:4.2*TS,name:'딜러 조커',type:'talk',color:'#212121',hat:'#b71c1c',hatType:'cap',lines:['어서 오세요, 손님! 원하는 만큼 걸어 보시죠.','빙글판은 검은색·흰색이면 2배, 숫자를 맞히면 36배 잭팟!']}],
+  npcs:[{x:3*TS,y:3.6*TS,name:'슬롯머신',type:'slot'},{x:5*TS,y:3.6*TS,name:'슬롯머신',type:'slot'},{x:7*TS,y:3.6*TS,name:'슬롯머신',type:'slot'},{x:11.5*TS,y:5.6*TS,name:'빙글판',type:'roul'},{x:2.2*TS,y:7.4*TS,name:'배틀 샌드박스',type:'arcade',url:'https://skmoon8603-cloud.github.io/Simulation/',c1:'#1565c0',c2:'#64b5f6'},{x:5.3*TS,y:7.4*TS,name:'PHONK TILES',type:'arcade',url:'https://skmoon8603-cloud.github.io/aaaaa/',c1:'#6a1b9a',c2:'#ff4081'},{x:13.6*TS,y:4.2*TS,name:'딜러 조커',type:'talk',color:'#212121',hat:'#b71c1c',hatType:'cap',lines:['어서 오세요, 손님! 원하는 만큼 걸어 보시죠.','빙글판은 검은색·흰색이면 2배, 숫자를 맞히면 36배 잭팟!']}],
   labels:[{x:5*TS,y:2*TS+4,t:'🎰 슬롯머신'},{x:11.5*TS,y:2*TS+4,t:'🎡 빙글판'}],spawns:[],start:{x:8*TS,y:8*TS}};}
 const SLOT=[['🍒',30,3],['🍋',25,5],['🔔',18,8],['⭐',13,10],['💎',9,20],['7️⃣',5,50]];
 const slotPick=()=>{let r=Math.random()*100;for(const s of SLOT){if((r-=s[1])<0)return s;}return SLOT[0];};
@@ -4475,6 +4475,7 @@ function drawNpc(n){
  if(n.type==='sign'){drawSign(n);return;}
  if(n.type==='bonfire'){drawBonfire(n);return;}
  if(n.type==='yetisleep'){drawSleepYeti(n);return;}
+ if(n.type==='arcade'){drawArcade(n);return;}
  if(n.type==='slot'){const x=n.x,y=n.y,bl=(gameT*4|0)%2;ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(x,y,18,5,0,0,7);ctx.fill();px(x-16,y-52,32,52,'#b71c1c');px(x-16,y-52,32,4,'#ffd740');px(x-13,y-42,26,12,'#fff');for(let i=0;i<3;i++)px(x-11+i*8,y-40,6,8,['#e53935','#fdd835','#43a047'][(i+(gameT*6|0))%3]);px(x-13,y-26,26,4,'#7f0000');px(x+16,y-40,3,14,'#9e9e9e');px(x+15,y-44,5,5,'#ff1744');for(let i=0;i<4;i++)px(x-14+i*8,y-50,4,3,(i+bl)%2?'#ffeb3b':'#ff9800');label('🎰',x,y-58,'#ffe066');return;}
  if(n.type==='roul'){const x=n.x,y=n.y;px(x-44,y-16,88,22,'#1b5e20');px(x-46,y-18,92,4,'#5d4037');ctx.save();ctx.translate(x,y-26);ctx.scale(1,.45);const a=gameT*1.5;for(let i=0;i<12;i++){ctx.fillStyle=i===0?'#2e7d32':i%2?'#212121':'#f5f5f5';ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,34,a+i*Math.PI/6,a+(i+1)*Math.PI/6);ctx.fill();}ctx.fillStyle='#d4af37';ctx.beginPath();ctx.arc(0,0,8,0,7);ctx.fill();ctx.strokeStyle='#d4af37';ctx.lineWidth=4;ctx.beginPath();ctx.arc(0,0,35,0,7);ctx.stroke();ctx.restore();label('🎡 빙글판',x,y-50,'#ffe066');return;}
  if(n.board){px(n.x-16,n.y-34,32,22,'#6d4c41');px(n.x-14,n.y-32,28,18,'#d7ccc8');px(n.x-11,n.y-29,10,6,'#fff59d');px(n.x+1,n.y-27,10,8,'#ffccbc');px(n.x-10,n.y-21,8,5,'#b3e5fc');px(n.x-13,n.y-12,3,12,'#5d4037');px(n.x+10,n.y-12,3,12,'#5d4037');label(n.name,n.x,n.y-40,'#ffe9a8');if(P.dq&&P.dq.day===kstDay()&&P.dq.list.some(q=>!q.done&&q.c>=q.n)){ctx.font='16px Galmuri11, sans-serif';ctx.fillStyle='#7dff7d';ctx.textAlign='center';ctx.fillText('?',n.x,n.y-52+Math.sin(gameT*5)*2);}return;}
@@ -5014,6 +5015,7 @@ function interact(){
  if(n.type==='kim'){kimTalk(n);return;}
  if(n.type==='foreman'){foremanTalk(n);return;}
  if(n.type==='bank'){dialog(n.name,['어서 오세요, 도박 은행입니다!','돈을 맡기시면 하루에 2% 이자를 드리고, 빌리시면 하루에 6% 이자를 받습니다.','빌린 돈은 일주일 안에 다 갚으셔야 해요. 못 갚으면… 광산행입니다.'],[{t:'🏦 은행 업무',c:'gold',f:()=>openMenu('bank')},{t:'나가기'}]);return;}
+ if(n.type==='arcade'){dialog(n.name,['오락기에 동전을 넣을까요?','(오락은 무료예요 · 다 놀면 오른쪽 위 「나가기」)'],[{t:'플레이',c:'gold',f:()=>arcadeOpen(n)},{t:'취소'}]);return;}
  if(n.type==='slot'){openMenu('slot');return;}
  if(n.type==='roul'){openMenu('roul');return;}
  if(n.type==='cook'){dialog(n.name,['어서 와! 나는 요리사 쿡이야.','몬스터 재료를 가져오면 맛있는 음식이랑 물약을 만들어 주지. 비싼 재료일수록 효과도 끝내준다고!'],[{t:'🍳 요리하기',c:'gold',f:()=>openMenu('cook')},{t:'나가기'}]);return;}
@@ -5181,7 +5183,7 @@ function errQuestHtml(){const L=Object.keys(ERR);if(!P.er)P.er={};const act=L.fi
  for(const id of act){const E=ERR[id],st=errSt(id);h+=`<div class="row"><div class="t"><b style="color:#ffcc80">${E.nm}</b><small>${E.by} · 보상 ${E.g.toLocaleString()} G + 경험치</small></div><div style="font-size:12px;text-align:right">${st==='ready'?'✅ 보고하기':errProg(id)}</div></div>`;}return h;}
 function aChiefTalk(n){if(!P.aq||typeof P.aq!=='object')P.aq={i:0,s:'none',c:0};const q=P.aq;
  if(q.i>=AQUESTS.length){
-  if(!P.flags.rift){dialog(n.name,['…왔구나. 타락천사가 마지막에 남긴 말을 들었느냐.','「빛도 어둠도 결국은 같은 욕망이었다」 — 그 말은 거짓이 아니다.','이제 네가 세상의 진실을 알 때가 되었다.','이 대륙을 채운 욕망은 땅에서 솟아난 것이 아니다. 저 하늘 너머, 별과 별 사이에서 흘러내려 온 것이다.','평화의 마을 오른쪽, 공간이 갈라진 자리를 열어 두마. 그 틈 너머에… 모든 욕망이 시작된 별이 있다.','…아직 틈이 불안정하다. 함부로 들어가지 말거라.'],[{t:'알겠습니다',c:'gold',f:()=>{P.flags.rift=1;log('평화의 마을 오른쪽에 「공간의 틈」이 열렸다');toast('평화의 마을 오른쪽에 공간의 틈이 열렸다…');sfx('win');save(true);}}]);return;}
+  if(!P.flags.rift){dialog(n.name,['…왔구나. 타락천사가 마지막에 남긴 말을 들었느냐.','「빛도 어둠도 결국은 같은 욕망이었다」 — 그 말은 거짓이 아니다.','이제 네가 세상의 진실을 알 때가 되었다.','이 대륙을 채운 욕망은 땅에서 솟아난 것이 아니다. 저 하늘 너머, 별과 별 사이에서 흘러내려 온 것이다.','평화의 마을 오른쪽, 공간이 갈라진 자리를 열어 두마. 그 틈 너머에… 모든 욕망이 시작된 별이 있다.','…틈 너머는 아무도 가 보지 못한 곳이다. 조심하거라.'],[{t:'알겠습니다',c:'gold',f:()=>{P.flags.rift=1;log('평화의 마을 오른쪽에 「공간의 틈」이 열렸다');toast('평화의 마을 오른쪽에 공간의 틈이 열렸다…');sfx('win');save(true);}}]);return;}
   dialog(n.name,['공간의 틈은 평화의 마을 오른쪽에 있다.','그 너머의 별을… 부디 조심하거라. 욕망은 가까이 갈수록 더 달콤해지는 법이니.']);return;}
  const Q=AQUESTS[q.i],goal=`목표: ${ENEMIES[Q.tgt].name} ${Q.n}마리 처치`;
  if(q.s==='none'){const pre=(typeof n.lines==='function'?n.lines():n.lines||[]).slice(0,q.i?0:2);dialog(n.name,pre.concat(Q.talk,[`[퀘스트] ${Q.name}\n${goal}\n보상: ${Q.gold.toLocaleString()}G, 경험치 ${Q.exp.toLocaleString()}${Q.give?' · '+Object.keys(Q.give).map(k=>MATS[k][1]+' '+MATS[k][0]).join(', '):''}`]),[{t:'수락',c:'gold',f:()=>{q.s='active';q.c=0;log('📜 퀘스트 「'+Q.name+'」 시작');GUIDE.t=0;save(true);}},{t:'나중에'}]);}
@@ -6379,7 +6381,7 @@ addEventListener('resize',()=>{if(!$('tut').classList.contains('hidden'))tutShow
 // 게임에서 오류가 나면 관리자 알림으로 보낸다 (버그 찾기용, 1분에 한 번)
 let CERR_T=0;function cerr(m){try{if(Date.now()-CERR_T<60000||!NET.sock)return;CERR_T=Date.now();NET.sock.emit('cerr',{m:String(m).slice(0,300)});}catch(e){}}
 addEventListener('error',ev=>cerr((ev.message||'error')+' @'+(ev.lineno||0)+':'+(ev.colno||0)));addEventListener('unhandledrejection',ev=>cerr('promise: '+((ev.reason&&ev.reason.message)||ev.reason)));
-const PATCH={v:'2026-12-13g',title:'패치노트 · 12월 13일',lines:['타락천사를 쓰러뜨린 뒤 대천사를 찾아가면 세상의 진실과 함께 「공간의 틈」이 열려요','그래픽 전부 픽셀로 · 칭호 아이콘 · 탈것과 펫 동시 탑승 없앰']};
+const PATCH={v:'2026-12-13h',title:'패치노트 · 12월 13일',lines:['카지노에 오락실이 생겼어요: 오락기 두 대에서 배틀 샌드박스·PHONK TILES를 플레이할 수 있어요','타락천사를 쓰러뜨리고 대천사를 찾아가면 「공간의 틈」 너머 우주로 갈 수 있어요']};
 function patchNote(){let seen='';try{seen=localStorage.getItem('dpm_patch')||'';}catch(e){}if(seen===PATCH.v)return;try{localStorage.setItem('dpm_patch',PATCH.v);}catch(e){}setTimeout(()=>{if(!P)return;if(dlgState){setTimeout(patchNote2,4000);return;}patchNote2();},1800);}
 function patchNote2(){if(!P||dlgState)return;dialog(PATCH.title,[PATCH.lines]);}
 function startGame(isNew){
@@ -6641,6 +6643,25 @@ function emoWalk(r){if(r.nodeType===3)return emoNode(r);if(r.nodeType!==1||/^(SC
 try{emoWalk(document.body);new MutationObserver(rs=>{for(const r of rs){if(r.type==='characterData')emoNode(r.target);else for(const n of r.addedNodes)emoWalk(n);}}).observe(document.body,{childList:true,subtree:true,characterData:true});}catch(e){}
 for(const el of document.querySelectorAll('input[placeholder]'))el.placeholder=emoStrip(el.placeholder);
 
+
+// ===== 카지노 오락기: 다른 게임을 그대로 띄운다 =====
+function drawArcade(n){const x=Math.round(n.x),y=Math.round(n.y),t=gameT,bl=(t*3|0)%2;
+ ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(x,y,17,5,0,0,7);ctx.fill();
+ px(x-15,y-58,30,58,'#1a1028');px(x-14,y-57,28,56,n.c1);px(x-14,y-57,28,3,n.c2);px(x+10,y-54,4,52,'rgba(0,0,0,.25)'); // 몸통
+ px(x-12,y-52,24,8,'#111');px(x-11,y-51,22,6,bl?n.c2:'#fff'); // 간판
+ px(x-12,y-41,24,18,'#111');px(x-11,y-40,22,16,'#0b0b1e'); // 화면
+ if(n.url.includes('aaaaa')){for(let i=0;i<4;i++){const yy=y-40+((t*30+i*9)%16|0);px(x-10+i*5,yy,4,3,i%2?'#ff4081':'#fff');}px(x-11,y-27,22,1,'#ff4081');}
+ else{px(x-9,y-30,3,6,'#e53935');px(x-9,y-33,3,3,'#ffccbc');px(x+5,y-30,3,6,'#1e88e5');px(x+5,y-33,3,3,'#ffccbc');const f=(t*6|0)%4;px(x-5+f*2,y-30,2,1,'#ffd740');px(x-11,y-25,22,1,'#4caf50');}
+ px(x-15,y-22,30,8,'#2a2a3a');px(x-13,y-20,26,4,'#3a3a4c');px(x-9,y-21,2,3,'#222');px(x-9,y-23,2,2,'#e53935');px(x+3,y-20,3,2,'#ffd740');px(x+7,y-20,3,2,'#29b6f6'); // 조작판
+ px(x-4,y-11,8,4,'#111');px(x-3,y-10,6,2,bl?'#ffd740':'#ff8f00'); // 동전 구멍
+ label(n.name,x,y-66,n.c2);}
+let ARC=null;
+function arcadeOpen(n){if(ARC)return;const d=document.createElement('div');d.id='arcBox';
+ d.style.cssText='position:fixed;inset:0;z-index:99999;background:#000;display:flex;flex-direction:column';
+ d.innerHTML='<div style="display:flex;align-items:center;gap:8px;padding:6px 8px;background:#1a1028;border-bottom:2px solid #6a4caf;color:#fff;font-family:var(--pix)"><b style="flex:1">'+n.name+'</b><button class="btn red" id="arcX">나가기</button></div><iframe src="'+n.url+'" allow="autoplay; fullscreen; gamepad" style="flex:1;border:0;width:100%;background:#000"></iframe>';
+ document.body.appendChild(d);ARC={d};paused=true;winAway=true;bgmUpdate();keys&&Object.keys(keys).forEach(k=>keys[k]=false);
+ $('arcX').onclick=arcadeClose;setTimeout(()=>{try{d.querySelector('iframe').focus();}catch(e){}},300);}
+function arcadeClose(){if(!ARC)return;ARC.d.remove();ARC=null;paused=false;winAway=false;last=performance.now();bgmUpdate();}
 // ===== 우주: 공간의 틈 너머 =====
 // 마을의 틈: 위아래로 길게 갈라진 공간, 안에는 별과 성운
 function riftPts(x,y){const H=96,top=y-H-4,zl=[0,-3,4,-5,2,-6,3,-4,5,-2,0],zr=[0,5,-2,6,-4,3,-6,4,-3,2,0],L=[],R=[];
