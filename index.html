@@ -94,6 +94,7 @@ button{font-family:inherit;cursor:pointer}
 #stat .nm{gap:6px}#hName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}#hLv{flex:none}
 #mNav button{font:10px Galmuri9,Galmuri11,sans-serif}
 .cb.pxd{border-color:transparent!important;background-color:transparent!important;box-shadow:none!important;border-radius:0!important}
+img.pxe{width:1.15em;height:1.15em;vertical-align:-.2em;image-rendering:pixelated;margin:0 .12em 0 0}
 @keyframes diceRoll{to{background-position:-288px 0}}
 input[type=range]{-webkit-appearance:none;appearance:none;height:10px;background:#2a1d45;border:2px solid #4d3880;border-radius:0;outline:none}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:14px;height:20px;background:#ffe066;border:2px solid #1b0b33;border-radius:0;box-shadow:0 2px 0 #8a6a10}
@@ -392,7 +393,9 @@ const PXR=(()=>{
  function pxFont(f){let v=FC.get(f);if(v)return v;v=f;const m=/^\s*(bold\s+|700\s+)?([\d.]+)px\s+(.+)$/.exec(f);
   if(m&&/Galmuri|^\s*sans-serif\s*$/.test(m[3])){const n=+m[2],bd=m[1]&&n>=11,L=bd?FSB:FSZ;let b=L[0];for(const q of L)if(Math.abs(q[0]-n)<Math.abs(b[0]-n))b=q;v=(bd?'bold ':'')+b[0]+'px '+b[1]+', Galmuri11, sans-serif';}
   if(FC.size>300)FC.clear();FC.set(f,v);return v;}
- function pxText(g,fn,t,x,y,mw){const m=g._m;if(g._P!==1||m[1]!==0||m[2]!==0||m[0]!==1||m[3]!==1)return mw===undefined?fn.call(g,t,x,y):fn.call(g,t,x,y,mw);
+ // 캔버스 글자 속 이모지도 지운다 (★·♥ 같은 글자 기호는 둠)
+ const ETX=/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B50}\u{2B55}\u{231A}\u{231B}\u{23E9}-\u{23FA}\u{FE0F}\u{200D}]/u,ERX=/(?:[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B50}\u{2B55}\u{231A}\u{231B}\u{23E9}-\u{23FA}])[\u{FE0F}\u{20E3}]?(?:\u{200D}[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}][\u{FE0F}]?)*|[\u{FE0F}\u{200D}]/gu,EKP='★☆♥♡♠♣♦♤♧◇✓✔✕✖✗✘';
+ function pxText(g,fn,t,x,y,mw){if(typeof t==='string'&&ETX.test(t))t=t.replace(ERX,q=>EKP.includes(q[0])?q:'').replace(/^\s+/,'');const m=g._m;if(g._P!==1||m[1]!==0||m[2]!==0||m[0]!==1||m[3]!==1)return mw===undefined?fn.call(g,t,x,y):fn.call(g,t,x,y,mw);
   const al=TA.get.call(g);let w=0;if(al==='center'||al==='right'||al==='end'){w=g.measureText(t).width;if(mw!==undefined&&w>mw)w=mw;w=al==='center'?w/2:w;TA.set.call(g,'left');}
   const X=Math.round(x-w+m[4])-m[4],Y=Math.round(y+m[5])-m[5];const r=mw===undefined?fn.call(g,t,X,Y):fn.call(g,t,X,Y,mw);if(w)TA.set.call(g,al);return r;}
  function install(g,P){if(!g||g._pxr)return g;g._pxr=1;g._P=P||1;g._ox=0;g._oy=0;g._m=[1,0,0,1,0,0];g._ms=[];g._sp=[];g._cur=null;g._fg=null;g._bad=0;
@@ -5236,6 +5239,7 @@ $('mClose').onclick=()=>{$('menu').classList.add('hidden');if(!dlgState)paused=f
 // ===== 픽셀 아이콘: 스킬·아이템 모양을 직접 그린다 (이모지 대신) =====
 // k 테두리 · 1 주색 · 2 밝은색 · 3 어두운색 · w 흰색 · y 금색 · b 갈색 · g 회색 · r 빨강 · . 투명
 const SPR={
+ coin:['...kkkkkk...','..k222211k..','.k22111113k.','.k21133113k.','.k21131113k.','.k21133113k.','.k21111313k.','.k21133113k.','.k11111133k.','..k113333k..','...kkkkkk...','............'],
  wing:['..........kk','........kk2k','......kk212k','....kk21112k','..kk2111113k','.k211111133k','k2111113333k','k111k1133kk.','.kk.k113k...','....k13k....','.....kk.....','............'],
  key:['..kkkkk.....','.kyyyyyk....','kyy...yyk...','ky.....yk...','kyy...yyk...','.kyyyyyk....','...kyyk.....','...kyyk.....','...kyyyyk...','...kyyk.....','...kyyyyk...','....kkkk....'],
  sword:['..........kk','.........k2k','........k21k','.......k21k.','......k21k..','..k..k21k...','..kkk21k....','...kyk1k....','...kbyk.....','..kbk.yk....','.kbk...k....','.kk.........'],
@@ -6360,7 +6364,7 @@ addEventListener('resize',()=>{if(!$('tut').classList.contains('hidden'))tutShow
 // 게임에서 오류가 나면 관리자 알림으로 보낸다 (버그 찾기용, 1분에 한 번)
 let CERR_T=0;function cerr(m){try{if(Date.now()-CERR_T<60000||!NET.sock)return;CERR_T=Date.now();NET.sock.emit('cerr',{m:String(m).slice(0,300)});}catch(e){}}
 addEventListener('error',ev=>cerr((ev.message||'error')+' @'+(ev.lineno||0)+':'+(ev.colno||0)));addEventListener('unhandledrejection',ev=>cerr('promise: '+((ev.reason&&ev.reason.message)||ev.reason)));
-const PATCH={v:'2026-12-13e',title:'📜 패치노트 · 12월 13일',lines:['🎨 그래픽을 진짜 도트 게임처럼: 스킬·빛·그림자·효과까지 전부 픽셀로 그려요 · 캐릭터 새 그림 (걷기 동작)','🔤 글꼴·메뉴·버튼도 도트 스타일로 (둥근 모서리·흐린 빛 없앰) · 데미지 숫자·보스 등장 글자도 픽셀']};
+const PATCH={v:'2026-12-13f',title:'패치노트 · 12월 13일',lines:['그래픽을 진짜 도트 게임처럼: 스킬·빛·그림자·글자·메뉴까지 전부 픽셀로 · 캐릭터 새 그림 (걷기 동작)','이모지를 없애고 도트 아이콘으로 바꿨어요']};
 function patchNote(){let seen='';try{seen=localStorage.getItem('dpm_patch')||'';}catch(e){}if(seen===PATCH.v)return;try{localStorage.setItem('dpm_patch',PATCH.v);}catch(e){}setTimeout(()=>{if(!P)return;if(dlgState){setTimeout(patchNote2,4000);return;}patchNote2();},1800);}
 function patchNote2(){if(!P||dlgState)return;dialog(PATCH.title,[PATCH.lines]);}
 function startGame(isNew){
@@ -6584,6 +6588,34 @@ function pxBtn(el){if(!el.offsetWidth)return;el.classList.remove('pxd');el.style
 function pxBtns(){for(const el of document.querySelectorAll('.cb'))if(el._pxk!==el.className||!el.style.backgroundImage)pxBtn(el);}
 try{new MutationObserver(ms=>{for(const m of ms){const el=m.target;if(el.classList&&el.classList.contains('cb')&&el._pxk!==el.className)pxBtn(el);}}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});}catch(e){}
 setTimeout(pxBtns,300);addEventListener('resize',()=>setTimeout(pxBtns,200));setInterval(pxBtns,2000);
+
+// 이모지 금지: 화면 글자 속 이모지는 도트 아이콘으로 바꾸고, 맞는 그림이 없으면 지운다
+const EMO_RX=/(?:[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B50}\u{2B55}\u{231A}\u{231B}\u{23E9}-\u{23FA}\u{2934}\u{2935}\u{3030}\u{303D}\u{3297}\u{3299}])[\u{FE0F}\u{20E3}]?(?:\u{200D}[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}][\u{FE0F}]?)*|[\u{FE0F}\u{200D}]/gu;
+const EMO_KEEP=new Set([...'★☆♥♡♠♣♦♤♧◇✓✔✕✖✗✘']);
+const EMO_SPR={'⚔':['sword','#cfd8dc'],'🗡':['sword','#cfd8dc'],'🛡':['shield','#90a4ae'],'🔥':['flame','#ff7043'],'❄':['frost','#81d4fa'],'🧊':['frost','#81d4fa'],'⚡':['bolt','#ffd54f'],
+ '❤':['heart','#e53935'],'💕':['heart','#f48fb1'],'🖤':['heart','#6d5a80'],'💖':['heart','#f48fb1'],'💎':['gem','#4fc3f7'],'💠':['gem','#80deea'],'✨':['star','#ffe082'],'⭐':['star','#ffd54f'],'🌟':['star','#ffd54f'],
+ '👑':['star','#ffd54f'],'🏆':['star','#ffca28'],'🏅':['star','#ffca28'],'🎖':['star','#ffca28'],'⚜':['star','#ffd54f'],'💀':['skull','#e0e0e0'],'☠':['skull','#e0e0e0'],'💧':['drop','#4fc3f7'],'🩸':['drop','#c62828'],'🌊':['drop','#4fc3f7'],
+ '💨':['wind','#b2ebf2'],'🌪':['wind','#b2ebf2'],'🌀':['wind','#81d4fa'],'🥚':['egg','#fff3e0'],'🔮':['rune','#ce93d8'],'🧿':['eye','#4fc3f7'],'👁':['eye','#e0e0e0'],'🕸':['web','#e0e0e0'],'🦷':['fang','#fff8e1'],
+ '🪽':['wing','#e0f7fa'],'🗝':['key','#ffd54f'],'🔑':['key','#ffd54f'],'💥':['boom','#ff7043'],'🌸':['flower','#f48fb1'],'🌱':['flower','#81c784'],'🍃':['flower','#81c784'],'🌾':['flower','#e6c35c'],'🌼':['flower','#ffd54f'],
+ '🍔':['burger','#d7a35a'],'☕':['cup','#8d6e63'],'🥛':['cup','#fafafa'],'🍲':['bowl','#ff8a65'],'🍱':['bowl','#ffcc80'],'🍳':['bowl','#fff59d'],'🍖':['meat','#d7835a'],'🥩':['meat','#d7835a'],'🐍':['snake','#81c784'],
+ '🐟':['fish','#4fc3f7'],'🎣':['fish','#4fc3f7'],'🐠':['fish','#ffb74d'],'🐚':['shell','#ffccbc'],'🎲':['dice','#f4f0ff'],'🎰':['dice','#ffd54f'],'📜':['scroll','#e8d5a3'],'📖':['scroll','#e8d5a3'],'📚':['scroll','#e8d5a3'],
+ '📝':['scroll','#fafafa'],'📋':['scroll','#fafafa'],'🎫':['ticket','#ffd54f'],'💳':['ticket','#64b5f6'],'🎟':['ticket','#ffd54f'],'🧪':['potion','#e53935'],'⚗':['potion','#ab47bc'],'🏹':['bow','#a1887f'],'🔫':['gun','#90a4ae'],
+ '🦴':['bone','#eeeeee'],'🐾':['leg','#bcaaa4'],'👣':['boot','#a1887f'],'🥾':['boot','#a1887f'],'👢':['boot','#a1887f'],'💍':['ring','#ffd54f'],'📿':['amulet','#ce93d8'],'🧥':['robe','#7e57c2'],'👘':['robe','#7e57c2'],
+ '💰':['coin','#ffd54f'],'🪙':['coin','#ffd54f'],'💵':['coin','#81c784'],'💸':['coin','#81c784'],'🏦':['coin','#ffd54f'],'☀':['sun','#ffd54f'],'🌞':['sun','#ffd54f'],'🌑':['hole','#6d5a80'],'🕳':['hole','#616161'],
+ '🦌':['deer','#a1887f'],'🦅':['hawk','#a1887f'],'🐦':['hawk','#90caf9'],'🍎':['apple','#e53935'],'🥕':['carrot','#ff9800'],'🍅':['tomato','#e53935'],'🌽':['corn','#ffd54f'],'🍓':['berry','#e53935'],'🍈':['melon','#9ccc65'],
+ '🎃':['pumpkin','#ff9800'],'🥔':['potato','#c8a165'],'🍇':['berry','#9c27b0'],'🎯':['star','#ef5350'],'🎁':['ticket','#ef5350'],'🎉':['star','#ffd54f'],'🥇':['star','#ffd54f'],'🛵':['moto','#ef5350'],'🏍':['moto','#ef5350'],
+ '🚗':['car','#42a5f5'],'🚐':['van','#90a4ae'],'🚁':['heli','#66bb6a'],'🚲':['bike','#42a5f5'],'🐉':['phoenix','#ef5350'],'🔱':['spear','#ffd54f'],'🪓':['bigsword','#b0bec5'],'🗿':['skull','#9e9e9e']};
+const EMO_T=/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B50}\u{2B55}\u{231A}\u{231B}\u{23E9}-\u{23FA}\u{FE0F}\u{200D}]/u;
+function emoStrip(t){return EMO_T.test(t)?t.replace(EMO_RX,m=>EMO_KEEP.has(m[0])?m:'').replace(/^\s+/,'').replace(/ {2,}/g,' '):t;}
+function emoNode(n){const t=n.nodeValue;if(!t||!EMO_T.test(t))return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA|INPUT|OPTION|TITLE)$/.test(p.nodeName))return;
+ const sole=t.trim().replace(EMO_RX,'').trim()==='';const f=document.createDocumentFragment();let last=0;EMO_RX.lastIndex=0;let m,drop=false;
+ while((m=EMO_RX.exec(t))){const ch=[...m[0]][0];let pre=t.slice(last,m.index);if(drop)pre=pre.replace(/^ /,'');if(pre)f.appendChild(document.createTextNode(pre));last=m.index+m[0].length;drop=false;
+  if(EMO_KEEP.has(ch)){f.appendChild(document.createTextNode(m[0]));continue;}const sp=EMO_SPR[ch]||(sole&&ch!=='️'&&ch!=='‍'?['star','#b0a8c8']:null);
+  if(sp){const im=document.createElement('img');im.className='pxe';im.src=pxIcon(sp[0],sp[1]);im.alt='';f.appendChild(im);}else drop=true;}
+ let rest=t.slice(last);if(drop)rest=rest.replace(/^ /,'');if(rest)f.appendChild(document.createTextNode(rest));p.replaceChild(f,n);}
+function emoWalk(r){if(r.nodeType===3)return emoNode(r);if(r.nodeType!==1||/^(SCRIPT|STYLE|TEXTAREA|CANVAS)$/.test(r.nodeName))return;const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT),L=[];let n;while((n=w.nextNode()))if(EMO_T.test(n.nodeValue))L.push(n);for(const x of L)emoNode(x);}
+try{emoWalk(document.body);new MutationObserver(rs=>{for(const r of rs){if(r.type==='characterData')emoNode(r.target);else for(const n of r.addedNodes)emoWalk(n);}}).observe(document.body,{childList:true,subtree:true,characterData:true});}catch(e){}
+for(const el of document.querySelectorAll('input[placeholder]'))el.placeholder=emoStrip(el.placeholder);
 // ===== 오프닝 =====
 (function opening(){const T=$('title');if(!T||T.classList.contains('hidden'))return;try{if(sessionStorage.getItem('rpgAuto'))return;}catch(e){}TBG.op=true;tbgStart();
  const h1=T.querySelector('h1');const txt=h1.textContent;h1.innerHTML=[...txt].map(c=>c===' '?'<span style="display:inline-block;width:.35em"></span>':`<span class="opL" style="display:inline-block;transform:translateY(-120vh)">${c}</span>`).join('');
