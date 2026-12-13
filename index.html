@@ -4325,9 +4325,9 @@ function drawHuman(x,y,o){
  else if(o.wt===4&&live&&Math.random()<.07)parts.push({x:x+rnd(-10,10),y:y-rnd(4,28),vx:rnd(-5,5),vy:-rnd(15,30),life:.8,color:'#b2ebf2',s:2});
  if(o.tail){const sw=Math.sin(gameT*4+x)*2;px(x-5,y-8,10,6,o.tail);px(x-3+sw*.5,y-2,6,3,o.tail);px(x-7+sw,y+1,5,3,o.tail);px(x+2+sw,y+1,5,3,o.tail);px(x-4,y-7,2,2,'#ffffff66');px(x+1,y-5,2,2,'#ffffff66');}
  else{const a1=mv&&wf===1?-2:0,a2=mv&&wf===3?-2:0,po=dkc(o.outfit,.5);px(x-5,y-8+a1,5,8-(a1?0:0),po);px(x,y-8+a2,5,8,po);px(x-4,y-8+a1,3,6,'#4a3526');px(x+1,y-8+a2,3,6,'#4a3526');px(x-4,y-3+a1,3,2,'#2e2118');px(x+1,y-3+a2,3,2,'#2e2118');} // 다리 (B: 색 테두리)
- const br=mv?(wf&1?-1:0):(o.br!=null?o.br:(Math.sin(gameT*2.4+x*.37)>.55?1:0));if(br)ctx.translate(0,br); // 숨쉬기·걸을 때 몸이 살짝 들썩
+ const br=mv?0:(o.br!=null?o.br:(Math.sin(gameT*2.4+x*.37)>.55?1:0)); // 걸을 때 몸이 위아래로 떨리지 않게if(br)ctx.translate(0,br); // 숨쉬기·걸을 때 몸이 살짝 들썩
  if(o.armor==='cloak'){px(x-11,y-19,22,17,'#240a44');px(x-11,y-4,22,2,'#5a1fa3');}
- const fem=o.gd==='f',HO=dkc(o.hair,.55),OO=dkc(o.outfit,.55),SO=dkc(o.skin,.62),aw=mv?(wf===1?1:wf===3?-1:0):0;
+ const fem=o.gd==='f',HO=dkc(o.hair,.55),OO=dkc(o.outfit,.55),SO=dkc(o.skin,.62),aw=0;
  if(fem&&!o.up&&!o.hideHair){px(x-8,y-26,16,13,HO);px(x-7,y-25,14,12,o.hair);} // 여자: 등 뒤 긴 머리
  px(x-7,y-18,14,11,OO);px(x-6,y-17,12,9,o.outfit);px(x+2,y-17,4,9,dkc(o.outfit,.82));px(x-6,y-17,12,1,dkc(o.outfit,1.15)); // 몸
  px(x-9,y-17+aw,3,8,OO);px(x+6,y-17-aw,3,8,OO);px(x-8,y-16+aw,1,6,o.outfit);px(x+7,y-16-aw,1,6,dkc(o.outfit,.82));px(x-9,y-10+aw,3,2,SO);px(x+6,y-10-aw,3,2,SO); // 팔 (걸을 때 흔듦)
