@@ -2358,6 +2358,7 @@ function rewardKill(i){
  if(P.q.s==='active'&&QUESTS[P.q.i].tgt===i.t){P.q.c++;const Q=QUESTS[P.q.i];if(P.q.c>=Q.n){P.q.s='clear';log('✅ 퀘스트 「'+Q.name+'」 완료! 촌장에게 돌아가세요');sfx('win');}else log(`${Q.name} ${P.q.c}/${Q.n}`);}
  if(P.pq&&P.pq.s==='active'&&P.pq.day===kstDay()){const Q=PQ[P.pq.i%PQ.length];if(Q[0]===i.t&&P.pq.c<Q[2]){P.pq.c++;if(P.pq.c>=Q[2])log('👑 공주님의 의뢰 완료! 궁전으로 돌아가 보고하세요');}}
  if(P.dq&&P.dq.day===kstDay())for(const q of P.dq.list)if(!q.done&&q.t===i.t&&q.c<q.n){q.c++;if(q.c>=q.n){log('📋 일일 의뢰 「'+b.name+' '+q.n+'마리」 달성! 게시판에서 보상 받기');sfx('win');}}
+ zqKill(i.t);
  if(P.aq&&P.aq.s==='active'&&AQUESTS[P.aq.i]&&AQUESTS[P.aq.i].tgt===i.t){P.aq.c++;const Q=AQUESTS[P.aq.i];if(P.aq.c>=Q.n){P.aq.s='clear';log('✅ 퀘스트 「'+Q.name+'」 완료! 천상 마을 대천사 세라핌에게 돌아가세요');sfx('win');GUIDE.t=0;}else if(P.aq.c%10===0||Q.n<10)log(`${Q.name} ${P.aq.c}/${Q.n}`);}
  if(P.yq&&P.yq.s==='active'&&YQUESTS[P.yq.i]&&YQUESTS[P.yq.i].tgt===i.t){P.yq.c++;const Q=YQUESTS[P.yq.i];if(P.yq.c>=Q.n){P.yq.s='clear';log('✅ 퀘스트 「'+Q.name+'」 완료! 설산마을 이장에게 돌아가세요');sfx('win');}}
  if(P.sq&&P.sq.s==='active'&&SQUESTS[P.sq.i]&&SQUESTS[P.sq.i].tgt===i.t){P.sq.c++;const Q=SQUESTS[P.sq.i];if(P.sq.c>=Q.n){P.sq.s='clear';log('✅ 퀘스트 「'+Q.name+'」 완료! 해저마을 이장에게 돌아가세요');sfx('win');}else log(`${Q.name} ${P.sq.c}/${Q.n}`);}
@@ -5104,7 +5105,7 @@ async function rankTalk(n){
 const RKCAT=[['pw','💪 강함'],['lv','⭐ 레벨'],['gold','💰 돈'],['debt','💸 빚'],['pv','⚔ 결투'],['guild','🛡 길드']];
 function rankHtml(){const j=RK.d||{},c=RK.c,md=i=>['🥇','🥈','🥉'][i]||(i+1);const who=a=>esc(a.name)+(a.nick&&a.nick!==a.name?` <span style="opacity:.6">(${esc(a.nick)})</span>`:'');
  let h='<div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px">'+RKCAT.map(([k,t])=>`<button class="btn${k===c?' gold':''}" data-rk="${k}" style="flex:1 0 30%;padding:6px 2px;font-size:12px">${t}</button>`).join('')+'</div>';
- const desc={pw:'공격력·방어력·체력을 합친 전투력 순위',lv:'레벨 순위',gold:'가진 돈 순위',debt:'은행 빚이 많은 순위 (갚을 돈)',pv:'결투 승리 순위',guild:'길드 레벨·포인트 순위'}[c];
+ const desc={pw:'공격력·방어력·체력을 합친 전투력 순위',lv:'레벨 순위',gold:'가진 돈 순위 (주머니 + 은행)',debt:'은행 빚이 많은 순위 (갚을 돈)',pv:'결투 승리 순위',guild:'길드 레벨·포인트 순위'}[c];
  h+=`<div style="font-size:11px;opacity:.7;margin-bottom:6px">${desc}</div>`;
  let rows=[];
  if(c==='guild'){if(!Array.isArray(RK.g))return h+'<div class="row">길드 소식은 로그인해야 들을 수 있다네</div>';rows=RK.g.map((g,i)=>[md(i),esc(g.n),`Lv${g.lv} · ${g.c}명 · ${(g.gp||0).toLocaleString()}P`]);}
@@ -6421,7 +6422,7 @@ addEventListener('resize',()=>{if(!$('tut').classList.contains('hidden'))tutShow
 // 게임에서 오류가 나면 관리자 알림으로 보낸다 (버그 찾기용, 1분에 한 번)
 let CERR_T=0;function cerr(m){try{if(Date.now()-CERR_T<60000||!NET.sock)return;CERR_T=Date.now();NET.sock.emit('cerr',{m:String(m).slice(0,300)});}catch(e){}}
 addEventListener('error',ev=>cerr((ev.message||'error')+' @'+(ev.lineno||0)+':'+(ev.colno||0)));addEventListener('unhandledrejection',ev=>cerr('promise: '+((ev.reason&&ev.reason.message)||ev.reason)));
-const PATCH={v:'2026-12-14d',title:'패치노트 · 12월 14일',lines:['공간의 틈 너머 우주 「아우레아」가 열렸어요 (대천사 세라핌의 이야기 뒤) · 외계인 기지·탄광·합성기계','새 보스 「심연의 눈 오르비스」(Lv320) · 최대 레벨 330']};
+const PATCH={v:'2026-12-15a',title:'패치노트 · 12월 15일',lines:['외계 기지 대장 조르그가 매일 바뀌는 의뢰를 줘요 (처치·납품)','돈 순위에 은행에 맡긴 돈도 함께 들어가요']};
 function patchNote(){let seen='';try{seen=localStorage.getItem('dpm_patch')||'';}catch(e){}if(seen===PATCH.v)return;try{localStorage.setItem('dpm_patch',PATCH.v);}catch(e){}setTimeout(()=>{if(!P)return;if(dlgState){setTimeout(patchNote2,4000);return;}patchNote2();},1800);}
 function patchNote2(){if(!P||dlgState)return;dialog(PATCH.title,[PATCH.lines]);}
 function startGame(isNew){
@@ -6859,8 +6860,21 @@ function drawGRock(n){const x=Math.round(n.x),y=Math.round(n.y);ctx.fillStyle='r
  px(x-10,y-18,4,9,'#76ff03');px(x-9,y-21,2,3,'#76ff03');px(x+3,y-15,5,8,'#64dd17');px(x+4,y-18,3,3,'#76ff03');px(x-3,y-10,3,5,'#33691e');
  if(gl){px(x-9,y-17,2,4,'#ccff90');px(x+4,y-14,2,3,'#ccff90');}if(n.hp===1){px(x-4,y-23,2,8,'#111');px(x-2,y-16,4,2,'#111');}}
 // ----- 외계인 대화 -----
+// ----- 조르그의 일일 의뢰 (보상은 작게) -----
+const ZQP=[{k:'kill',t:'chipbug',n:40,g:120000,m:['mcore',2]},{k:'kill',t:'ameteor',n:20,g:150000,m:['mcore',3]},{k:'give',t:'uran',n:30,g:100000,m:['mcore',2]},{k:'give',t:'polo',n:8,g:120000,m:['tebi',1]}];
+function zqDay(){const d=kstDay();if(!P.zq||P.zq.day!==d){const R=mulberry(d*131+7);const a=ZQP.map((_,i)=>i).sort(()=>R()-.5).slice(0,2);P.zq={day:d,list:a.map(i=>({i,c:0,done:0}))};}return P.zq;}
+function zqName(Q){return Q.k==='kill'?ENEMIES[Q.t].name+' '+Q.n+'마리 처치':MATS[Q.t][0]+' '+Q.n+'개 납품';}
+function zqKill(t){if(!P.zq||P.zq.day!==kstDay())return;for(const q of P.zq.list){const Q=ZQP[q.i];if(Q.k==='kill'&&Q.t===t&&!q.done&&q.c<Q.n){q.c++;if(q.c>=Q.n){log('기지 의뢰 「'+zqName(Q)+'」 달성! 조르그에게 보고하세요');sfx('win');}}}}
+function zqOpen(n){const Z=zqDay();const rows=Z.list.map(q=>{const Q=ZQP[q.i],have=Q.k==='give'?(P.mats[Q.t]||0):q.c,ok=!q.done&&have>=Q.n;
+  const st=q.done?' (완료)':' ('+Math.min(have,Q.n)+'/'+Q.n+')';
+  return{t:zqName(Q)+st,c:ok?'gold':'',keep:1,f:()=>{if(q.done){toast('오늘은 이미 끝낸 의뢰예요');return;}if(!ok){toast('아직 부족해요');return;}
+   if(Q.k==='give')P.mats[Q.t]-=Q.n;q.done=1;P.gold+=Q.g;P.mats[Q.m[0]]=(P.mats[Q.m[0]]||0)+Q.m[1];
+   toast('의뢰 완료! '+Q.g.toLocaleString()+'G · '+MATS[Q.m[0]][0]+' +'+Q.m[1]);sfx('win');save(true);zqOpen(n);}};});
+ rows.push({t:'나가기'});
+ dialog(n.name,['기지를 돕는다면 보답하지. 의뢰는 매일 바뀐다.\n'+Z.list.map(q=>{const Q=ZQP[q.i];return '· '+zqName(Q)+' → '+Q.g.toLocaleString()+'G + '+MATS[Q.m[0]][0]+' '+Q.m[1]+'개';}).join('\n')],rows);}
 function alienTalk(n){
- if(n.role==='boss'){dialog(n.name,['…대륙에서 온 생명체로군. 공간의 틈을 넘어온 건 네가 처음이다.','여기는 아우레아. 금빛 모래로 뒤덮인 작은 별이다.','우리는 이 별을 조사하러 왔다가… 우주선이 부서져 돌아갈 길을 잃었다. 그래서 여기에 기지를 세우고 살고 있지.','동쪽 운석 지대 너머, 떠다니는 바위섬에 「심연의 눈」이 산다. 우리 우주선을 부순 놈이다.','아래 탄광의 초록 광석으로 만든 무기라면… 그놈에게도 통할지 모른다. 합성기계는 마음대로 써도 좋다.']);return;}
+ if(n.role==='boss'&&P.flags.zorg){dialog(n.name,['또 왔군, 대륙인. 오늘도 기지를 도와주겠나?'],[{t:'오늘의 의뢰',f:()=>zqOpen(n)},{t:'이야기 다시 듣기',f:()=>{P.flags.zorg=0;alienTalk(n);}},{t:'나가기'}]);return;}
+ if(n.role==='boss'){P.flags.zorg=1;dialog(n.name,['…대륙에서 온 생명체로군. 공간의 틈을 넘어온 건 네가 처음이다.','여기는 아우레아. 금빛 모래로 뒤덮인 작은 별이다.','우리는 이 별을 조사하러 왔다가… 우주선이 부서져 돌아갈 길을 잃었다. 그래서 여기에 기지를 세우고 살고 있지.','동쪽 운석 지대 너머, 떠다니는 바위섬에 「심연의 눈」이 산다. 우리 우주선을 부순 놈이다.','아래 탄광의 초록 광석으로 만든 무기라면… 그놈에게도 통할지 모른다. 합성기계는 마음대로 써도 좋다.'],[{t:'오늘의 의뢰',f:()=>zqOpen(n)},{t:'나가기'}]);return;}
  if(n.role==='shop'){dialog(n.name,['삐릿! 어서 와, 대륙인. 플립의 외계 물품점이야.','은하 어디서든 이 기지로 돌아오는 귀환권, 하나에 30,000G! 쓸모없는 재료는 내가 사 줄게.'],[{t:'외계기지 귀환권 (30,000G)',keep:1,f:()=>buyHeav('c','abscroll',30000,'외계기지 귀환권')},{t:'판매하기',f:()=>openMenu('sell')},{t:'나가기'}]);return;}
  if(n.role==='miner'){dialog(n.name,['구그는 탄광 지킨다. 탄광의 초록 바위, 곡괭이(공격 버튼)로 두 번 치면 깨진다.','바위 속에서 나오는 것:\n우라늄 70%\n폴로늄 20%\n테비론 9%\n디이늄 1%','캔 광석은 재료 가방에 들어간다. 우라늄 많이, 폴로늄 조금, 그리고 다른 재료를 합성기계에 넣으면… 쾅! 핵폭탄.','깨진 바위는 45초 지나면 다시 자란다.']);return;}
  if(n.role==='guard2'){dialog(n.name,['기지 안에서는 무기를 내려 둬라. …농담이다. 여기서는 어차피 아무것도 못 쏜다.']);return;}
