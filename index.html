@@ -4640,7 +4640,7 @@ function fangWing(sc,k,hit,t){const fl=Math.sin(t*2.2),fi=Math.max(0,Math.min(FW
  FWC.set(key,c);return c;}
 function drawFangel(e,x,y,t,hit){const CK=k=>c=>hit?'#ffffff':fgDark(c,k),C=CK(1),hv=Math.sin(t*2)*4,cx=x,cy=y-60+hv;
  glowAt(cx,cy,140,'#4a148c',.3);glowAt(cx,cy+16,100,'#b71c1c',.14);
- const wing=(rot,sc,ph,k)=>{for(const sd of[-1,1]){const im=fangWing(sc,k,hit,t+ph+(sd>0?.5:0));ctx.save();ctx.translate(cx,cy);ctx.scale(sd,1);ctx.rotate(rot);ctx.drawImage(im,-FW_O,-FW_O);ctx.restore();}if(Math.random()<.1)parts.push({x:cx+rnd(-90,90)*sc,y:cy-rnd(0,90)*sc,vx:rnd(-10,10),vy:rnd(10,30),life:1,color:'#ffffff',s:2});};
+ const wing=(rot,sc,ph,k)=>{for(const sd of[-1,1]){const im=fangWing(sc,k,hit,t+ph+(sd>0?.5:0));ctx.save();ctx.translate(cx,cy);ctx.scale(sd,1);ctx.rotate(rot);ctx.drawImage(im,-FW_O,-FW_O);ctx.restore();}if(Math.random()<.04)parts.push({x:cx+rnd(-90,90)*sc,y:cy-rnd(0,90)*sc,vx:rnd(-10,10),vy:rnd(10,30),life:1,color:'#ffffff',s:2});};
  wing(.95,.8,.9,.55);wing(-.1,.95,.4,.75);
  wing(-1.85,.66,0,.95); // 아래쪽 한 쌍이 몸 앞에서 엇갈려 감싼다
  // 얼굴: 두건 속 그림자에서 붉은 눈만 빛난다
@@ -4754,10 +4754,10 @@ function drawFallen(e,x,y,t,hit){
  glowAt(ox-30,y0-80,110,'#dfe4ff',.35+(pz-1)*.1);glowAt(ox+30,y0-80,110,'#ff1744',.25+(pz-1)*.1);
  if(e.intro>0&&pz>1){ctx.save();ctx.translate(ox,oy);ctx.scale(1,.45);ctx.rotate(t*2);ctx.globalCompositeOperation='lighter';ctx.strokeStyle=pz>=3?'#ff1744':'#fff8c4';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,110,0,7);ctx.stroke();ctx.beginPath();ctx.arc(0,0,82,0,7);ctx.stroke();for(let i=0;i<6;i++){ctx.beginPath();ctx.moveTo(Math.cos(i*1.047)*82,Math.sin(i*1.047)*82);ctx.lineTo(Math.cos(i*1.047+2.094)*82,Math.sin(i*1.047+2.094)*82);ctx.stroke();}ctx.restore();glowAt(ox,y0-70,170,pz>=3?'#ff1744':'#ffffff',.35+.2*Math.sin(t*12));}
  // 본체는 따로 그린 뒤 반투명 가장자리를 없애서 픽셀을 딱 맞춘다
- const OW=480,OH=360,AX=240,AY=330;if(!FOC.c){FOC.c=document.createElement('canvas');FOC.c.width=OW;FOC.c.height=OH;FOC.g=FOC.c.getContext('2d',{willReadFrequently:true});}
+ const OW=480,OH=360,AX=240,AY=330;if(!FOC.c){FOC.c=document.createElement('canvas');FOC.c.width=OW;FOC.c.height=OH;FOC.g=FOC.c.getContext('2d');}
  const main=ctx;ctx=FOC.g;ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,OW,OH);ctx.imageSmoothingEnabled=false;ctx.translate(AX-ox,AY-oy);FOC.q=[];
  try{fallenBody(e,ox,y0,t,hit,pz);}finally{ctx=main;}
- const id=FOC.g.getImageData(0,0,OW,OH),d=id.data;for(let i=3;i<d.length;i+=4)d[i]=d[i]<110?0:255;FOC.g.putImageData(id,0,0);
+ /* 픽셀 렌더러가 이미 가장자리를 딱 맞추므로 매 프레임 픽셀을 읽어 고치던 단계는 뺐다 (렉 원인) */
  ctx.drawImage(FOC.c,ox-AX,oy-AY);
  const q=FOC.q;FOC.q=null;for(const g of q)glowAt(g[0],g[1],g[2],g[3],g[4]);
  if(e.st&&(e.st.k==='beam'||e.st.k==='cross'))glowAt(ox,y0-70,e.st.ch>0?90:60,e.st.k==='cross'?'#ffffff':'#fff59d',.4+.3*Math.sin(t*20));
@@ -6388,7 +6388,7 @@ addEventListener('resize',()=>{if(!$('tut').classList.contains('hidden'))tutShow
 // 게임에서 오류가 나면 관리자 알림으로 보낸다 (버그 찾기용, 1분에 한 번)
 let CERR_T=0;function cerr(m){try{if(Date.now()-CERR_T<60000||!NET.sock)return;CERR_T=Date.now();NET.sock.emit('cerr',{m:String(m).slice(0,300)});}catch(e){}}
 addEventListener('error',ev=>cerr((ev.message||'error')+' @'+(ev.lineno||0)+':'+(ev.colno||0)));addEventListener('unhandledrejection',ev=>cerr('promise: '+((ev.reason&&ev.reason.message)||ev.reason)));
-const PATCH={v:'2026-12-14a',title:'패치노트 · 12월 14일',lines:['타락한 수호자 보스전에서 화면이 버벅이던 문제를 고쳤어요','카지노 오락실 · 공간의 틈 너머 우주']};
+const PATCH={v:'2026-12-14b',title:'패치노트 · 12월 14일',lines:['보스전 렉 점검: 타락한 수호자·타락천사가 버벅이던 문제를 고쳤어요','카지노 오락실 · 공간의 틈 너머 우주']};
 function patchNote(){let seen='';try{seen=localStorage.getItem('dpm_patch')||'';}catch(e){}if(seen===PATCH.v)return;try{localStorage.setItem('dpm_patch',PATCH.v);}catch(e){}setTimeout(()=>{if(!P)return;if(dlgState){setTimeout(patchNote2,4000);return;}patchNote2();},1800);}
 function patchNote2(){if(!P||dlgState)return;dialog(PATCH.title,[PATCH.lines]);}
 function startGame(isNew){
