@@ -6388,7 +6388,7 @@ addEventListener('resize',()=>{if(!$('tut').classList.contains('hidden'))tutShow
 // 게임에서 오류가 나면 관리자 알림으로 보낸다 (버그 찾기용, 1분에 한 번)
 let CERR_T=0;function cerr(m){try{if(Date.now()-CERR_T<60000||!NET.sock)return;CERR_T=Date.now();NET.sock.emit('cerr',{m:String(m).slice(0,300)});}catch(e){}}
 addEventListener('error',ev=>cerr((ev.message||'error')+' @'+(ev.lineno||0)+':'+(ev.colno||0)));addEventListener('unhandledrejection',ev=>cerr('promise: '+((ev.reason&&ev.reason.message)||ev.reason)));
-const PATCH={v:'2026-12-14a',title:'패치노트 · 12월 14일',lines:['타락한 수호자 보스전에서 화면이 버벅이던 문제를 고쳤어요','카지노 오락실 · 공간의 틈 너머 우주']]};
+const PATCH={v:'2026-12-14a',title:'패치노트 · 12월 14일',lines:['타락한 수호자 보스전에서 화면이 버벅이던 문제를 고쳤어요','카지노 오락실 · 공간의 틈 너머 우주']};
 function patchNote(){let seen='';try{seen=localStorage.getItem('dpm_patch')||'';}catch(e){}if(seen===PATCH.v)return;try{localStorage.setItem('dpm_patch',PATCH.v);}catch(e){}setTimeout(()=>{if(!P)return;if(dlgState){setTimeout(patchNote2,4000);return;}patchNote2();},1800);}
 function patchNote2(){if(!P||dlgState)return;dialog(PATCH.title,[PATCH.lines]);}
 function startGame(isNew){
