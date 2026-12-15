@@ -47,7 +47,7 @@ button{font-family:inherit;cursor:pointer}
 #tutT{font-weight:bold;color:#ffd740;font-size:14px;margin-bottom:4px}#tutX{white-space:pre-line;color:#ede7f6}
 #tutBtns{display:flex;gap:6px;align-items:center;margin-top:8px}#tutBtns small{flex:1;color:#b7a6d9}#tutBtns .btn{padding:5px 9px;font-size:12px}
 #boss{position:fixed;top:calc(env(safe-area-inset-top) + 152px);left:50%;transform:translateX(-50%);width:min(70vw,460px);pointer-events:none;text-align:center;font-size:12px;color:#e9c6ff}
-#boss .bar{height:12px;border:1px solid #9b59b6}#boss .bar i{background:linear-gradient(#c56cf0 0 50%,#6c1fa3 50% 100%)}
+#boss .bar{height:12px;border:1px solid #9b59b6}#boss .bar .btr{position:absolute;left:0;top:0;height:100%;background:#fff;width:0}#boss .bar i{position:relative}#boss .bar i{background:linear-gradient(#c56cf0 0 50%,#6c1fa3 50% 100%)}
 #qtrack{position:fixed;left:calc(env(safe-area-inset-left) + 8px);top:calc(env(safe-area-inset-top) + 104px);max-width:62vw;font-size:11px;line-height:1.5;pointer-events:none;color:#ffe9a8;text-shadow:0 1px 0 #000}
 #qtrack div{background:rgba(20,10,40,.72);border-left:3px solid #ffe066;border-radius:0;padding:2px 7px;margin-bottom:3px;display:table}
 #qtrack div.h{border-left-color:#c58bff;color:#e3c8ff}
@@ -199,7 +199,7 @@ input[type=text],input[type=password]{font-family:inherit;background:#120a24;bor
     </div>
   </div>
 </div>
-<div id="boss" class="hidden"><div id="bossDrop" style="font-size:10px;color:#ffe9a8;margin-bottom:3px;text-shadow:0 1px 0 #000">드랍: 🦴 모르간의 뼈 2~3개 · 🧥 모르간의 망토 10% · 내 직업 무기 · 행운의 부적</div><div id="bossName">Lv12 리치 모르간</div><div class="bar"><i></i></div><div id="bossTime"></div><div id="bossRank"></div></div>
+<div id="boss" class="hidden"><div id="bossDrop" style="font-size:10px;color:#ffe9a8;margin-bottom:3px;text-shadow:0 1px 0 #000">드랍: 🦴 모르간의 뼈 2~3개 · 🧥 모르간의 망토 10% · 내 직업 무기 · 행운의 부적</div><div id="bossName">Lv12 리치 모르간</div><div class="bar"><b class="btr"></b><i></i></div><div id="bossTime"></div><div id="bossRank"></div></div>
 <div id="qtrack"></div>
 <div id="chatbar" class="hidden"><input type="text" id="chatIn" maxlength="40" placeholder="할 말을 쓰고 Enter" autocomplete="off"><button class="btn gold" id="chatSend">보내기</button><button class="btn" id="chatRep" title="신고·차단">신고</button></div>
 <div id="chBox" class="hidden" style="position:fixed;inset:12vh 6vw auto;z-index:60;background:#1d1236;border:3px solid #8a6bd1;border-radius:0;padding:12px;font-size:13px;max-height:76vh;overflow:auto"></div>
@@ -3413,7 +3413,11 @@ function webHit(k){if(k===1){P.webS=Math.max(P.webS||0,2.5);addText(P.x,P.y-40,'
 addEventListener('pointerdown',()=>{if(P&&P.webN>0){P.webN--;shake=Math.max(shake,.08);if(P.webN<=0){P.webN=0;toast('✂ 거미줄을 끊었다!');puff(P.x,P.y,'#ffffff');}}},true);
 addEventListener('keydown',e=>{if(P&&P.webN>0&&!e.repeat){P.webN--;if(P.webN<=0){P.webN=0;toast('✂ 거미줄을 끊었다!');}}},true);
 function eShot(o){projs.push(Object.assign({owner:'e',kind:'orb',hit:new Set()},o));NETQ.ep.push({ek:o.ek||0,wb:o.wb||0,w:o.wob?1:0,h:o.eh?1:0,x:Math.round(o.x),y:Math.round(o.y),vx:Math.round(o.vx),vy:Math.round(o.vy),r:o.r,life:o.life,dmg:Math.round(o.dmg),color:o.color});}
-function bossBar(e){if(e.dying)return;const bb=$('boss');{const dt2=BOSSDROP[e.type]||'';if($('bossDrop').textContent!==dt2)$('bossDrop').textContent=dt2;}if(!e.aggroed||P.dead){bb.classList.add('hidden');return;}bb.classList.remove('hidden');const bn='Lv'+e.b.lv+' '+e.b.name+(e.strong?' ★2배 강화':'');if($('bossName').textContent!==bn)$('bossName').textContent=bn;bb.querySelector('i').style.width=clamp(e.hp/e.max*100,0,100)+'%';
+const BTR={id:null,w:100,last:100,hold:0,tm:0};
+function bossBar(e){if(e.dying)return;const bb=$('boss');{const dt2=BOSSDROP[e.type]||'';if($('bossDrop').textContent!==dt2)$('bossDrop').textContent=dt2;}if(!e.aggroed||P.dead){bb.classList.add('hidden');return;}bb.classList.remove('hidden');const bn='Lv'+e.b.lv+' '+e.b.name+(e.strong?' ★2배 강화':'');if($('bossName').textContent!==bn)$('bossName').textContent=bn;{const pc=clamp(e.hp/e.max*100,0,100),T=BTR,now=performance.now(),dt=Math.min(.1,(now-(T.tm||now))/1000);T.tm=now;
+ if(T.id!==e.id||pc>T.last+.01){T.id=e.id;T.w=pc;T.hold=0;}if(pc<T.last-.001)T.hold=now+600;T.last=pc;
+ if(now>T.hold&&T.w>pc)T.w=Math.max(pc,T.w-Math.max(8,(T.w-pc)*3)*dt);
+ bb.querySelector('i').style.width=pc+'%';const tb=bb.querySelector('.btr');const ws=T.w.toFixed(2)+'%';if(tb.style.width!==ws)tb.style.width=ws;}
  const rt=$('bossTime');if(map&&map.raid){bb.classList.add('raidb');if(RAIDT.id!==e.id){RAIDT.id=e.id;RAIDT.t0=Date.now()-(e.fightT||0)*1000;}const el=(Date.now()-RAIDT.t0)/1000,left=RAID_ENR-el,mm=v=>{v=Math.max(0,Math.floor(v));return Math.floor(v/60)+':'+String(v%60).padStart(2,'0');};
   const tx=e.enr||left<=0?`🔥 광폭화! · 싸운 시간 ${mm(el)}`:`⏱ 광폭화까지 ${mm(left)} · 싸운 시간 ${mm(el)}`;if(rt.textContent!==tx)rt.textContent=tx;rt.style.color=left<60||e.enr?'#ff5252':'#ffe066';}else{bb.classList.remove('raidb');if(rt.textContent)rt.textContent='';}}
 const RAIDT={id:null,t0:0};
