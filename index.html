@@ -1148,7 +1148,7 @@ function makePolice(){
  for(let y=2;y<=5;y++)t[y][9]='J';for(let x=9;x<=12;x++)t[6][x]='J';
  return{name:'🚓 파출소',key:'police',w,h,t,safe:1,
   portals:[{x:7*TS,y:8.7*TS,to:'village',tx:51.5*TS,ty:20.78*TS,label:'나가기'}],
-  npcs:[{x:4*TS,y:4*TS,name:'경찰관 박순경',type:'talk',color:'#1a237e',hat:'#0d1440',hatType:'cap',lines:()=>P.jailUntil>Date.now()?['반성하고 있게! 시간이 되면 꺼내 주지.']:['여기는 평화의 마을 파출소일세.','말썽을 부리면 저기 감옥에서 30초 동안 반성하게 될 거야. 경찰봉 한 방이면 끝이지!']}],
+  npcs:[{x:4*TS,y:4*TS,name:'경찰관 박순경',type:'talk',cop:1,color:'#1a237e',hat:'#0d1440',hatType:'cap',lines:()=>P.jailUntil>Date.now()?['반성하고 있게! 시간이 되면 꺼내 주지.']:['여기는 평화의 마을 파출소일세.','말썽을 부리면 저기 감옥에서 30초 동안 반성하게 될 거야. 경찰봉 한 방이면 끝이지!']}],
   labels:[{x:11*TS,y:2*TS-2,t:'🔒 감옥'}],spawns:[],start:{x:7*TS,y:7.4*TS}};
 }
 function makePlain(){const N=3000;return{name:'🌾 끝없는 평야',key:'plain',w:N,h:N,t:null,inf:1,portals:[],npcs:[{x:(N/2+2.6)*TS,y:(N/2-0.4)*TS,name:'집·농사 상인 한씨',type:'homenpc',color:'#6d4c41',hat:'#c8a165',hatType:'cow',beard:1},{x:(N/2+300)*TS,y:(N/2+220)*TS,name:'정령술사 엘라',type:'spiritnpc',color:'#2e7d32',hat:'#1b5e20',hatType:'hood'}],spawns:[],labels:[],start:{x:N/2*TS,y:N/2*TS}};}
@@ -1285,6 +1285,14 @@ function mineWipe(){if(!P||P.flags.mineWipe1)return;P.flags.mineWipe1=1;let v=Ma
  const g=Math.min(P.gold,v);P.gold-=g;v-=g;let d=0;if(P.bank&&v>0){d=Math.min(P.bank.dep,v);P.bank.dep-=d;v-=d;}save(true);
  setTimeout(()=>dialog('⛏ 탄광 수입 회수',[`탄광 가격이 바뀌어서 지금까지 탄광에서 번 돈 ${tot.toLocaleString()}G를 회수했어요.`,`지갑에서 ${g.toLocaleString()}G${d?`, 은행 예금에서 ${d.toLocaleString()}G`:''}를 가져갔어요.`]),1200);}
 const LOAN_DUE=7*DAY;
+// ----- 보석: 경찰에게 보석금(빚의 1.5배)을 내면 강제노동 중인 사람을 풀어 준다 -----
+function bailTalk(n){const k=NET.sock;let done=0;const once=f=>d=>{if(done)return;done=1;f(d);};
+ k.once('bail:list',once(d=>{const L=(d&&d.list)||[];
+  if(!L.length){dialog(n.name,['여기는 평화의 마을 파출소일세.','말썽을 부리면 저기 감옥에서 30초 동안 반성하게 될 거야. 경찰봉 한 방이면 끝이지!','\n지금은 강제노동 중인 사람이 없어. 노동 중인 사람이 있으면 보석금을 내고 빼내 줄 수 있네.']);return;}
+  dialog(n.name,['강제노동 중인 사람이 있네. 보석금을 내면 풀어 줄 수 있어.','보석금은 남은 빚의 1.5배일세. (내 지갑: '+P.gold.toLocaleString()+'G)'],L.slice(0,6).map(x=>({t:x.n+' · 빚 '+x.d.toLocaleString()+'G → 보석금 '+x.b.toLocaleString()+'G',c:'gold',f:()=>{
+   if(P.gold<x.b){toast('보석금이 모자라요 ('+x.b.toLocaleString()+'G 필요)');return;}
+   P.gold-=x.b;const w=P.bailWait={to:x.u,amt:x.b,nm:x.n};save(true);k.emit('bail:pay',{to:x.u,amt:x.b});setTimeout(()=>{if(P.bailWait===w){P.gold+=w.amt;P.bailWait=null;toast('서버가 대답이 없어요. 보석금은 돌려받았어요');save(true);}},8000);}})).concat([{t:'그만두기'}]));}));
+ k.emit('bail:list');setTimeout(()=>{if(!done){done=1;dialog(n.name,['여기는 평화의 마을 파출소일세.','말썽을 부리면 저기 감옥에서 30초 동안 반성하게 될 거야.']);}},2500);}
 function laborSeize(){const B=P.bank;bankSettle();const bf=B.loan;let L=B.loan;const d=Math.min(B.dep,L);B.dep-=d;L-=d;const g=Math.min(P.gold,L);P.gold-=g;L-=g;B.loan=L;B.prin=L>0?Math.round((B.prin||bf)*L/bf):0;
  if(L<=0){delete B.lt;dialog('🏦 빚 독촉',[`대출을 일주일 동안 갚지 않아 예금과 지갑에서 ${(d+g).toLocaleString()}G를 가져갔습니다.`,'빚은 모두 정리되었어요.'],[{t:'확인'}]);save(true);return;}
  P.labor=1;P.flags.labored=1;P.rideOn=null;$('menu').classList.add('hidden');enterMap('mine',22*TS,20*TS);P.portalLock=1;
@@ -5122,6 +5130,7 @@ function interact(){
   else dialog(n.name,['때가 되었군! 자네가 걸을 길을 고르게.\n한번 고르면 다시 바꿀 수 없네.',list.join('\n\n')],ks.map(k=>({t:JOBS[k].name,c:'gold',f:()=>advance(k)})).concat([{t:'나중에'}]));}
  if(n.type==='inn')dialog(n.name,['어서 와요! 푹 쉬고 가세요. 모험가에겐 공짜랍니다.'],[{t:'🛏 쉬어가기',c:'gold',f:()=>{P.hp=P.st.hp;P.mp=P.st.mp;toast('😴 푹 쉬었다! 체력·마나 회복');sfx('lvl');save(true);}},{t:'나가기'}]);
  if(n.type==='talk'){
+  if(n.cop&&!(P.jailUntil>Date.now())&&NET.sock&&NET.live){bailTalk(n);return;}
   if(n.fisher&&P.flags.levi)dialog(n.name,['어이, 자네! 니가 레비아탄을 잡았다던데… 진짜야?'],[{t:'진짜야!',c:'gold',f:()=>dialog(n.name,['허허… 그 괴물을! 내가 평생 낚은 것 중 제일 큰 게 붕어였는데 말이야.','다음엔 나도 데려가 주게. 미끼는 내가 챙기지.'])},{t:'아니, 헛소문이야',f:()=>dialog(n.name,['그럼 그렇지. 그런 괴물을 누가 잡겠나.','…근데 자네한테서 바다 냄새가 나는데?'])}]);
   else dialog(n.name,n.granny&&n.angry>gameT-20?['흥! 꽃밭에 마법이나 쏘는 녀석하고는 할 말 없다!','…다시는 안 그런다고 약속하면 용서해 주마.']:typeof n.lines==='function'?n.lines():n.lines);}
  if(n.type==='link')dialog(n.name,['헤이! 모험만 하지 말고 공도 좀 차라고!','random-football-cflg.onrender.com 으로 가면 「RANDOM FOOTBALL」 축구를 할 수 있어. 같은 계정으로 바로 뛸 수 있지.\n\n새 창으로 축구장을 열어줄까? (이 게임은 그대로 둘게)'],[{t:'⚽ 새 창으로 열기',c:'gold',f:()=>{save(true);let w=null;try{w=window.open(n.url,'_blank');}catch(e){}if(!w)log('⚠ 새 창이 막혔어요. 브라우저에서 팝업을 허용해 주세요');}},{t:'여기 있을게'}]);
@@ -5994,6 +6003,9 @@ function partyNet(k){
  k.on('ride:ok',d=>{if(!d||!P)return;P.rideOn={uid:String(d.to),seat:Math.max(0,Math.min(1,+d.seat||0))};if(P.petRide){P.petRide=false;calc();}const o=NET.others.get(P.rideOn.uid);toast(`🛵 ${o?o.name:''} 님 뒤에 탔어요! (내리기 버튼/E로 내리기)`);sfx('lvl');});
  k.on('ride:off',d=>{if(!P||!P.rideOn)return;P.rideOn=null;toast('🛵 '+((d&&d.why)||'내렸어요'));});
  k.on('ride:map',d=>{if(!d||!P||!P.rideOn||typeof d.m!=='string')return;try{enterMap(d.m,+d.x||0,+d.y||0);P.portalLock=1;}catch(e){}});
+ k.on('bail:ok',d=>{if(P.bailWait){toast('보석금을 내고 '+P.bailWait.nm+'님을 풀어 줬어요');log('보석금 '+P.bailWait.amt.toLocaleString()+'G를 내고 '+P.bailWait.nm+'님을 풀어 줬어요');P.bailWait=null;sfx('win');}});
+ k.on('bail:fail',d=>{if(P.bailWait){P.gold+=P.bailWait.amt;toast((d&&d.msg)||'보석이 안 됐어요. 보석금은 돌려받았어요');P.bailWait=null;save(true);}});
+ k.on('bail:free',d=>{if(!P||!P.labor)return;const B=P.bank;if(B){B.loan=0;B.prin=0;delete B.lt;}P.labor=0;P.portalLock=0;{const bx=$('laborBox');bx&&bx.classList.add('hidden');}const by=String((d&&d.by)||'누군가').slice(0,12);enterMap('village',33.5*TS,19.6*TS);sfx('lvl');save(true);setTimeout(()=>dialog('🔓 보석!',[by+'님이 보석금을 내서 풀려났어요!','빚은 모두 정리됐어요. 이제 자유예요.'],[{t:'확인'}]),600);});
  k.on('jailed',d=>{if(!d||!P||map&&map.pvp)return;goJail(String(d.by||'경찰').slice(0,12),Math.max(5,Math.min(60,+d.s||30)));});
  k.on('ann',d=>{if(d&&d.t)showAnn(d);});
  k.on('signs',d=>{if(!d||typeof d!=='object')return;for(const m of ['village','sea']){const v=d[m];if(!v){delete SIGNS[m];continue;}const c=[];for(const u in (v.c||{})){const x=v.c[u];if(x&&typeof x.t==='string')c.push({u,n:String(x.n||'?').slice(0,12),t:x.t.slice(0,60),at:+x.at||0,ed:!!x.ed});}c.sort((a,b)=>b.at-a.at);SIGNS[m]={t:String(v.t||'').slice(0,200),by:String(v.by||'').slice(0,12),c};}if(menuTab==='sign'&&!$('menu').classList.contains('hidden')&&document.activeElement!==$('cmtIn'))renderMenu();});
@@ -6473,7 +6485,7 @@ addEventListener('resize',()=>{if(!$('tut').classList.contains('hidden'))tutShow
 // 게임에서 오류가 나면 관리자 알림으로 보낸다 (버그 찾기용, 1분에 한 번)
 let CERR_T=0;function cerr(m){try{if(Date.now()-CERR_T<60000||!NET.sock)return;CERR_T=Date.now();NET.sock.emit('cerr',{m:String(m).slice(0,300)});}catch(e){}}
 addEventListener('error',ev=>cerr((ev.message||'error')+' @'+(ev.lineno||0)+':'+(ev.colno||0)));addEventListener('unhandledrejection',ev=>cerr('promise: '+((ev.reason&&ev.reason.message)||ev.reason)));
-const PATCH={v:'2026-12-15c',title:'패치노트 · 12월 15일',lines:['마을 왼쪽 아래 결투장 · 양쪽 발판에 한 명씩 서면 3초 뒤 시작 (결투 중 체력 회복 없음)','초보 과제 13개 추가 · 퀘스트 창에서 왼쪽 위에 띄울 퀘스트를 고를 수 있어요']};
+const PATCH={v:'2026-12-18a',title:'패치노트 · 12월 18일',lines:['경찰관 박순경에게 보석금(남은 빚의 1.5배)을 내면 강제노동 중인 사람을 풀어 줄 수 있어요','강제노동 중에는 거래를 할 수 없어요']};
 function patchNote(){let seen='';try{seen=localStorage.getItem('dpm_patch')||'';}catch(e){}if(seen===PATCH.v)return;try{localStorage.setItem('dpm_patch',PATCH.v);}catch(e){}setTimeout(()=>{if(!P)return;if(dlgState){setTimeout(patchNote2,4000);return;}patchNote2();},1800);}
 function patchNote2(){if(!P||dlgState)return;dialog(PATCH.title,[PATCH.lines]);}
 function startGame(isNew){
@@ -6622,7 +6634,7 @@ function onBossEv(d){
  if(window.io)go();else{const sc=document.createElement('script');sc.src=NET.base+'/socket.io/socket.io.js';sc.onload=go;document.head.appendChild(sc);}}
 let netLastMove=0;
 setInterval(()=>{const k=NET.sock;if(!k||!k.connected||!P||!map||!NET.playing)return;const mv=getMove();
- const SO={m:map.key,n:P.name,g:P.gender==='f'?'f':'m',r:P.race,c:P.cls,j:P.job||'',l:P.lv,x:P.x,y:P.y,f:P.fx<0?-1:1,a:P.atkAnim>0?1:0,w:mv.l>0&&!paused?1:0,wp:P.eq.weapon?P.eq.weapon.id:'',ar:P.eq.armor?P.eq.armor.id:'',t:P.title||'',hp:P.dead?0:Math.max(1,Math.round(clamp(P.hp/P.st.hp*100,0,100))),v:P.rideOn||rideBan()?'':P.ride||'',hd:P.ride==='fixie'&&P.hd!=null?Math.round(P.hd*100)/100:0,sp:(petCur()?[[9,Math.round(PETST.x),Math.round(PETST.y)],[9,PTYPES.indexOf(pb(petCur()))*100+petOf(petCur()).lv*2+(petRiding()?1:0),199999]]:[]).concat(spirits.map(x=>[SPI.indexOf(x.t),Math.round(x.x),Math.round(x.y)])),wl:P.eq.weapon?P.eq.weapon.plus||0:0,pk:P.pk||pkForced()?1:0,pt:petCur()?[pb(petCur()),petOf(petCur()).lv,petRiding()?1:0,Math.round(PETST.x),Math.round(PETST.y)]:0,bg:(P.bigU||0)>Date.now()?1:0,rl:P.rollN||0,lb:P.labor?1:0};SO.x=Math.round(SO.x);SO.y=Math.round(SO.y);{const sg=JSON.stringify(SO),now=Date.now();if(sg!==NET.sLast||now-(NET.sT||0)>2000){NET.sLast=sg;NET.sT=now;k.volatile.emit('s',SO);}} // 그대로면 안 보냄 (2초마다 한 번은 보냄)
+ const SO={m:map.key,n:P.name,g:P.gender==='f'?'f':'m',r:P.race,c:P.cls,j:P.job||'',l:P.lv,x:P.x,y:P.y,f:P.fx<0?-1:1,a:P.atkAnim>0?1:0,w:mv.l>0&&!paused?1:0,wp:P.eq.weapon?P.eq.weapon.id:'',ar:P.eq.armor?P.eq.armor.id:'',t:P.title||'',hp:P.dead?0:Math.max(1,Math.round(clamp(P.hp/P.st.hp*100,0,100))),v:P.rideOn||rideBan()?'':P.ride||'',hd:P.ride==='fixie'&&P.hd!=null?Math.round(P.hd*100)/100:0,sp:(petCur()?[[9,Math.round(PETST.x),Math.round(PETST.y)],[9,PTYPES.indexOf(pb(petCur()))*100+petOf(petCur()).lv*2+(petRiding()?1:0),199999]]:[]).concat(spirits.map(x=>[SPI.indexOf(x.t),Math.round(x.x),Math.round(x.y)])),wl:P.eq.weapon?P.eq.weapon.plus||0:0,pk:P.pk||pkForced()?1:0,pt:petCur()?[pb(petCur()),petOf(petCur()).lv,petRiding()?1:0,Math.round(PETST.x),Math.round(PETST.y)]:0,bg:(P.bigU||0)>Date.now()?1:0,rl:P.rollN||0,lb:P.labor&&P.bank&&P.bank.loan>0?Math.round(P.bank.loan):0};SO.x=Math.round(SO.x);SO.y=Math.round(SO.y);{const sg=JSON.stringify(SO),now=Date.now();if(sg!==NET.sLast||now-(NET.sT||0)>2000){NET.sLast=sg;NET.sT=now;k.volatile.emit('s',SO);}} // 그대로면 안 보냄 (2초마다 한 번은 보냄)
  if(VQ.length){const v=VQ.splice(0,30);VQ.length=0;k.emit('ev',{k:'sk',v});}
  if(!(NET.host&&NET.hostMap===map.key)&&NET.others.size&&!document.hidden){const now=Date.now();if(now-(NET.esAt||(NET.esAt=now))>4500&&now-(NET.hdT||0)>5000){NET.hdT=now;k.emit('hostdead');}} // 방장 소식이 끊기면 서버에 알린다 (멈춘 보스 고치기)
  if(NET.host&&NET.hostMap===map.key){const L=enemies.filter(e=>!e.mirror&&!e.dead&&!e.pv&&!e.dummy).map(e=>[e.id,e.type,Math.round(e.x),Math.round(e.y),Math.round(e.hp),e.max,(e.strong?1:0)|(e.summon?2:0)|(e.slow>0?4:0)|(e.root>0?8:0)|(e.burn>0?16:0)|(e.aggroed?32:0)|(e.tel?64:0)|(e.fly>0?128:0)|(e.intro>0?256:0)|((e.pz||1)>=2||e.raged?512:0)|((e.pz||1)>=3?1024:0)|(e.adm?2048:0),Math.round(e.atk)]);
