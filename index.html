@@ -876,8 +876,8 @@ gslime0:{name:'거대 슬라임',hp:422400,atk:1,def:20,spd:.7,r:96,exp:0,gold:[
  cerb:{name:'케르베로스',hp:11200000,atk:3000,def:260,spd:2.6,r:44,exp:308970,split:1,gold:[1000000,1000000],aggro:900,boss:1,noCC:1,ai:'cerb',fixed:1},
  fangel:{name:'타락한 수호자',hp:9000000,atk:2700,def:230,spd:2.4,r:34,exp:180254,split:1,gold:[400000,400000],aggro:900,boss:1,noCC:1,ai:'fangel',fixed:1},
  titan:{name:'태고의 골렘',hp:2200000,atk:1800,def:170,spd:.75,r:46,exp:144134,split:1,gold:[300000,300000],aggro:800,boss:1,noCC:1,ai:'titan'},
- frostwisp:{name:'서리 정령',hp:300000,atk:1400,def:230,spd:2.4,r:14,exp:150000,gold:[14000,17000],aggro:380},
- cgolem:{name:'수정 골렘',hp:520000,atk:1900,def:280,spd:1.0,r:22,exp:220000,gold:[22000,27000],aggro:320},
+ frostwisp:{name:'서리 정령',hp:120000,atk:900,def:150,spd:2.3,r:14,exp:70000,gold:[7000,9000],aggro:420,ai:'snow'},
+ cgolem:{name:'수정 골렘',hp:300000,atk:1350,def:220,spd:1.0,r:22,exp:125000,gold:[13000,16000],aggro:340,ai:'icicle'},
  chipbug:{name:'칩 벌레',hp:90000,atk:700,def:120,spd:2.2,r:13,exp:55000,gold:[5000,6500],aggro:360},
  ameteor:{name:'운석 덩어리',hp:230000,atk:1150,def:190,spd:1.1,r:18,exp:110000,gold:[10000,13000],aggro:320,ai:'meteor'},
  orbis:{name:'심연의 눈 오르비스',hp:16000000,atk:3400,def:290,spd:1.4,r:56,exp:305746,split:1,gold:[1300000,1300000],aggro:560,boss:1,noCC:1,ai:'orbis'},
@@ -1874,7 +1874,7 @@ function calc(){
  const pt=P.pts||{def:0,patk:0,matk:0};s.def+=pt.def;s.patk=s.atk+pt.patk;s.matk=s.atk+pt.matk;s.hatk=s.atk+2*Math.min(pt.patk,pt.matk)+Math.round(Math.abs(pt.patk-pt.matk)/3); // 반반 직업: 물리·마법을 고르게 찍어야 강하다
  P.st=s;P.pw=Math.round(Math.max(s.patk,s.matk,s.hatk)*5+s.def*3+s.hp/2);P.wf=wFacOf(P.eq.weapon&&P.eq.weapon.id,P.lv);P.hp=Math.min(P.hp,s.hp);P.mp=Math.min(P.mp,s.mp);
 }
-const CAP=330; // 레벨 제한 (관리자 제외)
+const CAP=340; // 레벨 제한 (관리자 제외)
 const coinOdds=()=>Math.min(60,35+(P.st.luck||0)*.7); // 동전 던지기 승률 (행운을 풀로 해도 최대 60%)
 const atCap=()=>P.lv>=CAP&&!P.flags.admin;
 const need=lv=>Math.floor(30*Math.pow(lv,1.6));
@@ -2037,7 +2037,7 @@ function makeHeaven(){const w=60,h=48,t=grid(w,h,'.');const R=mulberry(2002);
   portals:[{x:30*TS,y:(h-1.4)*TS,to:'skygate',tx:17*TS,ty:5*TS,label:'천상문 (1세계로)',look:'gate'},{x:1.4*TS,y:23*TS,to:'darksky',tx:5*TS,ty:49.5*TS,label:'🌑 타락한 구름바다',look:'gate'}],
   npcs,labels:[{x:30*TS,y:1.8*TS,t:'⛪ 빛의 대성당'},{x:5.5*TS,y:20.6*TS,t:'← 타락한 구름바다 (위험!)'},{x:10*TS,y:6.8*TS,t:'🛍 천상 상점'},{x:47*TS,y:6.8*TS,t:'⚒ 빛의 대장간'},{x:11*TS,y:26.8*TS,t:'📚 천상 도서관'},{x:30*TS,y:16.6*TS,t:'✨ 빛의 광장'}],
   spawns:[],start:{x:30*TS,y:42*TS}};}
-function buildMap(k){return k==='krios'?makeKrios():k==='cosmos'||k==='aurea'?makeAurea():k==='abase'?makeABase():k==='amine'?makeAMine():k==='fthrone'?makeFThrone():k==='shaft0'?makeShaft0():k==='hellgate'?makeHellGate():k==='fallenlair'?makeFallenLair():k==='darksky'?makeDarkSky():k==='skygate'?makeSkyGate():k==='heaven'?makeHeaven():k.startsWith('hm')?makeHome(k):k==='cafe'?makeCafe():k==='mount'?makeMount():k==='spiderden'?makeSpiderDen():k.startsWith('raid')?makeRaid(k):k==='snowvil'?makeSnowVil():k==='snowfield'?makeSnowField():k==='yetilair'?makeYetiLair():k==='clonearena'?makeCloneArena():k==='desert'?makeDesert():k==='palace'?makePalace():k==='dunes'?makeDunes():k==='sandstorm'?makeSandstorm():k==='anubislair'?makeAnubisLair():k==='shaft1'?makeShaft():k==='mine'?makeMine():k==='bank'?makeBank():k==='casino'?makeCasino():k==='plain'?makePlain():k==='police'?makePolice():k==='volcano'?makeVolcano():k==='lair'?makeLair():k==='grotto'?makeGrotto():k.startsWith('arena')?makeArena(k):k==='sea'?makeSea():k==='abyss'?makeAbyss():k==='house'?makeHouse():k==='village'?makeVillage():k==='field'?makeField():k==='ruins'?makeRuins():makeDungeon();}
+function buildMap(k){return k==='krios'?makeKrios():k==='kbase'?makeKBase():k==='cosmos'||k==='aurea'?makeAurea():k==='abase'?makeABase():k==='amine'?makeAMine():k==='fthrone'?makeFThrone():k==='shaft0'?makeShaft0():k==='hellgate'?makeHellGate():k==='fallenlair'?makeFallenLair():k==='darksky'?makeDarkSky():k==='skygate'?makeSkyGate():k==='heaven'?makeHeaven():k.startsWith('hm')?makeHome(k):k==='cafe'?makeCafe():k==='mount'?makeMount():k==='spiderden'?makeSpiderDen():k.startsWith('raid')?makeRaid(k):k==='snowvil'?makeSnowVil():k==='snowfield'?makeSnowField():k==='yetilair'?makeYetiLair():k==='clonearena'?makeCloneArena():k==='desert'?makeDesert():k==='palace'?makePalace():k==='dunes'?makeDunes():k==='sandstorm'?makeSandstorm():k==='anubislair'?makeAnubisLair():k==='shaft1'?makeShaft():k==='mine'?makeMine():k==='bank'?makeBank():k==='casino'?makeCasino():k==='plain'?makePlain():k==='police'?makePolice():k==='volcano'?makeVolcano():k==='lair'?makeLair():k==='grotto'?makeGrotto():k.startsWith('arena')?makeArena(k):k==='sea'?makeSea():k==='abyss'?makeAbyss():k==='house'?makeHouse():k==='village'?makeVillage():k==='field'?makeField():k==='ruins'?makeRuins():makeDungeon();}
 function getMap(k){if(!MAPS[k]){MAPS[k]=buildMap(k);if(!MAPS[k].inf)prerender(MAPS[k]);}return MAPS[k];}
 // 길안내용: 그림은 그리지 않고 지도 모양(출구)만 만든다 (모든 지도를 그려 두면 폰 메모리가 모자라다)
 const RAWM={};function mapInfo(k){if(MAPS[k])return MAPS[k];if(!RAWM[k]){try{RAWM[k]=buildMap(k);}catch(e){RAWM[k]={portals:[]};}}return RAWM[k];}
@@ -2407,13 +2407,13 @@ function gainExp(v){
 }
 // 스킬 마나: 기본 마나 + 최대 마나의 일부 (쿨타임이 긴 강한 스킬일수록 더 많이, 최대 12%)
 function skMp(S){return Math.round((S.mp||0)+(P&&P.st?P.st.mp:0)*Math.min(.12,(S.cd||1)*.01));}
-// 마나 보호막: 받는 피해 일부를 마나가 대신 받는다 (최대 마나가 높을수록 커져서 최대 15%)
+// 마나 보호막: 받는 피해를 줄여 준다 (마나는 안 깎임 · 최대 마나가 높을수록 커져서 최대 15%)
 function manaShieldPct(){return P&&P.st?Math.min(.15,P.st.mp/13500):0;}
 function hurtPlayer(d){if(BFRZ||SCN.on)return;
  if(P.inv>0||P.dash||P.dead)return;
  let v=Math.max(1,Math.round(d*rnd(.85,1.15)-P.st.def*.6));if(P.guard>0)v=Math.max(1,Math.round(v*.35));if(P.helm>gameT)v=Math.max(1,Math.round(v*.6));if(P.mnSilver>gameT)v=Math.max(1,Math.round(v*.7));
  if(P.shield>0){const ab=Math.min(P.shield,v);P.shield-=ab;v-=ab;addText(P.x,P.y-24,'보호막','#9be7ff',10);if(v<=0){P.inv=.3;return;}}
- {const ms=manaShieldPct();if(ms>0&&P.mp>=1&&v>1){const a=Math.min(Math.floor(P.mp),Math.round(v*ms));if(a>0){P.mp-=a;v-=a;}}}
+ {const ms=manaShieldPct();if(ms>0&&v>1)v=Math.max(1,v-Math.round(v*ms));}
  P.hp-=v;P.inv=.45;addText(P.x,P.y-24,'-'+v,'#ff6b6b',12);sfx('hurt');shake=.15;hurtA=Math.min(.6,.25+v/Math.max(1,P.st.hp)*2);
  if(P.hp<=0)die();
 }
@@ -2436,7 +2436,7 @@ function die(){if(P.horcrux>0&&!(map&&map.pvp)){P.horcrux=0;P.hp=Math.round(P.st
  spirits=[];if(map&&map.pvp){pvLose();return;}P.hp=0;P.dead=true;const evFree=evtLocked()||!!(map&&map.key==='clonearena')||!!P.pkDie;P.pkDie=0;P.cloneFight=0;P.cloneSpawned=0;const inBoss=inBossFight()||!!(map&&map.sealed);$('boss').classList.add('hidden');const lost=evFree?0:Math.floor(P.gold*(inBoss?.05:.1));P.gold-=lost;
  const rv=respawnTown();
  setTimeout(()=>dialog('💀','쓰러지고 말았다…\n골드 '+lost+'G를 잃고 '+rv.name+'에서 깨어납니다.'+(inBoss?'\n(보스전이라 평소의 절반만 잃었어요)':''),[{t:'다시 일어서기',f:()=>{P.dead=false;armed=-1;calc();P.hp=P.st.hp;P.mp=P.st.mp;enterMap(rv.k,rv.x,rv.y);}}]),600);}
-function respawnTown(){const k=map&&map.key;if(SPACEMAP.has(k)||(P.map&&SPACEMAP.has(P.map)))return isAdm()||P.flags.rift?{k:'abase',x:18*TS,y:21*TS,name:'외계인 우주기지'}:{k:'village',x:55*TS,y:50*TS,name:'평화의 마을'};const DES=new Set(['desert','palace','dunes','sandstorm','anubislair','clonearena']),SEA=new Set(['sea','abyss','grotto']);
+function respawnTown(){const k=map&&map.key;if((k==='krios'||k==='kbase')&&(isAdm()||P.flags.rift))return{k:'kbase',x:13*TS,y:12*TS,name:'크리오스 기지'};if(SPACEMAP.has(k)||(P.map&&SPACEMAP.has(P.map)))return isAdm()||P.flags.rift?{k:'abase',x:18*TS,y:21*TS,name:'외계인 우주기지'}:{k:'village',x:55*TS,y:50*TS,name:'평화의 마을'};const DES=new Set(['desert','palace','dunes','sandstorm','anubislair','clonearena']),SEA=new Set(['sea','abyss','grotto']);
  if(DES.has(k)||P.map&&DES.has(P.map))return{k:'desert',x:21*TS,y:20*TS,name:'오아시스 마을'};
  if(SEA.has(k)||P.map&&SEA.has(P.map))return{k:'sea',x:9*TS,y:15*TS,name:'해저마을'};
  if(k==='heaven'||k==='skygate'||k==='darksky'||k==='fallenlair'||k==='hellgate'||k==='fthrone'||P.map==='heaven'||P.map==='skygate'||P.map==='darksky'||P.map==='fallenlair'||P.map==='hellgate'||P.map==='fthrone')return P.flags.w2&&(k==='heaven'||k==='darksky'||k==='fallenlair'||k==='hellgate'||k==='fthrone'||P.map==='heaven'||P.map==='darksky'||P.map==='fallenlair'||P.map==='hellgate'||P.map==='fthrone')?{k:'heaven',x:30*TS,y:24*TS,name:'천상 마을 (빛의 샘)'}:{k:'village',x:55.5*TS,y:6.6*TS,name:'평화의 마을 (하얀 문 앞)'};
@@ -3328,7 +3328,7 @@ function update(dt){
   if(map.sealed){const[rx,ry,rw,rh]=map.bossRoom;P.x=clamp(P.x,rx*TS+9,(rx+rw)*TS-9);P.y=clamp(P.y,ry*TS+9,(ry+rh)*TS-9);}}
  // 포탈
  P.portalLock-=dt;
- if(P.portalLock<=0)for(const pt of map.portals)if(ptVis(pt)&&(pt.door?Math.abs(pt.x-P.x)<28&&Math.abs(pt.y-P.y)<26:Math.hypot(pt.x-P.x,pt.y-P.y)<(pt.look==='stairs'||pt.look==='stairsUp'?26:22))){if(lairLocked()||evtLocked()||(P.labor&&map.mine&&!getMap(pt.to).mine)||(P.cloneFight&&map.key==='clonearena')){if(gameT-(P.lockMsg||0)>2){P.lockMsg=gameT;toast(P.cloneFight&&map.key==='clonearena'?'🪞 분신을 모두 쓰러뜨리기 전에는 나갈 수 없어요!':P.labor&&map.mine?'⛓ 빚을 다 갚기 전에는 광산을 나갈 수 없어요!':evtLocked()?'🟢 거대 슬라임 이벤트 중에는 마을을 나갈 수 없어요!':'🔥 불의 결계가 출구를 막고 있다! 드래곤을 쓰러뜨려야 나갈 수 있어');}const k3=norm(P.x-pt.x,P.y-pt.y);P.x=pt.x+k3.x*26;P.y=pt.y+k3.y*26;break;}if(pt.adm&&!isAdm()){if(gameT-(P.lockMsg||0)>2){P.lockMsg=gameT;toast('공간의 틈이 아직 불안정해서 들어갈 수 없어요 (지금은 관리자만)');}const k6=norm(P.x-pt.x,P.y-pt.y);P.x=pt.x+k6.x*28;P.y=pt.y+k6.y*28;break;}if(pt.key&&!isAdm()){const k5=norm(P.x-pt.x,P.y-pt.y);P.x=pt.x+k5.x*26;P.y=pt.y+k5.y*26; // 🗝 열쇠 문: 실수로 안 쓰게 한 번 물어본다
+ if(P.portalLock<=0)for(const pt of map.portals)if(ptVis(pt)&&(pt.door?Math.abs(pt.x-P.x)<28&&Math.abs(pt.y-P.y)<26:Math.hypot(pt.x-P.x,pt.y-P.y)<(pt.look==='stairs'||pt.look==='stairsUp'?26:pt.big?34:22))){if(pt.pick){const k7=norm(P.x-pt.x,P.y-pt.y);P.x=pt.x+(k7.x||1)*40;P.y=pt.y+k7.y*40;if(!dlgState&&!$('plPick'))planetPick();break;}if(lairLocked()||evtLocked()||(P.labor&&map.mine&&!getMap(pt.to).mine)||(P.cloneFight&&map.key==='clonearena')){if(gameT-(P.lockMsg||0)>2){P.lockMsg=gameT;toast(P.cloneFight&&map.key==='clonearena'?'🪞 분신을 모두 쓰러뜨리기 전에는 나갈 수 없어요!':P.labor&&map.mine?'⛓ 빚을 다 갚기 전에는 광산을 나갈 수 없어요!':evtLocked()?'🟢 거대 슬라임 이벤트 중에는 마을을 나갈 수 없어요!':'🔥 불의 결계가 출구를 막고 있다! 드래곤을 쓰러뜨려야 나갈 수 있어');}const k3=norm(P.x-pt.x,P.y-pt.y);P.x=pt.x+k3.x*26;P.y=pt.y+k3.y*26;break;}if(pt.adm&&!isAdm()){if(gameT-(P.lockMsg||0)>2){P.lockMsg=gameT;toast('공간의 틈이 아직 불안정해서 들어갈 수 없어요 (지금은 관리자만)');}const k6=norm(P.x-pt.x,P.y-pt.y);P.x=pt.x+k6.x*28;P.y=pt.y+k6.y*28;break;}if(pt.key&&!isAdm()){const k5=norm(P.x-pt.x,P.y-pt.y);P.x=pt.x+k5.x*26;P.y=pt.y+k5.y*26; // 🗝 열쇠 문: 실수로 안 쓰게 한 번 물어본다
   if(!(P.mats[pt.key]>0)){if(gameT-(P.lockMsg||0)>2){P.lockMsg=gameT;toast('🗝 '+MATS[pt.key][0]+'가 있어야 열려요 (케르베로스 30%)');}break;}
   if(!dlgState){const mk=map.key,kk=pt.key;dialog('🗝 '+pt.label.replace(/^🗝\s*/,''),[MATS[kk][0]+' 1개를 써서 들어갈까요?\n(지금 '+P.mats[kk]+'개 · 들어갈 때마다 1개씩 사라져요)'],[{t:'들어가기',c:'gold',f:()=>{if(!map||map.key!==mk||P.dead||!(P.mats[kk]>0))return;P.mats[kk]--;toast('🗝 '+MATS[kk][0]+' 사용 · 남은 '+P.mats[kk]+'개');save(true);enterMap(pt.to,pt.tx,pt.ty);}},{t:'취소'}]);}break;}if(pt.minLv&&P.lv<pt.minLv&&!(P.flags&&P.flags.admin)){if(gameT-(P.lockMsg||0)>2){P.lockMsg=gameT;toast('⛰ Lv'+pt.minLv+'부터 들어갈 수 있어요');}const k4=norm(P.x-pt.x,P.y-pt.y);P.x=pt.x+k4.x*26;P.y=pt.y+k4.y*26;break;}enterMap(pt.to,pt.tx,pt.ty);return;}
  }
@@ -3523,6 +3523,8 @@ function updateEnemy(e,dt){
  if(e.b.ai==='titan'){titanAI(e,dt,d,sp,T);return;}
  if(e.b.ai==='orbis'){orbisAI(e,dt,d,sp,T);return;}
  if(e.b.ai==='meteor'){meteorAI(e,dt,d,sp,T);return;}
+ if(e.b.ai==='snow'){snowAI(e,dt,d,sp,T);return;}
+ if(e.b.ai==='icicle'){icicleAI(e,dt,d,sp,T);return;}
  if(e.b.ai==='imp'){impAI(e,dt,d,sp,T);return;}
  if(e.b.ai==='fangel'){fangelAI(e,dt,d,sp,T);return;}
  if(e.b.ai==='cerb'){cerbAI(e,dt,d,sp,T);return;}
@@ -5626,7 +5628,7 @@ function renderMenu(){
  const B=$('mBody');calc();const s=P.st;let h='';
  if(menuTab==='stat'){
   h=`<div style="font-size:15px;color:#ffe9a8">${P.name}</div><div>${RACES[P.race].name} ${jobName(P)} · Lv ${P.lv}</div>${P.job?`<div style="color:#ffe066;font-size:12px">⚜ ${JOBS[P.job].desc}</div>`:''}<div style="color:#b7a6d9;font-size:12px">${RACES[P.race].desc}</div><br>
-  <div class="grid2"><div>❤ 체력 ${Math.ceil(P.hp)}/${s.hp}</div><div>💧 마나 ${Math.floor(P.mp)}/${s.mp}</div><div>⚔ 물리 공격 ${fmtA(s.patk)}</div><div>🔮 마법 공격 ${fmtA(s.matk)}</div><div>🛡 방어 ${s.def}</div><div>${isHybrid()?'⚔🔮 반반 공격 '+fmtA(s.hatk):'&nbsp;'}</div><div>👟 속도 ${s.spd.toFixed(1)}</div><div>🍀 행운 ${s.luck}</div><div>체력회복 ${s.hpr.toFixed(1)}/초</div><div>마나회복 ${s.mpr.toFixed(1)}/초</div><div title="받는 피해 일부를 마나가 대신 받아요">마나 보호막 ${(manaShieldPct()*100).toFixed(1)}%</div><div>&nbsp;</div><div>경험치 ${P.exp}/${need(P.lv)}</div><div>💰 ${P.gold.toLocaleString()} G</div><div>처치 수 ${P.kills}</div><div>골드획득 +${s.gold}%</div></div>
+  <div class="grid2"><div>❤ 체력 ${Math.ceil(P.hp)}/${s.hp}</div><div>💧 마나 ${Math.floor(P.mp)}/${s.mp}</div><div>⚔ 물리 공격 ${fmtA(s.patk)}</div><div>🔮 마법 공격 ${fmtA(s.matk)}</div><div>🛡 방어 ${s.def}</div><div>${isHybrid()?'⚔🔮 반반 공격 '+fmtA(s.hatk):'&nbsp;'}</div><div>👟 속도 ${s.spd.toFixed(1)}</div><div>🍀 행운 ${s.luck}</div><div>체력회복 ${s.hpr.toFixed(1)}/초</div><div>마나회복 ${s.mpr.toFixed(1)}/초</div><div title="받는 피해가 줄어요 (마나는 안 깎여요)">마나 보호막 ${(manaShieldPct()*100).toFixed(1)}%</div><div>&nbsp;</div><div>경험치 ${P.exp}/${need(P.lv)}</div><div>💰 ${P.gold.toLocaleString()} G</div><div>처치 수 ${P.kills}</div><div>골드획득 +${s.gold}%</div></div>
   <div class="row" style="display:block;margin-top:10px"><b style="color:#ffe9a8">능력치 포인트 ${P.ap||0}</b><small>레벨업마다 3포인트 · ${kindHint()}</small><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">${[['def','🛡 방어 +1'],['patk','⚔ 물리 +1'],['matk','🔮 마법 +1']].map(a=>`<div style="display:flex;gap:4px"><button class="btn gold" data-pt="${a[0]}" ${P.ap>0?'':'disabled'}>${a[1]} (${P.pts[a[0]]})</button><button class="btn" data-pt10="${a[0]}" ${P.ap>0?'':'disabled'}>+10</button></div>`).join('')}</div></div>`;
  }else if(menuTab==='equip'){h=invHtml();
  }else if(menuTab==='skill'){
@@ -6514,9 +6516,9 @@ addEventListener('resize',()=>{if(!$('tut').classList.contains('hidden'))tutShow
 // 게임에서 오류가 나면 관리자 알림으로 보낸다 (버그 찾기용, 1분에 한 번)
 let CERR_T=0;function cerr(m){try{if(Date.now()-CERR_T<60000||!NET.sock)return;CERR_T=Date.now();NET.sock.emit('cerr',{m:String(m).slice(0,300)});}catch(e){}}
 addEventListener('error',ev=>cerr((ev.message||'error')+' @'+(ev.lineno||0)+':'+(ev.colno||0)));addEventListener('unhandledrejection',ev=>cerr('promise: '+((ev.reason&&ev.reason.message)||ev.reason)));
-const PATCH={v:'2026-12-20a',title:'패치노트 · 12월 20일',lines:['강한(쿨타임이 긴) 스킬일수록 마나를 더 써요 · 마나 보호막이 받는 피해 일부를 대신 받아요 (최대 15%)','소라 할아버지에게 지금까지의 패치노트를 물어볼 수 있어요']};
+const PATCH={v:'2026-12-20b',title:'패치노트 · 12월 20일',lines:['우주기지 행성 이동장치로 새 행성 「크리오스」(Lv325~330)에 갈 수 있어요 · 최대 레벨 340','강한 스킬일수록 마나를 더 써요 · 마나 보호막이 받는 피해를 최대 15% 줄여 줘요']};
 function patchNote(){let seen='';try{seen=localStorage.getItem('dpm_patch')||'';}catch(e){}if(seen===PATCH.v)return;try{localStorage.setItem('dpm_patch',PATCH.v);}catch(e){}setTimeout(()=>{if(!P)return;if(dlgState){setTimeout(patchNote2,4000);return;}patchNote2();},1800);}
-const PATCHLOG=[["2026-12-20a", "12월 20일", ["스킬 마나: 강한(쿨타임이 긴) 스킬일수록 마나를 더 써요", "마나 보호막: 받는 피해 일부를 마나가 대신 받아요 (최대 마나가 높을수록 최대 15%)"]], ["2026-12-18a", "12월 18일", ["경찰관 박순경에게 보석금(남은 빚의 1.5배)을 내면 강제노동 중인 사람을 풀어 줄 수 있어요", "강제노동 중에는 거래를 할 수 없어요"]], ["2026-12-15c", "12월 15일", ["마을 왼쪽 아래 결투장 · 양쪽 발판에 한 명씩 서면 3초 뒤 시작 (결투 중 체력 회복 없음)", "초보 과제 13개 추가 · 퀘스트 창에서 왼쪽 위에 띄울 퀘스트를 고를 수 있어요"]], ["2026-12-15b", "12월 15일", ["마을 왼쪽 아래에 결투장이 생겼어요 · 양쪽 발판에 한 명씩 서면 3초 뒤 시작 (결투 중 체력 회복 없음)", "초보 과제: 강화·은행·제작·요리·탈것을 한 번씩 써 보면 작은 보상"]], ["2026-12-15a", "12월 15일", ["외계 기지 대장 조르그가 매일 바뀌는 의뢰를 줘요 (처치·납품)", "돈 순위에 은행에 맡긴 돈도 함께 들어가요"]], ["2026-12-14d", "12월 14일", ["공간의 틈 너머 우주 「아우레아」가 열렸어요 (대천사 세라핌의 이야기 뒤) · 외계인 기지·탄광·합성기계", "새 보스 「심연의 눈 오르비스」(Lv320) · 최대 레벨 330"]], ["2026-12-14c", "12월 14일", ["칭호에 이모지가 다시 붙어요 · 창에서는 이모지를 뺐어요", "첫 화면 하늘 그라데이션을 부드럽게 다듬었어요"]], ["2026-12-14b", "12월 14일", ["보스전 렉 점검: 타락한 수호자·타락천사가 버벅이던 문제를 고쳤어요", "카지노에 오락실이 생겼어요 (배틀 샌드박스·PHONK TILES)"]], ["2026-12-14a", "12월 14일", ["타락한 수호자 보스전에서 화면이 버벅이던 문제를 고쳤어요", "카지노 오락실 · 공간의 틈 너머 우주"]], ["2026-12-13h", "12월 13일", ["카지노에 오락실이 생겼어요: 오락기 두 대에서 배틀 샌드박스·PHONK TILES를 플레이할 수 있어요", "타락천사를 쓰러뜨리고 대천사를 찾아가면 「공간의 틈」 너머 우주로 갈 수 있어요"]], ["2026-12-13g", "12월 13일", ["타락천사를 쓰러뜨린 뒤 대천사를 찾아가면 세상의 진실과 함께 「공간의 틈」이 열려요", "그래픽 전부 픽셀로 · 칭호 아이콘 · 탈것과 펫 동시 탑승 없앰"]], ["2026-12-13f", "12월 13일", ["그래픽을 진짜 도트 게임처럼: 스킬·빛·그림자·글자·메뉴까지 전부 픽셀로 · 캐릭터 새 그림 (걷기 동작)", "이모지를 없애고 도트 아이콘으로 바꿨어요"]], ["2026-12-13e", "12월 13일", ["그래픽을 진짜 도트 게임처럼: 스킬·빛·그림자·효과까지 전부 픽셀로 그려요 · 캐릭터 새 그림 (걷기 동작)", "글꼴·메뉴·버튼도 도트 스타일로 (둥근 모서리·흐린 빛 없앰) · 데미지 숫자·보스 등장 글자도 픽셀"]], ["2026-12-13d", "12월 13일", ["새 제목 화면 · 캐릭터 그림 개선 · 새 캐릭터는 남자/여자 선택", "첫 마을 분수 물보라·새·햇살 · 글꼴 정리 (제목·숫자 픽셀, 설명은 깔끔한 글꼴)"]], ["2026-12-13c", "12월 13일", ["새 제목 화면 · 캐릭터/몬스터 그림 개선 · 새 캐릭터는 남자/여자 선택", "첫 마을 분수 물보라·새·햇살 · 글꼴 정리 (제목·숫자 픽셀, 설명은 깔끔한 글꼴)"]], ["2026-12-13b", "12월 13일", ["타격감 강화: 치명타·처치 순간 멈칫, 맞은 몬스터가 밀려나고 쓰러져요 · 메뉴 위쪽에서 바로 이동", "보스 경험치: 보스 레벨에 혼자 잡으면 1레벨 오르게 (타락천사 제외) · 모기·메뚜기·지네·아누비스·아라크네 강화"]], ["2026-12-13a", "12월 13일", ["타격감 강화: 치명타·처치 순간 멈칫, 맞은 몬스터가 밀려나고 쓰러져요 · 메뉴 위쪽에서 바로 이동", "밸런스: 모기·메뚜기·지네·아누비스·아라크네 강화, 아라크네·골렘·타락한 수호자 경험치"]], ["2026-12-12b", "12월 12일", ["예티 강화: 체력 55만 · 공격력 680 · 방어력 70 · 레이드 보스 경험치 없음", "보스를 처음 잡으면 스토리 컷씬이 나와요"]], ["2026-12-12a", "12월 12일", ["예티 강화: 체력 65만 · 공격력 680 · 방어력 70", "보스를 처음 잡으면 스토리 컷씬이 나와요"]], ["2026-12-10b", "12월 10일", ["보스를 처음 잡으면 스토리 컷씬이 나와요", "나무·바위·집에 그림자와 입체감 · 문도 입체적으로"]], ["2026-12-10a", "12월 10일", ["나무·바위·집에 그림자와 입체감 · 문도 입체적으로", "타락천사 Lv290 · 체력·공격력 30% 낮춤 · 최대 레벨 300"]], ["2026-12-09c", "12월 9일", ["타락천사 Lv290 · 체력·공격력 30% 낮춤 · 최대 레벨 300", "상점에서 모든 재료를 팔 수 있어요 (새 재료도 자동)"]], ["2026-12-09b", "12월 9일", ["케르베로스가 30% 확률로 「심연의 열쇠」를 떨어뜨려요 — 지옥문 위쪽 문으로 「타락천사의 방」에 들어갈 수 있어요", "Lv300 타락천사 · 세라핌의 새 퀘스트 · 날개 (5%) · 최대 레벨 310"]], ["2026-12-09a", "12월 9일", ["케르베로스가 30% 확률로 「심연의 열쇠」를 떨어뜨려요 — 지옥문 위쪽 문으로 「타락천사의 방」에 들어갈 수 있어요", "Lv300 타락천사 · 대천사 세라핌의 새 퀘스트 · 천사의 날개 · 악마의 날개 (5%)"]], ["2026-12-08d", "12월 8일", ["비밀번호 칸에 보기 버튼이 생겼어요", "인벤토리·상점 등에 검색창이 생겼어요"]]];
+const PATCHLOG=[["2026-12-20b","12월 20일",["우주기지 행성 이동장치로 새 행성 「크리오스」(Lv325~330)에 갈 수 있어요 · 최대 레벨 340","강한 스킬일수록 마나를 더 써요 · 마나 보호막이 받는 피해를 최대 15% 줄여 줘요 (마나는 안 깎여요)","소라 할아버지에게 지금까지의 패치노트를 물어볼 수 있어요"]], ["2026-12-18a", "12월 18일", ["경찰관 박순경에게 보석금(남은 빚의 1.5배)을 내면 강제노동 중인 사람을 풀어 줄 수 있어요", "강제노동 중에는 거래를 할 수 없어요"]], ["2026-12-15c", "12월 15일", ["마을 왼쪽 아래 결투장 · 양쪽 발판에 한 명씩 서면 3초 뒤 시작 (결투 중 체력 회복 없음)", "초보 과제 13개 추가 · 퀘스트 창에서 왼쪽 위에 띄울 퀘스트를 고를 수 있어요"]], ["2026-12-15b", "12월 15일", ["마을 왼쪽 아래에 결투장이 생겼어요 · 양쪽 발판에 한 명씩 서면 3초 뒤 시작 (결투 중 체력 회복 없음)", "초보 과제: 강화·은행·제작·요리·탈것을 한 번씩 써 보면 작은 보상"]], ["2026-12-15a", "12월 15일", ["외계 기지 대장 조르그가 매일 바뀌는 의뢰를 줘요 (처치·납품)", "돈 순위에 은행에 맡긴 돈도 함께 들어가요"]], ["2026-12-14d", "12월 14일", ["공간의 틈 너머 우주 「아우레아」가 열렸어요 (대천사 세라핌의 이야기 뒤) · 외계인 기지·탄광·합성기계", "새 보스 「심연의 눈 오르비스」(Lv320) · 최대 레벨 330"]], ["2026-12-14c", "12월 14일", ["칭호에 이모지가 다시 붙어요 · 창에서는 이모지를 뺐어요", "첫 화면 하늘 그라데이션을 부드럽게 다듬었어요"]], ["2026-12-14b", "12월 14일", ["보스전 렉 점검: 타락한 수호자·타락천사가 버벅이던 문제를 고쳤어요", "카지노에 오락실이 생겼어요 (배틀 샌드박스·PHONK TILES)"]], ["2026-12-14a", "12월 14일", ["타락한 수호자 보스전에서 화면이 버벅이던 문제를 고쳤어요", "카지노 오락실 · 공간의 틈 너머 우주"]], ["2026-12-13h", "12월 13일", ["카지노에 오락실이 생겼어요: 오락기 두 대에서 배틀 샌드박스·PHONK TILES를 플레이할 수 있어요", "타락천사를 쓰러뜨리고 대천사를 찾아가면 「공간의 틈」 너머 우주로 갈 수 있어요"]], ["2026-12-13g", "12월 13일", ["타락천사를 쓰러뜨린 뒤 대천사를 찾아가면 세상의 진실과 함께 「공간의 틈」이 열려요", "그래픽 전부 픽셀로 · 칭호 아이콘 · 탈것과 펫 동시 탑승 없앰"]], ["2026-12-13f", "12월 13일", ["그래픽을 진짜 도트 게임처럼: 스킬·빛·그림자·글자·메뉴까지 전부 픽셀로 · 캐릭터 새 그림 (걷기 동작)", "이모지를 없애고 도트 아이콘으로 바꿨어요"]], ["2026-12-13e", "12월 13일", ["그래픽을 진짜 도트 게임처럼: 스킬·빛·그림자·효과까지 전부 픽셀로 그려요 · 캐릭터 새 그림 (걷기 동작)", "글꼴·메뉴·버튼도 도트 스타일로 (둥근 모서리·흐린 빛 없앰) · 데미지 숫자·보스 등장 글자도 픽셀"]], ["2026-12-13d", "12월 13일", ["새 제목 화면 · 캐릭터 그림 개선 · 새 캐릭터는 남자/여자 선택", "첫 마을 분수 물보라·새·햇살 · 글꼴 정리 (제목·숫자 픽셀, 설명은 깔끔한 글꼴)"]], ["2026-12-13c", "12월 13일", ["새 제목 화면 · 캐릭터/몬스터 그림 개선 · 새 캐릭터는 남자/여자 선택", "첫 마을 분수 물보라·새·햇살 · 글꼴 정리 (제목·숫자 픽셀, 설명은 깔끔한 글꼴)"]], ["2026-12-13b", "12월 13일", ["타격감 강화: 치명타·처치 순간 멈칫, 맞은 몬스터가 밀려나고 쓰러져요 · 메뉴 위쪽에서 바로 이동", "보스 경험치: 보스 레벨에 혼자 잡으면 1레벨 오르게 (타락천사 제외) · 모기·메뚜기·지네·아누비스·아라크네 강화"]], ["2026-12-13a", "12월 13일", ["타격감 강화: 치명타·처치 순간 멈칫, 맞은 몬스터가 밀려나고 쓰러져요 · 메뉴 위쪽에서 바로 이동", "밸런스: 모기·메뚜기·지네·아누비스·아라크네 강화, 아라크네·골렘·타락한 수호자 경험치"]], ["2026-12-12b", "12월 12일", ["예티 강화: 체력 55만 · 공격력 680 · 방어력 70 · 레이드 보스 경험치 없음", "보스를 처음 잡으면 스토리 컷씬이 나와요"]], ["2026-12-12a", "12월 12일", ["예티 강화: 체력 65만 · 공격력 680 · 방어력 70", "보스를 처음 잡으면 스토리 컷씬이 나와요"]], ["2026-12-10b", "12월 10일", ["보스를 처음 잡으면 스토리 컷씬이 나와요", "나무·바위·집에 그림자와 입체감 · 문도 입체적으로"]], ["2026-12-10a", "12월 10일", ["나무·바위·집에 그림자와 입체감 · 문도 입체적으로", "타락천사 Lv290 · 체력·공격력 30% 낮춤 · 최대 레벨 300"]], ["2026-12-09c", "12월 9일", ["타락천사 Lv290 · 체력·공격력 30% 낮춤 · 최대 레벨 300", "상점에서 모든 재료를 팔 수 있어요 (새 재료도 자동)"]], ["2026-12-09b", "12월 9일", ["케르베로스가 30% 확률로 「심연의 열쇠」를 떨어뜨려요 — 지옥문 위쪽 문으로 「타락천사의 방」에 들어갈 수 있어요", "Lv300 타락천사 · 세라핌의 새 퀘스트 · 날개 (5%) · 최대 레벨 310"]], ["2026-12-09a", "12월 9일", ["케르베로스가 30% 확률로 「심연의 열쇠」를 떨어뜨려요 — 지옥문 위쪽 문으로 「타락천사의 방」에 들어갈 수 있어요", "Lv300 타락천사 · 대천사 세라핌의 새 퀘스트 · 천사의 날개 · 악마의 날개 (5%)"]], ["2026-12-08d", "12월 8일", ["비밀번호 칸에 보기 버튼이 생겼어요", "인벤토리·상점 등에 검색창이 생겼어요"]]];
 function patchLog(n){const pg=(k)=>{const A=PATCHLOG.slice(k*5,k*5+5);if(!A.length)return;dialog(n?n.name:'패치노트',['지금까지의 패치노트예요 ('+(k*5+1)+'~'+(k*5+A.length)+' / '+PATCHLOG.length+')\n\n'+A.map(x=>'['+x[1]+']\n'+x[2].map(l=>'· '+l).join('\n')).join('\n\n')],[...(k*5+5<PATCHLOG.length?[{t:'더 예전 패치노트',f:()=>pg(k+1)}]:[]),...(k>0?[{t:'최근 쪽으로',f:()=>pg(k-1)}]:[]),{t:'닫기'}]);};pg(0);}
 function patchNote2(){if(!P||dlgState)return;dialog(PATCH.title,[PATCH.lines]);}
 function startGame(isNew){
@@ -6819,7 +6821,7 @@ function drawRift(pt){const x=Math.round(pt.x),y=Math.round(pt.y),t=gameT,Q=rift
  label(pt.label,x,y-108,'#d1b3ff');}
 // ===== 우주: 아우레아 (공간의 틈 너머) =====
 // 틈 → 아우레아 지표 → 외계인 우주기지(외계인 NPC · 귀환권 · 합성기계) → 외계인 탄광(초록 광석)
-const SPACEMAP=new Set(['aurea','abase','amine','cosmos','krios']);const ADMPLANET=new Set(['krios']); // 아직 관리자만
+const SPACEMAP=new Set(['aurea','abase','amine','cosmos','krios','kbase']);const ADMPLANET=new Set([]);
 // 포탈이 보이고 들어갈 수 있는지: 이야기 조건(need)을 채웠거나, 관리자 전용 문이면 관리자는 항상
 const ptVis=pt=>!pt.need||!!P.flags[pt.need]||!!(pt.adm&&isAdm());
 const AUR=['#d9a441','#d49c3a','#dfab4a','#cf9634'];
@@ -6853,10 +6855,10 @@ function makeKrios(){const w=84,h=46,t=grid(w,h,'~'),R=mulberry(4417);
  for(const[cx,cy]of spires)for(let y=cy-1;y<=cy;y++)for(let x=cx-1;x<=cx+1;x++)t[y][x]='X';
  for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(t[y][x]==='.'&&R()<.02&&!(x>=4&&x<=14&&y>=19&&y<=26)&&!spires.some(c=>Math.hypot(x-c[0],y-c[1])<3))t[y][x]='r';
  return{name:'빙결 행성 크리오스',key:'krios',w,h,t,space:'krios',tier:6,spires,
-  portals:[{look:'tele',x:8*TS,y:22.6*TS,to:'abase',tx:10*TS,ty:13.6*TS,label:'우주기지로'}],
+  portals:[{look:'sdoor',x:7*TS,y:21.4*TS,to:'kbase',tx:13*TS,ty:15.6*TS,label:'크리오스 기지로'}],
   npcs:[],labels:[{x:22*TS,y:9*TS,t:'서리 정령의 들판 (Lv325)'},{x:62*TS,y:24.6*TS,t:'수정 골렘의 언덕 (Lv330)'}],
   spawns:[{type:'frostwisp',zone:[14,6,40,20],max:7,pack:2},{type:'frostwisp',zone:[16,26,38,40],max:5,pack:2},{type:'cgolem',zone:[50,8,76,38],max:7,pack:2}],
-  start:{x:10*TS,y:23*TS}};}
+  start:{x:9*TS,y:23*TS}};}
 function krTile(m,P,ch,x,y,X,Y,R,at){
  if(ch==='l'){P(X,Y,TS,TS,(x+y)%2?'#7fb6d6':'#7ab1d2');if(R()<.3)P(X+(R()*20|0),Y+(R()*28|0),10,1,'#b9e3f7');if(R()<.12)P(X+(R()*26|0),Y+(R()*26|0),5,1,'#ffffff');if(at(x,y-1)!=='l')P(X,Y,TS,3,'#a9d8ee');return;}
  P(X,Y,TS,TS,(x*3+y*5)%4?'#dcecf5':'#d6e8f2');for(let i=0;i<4;i++)P(X+(R()*30|0),Y+(R()*31|0),2,1,R()<.5?'#c4dceb':'#eef7fb');if(R()<.05)P(X+(R()*28|0),Y+(R()*28|0),2,2,'#80d8ff');
@@ -6870,26 +6872,43 @@ function krPaint(m,g){for(const[cx,cy]of m.spires){const X=(cx+.5)*TS,Y=(cy+1)*T
   for(const[ox,hh,ww]of sp){g.fillStyle='#4fc3f7';g.beginPath();g.moveTo(X+ox-ww,Y);g.lineTo(X+ox,Y-hh);g.lineTo(X+ox+ww,Y);g.closePath();g.fill();
    g.fillStyle='#b3e5fc';g.beginPath();g.moveTo(X+ox-ww*.2,Y);g.lineTo(X+ox,Y-hh);g.lineTo(X+ox+ww*.55,Y);g.closePath();g.fill();
    g.fillStyle='#0288d1';g.fillRect(Math.round(X+ox-ww),Y-3,ww*2,3);}}}
-function drawTele(pt){const X=Math.round(pt.x),Y=Math.round(pt.y),t=gameT;
+function drawTele(pt){if(pt.big){ctx.save();ctx.translate(Math.round(pt.x),Math.round(pt.y));ctx.scale(1.7,1.7);drawTele({x:0,y:0});ctx.restore();return;}const X=Math.round(pt.x),Y=Math.round(pt.y),t=gameT;
  px(X-24,Y-8,48,16,'#263238');px(X-22,Y-6,44,12,'#37474f');px(X-18,Y-4,36,8,'#00bcd4');px(X-14,Y-3,28,6,'#84ffff');
  for(const s of[-1,1]){px(X+s*24-3,Y-44,6,40,'#455a64');px(X+s*24-2,Y-44,2,40,'#78909c');px(X+s*24-4,Y-48,8,6,'#00e5ff');}
  const a=.35+.2*Math.sin(t*5);ctx.globalAlpha=a;px(X-16,Y-40,32,36,'#84ffff');ctx.globalAlpha=1;
  for(let i=0;i<4;i++){const k=((t*.9+i/4)%1),yy=Y-4-k*38;px(X-14+((i*9)%28),yy,2,4,'#e0f7fa');}}
-function drawFrostWisp(e,x,y,t,C,hit){const X=Math.round(x),Y=Math.round(y+Math.sin(t*3+e.id)*3);
- ctx.globalAlpha=.25;px(X-14,Y-30,28,26,'#80d8ff');ctx.globalAlpha=1;
- px(X-8,Y-28,16,18,C('#e1f5fe'));px(X-10,Y-24,20,10,C('#b3e5fc'));px(X-6,Y-32,12,5,C('#ffffff'));px(X-6,Y-10,4,6,C('#81d4fa'));px(X+2,Y-10,4,6,C('#81d4fa'));px(X-2,Y-8,4,8,C('#4fc3f7'));
- px(X-5,Y-23,3,3,'#01579b');px(X+2,Y-23,3,3,'#01579b');
+function drawFrostWisp(e,x,y,t,C,hit){const X=Math.round(x),Y=Math.round(y+Math.sin(t*3+(e.x%7))*3);
+ ctx.globalAlpha=.3;ctx.fillStyle='#01579b';ctx.beginPath();ctx.ellipse(X,Y+2,11,4,0,0,7);ctx.fill();ctx.globalAlpha=1;
+ px(X-10,Y-30,20,22,'#0d47a1');px(X-12,Y-26,24,14,'#0d47a1');
+ px(X-8,Y-28,16,18,C('#29b6f6'));px(X-10,Y-24,20,10,C('#4fc3f7'));px(X-6,Y-32,12,5,C('#81d4fa'));px(X-6,Y-27,5,4,C('#e1f5fe'));px(X-6,Y-10,4,6,C('#0288d1'));px(X+2,Y-10,4,6,C('#0288d1'));px(X-2,Y-8,4,8,C('#01579b'));
+ px(X-5,Y-23,3,3,'#ffffff');px(X+2,Y-23,3,3,'#ffffff');px(X-4,Y-22,1,1,'#01579b');px(X+3,Y-22,1,1,'#01579b');
  if(Math.random()<.15)parts.push({x:X+rnd(-10,10),y:Y-rnd(6,30),vx:rnd(-6,6),vy:rnd(10,24),life:.7,color:'#e1f5fe',s:2});}
 function drawCGolem(e,x,y,t,C,hit){const X=Math.round(x),Y=Math.round(y),st=Math.sin(t*5)>0?1:0;
  px(X-14,Y-8+st,9,8,C('#546e7a'));px(X+5,Y-8-st,9,8,C('#546e7a'));
  px(X-17,Y-36,34,30,C('#78909c'));px(X-15,Y-40,30,6,C('#90a4ae'));px(X-23,Y-32,7,18,C('#607d8b'));px(X+16,Y-32,7,18,C('#607d8b'));
  px(X-12,Y-48,8,12,C('#4fc3f7'));px(X-10,Y-52,4,6,C('#b3e5fc'));px(X+4,Y-46,7,10,C('#29b6f6'));px(X+6,Y-50,3,5,C('#b3e5fc'));px(X-3,Y-44,5,8,C('#81d4fa'));
  const ec=hit?'#ffffff':'#00e5ff';px(X-8,Y-30,5,3,ec);px(X+3,Y-30,5,3,ec);px(X-6,Y-20,12,3,C('#455a64'));}
+function makeKBase(){const w=26,h=18,t=grid(w,h,'#');rect(t,2,3,22,12,'.');rect(t,12,15,2,3,'.');
+ return{name:'크리오스 기지',key:'kbase',w,h,t,space:'base',safe:1,tier:6,
+  portals:[{look:'sdoor',x:13*TS,y:16.4*TS,to:'krios',tx:9*TS,ty:23.4*TS,label:'크리오스 지표로'},{look:'tele',big:1,pick:1,x:3.6*TS,y:8*TS,to:'kbase',label:'행성 이동장치'}],
+  npcs:[{type:'sdeco',d:'screen',x:13*TS,y:3*TS},{type:'sdeco',d:'tank',x:22.4*TS,y:6*TS},{type:'sdeco',d:'console',x:8*TS,y:3.6*TS},{type:'sdeco',d:'console',x:18*TS,y:3.6*TS},{type:'sdeco',d:'crate',x:20*TS,y:12*TS},{type:'sdeco',d:'crate',x:21.2*TS,y:12.6*TS},
+   {type:'alien',role:'guard',x:10.5*TS,y:13.4*TS,name:'경비 키키',color:'#37474f',glow:'#40c4ff',skin:'#80deea'},{type:'alien',role:'guard2',x:15.5*TS,y:13.4*TS,name:'경비 코코',color:'#37474f',glow:'#40c4ff',skin:'#80deea'}],
+  labels:[{x:3.6*TS,y:4.2*TS,t:'행성 이동장치'}],spawns:[],start:{x:13*TS,y:12*TS}};}
+// ----- 행성 이동장치: 행성을 고르면 그 행성의 기지로 간다 -----
+const PLANETS=[{k:'abase',nm:'아우레아',lv:'Lv290 ~ 320',d:'황금 모래의 행성 · 칩 벌레, 운석 덩어리, 심연의 눈',c:['#d9a441','#a87424','#f2c46a'],x:18*TS,y:21*TS},
+ {k:'kbase',nm:'크리오스',lv:'Lv325 ~ 330',d:'얼음과 수정의 행성 · 서리 정령, 수정 골렘',c:['#d6e8f2','#4fc3f7','#ffffff'],x:13*TS,y:12*TS}];
+function planetPick(){paused=true;const W=document.createElement('div');W.id='plPick';W.style.cssText='position:fixed;inset:0;z-index:60;background:rgba(5,3,18,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-family:Galmuri11,monospace;color:#e8e0ff';
+ W.innerHTML='<div style="font-size:18px;color:#84ffff">행성 이동장치</div><div style="font-size:12px;color:#b7a6d9;margin-bottom:4px">갈 행성을 누르면 그 행성의 기지로 이동해요</div>'+PLANETS.map((p,i)=>`<div data-pl="${i}" style="display:flex;gap:12px;align-items:center;width:min(330px,88vw);padding:10px;border:2px solid ${map.key===p.k?'#ffd740':'#4dd0e1'};background:#141030;box-shadow:3px 3px 0 #000;cursor:pointer"><canvas width="64" height="64" style="position:static;display:block;flex:none;width:64px;height:64px;image-rendering:pixelated;inset:auto"></canvas><div><div style="font-size:15px;color:#ffe9a8">${p.nm} <span style="font-size:12px;color:#84ffff">${p.lv}</span></div><div style="font-size:11px;color:#b7a6d9;margin-top:4px">${p.d}</div>${map.key===p.k?'<div style="font-size:11px;color:#ffd740;margin-top:2px">지금 여기 있어요</div>':''}</div></div>`).join('')+'<button class="btn" id="plX" style="margin-top:6px">닫기</button>';
+ document.body.appendChild(W);const close=()=>{W.remove();paused=false;};
+ W.querySelectorAll('canvas').forEach((cv,i)=>{const g=cv.getContext('2d'),c=PLANETS[i].c,R=mulberry(i*77+5);g.imageSmoothingEnabled=false;for(let y=0;y<64;y++)for(let x=0;x<64;x++){const dx=x-32+.5,dy=y-32+.5,r=Math.hypot(dx,dy);if(r>26)continue;let col=c[0];const n=Math.sin(x*.35+i)*Math.cos(y*.3)+R()*.6;if(n>.75)col=c[1];else if(n<-.6)col=c[2];if(dx+dy>14)col=shade(col,-.35);else if(dx+dy<-22)col=shade(col,.25);g.fillStyle=col;g.fillRect(x,y,1,1);}
+  g.fillStyle='rgba(132,255,255,.25)';for(let a=0;a<64;a++){const t2=a/64*Math.PI*2;g.fillRect(Math.round(32+Math.cos(t2)*29),Math.round(32+Math.sin(t2)*29),1,1);}});
+ W.querySelectorAll('[data-pl]').forEach(el=>el.onclick=()=>{const p=PLANETS[+el.dataset.pl];close();if(map.key===p.k){toast('이미 '+p.nm+' 기지예요');return;}puff(P.x,P.y,'#84ffff');sfx('lvl');enterMap(p.k,p.x,p.y);P.portalLock=1.5;toast(p.nm+' 기지에 도착했어요');});
+ $('plX').onclick=close;}
 function makeABase(){const w=36,h=26,t=grid(w,h,'#');
  rect(t,2,3,32,20,'.');rect(t,17,23,2,3,'.');rect(t,34,17,2,2,'.');
  for(let y=6;y<=7;y++)for(let x=28;x<=30;x++)t[y][x]='X'; // 합성기계
  return{name:'외계인 우주기지',key:'abase',w,h,t,space:'base',safe:1,tier:6,
-  portals:[{look:'sdoor',x:18*TS,y:24.4*TS,to:'aurea',tx:32.5*TS,ty:12.8*TS,label:'아우레아 지표로'},{look:'sdoor',x:34.8*TS,y:18.4*TS,to:'amine',tx:4*TS,ty:16.5*TS,label:'외계인 탄광'},{look:'tele',adm:1,x:10*TS,y:12*TS,to:'krios',tx:10*TS,ty:22.6*TS,label:'행성 이동장치'}],
+  portals:[{look:'sdoor',x:18*TS,y:24.4*TS,to:'aurea',tx:32.5*TS,ty:12.8*TS,label:'아우레아 지표로'},{look:'sdoor',x:34.8*TS,y:18.4*TS,to:'amine',tx:4*TS,ty:16.5*TS,label:'외계인 탄광'},{look:'tele',big:1,pick:1,x:3.6*TS,y:12*TS,to:'abase',label:'행성 이동장치'}],
   npcs:[
    {type:'sdeco',d:'screen',x:18*TS,y:3*TS},
    {type:'alien',role:'boss',x:18*TS,y:6.6*TS,name:'기지 대장 조르그',color:'#4a148c',glow:'#e040fb',skin:'#7cd657',big:1},
@@ -6902,7 +6921,7 @@ function makeABase(){const w=36,h=26,t=grid(w,h,'#');
    {type:'sdeco',d:'console',x:11*TS,y:3.6*TS},{type:'sdeco',d:'console',x:25*TS,y:3.6*TS},
    {type:'sdeco',d:'crate',x:24*TS,y:16*TS},{type:'sdeco',d:'crate',x:25.2*TS,y:16.6*TS},{type:'sdeco',d:'crate',x:10*TS,y:17*TS},
    {x:4.6*TS,y:22.3*TS,name:'배틀 샌드박스',type:'arcade',url:'https://skmoon8603-cloud.github.io/Simulation/',c1:'#1565c0',c2:'#64b5f6'},{x:7.4*TS,y:22.3*TS,name:'PHONK TILES',type:'arcade',url:'https://skmoon8603-cloud.github.io/aaaaa/',c1:'#6a1b9a',c2:'#ff4081'}],
-  labels:[{x:6*TS,y:7.6*TS,t:'외계 물품점'},{x:31*TS,y:16.4*TS,t:'탄광 →'}],spawns:[],start:{x:18*TS,y:21.5*TS}};}
+  labels:[{x:6*TS,y:7.6*TS,t:'외계 물품점'},{x:3.6*TS,y:8.2*TS,t:'행성 이동장치'},{x:31*TS,y:16.4*TS,t:'탄광 →'}],spawns:[],start:{x:18*TS,y:21.5*TS}};}
 function makeAMine(){const w=44,h=32,t=grid(w,h,'#'),R=mulberry(9393);
  for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const dx=(x-24)/19.5,dy=(y-16)/13.5,n=Math.sin(x*.8)*.07+Math.cos(y*.9)*.07+R()*.05;if(dx*dx+dy*dy<1-n)t[y][x]='.';}
  rect(t,1,15,6,3,'.');for(let i=0;i<9;i++){const cx=10+Math.floor(R()*30),cy=5+Math.floor(R()*21),sz=1+Math.floor(R()*2);rect(t,cx,cy,sz,sz,'#');}
@@ -7069,7 +7088,15 @@ function drawMeteorMob(e,x,y,t,C,hit){const X=Math.round(x),Y=Math.round(y);
  if(Math.random()<.12)parts.push({x:X+rnd(-12,12),y:Y-rnd(10,34),vx:rnd(-8,8),vy:-rnd(20,40),life:.6,color:'#ffab00',s:2});}
 // ----- 하늘에서 떨어지는 운석 (운석 덩어리 · 심연의 눈) -----
 const METEORS=[],HOLES=[];
-function dropMeteor(x,y,dl,dmg,big,v){v=v||1;METEORS.push({x,y,t:-dl*v,v,dmg,r:big?58:44});bfx({k:'warn',x,y,r:big?58:44,life:dl+1/v,max:dl+1/v,color:'#ff6d00'});}
+function dropMeteor(x,y,dl,dmg,big,v,ic){v=v||1;METEORS.push({x,y,t:-dl*v,v,dmg,r:big?58:44,ic});bfx({k:'warn',x,y,r:big?58:44,life:dl+1/v,max:dl+1/v,color:ic?'#40c4ff':'#ff6d00'});}
+function snowAI(e,dt,d,sp,T){ // 서리 정령: 거리를 두고 눈덩이를 던진다
+ if(!e.aggroed||!T)return;const n=norm(T.x-e.x,T.y-e.y);e.face=n.x<0?-1:1;e.sc=(e.sc==null?.8:e.sc)-dt;
+ if(d>260)moveEnt(e,n.x*sp,n.y*sp);else if(d<150)moveEnt(e,-n.x*sp*.7,-n.y*sp*.7);else moveEnt(e,-n.y*sp*.4*(e.id%2?1:-1),n.x*sp*.4*(e.id%2?1:-1));
+ if(e.sc<=0&&d<420){e.sc=1.5+Math.random()*.6;eShot({x:e.x,y:e.y-20,vx:n.x*330,vy:n.y*330,r:9,life:1.6,dmg:e.atk,color:'#4fc3f7'});}}
+function icicleAI(e,dt,d,sp,T){ // 수정 골렘: 하늘에서 고드름을 떨어뜨린다
+ if(!e.aggroed||!T)return;e.mr=(e.mr==null?1.4:e.mr)-dt;const n=norm(T.x-e.x,T.y-e.y);e.face=n.x<0?-1:1;
+ if(d>140)moveEnt(e,n.x*sp,n.y*sp);else if(d<e.r+18&&e.acd<=0){e.acd=1.5;hitTarget(T,e.atk);}
+ if(e.mr<=0&&d<340){e.mr=3+Math.random()*.8;for(let i=0;i<4;i++)dropMeteor(T.x+(i?rnd(-90,90):0),T.y+(i?rnd(-70,70):0),i*.2,e.atk*1.3,0,1.2,1);}}
 function meteorAI(e,dt,d,sp,T){ // 운석 덩어리: 가까이 가면 하늘에서 운석을 떨어뜨린다
  if(!e.aggroed||!T)return;e.mr=(e.mr==null?1.2:e.mr)-dt;const n=norm(T.x-e.x,T.y-e.y);e.face=n.x<0?-1:1;
  if(d>150)moveEnt(e,n.x*sp,n.y*sp);else if(d<e.r+16&&e.acd<=0){e.acd=1.4;hitTarget(T,e.atk);}
@@ -7098,7 +7125,7 @@ function orbisAI(e,dt,d,sp,T){bossBar(e);
  else{const cnt=enemies.filter(s=>s.summon&&!s.dead).length;if(cnt<8){for(let i=0;i<3;i++){let sx=e.x,sy=e.y+60;for(let q=0;q<10;q++){const ax=e.x+rnd(-160,160),ay=e.y+rnd(-120,140);if(!blocked(ax,ay,12)&&inArena(ax,ay,TS)){sx=ax;sy=ay;break;}}const s2=spawnEnemy('chipbug',sx,sy);s2.summon=1;s2.aggroed=true;puff(sx,sy,'#e040fb');}bTalk(e,'…와라.','#e040fb',13);}e.pt=1.4;}}
 function spaceTick(dt){if(!map)return;
  // 운석: 땅에 닿으면 터진다
- for(let i=METEORS.length-1;i>=0;i--){const m=METEORS[i];m.t+=dt*(m.v||1);if(m.t>=1){explodeFx(m.x,m.y,m.r,'#ff6d00');shake=Math.max(shake,.15);for(const q of allTargets())if(Math.hypot(q.x-m.x,q.y-m.y)<m.r+6)hitTarget(q,m.dmg);METEORS.splice(i,1);}}
+ for(let i=METEORS.length-1;i>=0;i--){const m=METEORS[i];m.t+=dt*(m.v||1);if(m.t>=1){explodeFx(m.x,m.y,m.r,m.ic?'#80d8ff':'#ff6d00');shake=Math.max(shake,.15);for(const q of allTargets())if(Math.hypot(q.x-m.x,q.y-m.y)<m.r+6)hitTarget(q,m.dmg);METEORS.splice(i,1);}}
  // 블랙홀: 가까이 있으면 빨려 들어가고, 한가운데는 아프다
  for(let i=HOLES.length-1;i>=0;i--){const h=HOLES[i];h.t+=dt;if(h.t>h.life){HOLES.splice(i,1);continue;}if(h.t<.6||P.dead||!h.own)continue;
   const dx=h.x-P.x,dy=h.y-P.y,dd=Math.hypot(dx,dy)||1;if(dd<380&&dd>8){const f=h.pull*dt*(1.2-dd/380),nx=P.x+dx/dd*f,ny=P.y+dy/dd*f;if(!blocked(nx,ny,9)){P.x=nx;P.y=ny;}}
@@ -7119,7 +7146,8 @@ function drawSpaceFx(){
   for(let i=0;i<8;i++){const a=gameT*(3+i*.2)+i*.8,r=R*(1.6-((gameT*.8+i*.13)%1)),sx=X+Math.cos(a)*r,sy=Y+Math.sin(a)*r*.5;px(Math.round(sx),Math.round(sy),3,2,i%2?'#e040fb':'#b388ff');}
   for(const r of holeRocks(h)){const rx=Math.round(r.x),ry=Math.round(r.y)-8;px(rx-7,ry-6,14,12,'#2a1f3d');px(rx-6,ry-5,9,6,'#5d4a7a');px(rx+1,ry+1,4,3,'#ff6d00');}
   ctx.globalAlpha=1;}
- for(const m of METEORS){if(m.t<0)continue;const k=m.t,X=Math.round(m.x+160*(1-k)),Y=Math.round(m.y-460*(1-k)),s=m.r>50?14:10;
+ for(const m of METEORS){if(m.t<0)continue;if(m.ic){const k=m.t,X=Math.round(m.x),Y=Math.round(m.y-480*(1-k));px(X-5,Y-34,10,10,'#e1f5fe');px(X-4,Y-24,8,10,'#b3e5fc');px(X-3,Y-14,6,8,'#81d4fa');px(X-1,Y-6,3,6,'#4fc3f7');px(X-5,Y-34,3,22,'#ffffff');
+  ctx.globalAlpha=.2+k*.3;ctx.fillStyle='#01579b';ctx.beginPath();ctx.ellipse(m.x,m.y,m.r*.4*k+4,m.r*.18*k+2,0,0,7);ctx.fill();ctx.globalAlpha=1;continue;}const k=m.t,X=Math.round(m.x+160*(1-k)),Y=Math.round(m.y-460*(1-k)),s=m.r>50?14:10;
   px(X-s/2-2,Y-s/2-2,s+4,s+4,'#3e2723');px(X-s/2,Y-s/2,s,s,'#6d4c41');px(X-s/2,Y-s/2,s/2,s/2,'#8d6e63');px(X+1,Y+1,s/2-1,s/2-1,'#ffab00');
   for(let i=1;i<5;i++){const tx=X+i*7,ty=Y-i*20;px(tx-2,ty-2,Math.max(2,6-i),Math.max(2,6-i),i<2?'#ffd54f':i<3?'#ff6d00':'#bf360c');}
   ctx.globalAlpha=.2+k*.3;ctx.fillStyle='#000';ctx.beginPath();ctx.ellipse(m.x,m.y,m.r*.4*k+4,m.r*.18*k+2,0,0,7);ctx.fill();ctx.globalAlpha=1;}
