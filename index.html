@@ -2371,8 +2371,8 @@ function rewardKill(i){
  if(b.evt){if(isHost())EVT.last.push({x:i.x,y:i.y});return;}
  if(P.dead&&b.boss&&!i.ok){questKill(i,b);return;}
  if(P.dead||(!b.boss&&Math.hypot(i.x-P.x,i.y-P.y)>800))return;
- if(b.boss&&!i.ok){bdSend(true);const id=i.id,mk=map.key;setTimeout(()=>{if(!map||map.key!==mk||!P)return;const tot=BD.id===id?[...BD.m.values()].reduce((a,c)=>a+c,0):0,mine=BD.id===id?BD.m.get(bdMe())||0:0;const sh=tot>0?mine/tot:1;bdReset(null);
-  if(sh<.05){if(mine>0)questKill(i,b);log(`👑 보스 기여도 ${Math.round(sh*1000)/10}% — 5%가 안 돼서 보상을 못 받았어요`);toast(`👑 기여도 ${Math.round(sh*1000)/10}% · 5% 미만이라 보상 없음`);return;}
+ if(b.boss&&!i.ok){bdSend(true);const id=i.id,mk=map.key;setTimeout(()=>{if(!map||map.key!==mk||!P)return;const tot=BD.id===id?[...BD.m.values()].reduce((a,c)=>a+c,0):0,mine=BD.id===id?BD.m.get(bdMe())||0:0;const sh=tot>0?mine/tot:0;bdReset(null);
+  if(sh<.05){log(`👑 보스 기여도 ${Math.round(sh*1000)/10}% — 5%가 안 돼서 보상을 못 받았어요`);toast(`👑 기여도 ${Math.round(sh*1000)/10}% · 5% 미만이라 보상 없음`);return;}
   rewardKill(Object.assign({},i,{ok:1,sh}));},1300);return;}
  P.kills++;P.kc[i.t]=(P.kc[i.t]||0)+1;if(b.boss)mqCheck();if(!i.mirrorOnly){gqAdd('kill');if(b.boss)gqAdd('boss');}
  if((i.t==='tiger'||i.t==='raidboss')&&map&&map.raid)raidRankPost(i.t);
