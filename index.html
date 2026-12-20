@@ -881,7 +881,7 @@ gslime0:{name:'거대 슬라임',hp:422400,atk:1,def:20,spd:.7,r:96,exp:0,gold:[
  chipbug:{name:'칩 벌레',hp:90000,atk:700,def:120,spd:2.2,r:13,exp:20000,gold:[5000,6500],aggro:360},
  ameteor:{name:'운석 덩어리',hp:230000,atk:1150,def:190,spd:1.1,r:18,exp:35000,gold:[10000,13000],aggro:320,ai:'meteor'},
  orbis:{name:'심연의 눈 오르비스',hp:16000000,atk:3400,def:290,spd:1.4,r:56,exp:305746,split:1,gold:[1300000,1300000],aggro:560,boss:1,noCC:1,ai:'orbis'},
- fallen:{name:'타락천사',hp:28000000,atk:2240,def:200,spd:2.6,r:34,exp:2250000,split:1,gold:[500000,500000],aggro:900,boss:1,noCC:1,ai:'fallen',phases:3}
+ fallen:{name:'타락천사',hp:28000000,atk:2240,def:200,spd:2.6,r:34,exp:2250000,xpBig:1,split:1,gold:[500000,500000],aggro:900,boss:1,noCC:1,ai:'fallen',phases:3}
 };
 const ELV={frostwisp:325,cgolem:330,chipbug:290,ameteor:310,orbis:320,cerb:250,imp:210,fangel:230,titan:200,fallen:290,raidboss:200,tiger:200,mosq:170,hopper:175,spider:190,spiderling:185,snowman:150,yeti:160,gslime0:150,gslime1:150,gslime2:150,gslime3:150,gslime4:150,gslime5:150,gslime6:150,firespirit:58,firelizard:62,lavacrab:66,golem:72,dragon:80,slime:1,wolf:3,goblin:5,skeleton:8,darkmage:9,lich:12,orc:13,direwolf:14,wraith:16,marlin:28,crab:35,leviathan:42,scorpion:100,centipede:110,mummy:120,anubis:130};for(const k in ELV)ENEMIES[k].lv=ELV[k];
 const ATK_MUL=1.4; // 몬스터 공격력 전체 배율
