@@ -2612,7 +2612,8 @@ for(const k in CROPS){const c=CROPS[k];MATS[k]=[c.n,'🌱',`밭에서 기른 ${c
 ].forEach(([id,n,d,need,g,f])=>{CONS[id]=[n,d,0,'🍽'];COOK.push([id,need,g]);FOOD[id]=f;});
 const fmtS=s=>{s=Math.max(0,Math.ceil(s));return s>=3600?Math.floor(s/3600)+'시간'+(s%3600>=60?' '+Math.floor(s%3600/60)+'분':''):s>=60?Math.floor(s/60)+'분'+(s%60?' '+s%60+'초':''):s+'초';};
 const homeKeyOf=nm=>{let h=7;for(const ch of String(nm||'me'))h=(h*31+ch.charCodeAt(0))>>>0;return 'hm'+h.toString(36).padStart(7,'0');};const homeKey=()=>homeKeyOf(P&&P.name); // 집 안은 사람마다 따로 · 2층은 끝에 u
-const LAND_MAX=60;const landPrice=()=>Math.round(10000*Math.pow(1.5,P.land|0)); // 첫 땅 1만, 살 때마다 1.5배
+const LAND_MAX=60;const landTotal=L=>20000*(Math.pow(1.5,L)-1); // 산 땅값 합계 (1억 넘으면 압수 · 관리자 제외)
+const landPrice=()=>Math.round(10000*Math.pow(1.5,P.land|0)); // 첫 땅 1만, 살 때마다 1.5배
 const plotPos=i=>plotPosOf(P.home,i);
 function plotPosOf(h,i){const H=HOUSES[h.t];return{x:h.x+H.w/2+30+(i%6)*TS+TS/2,y:h.y-2*TS+Math.floor(i/6)*TS+TS/2};}
 function cropRaw(f){return (Date.now()-f.t)/(CROPS[f.c].g*1000)*(f.am!=null?f.am:farmMul());}
@@ -2638,20 +2639,21 @@ function homeDrop(){for(const k in MAPS)if(k.startsWith('hm'))delete MAPS[k];}
 function homeClaim(h){const H=HOUSES.grand;return{x0:h.x-H.w/2-16,x1:h.x+H.w/2+30+6*TS+16,y0:h.y-H.h-16,y1:h.y+9*TS};} // 어떤 집이든 대저택+밭 60평 자리를 차지한다 → 언제든 집을 바꿔도 겹치지 않는다
 function homeClash(h){const a=homeClaim(h);for(const o of HOMES.list){const b=homeClaim(o);if(a.x0<b.x1&&b.x0<a.x1&&a.y0<b.y1&&b.y0<a.y1)return o;}return null;}
 async function homeClaimSrv(spot){if(!NET.token||!NET.srv)return homeClash(spot)?{err:'clash',n:homeClash(spot).n}:{ok:1};
- try{const r=await netApi('/api/rpg/home/claim',{x:spot.x,y:spot.y,n:P.name});if(r.ok&&r.j&&r.j.ok)return{ok:1};if(r.status===409)return{err:'clash',n:r.j&&r.j.n};if(r.status===404)return{err:'old'};return{err:'net'};}catch(e){return{err:'net'};}}
+ try{const r=await netApi('/api/rpg/home/claim',{x:spot.x,y:spot.y,n:P.name});if(r.ok&&r.j&&r.j.ok)return{ok:1};if(r.status===409)return{err:r.j&&r.j.error==='one'?'one':'clash',n:r.j&&r.j.n};if(r.status===404)return{err:'old'};return{err:'net'};}catch(e){return{err:'net'};}}
 function homeInstall(t,move){if(!map||map.key!=='plain'){toast('🌾 끝없는 평야에서만 집을 세울 수 있어요');return;}if(!P.homes[t]||(!move&&P.home))return;const tx=P.x/TS,ty=P.y/TS;if(tx<200||tx>2780||ty<200||ty>2780){toast('너무 멀리 왔어요. 조금 더 안쪽에 세워 주세요');return;}
  if(Math.hypot(P.x-map.start.x,P.y-map.start.y)<300){toast('🚧 입구 근처는 길이라 못 지어요. 조금 떨어져서 세워 주세요');return;}
  const spot={t,x:Math.round(P.x),y:Math.round(P.y-40)};
  (async()=>{await homesLoad();const o=homeClash(spot);if(o){toast(`🚧 ${o.n} 님의 집·밭과 너무 가까워요. 다른 곳에 세워 주세요`);return;}
   $('menu').classList.add('hidden');dialog(move?'🏠 집 옮기기':'🏠 집 세우기',[move?'집과 밭을 지금 서 있는 곳으로 옮길까요? (심은 작물도 그대로 따라와요)':`여기에 ${HOUSES[t].ic} ${HOUSES[t].n}을(를) 세울까요?`],[{t:move?'🚚 여기로 옮긴다':'🔨 여기에 세운다',c:'gold',f:async()=>{
    const r=await homeClaimSrv(spot);
+   if(r.err==='one'){toast(`🏠 집은 한 사람에 하나만 세울 수 있어요 (이미 ${r.n||'다른 계정'}에 집이 있어요)`);return;}
    if(r.err==='clash'){toast(`🚧 ${r.n||'다른 사람'} 님의 집·밭과 너무 가까워요. 다른 곳에 세워 주세요`);HOMES.t=-99;homesLoad();return;}
    if(r.err==='old'){toast('⚠ 서버가 아직 업데이트 전이라 지금은 집을 세울 수 없어요');return;}
    if(r.err){toast('⚠ 서버와 연결이 안 돼서 집을 세울 수 없어요. 잠시 뒤에 다시 해 주세요');return;}
    P.home=spot;homeDrop();homeSync();sfx('win');toast(move?'🚚 집과 밭을 옮겼다!':`${HOUSES[t].ic} ${HOUSES[t].n}을(를) 세웠다! 문으로 들어가 보세요`);save(true);try{netFlush();}catch(e){}}},{t:'다시 생각할게'}]);})();}
 function homeSwap(t){if(!P.home||!P.homes[t])return;P.home.t=t;homeDrop();homeSync();sfx('win');toast(`${HOUSES[t].ic} ${HOUSES[t].n}(으)로 바꿨다! (자리는 그대로)`);save(true);renderMenu();}
 function homeBuy(t){const H=HOUSES[t];if(!H||P.homes[t])return;if(P.gold<H.p){toast('💰 골드가 모자라요');return;}P.gold-=H.p;P.homes[t]=1;sfx('win');toast(`${H.ic} ${H.n} 구입! 평야에서 메뉴 「🏠 집」 → 「여기에 설치」`);save(true);renderMenu();}
-function landBuy(){if(!P.home){toast('먼저 집을 세워야 그 옆 땅을 살 수 있어요');return;}if(P.land>=LAND_MAX){toast(`🟫 땅은 ${LAND_MAX}평까지 살 수 있어요`);return;}const c=landPrice();if(P.gold<c){toast('💰 골드가 모자라요');return;}P.gold-=c;P.land++;P.farm.push(null);homeSync();sfx('coin');toast(`🟫 땅 1평을 샀다! (총 ${P.land}평)`);save(true);renderMenu();}
+function landBuy(){if(!P.home){toast('먼저 집을 세워야 그 옆 땅을 살 수 있어요');return;}if(!isAdm()&&landTotal(P.land+1)>1e8){toast('🟫 밭값이 모두 1억 G를 넘으면 밭을 전부 압수당해요 (최대 '+P.land+'평)');return;}if(P.land>=LAND_MAX){toast(`🟫 땅은 ${LAND_MAX}평까지 살 수 있어요`);return;}const c=landPrice();if(P.gold<c){toast('💰 골드가 모자라요');return;}P.gold-=c;P.land++;P.farm.push(null);homeSync();sfx('coin');toast(`🟫 땅 1평을 샀다! (총 ${P.land}평)`);save(true);renderMenu();}
 function seedBuy(k,n){const c=CROPS[k];if(!c)return;const cost=c.p*n;if(P.gold<cost){toast('💰 골드가 모자라요');return;}P.gold-=cost;P.mats[k]=(P.mats[k]||0)+n;sfx('coin');toast(`🌱 ${c.n} 씨앗 ${n}개를 샀다`);save(true);renderMenu();}
 function cropSell(k){const n=P.mats[k]|0;if(!n||!CROPS[k])return;const g=n*CROPS[k].s;P.mats[k]=0;P.gold+=g;sfx('coin');toast(`🧺 ${CROPS[k].n} ${n}개 → ${g.toLocaleString()} G`);save(true);renderMenu();}
 function plantAt(i,k){if(!CROPS[k]||i>=P.land||P.farm[i]||!(P.mats[k]>0))return false;P.mats[k]--;P.farm[i]={c:k,t:Date.now(),w:0};P.lastCrop=k;for(let j=0;j<6;j++){const q=plotPos(i);parts.push({x:q.x+rnd(-8,8),y:q.y,vx:rnd(-30,30),vy:rnd(-60,-20),life:.5,color:'#8d6e63',s:3});}return true;}
@@ -6695,6 +6697,7 @@ function onBossEv(d){
   k.on('duel:wait',()=>{toast('⚔ 상대를 기다리는 중… (15초)');log('⚔ 결투 신청! 상대도 15초 안에 결투 심판에게 말을 걸어야 해요');});
   k.on('duel:ask',d=>{if(!d||!P||P.dead)return;const nm=String(d.op||'?').slice(0,12);$('menu').classList.add('hidden');dialog('결투 심판 바론',[`너희 둘이 싸울 거야?\n\n상대: ${nm}`],[{t:'⚔ 싸운다',c:'gold',f:()=>{k.emit('duel:ans',{id:d.id,yes:1});toast('상대의 대답을 기다리는 중…');}},{t:'안 싸운다',f:()=>k.emit('duel:ans',{id:d.id,yes:0})}]);});
   k.on('duel:lobby',d=>{if(!d)return;if(d.role==='solo'){toast('👑 1:다수 결투를 열었어요! 15초 뒤 시작');log('👑 1:다수 결투 — 15초 동안 상대 팀을 모아요');}else toast(`👥 여럿 쪽 참가! (${+d.n||1}명) ${+d.left||0}초 뒤 시작`);});
+  k.on('landx',d=>{if(!P)return;const L=P.land|0;P.land=0;P.farm=[];try{homeDrop();}catch(e){}save(true);dialog('🟫 밭 압수',['밭값이 모두 1억 G를 넘어서 밭 '+L+'평이 전부 압수됐어요.','(관리자 규칙)'],[{t:'확인'}]);});
   k.on('rename',d=>{if(P&&nameBad(P.name)){P.name='모험가';save(true);toast('이름이 규칙에 맞지 않아 「모험가」로 바뀌었어요');}});
   k.on('duel:padcd',()=>{PADCD=gameT+3;sfx('coin');toast('3초 뒤 결투 시작! 발판에서 내리면 취소돼요');});
   k.on('duel:padx',()=>{if(PADCD){PADCD=0;toast('발판에서 내려서 결투가 취소됐어요');}});
@@ -7276,12 +7279,12 @@ function drawNukes(){
  const houses=[[w*.17,h*.70],[w*.71,h*.71]],trees=[[.05,.74],[.37,.72],[.58,.75],[.89,.73],[.95,.82],[.03,.85]];
  let aud=null,gn=null;try{if(!muted){aud=new Audio('field.mp3');TBG.oa=aud;TBG.dead=0;aud.currentTime=3;aud.volume=1;try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();gn=AC.createGain();gn.gain.value=0;AC.createMediaElementSource(aud).connect(gn);gn.connect(AC.destination);}catch(e){gn=null;}aud.play().catch(()=>{});}}catch(e){}
  const unlock=()=>{try{if(AC&&AC.state==='suspended')AC.resume();if(aud&&aud.paused&&!TBG.dead)aud.play().catch(()=>{});}catch(e){}};addEventListener('pointerdown',unlock,true);
- const D0=6.2,GAP=.28,DT=.55,TX=D0+L.length*GAP+.6;let t0=performance.now(),done=false;
+ const D0=.5,GAP=.28,DT=.55,TX=D0+L.length*GAP+.6;let t0=performance.now(),done=false;
  function finish(){if(done)return;done=true;L.forEach(e=>e.style.transform='');others.forEach(e=>e.style.opacity='1');T.style.transform='';cv.remove();st.remove();sk.remove();removeEventListener('pointerdown',unlock,true);TBG.op=false;
   setTimeout(()=>others.forEach(e=>{e.style.transition='';e.style.opacity='';}),1000);
   if(aud&&!TBG.dead){aud.loop=true;TBG.aud=aud;TBG.gn=gn;}}
  sk.onclick=e=>{e.stopPropagation();finish();};
- function fr(){if(done)return;const t=(performance.now()-t0)/1000;const k=0,k2=E((t-5)/1.6);
+ function fr(){if(done)return;{const ld=document.getElementById('ldr');if(ld&&ld.style.display!=='none')t0=performance.now();}const t=(performance.now()-t0)/1000;const k=0,k2=E((t-.1)/.6);
   if(gn)gn.gain.value=2*VOLM/100*Math.min(1,t/1.2);
   c.clearRect(0,0,w,h);c.globalAlpha=1-k2;
   const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,mix(D.sk[0],N.sk[0],k));g.addColorStop(1,mix(D.sk[1],N.sk[1],k));c.fillStyle=g;c.fillRect(0,0,w,h);
@@ -7297,7 +7300,7 @@ function drawNukes(){
   const FC=[['#fff078','#c88cff'],['#ffa0be','#ff78dc'],['#ffffff','#ffd75e']];for(const[x,y,i]of fl){c.fillStyle=FC[i][k>.5?1:0];c.fillRect(x,y,1,1);}
   c.globalAlpha=1;if(t<.6){c.fillStyle=`rgba(0,0,0,${1-t/.6})`;c.fillRect(0,0,w,h);}
   c2.clearRect(0,0,st.width,st.height);const sa=k*(1-E((t-TX)/.9));if(sa>0)for(const[x,y,ph,sz]of stars){c2.globalAlpha=sa*(.5+.5*Math.sin(t*3+ph));c2.fillStyle='#e6d2ff';c2.fillRect(x,y,sz,sz);}c2.globalAlpha=1;
-  let shk=0;L.forEach((e,j)=>{const s0=D0+j*GAP;if(t<s0){e.style.transform='translateY(-120vh)';return;}const u=(t-s0)/DT;let y;if(u<1)y=-innerHeight*1.2*(1-u*u);else{const v=t-s0-DT;y=-Math.abs(Math.sin(v*14))*28*Math.exp(-v*7);if(v<.12)shk=Math.max(shk,8*(1-v/.12));}e.style.transform=`translateY(${y}px)`;});
+  let shk=0;L.forEach((e,j)=>{const s0=D0+j*GAP;if(t<s0){e.style.transform='translateY(-120vh)';return;}const u=(t-s0)/DT;let y;if(u<1)y=-innerHeight*1.2*(1-u*u);else{const v=t-s0-DT;y=-Math.abs(Math.sin(v*14))*28*Math.exp(-v*7);if(v<.12)shk=Math.max(shk,8*(1-v/.12));if(!e.dn){e.dn=1;try{if(AC&&AC.state==='running')sfx('boom');}catch(x){}}}e.style.transform=`translateY(${y}px)`;});
   T.style.transform=shk?`translate(${R(-shk,shk)}px,${R(-shk,shk)}px)`:'';
   if(t>TX)others.forEach(e=>e.style.opacity='1');
   if(t>TX+1||T.classList.contains('hidden'))return finish();requestAnimationFrame(fr);}
