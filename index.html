@@ -6697,7 +6697,7 @@ function onBossEv(d){
   k.on('duel:wait',()=>{toast('⚔ 상대를 기다리는 중… (15초)');log('⚔ 결투 신청! 상대도 15초 안에 결투 심판에게 말을 걸어야 해요');});
   k.on('duel:ask',d=>{if(!d||!P||P.dead)return;const nm=String(d.op||'?').slice(0,12);$('menu').classList.add('hidden');dialog('결투 심판 바론',[`너희 둘이 싸울 거야?\n\n상대: ${nm}`],[{t:'⚔ 싸운다',c:'gold',f:()=>{k.emit('duel:ans',{id:d.id,yes:1});toast('상대의 대답을 기다리는 중…');}},{t:'안 싸운다',f:()=>k.emit('duel:ans',{id:d.id,yes:0})}]);});
   k.on('duel:lobby',d=>{if(!d)return;if(d.role==='solo'){toast('👑 1:다수 결투를 열었어요! 15초 뒤 시작');log('👑 1:다수 결투 — 15초 동안 상대 팀을 모아요');}else toast(`👥 여럿 쪽 참가! (${+d.n||1}명) ${+d.left||0}초 뒤 시작`);});
-  k.on('landset',d=>{if(!P||!d)return;const L=Math.max(0,Math.min(LAND_MAX,d.land|0));P.land=L;P.farm=(Array.isArray(d.farm)?d.farm:[]).slice(0,L);while(P.farm.length<L)P.farm.push(null);try{homeFix();homeDrop();}catch(e){}save(true);dialog('🟫 밭',['밭이 '+L+'평이 됐어요.','(4억 G어치까지만 남기는 관리자 규칙)'],[{t:'확인'}]);});
+  k.on('landset',d=>{if(!P||!d)return;const L=Math.max(0,Math.min(LAND_MAX,d.land|0));P.land=L;P.farm=(Array.isArray(d.farm)?d.farm:[]).slice(0,L);while(P.farm.length<L)P.farm.push(null);try{homeFix();homeDrop();}catch(e){}save(true);dialog('🟫 밭',['밭이 '+L+'평이 됐어요.'+(d.why?' ('+d.why+')':'')],[{t:'확인'}]);});
   k.on('landx',d=>{if(!P)return;const L=P.land|0;P.land=0;P.farm=[];try{homeDrop();}catch(e){}save(true);dialog('🟫 밭 압수',['밭값이 모두 1억 G를 넘어서 밭 '+L+'평이 전부 압수됐어요.','(관리자 규칙)'],[{t:'확인'}]);});
   k.on('rename',d=>{if(P&&nameBad(P.name)){P.name='모험가';save(true);toast('이름이 규칙에 맞지 않아 「모험가」로 바뀌었어요');}});
   k.on('duel:padcd',()=>{PADCD=gameT+3;sfx('coin');toast('3초 뒤 결투 시작! 발판에서 내리면 취소돼요');});
