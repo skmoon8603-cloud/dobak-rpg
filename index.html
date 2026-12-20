@@ -6404,7 +6404,7 @@ const goCreate=()=>{$('title').classList.add('hidden');$('create').classList.rem
 // 🌆 제목 화면 배경: 해 질 녘 평화의 마을 · 반짝이는 별 · 모험가와 몬스터가 지나간다
 const TBG={t:0,last:0,run:false,stars:null,ff:null};
 function tbgStart(){if(TBG.run)return;TBG.run=true;TBG.last=performance.now();requestAnimationFrame(tbgTick);}
-function tbgFade(){const a=TBG.aud,g=TBG.gn;if(!a)return;TBG.aud=null;let v=1;const iv=setInterval(()=>{v-=.05;if(v<=0){clearInterval(iv);a.pause();}else if(g)g.gain.value=2*VOLM/100*v;else a.volume=Math.max(0,v);},60);}
+function tbgFade(){TBG.dead=1;if(TBG.oa&&TBG.oa!==TBG.aud){try{TBG.oa.pause();}catch(e){}}TBG.oa=null;const a=TBG.aud,g=TBG.gn;if(!a)return;TBG.aud=null;let v=1;const iv=setInterval(()=>{v-=.05;if(v<=0){clearInterval(iv);a.pause();}else if(g)g.gain.value=2*VOLM/100*v;else a.volume=Math.max(0,v);},60);}
 function tbgTick(now){const T=$('title');if(!T||T.classList.contains('hidden')){TBG.run=false;tbgFade();return;}const dt=Math.min(.05,(now-TBG.last)/1000);TBG.last=now;TBG.t+=dt;try{tbgDraw(dt);}catch(e){}requestAnimationFrame(tbgTick);}
 function tbgDraw(dt){const c=$('tBg');if(!c)return;const sc=Math.max(2,Math.round(Math.min(innerWidth,innerHeight)/190)),w=Math.ceil(innerWidth/sc),h=Math.ceil(innerHeight/sc);if(c.width!==w||c.height!==h){c.width=w;c.height=h;TBG.stars=null;}
  const g=c.getContext('2d');g.imageSmoothingEnabled=false;const t=TBG.t,gy=Math.round(h*.9);
@@ -6431,7 +6431,7 @@ function tbgDraw(dt){const c=$('tBg');if(!c)return;const sc=Math.max(2,Math.roun
  }finally{ctx=old;P=oP;}
  const v=g.createLinearGradient(0,h*.18,0,gy);v.addColorStop(0,'rgba(20,10,40,0)');v.addColorStop(.25,'rgba(20,10,40,.32)');v.addColorStop(.85,'rgba(20,10,40,.32)');v.addColorStop(1,'rgba(20,10,40,0)');g.fillStyle=v;g.fillRect(0,h*.18,w,gy-h*.18);}
 // 제목 화면 음악: 처음 터치하면 시작 (브라우저가 소리를 막기 때문에)
-function tbgMusic(){try{const T=$('title');if(TBG.op||TBG.aud||!T||T.classList.contains('hidden')||muted||(P&&map))return;const a=new Audio('field.mp3');a.loop=true;a.volume=Math.min(1,1.5*VOLM/100);TBG.aud=a;a.play().catch(()=>{TBG.aud=null;});}catch(e){}return;try{const T=$('title');if(TBG.op||!T||T.classList.contains('hidden')||muted||(P&&map))return;if(bgmSrc!=='history.mp3'){bgmSrc='history.mp3';BGM.src='history.mp3';BGM.currentTime=0;}if(BGM.paused)BGM.play().catch(()=>{});}catch(e){}}
+function tbgMusic(){try{const T=$('title');if(TBG.op||TBG.aud||TBG.oa||!T||T.classList.contains('hidden')||muted||(P&&map))return;const a=new Audio('field.mp3');a.loop=true;a.volume=Math.min(1,1.5*VOLM/100);TBG.aud=a;a.play().catch(()=>{TBG.aud=null;});}catch(e){}return;try{const T=$('title');if(TBG.op||!T||T.classList.contains('hidden')||muted||(P&&map))return;if(bgmSrc!=='history.mp3'){bgmSrc='history.mp3';BGM.src='history.mp3';BGM.currentTime=0;}if(BGM.paused)BGM.play().catch(()=>{});}catch(e){}}
 addEventListener('pointerdown',tbgMusic,true);
 function renderTitle(){tbgStart();
  const A=$('tArea');let h='';const logged=NET.on&&NET.token;
@@ -7271,12 +7271,12 @@ function drawNukes(){
  const stars=[...Array(90)].map(()=>[R(0,innerWidth),R(0,innerHeight*.6),R(0,6.28),Math.random()<.3?6:3]);
  const fl=[...Array(40)].map(()=>[R(0,w)|0,R(h*.8,h-2)|0,(Math.random()*3)|0]);
  const houses=[[w*.17,h*.70],[w*.71,h*.71]],trees=[[.05,.74],[.37,.72],[.58,.75],[.89,.73],[.95,.82],[.03,.85]];
- let aud=null,gn=null;try{if(!muted){aud=new Audio('field.mp3');aud.currentTime=3;aud.volume=1;try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();gn=AC.createGain();gn.gain.value=0;AC.createMediaElementSource(aud).connect(gn);gn.connect(AC.destination);}catch(e){gn=null;}aud.play().catch(()=>{});}}catch(e){}
- const unlock=()=>{try{if(AC&&AC.state==='suspended')AC.resume();if(aud&&aud.paused)aud.play().catch(()=>{});}catch(e){}};addEventListener('pointerdown',unlock,true);
+ let aud=null,gn=null;try{if(!muted){aud=new Audio('field.mp3');TBG.oa=aud;TBG.dead=0;aud.currentTime=3;aud.volume=1;try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();gn=AC.createGain();gn.gain.value=0;AC.createMediaElementSource(aud).connect(gn);gn.connect(AC.destination);}catch(e){gn=null;}aud.play().catch(()=>{});}}catch(e){}
+ const unlock=()=>{try{if(AC&&AC.state==='suspended')AC.resume();if(aud&&aud.paused&&!TBG.dead)aud.play().catch(()=>{});}catch(e){}};addEventListener('pointerdown',unlock,true);
  const D0=6.2,GAP=.28,DT=.55,TX=D0+L.length*GAP+.6;let t0=performance.now(),done=false;
  function finish(){if(done)return;done=true;L.forEach(e=>e.style.transform='');others.forEach(e=>e.style.opacity='1');T.style.transform='';cv.remove();st.remove();sk.remove();removeEventListener('pointerdown',unlock,true);TBG.op=false;
   setTimeout(()=>others.forEach(e=>{e.style.transition='';e.style.opacity='';}),1000);
-  if(aud){aud.loop=true;TBG.aud=aud;TBG.gn=gn;}}
+  if(aud&&!TBG.dead){aud.loop=true;TBG.aud=aud;TBG.gn=gn;}}
  sk.onclick=e=>{e.stopPropagation();finish();};
  function fr(){if(done)return;const t=(performance.now()-t0)/1000;const k=0,k2=E((t-5)/1.6);
   if(gn)gn.gain.value=2*VOLM/100*Math.min(1,t/1.2);
