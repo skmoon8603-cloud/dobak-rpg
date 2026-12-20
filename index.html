@@ -1896,7 +1896,7 @@ async function stakeGo(ms,fn){const t0=performance.now();const ok=await saveSure
 const needNet=()=>{if(netOk())return true;toast('📶 인터넷에 연결돼 있어야 할 수 있어요');return false;};
 function saveLoss(){save(true);try{netFlush();}catch(e){}} // 도박에서 잃으면 바로 서버까지 저장
 function hasSave(){try{return !!localStorage.getItem(SAVEKEY);}catch(e){return false;}}
-function applySave(d){if(!d||!d.race||!RACES[d.race]||!CLASSES[d.cls])return false;P=Object.assign(newPlayer(d.name,d.race,d.cls),d);fixPlayer();return true;}
+function applySave(d){if(!d||!d.race||!RACES[d.race]||!CLASSES[d.cls])return false;P=Object.assign(newPlayer(d.name,d.race,d.cls),d);fixPlayer();if(nameBad(P.name)){P.name='모험가';setTimeout(()=>toast('이름이 규칙에 맞지 않아 「모험가」로 바뀌었어요'),2500);}return true;}
 function load(){try{return applySave(JSON.parse(localStorage.getItem(SAVEKEY)));}catch(e){return false;}}
 function fixPlayer(){monReset();take2x();homeRefund();homeFix();if(!P.pets||typeof P.pets!=='object')P.pets={};for(const t in P.pets){if(!PETS[pb(t)])delete P.pets[t];else{const p=P.pets[t];p.lv=Math.max(0,Math.min(PET_MAX,p.lv|0));p.xp=Math.max(0,p.xp|0);}}if(!petCur()){P.petOn='';P.petRide=false;}
  delete P.say;delete P.sayT;
@@ -5741,7 +5741,7 @@ ${matchMedia('(pointer:fine)').matches?`<div style="font-weight:bold;color:#ffe9
  B.querySelectorAll('[data-sk]').forEach(b=>b.onclick=()=>{const id=b.dataset.sk;if(P.sp<=0||P.skl[id]>=5)return;P.sp--;P.skl[id]++;t2Done('skill');sfx('lvl');renderMenu();});
  B.querySelectorAll('[data-slot]').forEach(b=>b.onclick=()=>{const[id,si]=b.dataset.slot.split(':'),i=+si,cur=P.slots.indexOf(id);if(cur===i)P.slots[i]=null;else{const old=P.slots[i];if(cur>=0)P.slots[cur]=old;P.slots[i]=id;}sfx('coin');renderMenu();});
  B.querySelectorAll('[data-book]').forEach(b=>b.onclick=()=>{const sk=SK[b.dataset.book];if(P.skl[sk.id]||P.gold<sk.book||P.lv<sk.lv)return;P.gold-=sk.book;learn(sk.id);sfx('lvl');toast('📖 「'+sk.name+'」 습득!');renderMenu();});
- const ng=$('nGo');if(ng)ng.onclick=()=>{const v=($('nName').value||'').replace(/[^\p{L}\p{N} _\-]/gu,'').trim().slice(0,8),m=$('nMsg');if(v&&hasBad(v)){m.textContent='그 이름은 쓸 수 없어요';return;}if(!v){m.textContent='이름을 입력해 주세요 (한글·영어·숫자)';return;}if(v===P.name){m.textContent='지금 이름과 같아요';return;}if(P.gold<100){m.textContent='골드가 부족해요 (100G 필요)';return;}P.gold-=100;P.name=v;sfx('lvl');save(true);toast('✏ 이제 이름은 「'+v+'」!');$('mClose').click();};
+ const ng=$('nGo');if(ng)ng.onclick=()=>{const v=($('nName').value||'').replace(/[^\p{L}\p{N} _\-]/gu,'').trim().slice(0,8),m=$('nMsg');if(v&&nameBad(v)){m.textContent='그 이름은 쓸 수 없어요 (욕설·정치인·비하 표현)';return;}if(!v){m.textContent='이름을 입력해 주세요 (한글·영어·숫자)';return;}if(v===P.name){m.textContent='지금 이름과 같아요';return;}if(P.gold<100){m.textContent='골드가 부족해요 (100G 필요)';return;}P.gold-=100;P.name=v;sfx('lvl');save(true);toast('✏ 이제 이름은 「'+v+'」!');$('mClose').click();};
  const bsc=$('bScroll');if(bsc)bsc.onclick=()=>{const sc=500*(1+(P.flags.scroll||0));if(P.gold<sc)return;P.gold-=sc;P.flags.scroll=(P.flags.scroll||0)+1;P.sp++;sfx('lvl');renderMenu();};
  B.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const it=ITEMS[b.dataset.buy];if(P.gold<it.price||!bagCanAdd(b.dataset.buy,0))return;P.gold-=it.price;P.bag.push({id:b.dataset.buy,plus:0});t2Done('buy');sfx('coin');log('🛒 '+it.name+' 구매 (가방 확인)');renderMenu();});
  B.querySelectorAll('[data-veh]').forEach(b=>b.onclick=()=>{const k=b.dataset.veh,V=VEH[k];if(!V||P.veh.includes(k)||P.gold<V.price)return;P.gold-=V.price;P.veh.push(k);P.ride=k;if(P.petRide){P.petRide=false;calc();}sfx('win');toast(`${V.ic} ${V.name} 구입! 바로 탑승했어요 (인벤토리에서 타기/내리기)`);renderMenu();save(true);});
@@ -6077,7 +6077,14 @@ function tradeHtml(){
  return h;}
 function hasLoan(){return !!(P&&P.bank&&P.bank.loan>0);}
 function inDebt(){return !!(P&&(P.labor||(P.bank&&P.bank.loan>0&&P.lv<100)));} // 100레벨부터는 빚이 있어도 거래 가능
-const BADW=['씨발','시발','씨바','쓰발','씨팔','시팔','ㅅㅂ','ㅆㅂ','샹년','썅','병신','븅신','빙신','ㅂㅅ','등신','지랄','ㅈㄹ','좆','존나','졸라','ㅈㄴ','좃','개새끼','개새','이새끼','저새끼','니새끼','쌔끼','개색','ㄱㅅㄲ','느금','느그어매','느그엄마','느그애미','니애미','니엄마','니어미','애미','애비','엠창','앰창','느개비','미친놈','미친년','미친새','또라이','닥쳐','꺼져','염병','육시랄','호로','후레자식','창녀','창년','걸레년','보지','자지','섹스','쎅스','야동','딸딸이','한남충','김치녀','틀딱','급식충','맘충','짱깨','쪽바리','흑형','장애새끼','정신병자','fuck','fuk','shit','bitch','asshole','dick','pussy','cunt','nigger','nigga','faggot','porn','sex','whore','slut','retard'];
+const BADW=["asshole", "retard", "faggot", "nigger", "pussy", "장애인새끼", "bitch", "whore", "nigga", "shit", "slut", "느그어매", "느그엄마", "dick", "고아새끼", "후레자식", "cunt", "느그부모", "병자새끼", "fuck", "장애새끼", "느그애미", "정신병자", "porn", "fuk", "또라이", "걸레년", "한남충", "니기미", "깜둥이", "미친년", "개새끼", "꼴페미", "미친놈", "노인충", "육시랄", "니애미", "느금마", "니어미", "느개비", "이새끼", "sex", "미친새", "니새끼", "김치녀", "저새끼", "ㄱㅅㄲ", "조센징", "딸딸이", "급식충", "페미충", "똥꼬충", "일베충", "니엄마", "쪽바리", "염병", "홍어", "애비", "창년", "흑형", "메갈", "ㅅㅂ", "야동", "개색", "강간", "븅신", "창녀", "닥쳐", "등신", "썅놈", "창놈", "존나", "섹스", "졸라", "애미", "앰창", "틀딱", "빙신", "짱깨", "개년", "쓰발", "좆밥", "썅년", "븅쉰", "꺼져", "시빨", "호로", "자지", "ㅈㄹ", "개놈", "찐따", "니미", "ㅆㅂ", "ㄲㅈ", "ㅈㄴ", "보지", "ㅁㅊ", "씨벌", "엠창", "씨발", "씨빨", "ㅂㅅ", "느금", "씨바", "병신", "시팔", "시벌", "지랄", "쌔끼", "애자", "한남", "씨팔", "병쉰", "쎅스", "샹년", "맘충", "시발", "개새", "좆", "썅", "좃", "ㅄ", "좇"];
+// 이름 검사: 욕설 + 정치인(모음 하나 바꾼 것도) + 비하
+const POLN=["윤석열", "이재명", "문재인", "박근혜", "이명박", "노무현", "김대중", "김영삼", "노태우", "전두환", "박정희", "이승만", "김건희", "한동훈", "이준석", "조국", "홍준표", "안철수", "추미애", "이낙연", "오세훈", "김문수", "김정은", "김정일", "김일성", "김여정", "시진핑", "마오쩌둥", "모택동", "푸틴", "트럼프", "바이든", "히틀러", "무솔리니", "스탈린", "아베", "기시다", "이시바", "심상정", "정청래", "나경원", "권성동", "박지원", "송영길", "최순실", "최서원", "고영태", "이해찬", "문재앙", "쥐박이", "닭근혜", "찢재명", "찢명", "윤두창", "굥", "yoonsukyeol", "leejaemyung", "moonjaein", "trump", "biden", "putin", "xijinping", "hitler", "kimjongun"];
+const JCHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',JJUNG='ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ',JJONG=['','ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ','ㄽ','ㄾ','ㄿ','ㅀ','ㅁ','ㅂ','ㅄ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+function jamoOf(t){let o='';for(const c of String(t)){const k=c.charCodeAt(0)-0xac00;if(k>=0&&k<11172)o+=JCHO[Math.floor(k/588)]+JJUNG[Math.floor((k%588)/28)]+JJONG[k%28];else if(/\p{L}/u.test(c))o+=c.toLowerCase();}return o;}
+const POLJ=POLN.map(w=>[...jamoOf(w)]);
+function nameBad(t){t=String(t||'');if(!t)return false;if(hasBad(t))return true;const a=[...jamoOf([...t].filter(c=>/\p{L}/u.test(c)).join(''))];
+ for(const w of POLJ){const L=w.length;for(let i=0;i+L<=a.length;i++){let d=0,ok=true;for(let k=0;k<L;k++)if(a[i+k]!==w[k]){if(!(JJUNG.includes(a[i+k])&&JJUNG.includes(w[k]))||++d>(L>=7?1:0)){ok=false;break;}}if(ok)return true;}}return false;}
 function hasBad(t){const f=[...String(t||'')].filter(c=>/\p{L}/u.test(c)).join('').toLowerCase();return BADW.some(w=>f.includes(w));}
 const CHATLOG=[];const isBlocked=u=>!!(P&&P.blocked&&P.blocked.some(b=>b[0]===u));
 function accountHtml(){let h='<div style="color:#ffe9a8;margin-top:14px">⚙ 계정</div><div class="row"><div class="t">개인정보처리방침<small>어떤 정보를 모으고 어떻게 쓰는지</small></div><button class="btn" id="accPriv">보기</button></div>';
@@ -6426,7 +6433,7 @@ function renderTitle(){tbgStart();
  try{const lb=$('bLoad');if(sessionStorage.getItem('rpgAuto')&&logged&&lb&&!lb.disabled){sessionStorage.removeItem('rpgAuto');setTimeout(()=>{const b=$('bLoad');if(b&&!b.disabled)b.click();},300);}}catch(e){}
  const pw=$('lPw');if(pw)pw.onkeydown=e=>{if(e.key==='Enter')netAuth('signin');};
 }
-$('bStart').onclick=()=>{const nm=($('cName').value||'모험가').trim().slice(0,8)||'모험가';if(hasBad(nm)){toast('그 이름은 쓸 수 없어요');return;}P=newPlayer(nm,selRace,'novice');P.gender=selGen;$('create').classList.add('hidden');startGame(true);};
+$('bStart').onclick=()=>{const nm=($('cName').value||'모험가').trim().slice(0,8)||'모험가';if(nameBad(nm)){toast('그 이름은 쓸 수 없어요 (욕설·정치인·비하 표현)');return;}P=newPlayer(nm,selRace,'novice');P.gender=selGen;$('create').classList.add('hidden');startGame(true);};
 // 관리자(skmoon) 계정 전용 보상: Lv999 · 999,999G · 고양이 소드 (한 번만)
 function adminGift(){P.flags.admin=1;const up=Math.max(0,1000-P.lv);P.lv=Math.max(P.lv,1000);P.exp=0;P.sp+=up;P.ap=(P.ap||0)+3*up;P.gold=Math.max(P.gold,999999);
  if(!(P.eq.weapon&&P.eq.weapon.id==='catsword')){if(P.eq.weapon)P.bag.push(P.eq.weapon);P.eq.weapon={id:'catsword',plus:0};}
@@ -6560,7 +6567,7 @@ function netLogout(){NET.token=null;NET.cloud=null;NET.uid='';NET.live=false;try
 async function netApi(path,body){const o={method:body?'POST':'GET',cache:'no-store',headers:{}};if(NET.token)o.headers.Authorization='Bearer '+NET.token;if(body){o.headers['Content-Type']='application/json';o.body=JSON.stringify(body);}
  const r=await fetch(NET.base+path,o);let j=null;try{j=await r.json();}catch(e){}return{status:r.status,ok:r.ok,j:j||{}};}
 async function netCloud(){const r=await netApi('/api/rpg/save');if(r.status===401){netLogout();return false;}if(r.status===403&&r.j&&r.j.error==='school'){schoolShow(r.j.end);return false;}if(!r.ok)return false;if(+r.j.now>0){SRVT.at=+r.j.now;SRVT.pf=performance.now();}NET.uid=r.j.id;NET.admin=!!r.j.admin;NET.grants=Array.isArray(r.j.grants)?r.j.grants:[];NET.nick=r.j.nick||'';NET.cloud=r.j.save||null;NET.saveT=+r.j.t||0;NET.cloudOk=true;return true;}
-const AUTHERR={exists:'이미 있는 아이디예요',bad_username:'아이디는 2~20자로 해주세요',bad_password:'비밀번호는 6자 이상이어야 해요',bad_login:'아이디 또는 비밀번호가 틀렸어요',locked:'5번 틀려서 5분 동안 잠겼어요',too_many_requests:'잠시 후 다시 시도해 주세요'};
+const AUTHERR={bad_name:'쓸 수 없는 아이디예요 (욕설·정치인·비하 표현)',exists:'이미 있는 아이디예요',bad_username:'아이디는 2~20자로 해주세요',bad_password:'비밀번호는 6자 이상이어야 해요',bad_login:'아이디 또는 비밀번호가 틀렸어요',locked:'5번 틀려서 5분 동안 잠겼어요',too_many_requests:'잠시 후 다시 시도해 주세요'};
 async function netAuth(kind){const msg=$('lMsg'),u=$('lId').value.trim(),pw=$('lPw').value;if(u.length<2){msg.textContent=AUTHERR.bad_username;return;}if(pw.length<6){msg.textContent=AUTHERR.bad_password;return;}
  msg.style.color='#c9b3ff';msg.textContent='서버에 연결하는 중…';
  try{const r=await netApi('/api/'+kind,{username:u,password:pw});
@@ -6651,6 +6658,7 @@ function onBossEv(d){
   k.on('duel:wait',()=>{toast('⚔ 상대를 기다리는 중… (15초)');log('⚔ 결투 신청! 상대도 15초 안에 결투 심판에게 말을 걸어야 해요');});
   k.on('duel:ask',d=>{if(!d||!P||P.dead)return;const nm=String(d.op||'?').slice(0,12);$('menu').classList.add('hidden');dialog('결투 심판 바론',[`너희 둘이 싸울 거야?\n\n상대: ${nm}`],[{t:'⚔ 싸운다',c:'gold',f:()=>{k.emit('duel:ans',{id:d.id,yes:1});toast('상대의 대답을 기다리는 중…');}},{t:'안 싸운다',f:()=>k.emit('duel:ans',{id:d.id,yes:0})}]);});
   k.on('duel:lobby',d=>{if(!d)return;if(d.role==='solo'){toast('👑 1:다수 결투를 열었어요! 15초 뒤 시작');log('👑 1:다수 결투 — 15초 동안 상대 팀을 모아요');}else toast(`👥 여럿 쪽 참가! (${+d.n||1}명) ${+d.left||0}초 뒤 시작`);});
+  k.on('rename',d=>{if(P&&nameBad(P.name)){P.name='모험가';save(true);toast('이름이 규칙에 맞지 않아 「모험가」로 바뀌었어요');}});
   k.on('duel:padcd',()=>{PADCD=gameT+3;sfx('coin');toast('3초 뒤 결투 시작! 발판에서 내리면 취소돼요');});
   k.on('duel:padx',()=>{if(PADCD){PADCD=0;toast('발판에서 내려서 결투가 취소됐어요');}});
   k.on('duel:cancel',()=>{if(dlgState&&dlgState.who==='결투 심판 바론')closeDlg();toast('결투가 취소됐어요');});
