@@ -2347,6 +2347,17 @@ function killEnemy(e){ // 방장(또는 혼자일 때)만 부른다
 const BOSSDROP={orbis:'드랍: 공허의 핵 2~4개 · 오르비스의 눈 10%',fallen:'드랍: 😈 악마의 뿔 60~100개 · 🪶 타락한 깃털 6~12개 · 🖤 타락한 심장 60% · 🪽 천사의 날개 5% · 🦇 악마의 날개 5%',cerb:'드랍: 🦷 케르베로스의 이빨 2~4개 · 😈 악마의 뿔 30~60개 · 🖤 타락한 심장 30% · 🗝 심연의 열쇠 30%',fangel:'드랍: 🪶 타락한 깃털 3~6개 · 🖤 타락한 심장 25%',titan:'드랍: 🪨 골렘 파편 2~4개 · 💠 골렘의 심장 30% · 🔮 골렘의 구슬 1%',tiger:'주간 보상 (한 주에 한 번): 💰 1,000만 G · ❤️‍🔥 드래곤 하트·🖤 아누비스의 심장·👁 예티의 눈 3개씩 · 칭호',spider:'드랍: 🕸 거미줄 3~6개 · 🦷 거미 독니 1~2개 · 🦵 작은 다리 4~8개 · 👁 거미 눈 30% · 💜 아라크네의 심장 10%',raidboss:'주간 보상 (한 주에 한 번): 💰 1,000만 G · ❤️‍🔥 드래곤 하트·🖤 아누비스의 심장·👁 예티의 눈 3개씩 · 칭호',dragon:'드랍: 🔴 드래곤 비늘 5~10개 · 🦷 드래곤 이빨 1~2개 · ❤️‍🔥 드래곤 하트 30%',lich:'드랍: 🦴 모르간의 뼈 2~3개 · 🧥 모르간의 망토 10% · 내 직업 무기 · 행운의 부적',leviathan:'드랍: 🐟 비늘 10~13개 · 🦷 큰 이빨 3~4개 · 💧 스킬 「물방울 쏘기」 30%',anubis:'드랍: 🟫 아누비스의 가죽 1~5개 · 🔱 아누비스의 창 20% · 🖤 아누비스의 심장 10%',yeti:'드랍: 🤍 예티의 털 2~5개 · 🖐 예티의 손 1~2개 · 👁 예티의 눈 10%'};
 // 몬스터 레벨이 내 레벨보다 낮을수록 경험치·골드가 줄어든다 (2레벨 차이까지는 100%, 그 뒤로 1레벨마다 -10%, 최소 10%)
 const lvMul=mobLv=>{const d=P.lv-mobLv;return d<=2?1:Math.max(.1,1-(d-2)*.1);};
+// 퀘스트·의뢰 처치 수 세기 (보스는 기여도가 낮거나 죽어 있어도 센다)
+function questKill(i,b){if(i.qd)return;i.qd=1;
+ if(P.hq&&P.hq.s==='active'&&i.t==='slime'){P.hq.c++;if(P.hq.c>=100){P.hq.s='clear';log('✅ 슬라임 100마리 달성! 수상한 자에게 돌아가세요');sfx('win');}else if(P.hq.c%10===0)log('🕯 슬라임 '+P.hq.c+'/100');}
+ if(P.q.s==='active'&&QUESTS[P.q.i].tgt===i.t){P.q.c++;const Q=QUESTS[P.q.i];if(P.q.c>=Q.n){P.q.s='clear';log('✅ 퀘스트 「'+Q.name+'」 완료! 촌장에게 돌아가세요');sfx('win');}else log(`${Q.name} ${P.q.c}/${Q.n}`);}
+ if(P.pq&&P.pq.s==='active'&&P.pq.day===kstDay()){const Q=PQ[P.pq.i%PQ.length];if(Q[0]===i.t&&P.pq.c<Q[2]){P.pq.c++;if(P.pq.c>=Q[2])log('👑 공주님의 의뢰 완료! 궁전으로 돌아가 보고하세요');}}
+ if(P.dq&&P.dq.day===kstDay())for(const q of P.dq.list)if(!q.done&&q.t===i.t&&q.c<q.n){q.c++;if(q.c>=q.n){log('📋 일일 의뢰 「'+b.name+' '+q.n+'마리」 달성! 게시판에서 보상 받기');sfx('win');}}
+ zqKill(i.t);
+ if(P.aq&&P.aq.s==='active'&&AQUESTS[P.aq.i]&&AQUESTS[P.aq.i].tgt===i.t){P.aq.c++;const Q=AQUESTS[P.aq.i];if(P.aq.c>=Q.n){P.aq.s='clear';log('✅ 퀘스트 「'+Q.name+'」 완료! 천상 마을 대천사 세라핌에게 돌아가세요');sfx('win');GUIDE.t=0;}else if(P.aq.c%10===0||Q.n<10)log(`${Q.name} ${P.aq.c}/${Q.n}`);}
+ if(P.yq&&P.yq.s==='active'&&YQUESTS[P.yq.i]&&YQUESTS[P.yq.i].tgt===i.t){P.yq.c++;const Q=YQUESTS[P.yq.i];if(P.yq.c>=Q.n){P.yq.s='clear';log('✅ 퀘스트 「'+Q.name+'」 완료! 설산마을 이장에게 돌아가세요');sfx('win');}}
+ if(P.sq&&P.sq.s==='active'&&SQUESTS[P.sq.i]&&SQUESTS[P.sq.i].tgt===i.t){P.sq.c++;const Q=SQUESTS[P.sq.i];if(P.sq.c>=Q.n){P.sq.s='clear';log('✅ 퀘스트 「'+Q.name+'」 완료! 해저마을 이장에게 돌아가세요');sfx('win');}else log(`${Q.name} ${P.sq.c}/${Q.n}`);}
+}
 function rewardKill(i){
  const b=ENEMIES[i.t];if(!b)return;
  const bfx=!i.ok&&(i.t==='fallen'||i.t==='titan'||i.t==='fangel'||i.t==='cerb');
@@ -2358,9 +2369,10 @@ function rewardKill(i){
  fx.push({k:'ring',x:i.x,y:i.y,r:26,life:.25,max:.25,color:'#ffffff'});
  if(b.boss&&!i.ok){map.bossDone=true;unseal(map);$('boss').classList.add('hidden');map.bossDeadAt=Date.now();}
  if(b.evt){if(isHost())EVT.last.push({x:i.x,y:i.y});return;}
+ if(P.dead&&b.boss&&!i.ok){questKill(i,b);return;}
  if(P.dead||(!b.boss&&Math.hypot(i.x-P.x,i.y-P.y)>800))return;
- if(b.boss&&!i.ok){bdSend(true);const id=i.id,mk=map.key;setTimeout(()=>{if(!map||map.key!==mk||!P)return;const tot=BD.id===id?[...BD.m.values()].reduce((a,c)=>a+c,0):0,mine=BD.id===id?BD.m.get(bdMe())||0:0;const sh=tot>0?mine/tot:0;bdReset(null);
-  if(sh<.05){log(`👑 보스 기여도 ${Math.round(sh*1000)/10}% — 5%가 안 돼서 보상을 못 받았어요`);toast(`👑 기여도 ${Math.round(sh*1000)/10}% · 5% 미만이라 보상 없음`);return;}
+ if(b.boss&&!i.ok){bdSend(true);const id=i.id,mk=map.key;setTimeout(()=>{if(!map||map.key!==mk||!P)return;const tot=BD.id===id?[...BD.m.values()].reduce((a,c)=>a+c,0):0,mine=BD.id===id?BD.m.get(bdMe())||0:0;const sh=tot>0?mine/tot:1;bdReset(null);
+  if(sh<.05){if(mine>0)questKill(i,b);log(`👑 보스 기여도 ${Math.round(sh*1000)/10}% — 5%가 안 돼서 보상을 못 받았어요`);toast(`👑 기여도 ${Math.round(sh*1000)/10}% · 5% 미만이라 보상 없음`);return;}
   rewardKill(Object.assign({},i,{ok:1,sh}));},1300);return;}
  P.kills++;P.kc[i.t]=(P.kc[i.t]||0)+1;if(b.boss)mqCheck();if(!i.mirrorOnly){gqAdd('kill');if(b.boss)gqAdd('boss');}
  if((i.t==='tiger'||i.t==='raidboss')&&map&&map.raid)raidRankPost(i.t);
@@ -2383,14 +2395,7 @@ function rewardKill(i){
  if(i.t==='lich'){if(ITEMS['w_'+P.cls+'3'])pickups.push({k:'item',id:'w_'+P.cls+'3',x:i.x-20,y:i.y,t:0});pickups.push({k:'item',id:'r3',x:i.x+20,y:i.y,t:0});pickups.push({k:'mat',id:'bone',n:Math.random()<.5?2:3,x:i.x+rnd(-30,30),y:i.y+26,t:0});if(Math.random()<.1)pickups.push({k:'item',id:'cloak',x:i.x,y:i.y-24,t:0});}
  else if(i.t==='leviathan'){if(!P.skl.special2&&Math.random()<.3)timers.push({t:1.2,f:()=>learnSpecial('special2')});}
  else if(Math.random()<.04){const it=pickItem(tier);if(it)pickups.push({k:'item',id:it,x:i.x,y:i.y,t:0});}
- if(P.hq&&P.hq.s==='active'&&i.t==='slime'){P.hq.c++;if(P.hq.c>=100){P.hq.s='clear';log('✅ 슬라임 100마리 달성! 수상한 자에게 돌아가세요');sfx('win');}else if(P.hq.c%10===0)log('🕯 슬라임 '+P.hq.c+'/100');}
- if(P.q.s==='active'&&QUESTS[P.q.i].tgt===i.t){P.q.c++;const Q=QUESTS[P.q.i];if(P.q.c>=Q.n){P.q.s='clear';log('✅ 퀘스트 「'+Q.name+'」 완료! 촌장에게 돌아가세요');sfx('win');}else log(`${Q.name} ${P.q.c}/${Q.n}`);}
- if(P.pq&&P.pq.s==='active'&&P.pq.day===kstDay()){const Q=PQ[P.pq.i%PQ.length];if(Q[0]===i.t&&P.pq.c<Q[2]){P.pq.c++;if(P.pq.c>=Q[2])log('👑 공주님의 의뢰 완료! 궁전으로 돌아가 보고하세요');}}
- if(P.dq&&P.dq.day===kstDay())for(const q of P.dq.list)if(!q.done&&q.t===i.t&&q.c<q.n){q.c++;if(q.c>=q.n){log('📋 일일 의뢰 「'+b.name+' '+q.n+'마리」 달성! 게시판에서 보상 받기');sfx('win');}}
- zqKill(i.t);
- if(P.aq&&P.aq.s==='active'&&AQUESTS[P.aq.i]&&AQUESTS[P.aq.i].tgt===i.t){P.aq.c++;const Q=AQUESTS[P.aq.i];if(P.aq.c>=Q.n){P.aq.s='clear';log('✅ 퀘스트 「'+Q.name+'」 완료! 천상 마을 대천사 세라핌에게 돌아가세요');sfx('win');GUIDE.t=0;}else if(P.aq.c%10===0||Q.n<10)log(`${Q.name} ${P.aq.c}/${Q.n}`);}
- if(P.yq&&P.yq.s==='active'&&YQUESTS[P.yq.i]&&YQUESTS[P.yq.i].tgt===i.t){P.yq.c++;const Q=YQUESTS[P.yq.i];if(P.yq.c>=Q.n){P.yq.s='clear';log('✅ 퀘스트 「'+Q.name+'」 완료! 설산마을 이장에게 돌아가세요');sfx('win');}}
- if(P.sq&&P.sq.s==='active'&&SQUESTS[P.sq.i]&&SQUESTS[P.sq.i].tgt===i.t){P.sq.c++;const Q=SQUESTS[P.sq.i];if(P.sq.c>=Q.n){P.sq.s='clear';log('✅ 퀘스트 「'+Q.name+'」 완료! 해저마을 이장에게 돌아가세요');sfx('win');}else log(`${Q.name} ${P.sq.c}/${Q.n}`);}
+ questKill(i,b);
  if(b.boss){if(i.t==='dragon'){P.flags.dragon=1;playRoar();if(!(P.mats.dhorn>0)){P.flags.dhorn=1;P.mats.dhorn=(P.mats.dhorn||0)+1;timers.push({t:2,f:()=>{toast('📯 레드 드래곤의 뿔을 얻었다!');log('📯 레드 드래곤의 뿔 — 인벤토리에서 불어 볼 수 있어요');}});}}if(i.t==='lich')P.flags.boss=1;if(i.t==='leviathan')P.flags.levi=1;if(i.t==='yeti')P.flags.yeti=1;toast('👑 '+b.name+' 처치!');flashA=.6;save(true);}
 }
 function pickItem(tier){const pool=Object.keys(ITEMS).filter(k=>ITEMS[k].tier===tier&&!ITEMS[k].craft&&k!=='catsword'&&k!=='dalkong'&&k!=='baton'&&(ITEMS[k].slot!=='weapon'||ITEMS[k].cls===P.cls));return pool[ri(0,pool.length-1)];}
