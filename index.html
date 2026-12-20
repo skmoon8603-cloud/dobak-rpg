@@ -2405,8 +2405,8 @@ function gainExp(v){
   log('⭐ 스킬 포인트 +1 · 능력치 포인트 +3 (메뉴 → 상태)');if(atCap()){P.exp=0;log('🏔 최고 레벨 Lv'+CAP+' 달성!');}}
  if(atCap())P.exp=0;
 }
-// 스킬 마나: 기본 마나 + 최대 마나의 일부 (쿨타임이 긴 강한 스킬일수록 더 많이, 최대 12%)
-function skMp(S){return Math.round((S.mp||0)+(P&&P.st?P.st.mp:0)*Math.min(.12,(S.cd||1)*.01));}
+// 스킬 마나: 기본 마나 + 최대 마나의 일부 (쿨타임이 긴 강한 스킬일수록 더 많이, 최대 5%)
+function skMp(S){return Math.round((S.mp||0)+(P&&P.st?P.st.mp:0)*Math.min(.05,(S.cd||1)*.004));}
 // 마나 보호막: 받는 피해를 줄여 준다 (마나는 안 깎임 · 최대 마나가 높을수록 커져서 최대 15%)
 function manaShieldPct(){return P&&P.st?Math.min(.15,P.st.mp/13500):0;}
 function hurtPlayer(d){if(BFRZ||SCN.on)return;
