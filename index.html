@@ -170,6 +170,7 @@ input[type=text],input[type=password]{font-family:inherit;background:#120a24;bor
 .coin{font-size:44px;text-align:center;margin:6px 0;height:56px}
 .flip{animation:flip .12s infinite linear}
 @keyframes flip{50%{transform:scaleX(.1)}}
+html.pcz #hud,html.pcz #boss,html.pcz #qtrack,html.pcz #chatbar,html.pcz #toast,html.pcz #hint,html.pcz #log,html.pcz #ctrl,html.pcz #dlg,html.pcz #menu,html.pcz #tut,html.pcz #plPick,html.pcz #chBox{zoom:var(--pcz,1)}
 </style>
 </head>
 <body>
@@ -2155,10 +2156,13 @@ addEventListener('keydown',e=>{if(!KEYWAIT)return;e.preventDefault();e.stopPropa
  if(k!=='escape'&&!['tab','arrowup','arrowdown','arrowleft','arrowright'].includes(k)){const o=kAct(k);if(o&&o!==a)KEYB[o]=KEYB[a];KEYB[a]=k;try{localStorage.setItem('dobakrpg_keys',JSON.stringify(KEYB));}catch(e2){}toast('⌨ '+KEYNAME[a]+' → '+keyLabel(k)+(o&&o!==a?' (「'+KEYNAME[o]+'」와 바꿨어요)':''));}
  renderMenu();},true);
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(document.activeElement&&document.activeElement.tagName==='INPUT')return;keys[k]=true;const a=kAct(k);
- if(paused){if((k===' '||k==='enter'||a==='interact'||a==='chat')&&dlgState&&!dlgState.opts){e.preventDefault();dlgNext();}return;}
+ if(paused){if(dlgState&&!e.repeat){const D=dlgState,last=D.i>=D.lines.length-1;
+   if(D.opts&&last){const n=D.opts.length;if(k==='arrowdown'||k==='arrowright'||k==='s'){e.preventDefault();D.sel=((D.sel||0)+1)%n;renderDlg();return;}if(k==='arrowup'||k==='arrowleft'||k==='w'){e.preventDefault();D.sel=((D.sel||0)-1+n)%n;renderDlg();return;}
+    if(/^[1-9]$/.test(k)&&+k<=n){e.preventDefault();D.sel=+k-1;dlgPick();return;}if(k==='enter'||k===' '||a==='interact'){e.preventDefault();dlgPick();return;}if(k==='escape'){e.preventDefault();closeDlg();return;}}
+   else if(k===' '||k==='enter'||a==='interact'||a==='chat'){e.preventDefault();dlgNext();}}return;}
  if(a==='sk1'||a==='sk2'||a==='sk3')useSkill(+a[2]-1);
  if(a==='dash')doDash();
- if(a==='chat'){e.preventDefault();openChat();return;}
+ if(a==='chat'){e.preventDefault();if(k==='enter'&&!e.repeat&&nearNpc()){interact();return;}openChat();return;}
  if(a==='interact')interact();if(a==='equip')openMenu('equip');if(DODGE.t>0&&(a==='dodge'||k===' '||a==='dash')){doDodge();}if(a==='hp')usePot('hp');if(a==='mp')usePot('mp');if(a==='quick')useQuick();
  if(k==='escape'||a==='menu'||k==='tab'){e.preventDefault();openMenu();}
  if(k===' '||a==='attack')e.preventDefault();});
@@ -5115,7 +5119,9 @@ function dialog(who,lines,opts){if(!Array.isArray(lines))lines=[lines];dlgState=
 function renderDlg(){const d=$('dlg');d.classList.remove('hidden');d.querySelector('.who').textContent=dlgState.who;{const tx=d.querySelector('.txt');tx.style.maxHeight='';tx.style.overflow='';tx.textContent=dlgState.lines[dlgState.i];}const o=d.querySelector('.opts');o.innerHTML='';
  const last=dlgState.i>=dlgState.lines.length-1;
  if(!last||!dlgState.opts){const b=document.createElement('button');b.className='btn';b.textContent=last?'닫기':'다음 ▶';b.onclick=dlgNext;o.appendChild(b);}
- else dlgState.opts.forEach(op=>{const b=document.createElement('button');b.className='btn'+(op.c?' '+op.c:'');b.textContent=op.t;b.onclick=()=>{if(op.keep){op.f&&op.f();if(dlgState)renderDlg();return;}closeDlg();op.f&&op.f();};o.appendChild(b);});}
+ else dlgState.opts.forEach((op,oi)=>{const b=document.createElement('button');b.className='btn'+(op.c?' '+op.c:'');b.textContent=op.t;if(PCKEY&&oi===(dlgState.sel||0))b.style.outline='3px solid #fff';b.onclick=()=>{if(op.keep){op.f&&op.f();if(dlgState)renderDlg();return;}closeDlg();op.f&&op.f();};o.appendChild(b);});}
+function dlgPick(){const D=dlgState;if(!D||!D.opts)return;const bs=$('dlg').querySelectorAll('.opts .btn');const b=bs[D.sel||0];if(b)b.click();}
+const PCKEY=matchMedia('(pointer:fine)').matches;
 function dlgNext(){if(!dlgState)return;if(dlgState.i<dlgState.lines.length-1){dlgState.i++;renderDlg();}else if(!dlgState.opts)closeDlg();}
 function closeDlg(){dlgState=null;$('dlg').classList.add('hidden');if($('menu').classList.contains('hidden'))paused=false;}
 
@@ -7299,6 +7305,7 @@ function drawNukes(){
 })();
 </script>
 <script data-ld>window.ldrDone&&window.ldrDone();</script>
+<script data-ld>(function(){function f(){var fine=matchMedia('(pointer:fine)').matches,z=Math.max(1,Math.min(1.7,Math.min(innerWidth/1000,innerHeight/680)));if(fine&&z>1.05){document.documentElement.classList.add('pcz');document.documentElement.style.setProperty('--pcz',z.toFixed(2));}else document.documentElement.classList.remove('pcz');}f();addEventListener('resize',f);})();</script>
 <script>if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
 </body>
 </html>
