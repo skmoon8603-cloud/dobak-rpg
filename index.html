@@ -893,6 +893,7 @@ const MATC={hfeather:'#fff59d',hheart:'#ffd54f',aring:'#fffde7',frostc:'#80d8ff'
 // 몬스터별 드랍: [재료, 최소, 최대, 확률]
 const DROPS={frostwisp:[['frostc',1,1,.2]],cgolem:[['frostc',1,2,.5]],orbis:[['vcore',2,4,1],['veye',1,1,.1]],chipbug:[['mcore',1,1,.15]],ameteor:[['mcore',1,2,.4]],fallen:[['imphorn',60,100,1],['fdfeather',6,12,1],['fheart',1,2,.6],['awing',1,1,.05],['dwing',1,1,.05]],cerb:[['ctooth',2,4,1],['imphorn',30,60,1],['fheart',1,1,.3]],imp:[['imphorn',1,2,.7]],fangel:[['fdfeather',3,6,1],['fheart',1,1,.25]],titan:[['gshard',2,4,1],['gheart',1,1,.3],['gorb',1,1,.01]],spider:[['silk',3,6,1],['sfang',1,2,1],['sleg',4,8,1],['seye',1,1,.3],['aheart2',1,1,.1]],mosq:[['mblood',1,2,.6],['mstinger',1,1,.02]],hopper:[['sleg',1,2,.6]],yeti:[['yfur',2,5,1],['yhand',1,2,1],['yeye',1,1,.1]],anubis:[['ahide',1,5,1],['aspear',1,1,.2],['aheart',1,1,.1]],scorpion:[['poisongland',1,2,.6]],centipede:[['centleg',1,2,.6]],dragon:[['dscale',5,10,1],['dtooth',1,2,1],['dheart',1,1,.3]],firespirit:[['scale',1,2,.3]],golem:[['bone2',3,5,1]],slime:[['slime',5,5,1]],wolf:[['hide',2,3,1],['bone2',1,1,1]],goblin:[['heart',1,1,.1],['flesh',3,3,1]],skeleton:[['bone2',5,5,1]],marlin:[['horn',1,1,.2],['scale',1,3,1]],crab:[['burger',1,1,1]],leviathan:[['scale',10,13,1],['ltooth',3,4,1]]};
 // 대장장이 제작법: [만들 장비, {재료:개수}, 골드]
+const SKYREC=new Set(['angelsword','devilsword','w_{cls}9','r_cerb','a_golem']);let CRAFTSKY=0; // 천상 장비는 천상 대장장이만, 지상 장비는 지상 대장장이만
 const RECIPES=[['angelsword',{awing:1,aring:500,hfeather:120,hheart:8},30000000],['devilsword',{dwing:1,imphorn:500,fdfeather:120,fheart:8},30000000],['w_{cls}9',{imphorn:250,fdfeather:60,fheart:3},500000],['r_cerb',{ctooth:8,imphorn:150},3000000],['a_hide',{hide:8,bone2:4},200],['r_slime',{slime:30},150],['a_bone',{bone2:20,hide:5},500],['r_heart',{heart:3,flesh:10},800],
  ['r_lich',{bone:6},1500],['r_horn',{horn:4,scale:6},1500],['w_{cls}5',{dscale:50,dtooth:13,dheart:3},0],['a_dragon',{dscale:100,dheart:5},0],['a_scale',{scale:35,hide:20,horn:3,ltooth:2},4000],['w_{cls}4',{ltooth:12,scale:45,horn:8,bone:4},9000],['w_{cls}6',{ahide:40,aheart:2,aspear:1},50000],['w_{cls}7',{yfur:60,yhand:15,yeye:2},100000],['a_anubis',{ahide:60,aheart:2},80000],['a_yeti',{yfur:80,yhand:20,yeye:1},150000],['w_{cls}8',{silk:80,sfang:20,seye:3},180000],['a_spider',{silk:100,sleg:60,aheart2:1},220000],['a_golem',{gshard:60,gheart:2},300000]];
 const EARN=1; // 일반 수입 배율 (원래대로)
@@ -5200,7 +5201,7 @@ function interact(){
  if(n.type==='link')dialog(n.name,['헤이! 모험만 하지 말고 공도 좀 차라고!','random-football-cflg.onrender.com 으로 가면 「RANDOM FOOTBALL」 축구를 할 수 있어. 같은 계정으로 바로 뛸 수 있지.\n\n새 창으로 축구장을 열어줄까? (이 게임은 그대로 둘게)'],[{t:'⚽ 새 창으로 열기',c:'gold',f:()=>{save(true);let w=null;try{w=window.open(n.url,'_blank');}catch(e){}if(!w)log('⚠ 새 창이 막혔어요. 브라우저에서 팝업을 허용해 주세요');}},{t:'여기 있을게'}]);
  if(n.type==='shady')shadyTalk(n);
  if(n.type==='chief')chiefTalk(n);
- if(n.type==='craft')dialog(n.name,['쾅! 쾅! 왔는가. 재료를 가져오면 장비를 만들어 주고, 장비를 가져오면 모루에서 두들겨 강화해 주지.','단, 높이 올릴수록 깨질 수도 있다는 건 알아 두게!'],[{t:'⚒ 장비 제작',c:'gold',f:()=>openMenu('craft')},{t:'🔨 장비 강화',c:'gold',f:()=>openMenu('smith')},{t:'나가기'}]);
+ if(n.type==='craft'){CRAFTSKY=map&&map.key!=='village'?1:0;}if(n.type==='craft')dialog(n.name,['쾅! 쾅! 왔는가. 재료를 가져오면 장비를 만들어 주고, 장비를 가져오면 모루에서 두들겨 강화해 주지.','단, 높이 올릴수록 깨질 수도 있다는 건 알아 두게!'],[{t:'⚒ 장비 제작',c:'gold',f:()=>openMenu('craft')},{t:'🔨 장비 강화',c:'gold',f:()=>openMenu('smith')},{t:'나가기'}]);
  if(n.type==='board')openMenu('daily');
  if(n.type==='fisher2')fishTalk(n);
  if(n.type==='fishsign'){openMenu('fdex');return;}
@@ -5618,9 +5619,10 @@ function wDps(it,plus){if(!P||!P.st||it.slot!=='weapon'||(it.cls&&it.cls!==P.cls
  const hit=stat*basicHitMult(id)*(1+.08*(plus||0))*(1+cc*(cm-1));
  const n=Math.floor(60/cd);return Math.max(0,Math.round(Math.min(1e12,hit*n/60)));}
 function itemDesc(it,plus){const m=1+.15*(plus||0);const d=wDps(it,plus);const cur=P&&P.eq&&P.eq.weapon&&ITEMS[P.eq.weapon.id];const cd=d&&cur&&cur!==it?wDps(cur,P.eq.weapon.plus||0):0;const df=cd?d-cd:0;
- const dt=d?` · <span style="color:#ff8a65">⚔ DPS ${d.toLocaleString()}</span>${df?` <span style="color:${df>0?'#7dff7d':'#ff8a80'}">(지금 무기보다 ${df>0?'+':''}${df.toLocaleString()} · ${df>0?'+':''}${Math.round(df/cd*1000)/10}%)</span>`:''}`:'';
+ const pc=cd?Math.round(df/cd*1000)/10:0,cmp=!d?'':cur===it?'<span style="background:#37474f;color:#fff;padding:0 4px">착용 중</span> ':!cd?'':pc>0.5?`<span style="background:#1b5e20;color:#b9f6ca;padding:0 4px">▲ 더 셈 +${pc}%</span> `:pc<-0.5?`<span style="background:#7f1d1d;color:#ffcdd2;padding:0 4px">▼ 약함 ${pc}%</span> `:'<span style="background:#424242;color:#eee;padding:0 4px">= 비슷함</span> ';
+ const dt='';
  const wid=it.slot==='weapon'&&P?Object.keys(ITEMS).find(q=>ITEMS[q]===it):null;const wf=wid?wFacOf(wid,P.lv):0;
- return Object.keys(STATNAME).filter(k=>it[k]).map(k=>STATNAME[k]+' +'+(k==='spd'?it[k]:fmtA(Math.round(it[k]*m*10)/10))).join(' · ')+(it.pct?` · <span style="color:#ff8a65">공격력·방어력 +${Math.round(it.pct*100)}%</span>`:'')+(wf?` · <span style="color:${wf>1.001?'#7dff7d':wf<.999?'#ff8a80':'#ddd'}">무기 위력 ×${wf.toFixed(2)}</span>`:'')+dt;}
+ return cmp+Object.keys(STATNAME).filter(k=>it[k]).map(k=>STATNAME[k]+' +'+(k==='spd'?it[k]:fmtA(Math.round(it[k]*m*10)/10))).join(' · ')+(it.pct?` · <span style="color:#ff8a65">공격력·방어력 +${Math.round(it.pct*100)}%</span>`:'')+(wf?` · <span style="color:${wf>1.001?'#7dff7d':wf<.999?'#ff8a80':'#ddd'}">배율 ×${wf.toFixed(2)}</span>`:'')+dt+(it.desc?`<br><span style="color:#ffe9a8">특성: ${esc(it.desc)}</span>`:'');}
 function itemName(e,noIc){const it=ITEMS[e.id];if(!it)return '❓ 알 수 없는 물건('+esc(String(e.id).slice(0,16))+')';return `${noIc?'':itIcon(e.id,18)+' '}<span class="r${it.tier}">${it.name}${e.plus?' +'+e.plus:''}${orbTag(e.orb)}</span>`;}
 // 🔍 인벤토리·상점 등 목록 검색 (다시 그려도 검색어 유지)
 const SRCHT=new Set(['equip','shop','sell','craft','book','chest','auc','smith','cook','fdex','title','home']),MSQ={};
@@ -5690,8 +5692,9 @@ function renderMenu(){
  }else if(menuTab==='trade'){h=tradeHtml();
  }else if(menuTab==='craft'){
   h=`<div>💰 ${P.gold.toLocaleString()} G · 재료와 골드를 내면 바로 만들어 가방에 넣어 줘요</div>`;
-  for(const r of RECIPES){const id=r[0].replace('{cls}',P.cls),it=ITEMS[id];if(!it)continue;const need=Object.entries(r[1]),ok=need.every(([k,n])=>(P.mats[k]||0)>=n)&&P.gold>=r[2];
-   h+=`<div class="row"><div class="t">${itemName({id,plus:0})}<small>${itemDesc(it,0)}</small><small>${need.map(([k,n])=>`<span style="color:${(P.mats[k]||0)>=n?'#9dffb0':'#ff9a9a'}">${matIcon(k,16)} ${MATS[k][0]} ${P.mats[k]||0}/${n}</span>`).join(' · ')} · <span style="color:${P.gold>=r[2]?'#ffe066':'#ff9a9a'}">${r[2]}G</span></small></div><button class="btn gold" data-craft="${r[0]}" ${ok?'':'disabled'}>제작</button></div>`;}
+  h+=`<div style="color:#b7a6d9;font-size:11px">${CRAFTSKY?'천상의 장비만 만들 수 있어요 (골렘·케르베로스·악마·천사) · 지상의 장비는 평화의 마을 볼프에게':'지상의 장비만 만들 수 있어요 · 골렘·케르베로스·악마·천사 장비는 천상의 오리엘에게'}</div>`;
+  for(const r of RECIPES){const id=r[0].replace('{cls}',P.cls),it=ITEMS[id];if(!it)continue;if(SKYREC.has(r[0])!==!!CRAFTSKY)continue;const need=Object.entries(r[1]),ok=need.every(([k,n])=>(P.mats[k]||0)>=n)&&P.gold>=r[2];
+   h+=`<div class="row"><div class="t">${itemName({id,plus:0})}<small>${itemDesc(it,0)}</small><small>${need.map(([k,n])=>`<span style="color:${(P.mats[k]||0)>=n?'#9dffb0':'#ff9a9a'}">${matIcon(k,16)} ${MATS[k][0]} ${P.mats[k]||0}/${n}</span>`).join(' · ')} · <span style="color:${P.gold>=r[2]?'#ffe066':'#ff9a9a'}">${r[2].toLocaleString()}G</span></small></div><button class="btn gold" data-craft="${r[0]}" ${ok?'':'disabled'}>제작</button></div>`;}
  }else if(menuTab==='daily'){
   dailyCheck();const D=P.dq;
   h=`<div>📋 오늘의 의뢰 · 매일 자정(한국 시간)에 바뀌어요 · 지금까지 완료 ${P.dqn||0}개</div>`;
@@ -5784,7 +5787,7 @@ ${matchMedia('(pointer:fine)').matches?`<div style="font-weight:bold;color:#ffe9
  B.querySelectorAll('[data-use]').forEach(b=>b.onclick=()=>useItem(b.dataset.use));
  {const nb=B.querySelector('#nkEq');if(nb)nb.onclick=()=>{P.nukeEq=!P.nukeEq&&P.pots.nuke>0;toast(P.nukeEq?'핵폭탄 장착: 공격 버튼을 누르면 가장 가까운 적에게 쏴요':'핵폭탄을 내려놨어요');save(true);renderMenu();};}
  B.querySelectorAll('[data-msell]').forEach(b=>b.onclick=()=>{const[k,q]=b.dataset.msell.split(':'),n=q==='all'?(P.mats[k]||0):Math.min(1,P.mats[k]||0);if(!n||!MATP[k])return;P.mats[k]-=n;P.gold+=G2(n*MATP[k]);sfx('coin');renderMenu();});
- B.querySelectorAll('[data-craft]').forEach(b=>b.onclick=()=>{const r=RECIPES.find(x=>x[0]===b.dataset.craft);if(!r)return;const id=r[0].replace('{cls}',P.cls);if(!ITEMS[id]||P.gold<r[2]||!Object.entries(r[1]).every(([k,n])=>(P.mats[k]||0)>=n))return;if(!bagCanAdd(id,0)){toast('가방이 가득 찼어요');return;}
+ B.querySelectorAll('[data-craft]').forEach(b=>b.onclick=()=>{const r=RECIPES.find(x=>x[0]===b.dataset.craft);if(!r||SKYREC.has(r[0])!==!!CRAFTSKY)return;const id=r[0].replace('{cls}',P.cls);if(!ITEMS[id]||P.gold<r[2]||!Object.entries(r[1]).every(([k,n])=>(P.mats[k]||0)>=n))return;if(!bagCanAdd(id,0)){toast('가방이 가득 찼어요');return;}
   for(const[k,n]of Object.entries(r[1]))P.mats[k]-=n;P.gold-=r[2];P.bag.push({id,plus:0});P.crafted=(P.crafted||0)+1;t2Done('craft');sfx('win');toast('⚒ '+ITEMS[id].name+' 완성!');save(true);renderMenu();});
  B.querySelectorAll('[data-dq]').forEach(b=>b.onclick=()=>{const q=P.dq.list[+b.dataset.dq];if(!q||q.done||q.c<q.n)return;q.done=1;P.dqn=(P.dqn||0)+1;gqAdd('daily');P.gold+=G2(q.gold);gainExp(q.exp);sfx('win');log(`📋 의뢰 완료! ${q.gold}G · 경험치 ${q.exp}`);save(true);renderMenu();});
  if(menuTab==='fish')fishBind();
