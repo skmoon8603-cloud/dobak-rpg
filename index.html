@@ -795,7 +795,7 @@ const ITEMS={
  r_tebi:{name:'테비론 반지',slot:'acc',hp:600,atk:50,def:30,tier:9,price:2000000,craft:1,desc0:'주황빛 테비론 결정을 깎아 만든 반지'},
  r_diin:{name:'디이늄 목걸이',slot:'acc',hp:850,atk:65,mp:350,mpr:7,tier:9,price:4000000,craft:1,desc0:'보랏빛 디이늄 결정을 박은 목걸이'},
  r_cerb:{name:'케르베로스 목걸이',slot:'acc',hp:400,atk:30,def:20,tier:9,price:3000000,craft:1,pct:.2},
- r4:{name:'황금 주사위',slot:'acc',luck:15,gold:50,atk:10,tier:4,price:5000},
+ r4:{name:'황금 주사위',slot:'acc',luck:8,gold:25,atk:10,tier:4,price:5000,desc:'모르간을 쓰러뜨린 영웅에게 촌장이 준 주사위'},
  a_anubis:{name:'아누비스의 수의',slot:'armor',def:62,hp:750,mp:160,hpr:4,tier:6,price:80000,craft:1,heat:1,desc0:'망자의 힘이 깃든 황금 수의 · 모래열을 막아 준다'},
  a_yeti:{name:'예티 털 갑옷',slot:'armor',def:80,hp:1000,mp:200,hpr:5,tier:7,price:150000,craft:1,cold:1,desc0:'예티의 털로 짠 갑옷 · 추위를 막아 준다'},
  a_golem:{name:'골렘 갑옷',slot:'armor',def:118,hp:1550,mp:260,hpr:7,tier:9,price:300000,craft:1,desc0:'태고의 골렘 파편을 깎아 맞춘 돌 갑옷. 가슴의 코어가 푸르게 빛난다'},
@@ -2423,7 +2423,7 @@ function rewardKill(i){
  questKill(i,b);
  if(b.boss){if(i.t==='dragon'){P.flags.dragon=1;playRoar();if(!(P.mats.dhorn>0)){P.flags.dhorn=1;P.mats.dhorn=(P.mats.dhorn||0)+1;timers.push({t:2,f:()=>{toast('📯 레드 드래곤의 뿔을 얻었다!');log('📯 레드 드래곤의 뿔 — 인벤토리에서 불어 볼 수 있어요');}});}}if(i.t==='lich')P.flags.boss=1;if(i.t==='leviathan')P.flags.levi=1;if(i.t==='yeti')P.flags.yeti=1;toast('👑 '+b.name+' 처치!');flashA=.6;save(true);}
 }
-function pickItem(tier){const pool=Object.keys(ITEMS).filter(k=>ITEMS[k].tier===tier&&!ITEMS[k].craft&&k!=='catsword'&&k!=='dalkong'&&k!=='baton'&&(ITEMS[k].slot!=='weapon'||ITEMS[k].cls===P.cls));return pool[ri(0,pool.length-1)];}
+function pickItem(tier){const pool=Object.keys(ITEMS).filter(k=>ITEMS[k].tier===tier&&!ITEMS[k].craft&&k!=='r4'&&k!=='catsword'&&k!=='dalkong'&&k!=='baton'&&(ITEMS[k].slot!=='weapon'||ITEMS[k].cls===P.cls));return pool[ri(0,pool.length-1)];}
 const G2=v=>(P&&(P.g2u||0)>Date.now())?v*2:v; // 골드 2배권 (도박·은행에는 쓰지 않는다)
 function gainExp(v){
  if(atCap()){P.exp=0;return;}
@@ -5397,7 +5397,8 @@ function elderChain(){
  const Q=QUESTS[q.i];
  if(q.s==='none')dialog('촌장',Q.talk.concat([`[퀘스트] ${Q.name}\n목표: ${ENEMIES[Q.tgt].name} ${Q.n}마리 처치\n보상: ${Q.gold}G, 경험치 ${Q.exp}${Q.pot?`, 물약 ${Q.pot}개씩`:''}`]),[{t:'수락',c:'gold',f:()=>{q.s='active';q.c=0;log('📜 퀘스트 「'+Q.name+'」 시작');}},{t:'나중에'}]);
  else if(q.s==='active')dialog('촌장',[`「${Q.name}」은 잘 되어가나? (${q.c}/${Q.n})`]);
- else if(q.s==='clear'){const fin=Q.tgt==='lich';dialog('촌장',Q.done.split('\n\n'),[{t:'보상 받기',c:'gold',f:()=>{P.gold+=G2(Q.gold);P.pots.hp+=Q.pot;P.pots.mp+=Q.pot;gainExp(Q.exp);log(`🎉 보상: ${Q.gold}G, 경험치 ${Q.exp}`);q.i++;q.s='none';q.c=0;sfx('win');save(true);if(fin)toast('🏆 1장 클리어!');}}]);}
+ else if(q.s==='clear'){const fin=Q.tgt==='lich';dialog('촌장',Q.done.split('\n\n'),[{t:'보상 받기',c:'gold',f:()=>{P.gold+=G2(Q.gold);P.pots.hp+=Q.pot;P.pots.mp+=Q.pot;gainExp(Q.exp);log(`🎉 보상: ${Q.gold}G, 경험치 ${Q.exp}`);q.i++;q.s='none';q.c=0;sfx('win');save(true);if(fin)toast('🏆 1장 클리어!');
+  if(fin&&!P.flags.dice){P.flags.dice=1;P.bag.push({id:'r4',plus:0});save(true);setTimeout(()=>dialog('촌장',['아, 잠깐! 이걸 받아 가게.','내가 젊었을 적 모험할 때 늘 품고 다니던 「황금 주사위」일세.','굴릴 때마다 운이 조금씩 따라 주더군. 자네라면 잘 써 줄 거라 믿네!'],[{t:'황금 주사위를 받았다'}]),400);log('🎲 촌장에게 황금 주사위를 받았다!');}}}]);}
 }
 
 // ================= 메뉴 =================
@@ -5757,7 +5758,6 @@ ${matchMedia('(pointer:fine)').matches?`<div style="font-weight:bold;color:#ffe9
   const luck=P.st.luck;
   h=`<div>💰 <b id="gGold">${P.gold.toLocaleString()}</b> G ${luck?`· 🍀 행운 +${luck}%`:''}</div>
   <div class="row" style="display:block"><b style="color:#ffe9a8">🪙 동전 던지기</b><small>앞면이면 2배! 승률 ${coinOdds().toFixed(0)}% · 🏦 은행 예금도 걸려요</small><div class="coin" id="coin">🪙</div><div style="display:flex;gap:4px;flex-wrap:wrap">${[10,50,100,500].map(v=>`<button class="btn gold" data-bet="${v}">${v}G</button>`).join('')}<button class="btn red" data-bet="all">올인!</button></div><div id="gRes" style="margin-top:6px;min-height:20px"></div></div>
-  <div class="row" style="display:block"><b style="color:#ffe9a8">📦 랜덤 장비 상자 — 300G</b><small>꽝 25% · 일반 45% · 희귀 22% · 영웅 7% · <span class="r4">전설 1%</span></small><div style="margin-top:6px"><button class="btn gold" id="gBox" ${P.gold<300?'disabled':''}>상자 열기</button> <span id="gBoxRes"></span></div></div>
   <div style="color:#b7a6d9;font-size:12px;margin-top:6px">🔨 장비 강화는 대장장이 볼프에게 · 🎰 슬롯머신·빙글판은 카지노 안에서!</div>`;
  }
  B.innerHTML=h;placeInvD();if(menuTab==="rank")rankBind();
