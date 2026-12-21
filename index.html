@@ -741,8 +741,8 @@ const mySkills=()=>SKILLS[P.cls].concat(P.job&&SKILLS[P.job]?SKILLS[P.job]:[],P.
 const ITEMS={
  w_novice1:{name:'나무 막대기',slot:'weapon',cls:'novice',atk:2,tier:1,price:10},
  w_mage1:{name:'견습 지팡이',slot:'weapon',cls:'mage',atk:4,tier:1,price:60},
- w_mage2:{name:'수정 지팡이',slot:'weapon',cls:'mage',atk:10,mp:20,tier:2,price:400},
- w_mage3:{name:'대마법사의 지팡이',slot:'weapon',cls:'mage',atk:20,mp:50,tier:3,price:1600},
+ w_mage2:{name:'수정 지팡이',slot:'weapon',cls:'mage',atk:10,tier:2,price:400},
+ w_mage3:{name:'대마법사의 지팡이',slot:'weapon',cls:'mage',atk:20,tier:3,price:1600},
  w_sword1:{name:'낡은 검',slot:'weapon',cls:'sword',atk:4,tier:1,price:60},
  w_sword2:{name:'강철 검',slot:'weapon',cls:'sword',atk:10,def:2,tier:2,price:400},
  w_sword3:{name:'용사의 검',slot:'weapon',cls:'sword',atk:20,def:5,tier:3,price:1600},
@@ -751,10 +751,10 @@ const ITEMS={
  w_archer3:{name:'바람의 활',slot:'weapon',cls:'archer',atk:20,spd:.3,tier:3,price:1600},
  w_ranger1:{name:'낡은 권총',slot:'weapon',cls:'ranger',atk:3,tier:1,price:60},
  w_ranger2:{name:'리볼버',slot:'weapon',cls:'ranger',atk:9,tier:2,price:400},
- w_ranger3:{name:'마법 소총',slot:'weapon',cls:'ranger',atk:18,mp:20,tier:3,price:1600},
- w_msword1:{name:'마력 깃든 검',slot:'weapon',cls:'msword',atk:5,mp:10,tier:1,price:60},
- w_msword2:{name:'룬 소드',slot:'weapon',cls:'msword',atk:11,mp:25,tier:2,price:400},
- w_msword3:{name:'마검 그람',slot:'weapon',cls:'msword',atk:21,mp:50,tier:3,price:1600},
+ w_ranger3:{name:'마법 소총',slot:'weapon',cls:'ranger',atk:18,tier:3,price:1600},
+ w_msword1:{name:'마력 깃든 검',slot:'weapon',cls:'msword',atk:5,tier:1,price:60},
+ w_msword2:{name:'룬 소드',slot:'weapon',cls:'msword',atk:11,tier:2,price:400},
+ w_msword3:{name:'마검 그람',slot:'weapon',cls:'msword',atk:21,tier:3,price:1600},
  a1:{name:'가죽 갑옷',slot:'armor',def:3,hp:15,tier:1,price:70},
  a2:{name:'철갑옷',slot:'armor',def:7,hp:35,tier:2,price:420},
  a3:{name:'미스릴 갑옷',slot:'armor',def:14,hp:80,tier:3,price:1700},
@@ -772,25 +772,25 @@ const ITEMS={
  r_heart:{name:'고블린 심장 목걸이',slot:'acc',hp:110,hpr:2,atk:5,tier:3,price:1200,craft:1},
  r_horn:{name:'청새치 뿔 부적',slot:'acc',luck:10,spd:.2,atk:8,tier:3,price:2000,craft:1},
  r_lich:{name:'리치의 반지',slot:'acc',mp:80,mpr:3,atk:10,tier:3,price:2500,craft:1},
- w_mage4:{name:'심해의 지팡이',slot:'weapon',cls:'mage',atk:32,mp:70,tier:4,price:6000,craft:1},
+ w_mage4:{name:'심해의 지팡이',slot:'weapon',cls:'mage',atk:32,tier:4,price:6000,craft:1},
  w_sword4:{name:'레비아탄 대검',slot:'weapon',cls:'sword',atk:32,def:8,tier:4,price:6000,craft:1},
  w_archer4:{name:'해룡의 활',slot:'weapon',cls:'archer',atk:32,spd:.35,tier:4,price:6000,craft:1},
- w_ranger4:{name:'해룡포',slot:'weapon',cls:'ranger',atk:30,mp:30,tier:4,price:6000,craft:1},
- w_mage5:{name:'용염의 지팡이',slot:'weapon',cls:'mage',atk:72,mp:160,mpr:2,tier:5,price:30000,craft:1},
+ w_ranger4:{name:'해룡포',slot:'weapon',cls:'ranger',atk:30,tier:4,price:6000,craft:1},
+ w_mage5:{name:'용염의 지팡이',slot:'weapon',cls:'mage',atk:72,tier:5,price:30000,craft:1},
  w_sword5:{name:'드래곤 슬레이어',slot:'weapon',cls:'sword',atk:76,def:18,hp:150,tier:5,price:30000,craft:1},
- w_archer5:{name:'용익의 활',slot:'weapon',cls:'archer',atk:74,spd:.45,luck:8,tier:5,price:30000,craft:1},
- w_ranger5:{name:'드래곤 브레스 캐논',slot:'weapon',cls:'ranger',atk:70,mp:70,hp:80,tier:5,price:30000,craft:1},
- w_msword5:{name:'용혈의 마검',slot:'weapon',cls:'msword',atk:76,mp:130,tier:5,price:30000,craft:1},
+ w_archer5:{name:'용익의 활',slot:'weapon',cls:'archer',atk:74,spd:.45,tier:5,price:30000,craft:1},
+ w_ranger5:{name:'드래곤 브레스 캐논',slot:'weapon',cls:'ranger',atk:70,hp:80,tier:5,price:30000,craft:1},
+ w_msword5:{name:'용혈의 마검',slot:'weapon',cls:'msword',atk:76,tier:5,price:30000,craft:1},
  a_dragon:{name:'드래곤 비늘 갑옷',slot:'armor',def:48,hp:550,mp:120,hpr:3,tier:5,price:40000,craft:1},a_desert:{name:'사막 로브',slot:'armor',def:30,hp:250,spd:.1,tier:4,price:8000,heat:1,desc0:'뜨거운 모래열을 막아 준다'},
  w_miner1:{name:'녹슨 삽',slot:'weapon',cls:'miner',atk:5,def:1,tier:1,price:60},w_miner2:{name:'철 곡괭이',slot:'weapon',cls:'miner',atk:11,def:2,tier:2,price:400},w_miner3:{name:'강철 광부 삽',slot:'weapon',cls:'miner',atk:22,def:5,tier:3,price:1600},
  w_miner4:{name:'해룡 곡괭이',slot:'weapon',cls:'miner',atk:35,def:8,tier:4,price:6000,craft:1},w_miner5:{name:'용뼈 곡괭이',slot:'weapon',cls:'miner',atk:84,def:18,hp:150,tier:5,price:30000,craft:1},w_miner6:{name:'망자의 곡괭이',slot:'weapon',cls:'miner',atk:121,def:26,hp:220,tier:6,price:60000,craft:1},
  w_miner7:{name:'예티의 얼음 곡괭이',slot:'weapon',cls:'miner',atk:167,def:36,hp:320,tier:7,price:100000,craft:1},w_miner8:{name:'아라크네 곡괭이',slot:'weapon',cls:'miner',atk:202,def:42,hp:380,tier:8,price:180000,craft:1},w_miner9:{name:'타락천사의 곡괭이',slot:'weapon',cls:'miner',atk:465,def:67,hp:608,tier:9,price:500000,craft:1},
  w_spirit1:{name:'새싹 지팡이',slot:'weapon',cls:'spirit',atk:4,tier:1,price:60},
- w_spirit2:{name:'정령석 지팡이',slot:'weapon',cls:'spirit',atk:10,mp:20,tier:2,price:400},
- w_spirit3:{name:'대정령의 홀',slot:'weapon',cls:'spirit',atk:20,mp:50,tier:3,price:1600},
- w_spirit4:{name:'심해 정령의 홀',slot:'weapon',cls:'spirit',atk:32,mp:70,tier:4,price:6000,craft:1},
- w_spirit5:{name:'용혼의 정령홀',slot:'weapon',cls:'spirit',atk:72,mp:160,mpr:2,tier:5,price:30000,craft:1},
- w_msword4:{name:'심연의 마검',slot:'weapon',cls:'msword',atk:33,mp:70,tier:4,price:6000,craft:1},
+ w_spirit2:{name:'정령석 지팡이',slot:'weapon',cls:'spirit',atk:10,tier:2,price:400},
+ w_spirit3:{name:'대정령의 홀',slot:'weapon',cls:'spirit',atk:20,tier:3,price:1600},
+ w_spirit4:{name:'심해 정령의 홀',slot:'weapon',cls:'spirit',atk:32,tier:4,price:6000,craft:1},
+ w_spirit5:{name:'용혼의 정령홀',slot:'weapon',cls:'spirit',atk:72,tier:5,price:30000,craft:1},
+ w_msword4:{name:'심연의 마검',slot:'weapon',cls:'msword',atk:33,tier:4,price:6000,craft:1},
  a_alien:{name:'외계 우주복',slot:'armor',def:150,hp:2100,mp:350,hpr:9,tier:9,price:600000,craft:1,desc0:'외계인 기지의 장비로 짠 우주복. 초록 광석이 은은하게 빛난다'},
  r_tebi:{name:'테비론 반지',slot:'acc',hp:600,atk:50,def:30,tier:9,price:2000000,craft:1,desc0:'주황빛 테비론 결정을 깎아 만든 반지'},
  r_diin:{name:'디이늄 목걸이',slot:'acc',hp:850,atk:65,mp:350,mpr:7,tier:9,price:4000000,craft:1,desc0:'보랏빛 디이늄 결정을 박은 목걸이'},
@@ -802,38 +802,38 @@ const ITEMS={
  a_spider:{name:'거미줄 갑옷',slot:'armor',def:96,hp:1250,mp:240,hpr:6,tier:8,price:220000,craft:1,desc0:'아라크네의 거미줄을 겹겹이 엮은 갑옷'},
  a_snow:{name:'방한복',slot:'armor',def:40,hp:400,mp:40,tier:4,price:50000,cold:1,desc0:'설산의 매서운 추위를 막아 준다'},
  // 아누비스 무기 (6등급 · 황금) — 아누비스의 가죽·심장·창으로 만든다
- w_mage6:{name:'아누비스의 홀',slot:'weapon',cls:'mage',atk:104,mp:220,mpr:3,tier:6,price:60000,craft:1},
+ w_mage6:{name:'아누비스의 홀',slot:'weapon',cls:'mage',atk:104,tier:6,price:60000,craft:1},
  w_sword6:{name:'망자의 심판검',slot:'weapon',cls:'sword',atk:110,def:26,hp:220,tier:6,price:60000,craft:1},
- w_archer6:{name:'자칼의 황금활',slot:'weapon',cls:'archer',atk:107,spd:.5,luck:12,tier:6,price:60000,craft:1},
- w_ranger6:{name:'사막의 심판포',slot:'weapon',cls:'ranger',atk:102,mp:100,hp:120,tier:6,price:60000,craft:1},
- w_msword6:{name:'아누비스의 마검',slot:'weapon',cls:'msword',atk:110,mp:190,tier:6,price:60000,craft:1},
- w_spirit6:{name:'저승 정령의 홀',slot:'weapon',cls:'spirit',atk:104,mp:220,mpr:3,tier:6,price:60000,craft:1},
+ w_archer6:{name:'자칼의 황금활',slot:'weapon',cls:'archer',atk:107,spd:.5,tier:6,price:60000,craft:1},
+ w_ranger6:{name:'사막의 심판포',slot:'weapon',cls:'ranger',atk:102,hp:120,tier:6,price:60000,craft:1},
+ w_msword6:{name:'아누비스의 마검',slot:'weapon',cls:'msword',atk:110,tier:6,price:60000,craft:1},
+ w_spirit6:{name:'저승 정령의 홀',slot:'weapon',cls:'spirit',atk:104,tier:6,price:60000,craft:1},
  // 예티 무기 (7등급 · 얼음) — 예티의 손·털·눈으로 만든다
- w_mage7:{name:'만년설의 지팡이',slot:'weapon',cls:'mage',atk:144,mp:300,mpr:4,tier:7,price:100000,craft:1},
+ w_mage7:{name:'만년설의 지팡이',slot:'weapon',cls:'mage',atk:144,tier:7,price:100000,craft:1},
  w_sword7:{name:'예티의 얼음 대검',slot:'weapon',cls:'sword',atk:152,def:36,hp:320,tier:7,price:100000,craft:1},
- w_archer7:{name:'눈보라의 활',slot:'weapon',cls:'archer',atk:148,spd:.55,luck:15,tier:7,price:100000,craft:1},
- w_ranger7:{name:'빙하 캐논',slot:'weapon',cls:'ranger',atk:142,mp:140,hp:180,tier:7,price:100000,craft:1},
- w_msword7:{name:'서리 마검',slot:'weapon',cls:'msword',atk:152,mp:260,tier:7,price:100000,craft:1},
+ w_archer7:{name:'눈보라의 활',slot:'weapon',cls:'archer',atk:148,spd:.55,tier:7,price:100000,craft:1},
+ w_ranger7:{name:'빙하 캐논',slot:'weapon',cls:'ranger',atk:142,hp:180,tier:7,price:100000,craft:1},
+ w_msword7:{name:'서리 마검',slot:'weapon',cls:'msword',atk:152,tier:7,price:100000,craft:1},
  w_ninja1:{name:'수련용 쿠나이',slot:'weapon',cls:'ninja',atk:5,spd:.05,tier:1,price:60},w_ninja2:{name:'강철 닌자도',slot:'weapon',cls:'ninja',atk:11,spd:.1,tier:2,price:400},w_ninja3:{name:'그림자 닌자도',slot:'weapon',cls:'ninja',atk:21,spd:.15,tier:3,price:1600},
  w_ninja4:{name:'해룡 쿠나이',slot:'weapon',cls:'ninja',atk:33,spd:.2,tier:4,price:6000,craft:1},w_ninja5:{name:'용아 닌자도',slot:'weapon',cls:'ninja',atk:77,spd:.25,tier:5,price:30000,craft:1},w_ninja6:{name:'명계의 쿠나이',slot:'weapon',cls:'ninja',atk:111,spd:.3,tier:6,price:60000,craft:1},w_ninja7:{name:'설풍 닌자도',slot:'weapon',cls:'ninja',atk:153,spd:.35,tier:7,price:100000,craft:1},
- w_spirit7:{name:'설산 정령의 홀',slot:'weapon',cls:'spirit',atk:144,mp:300,mpr:4,tier:7,price:100000,craft:1},
- w_mage8:{name:'거미여왕의 지팡이',slot:'weapon',cls:'mage',atk:174,mp:360,mpr:5,tier:8,price:180000,craft:1},
+ w_spirit7:{name:'설산 정령의 홀',slot:'weapon',cls:'spirit',atk:144,tier:7,price:100000,craft:1},
+ w_mage8:{name:'거미여왕의 지팡이',slot:'weapon',cls:'mage',atk:174,tier:8,price:180000,craft:1},
  w_sword8:{name:'아라크네 독니 대검',slot:'weapon',cls:'sword',atk:184,def:42,hp:380,tier:8,price:180000,craft:1},
- w_archer8:{name:'거미줄 장궁',slot:'weapon',cls:'archer',atk:179,spd:.6,luck:18,tier:8,price:180000,craft:1},
- w_ranger8:{name:'독침 캐논',slot:'weapon',cls:'ranger',atk:172,mp:170,hp:220,tier:8,price:180000,craft:1},
- w_msword8:{name:'독아 마검',slot:'weapon',cls:'msword',atk:184,mp:310,tier:8,price:180000,craft:1},
+ w_archer8:{name:'거미줄 장궁',slot:'weapon',cls:'archer',atk:179,spd:.6,tier:8,price:180000,craft:1},
+ w_ranger8:{name:'독침 캐논',slot:'weapon',cls:'ranger',atk:172,hp:220,tier:8,price:180000,craft:1},
+ w_msword8:{name:'독아 마검',slot:'weapon',cls:'msword',atk:184,tier:8,price:180000,craft:1},
  w_ninja8:{name:'독거미 쿠나이',slot:'weapon',cls:'ninja',atk:185,spd:.4,tier:8,price:180000,craft:1},
- w_spirit8:{name:'거미 정령의 홀',slot:'weapon',cls:'spirit',atk:174,mp:360,mpr:5,tier:8,price:180000,craft:1},
+ w_spirit8:{name:'거미 정령의 홀',slot:'weapon',cls:'spirit',atk:174,tier:8,price:180000,craft:1},
  // 😈 악마 무기 (9단계): 악마의 뿔·타락한 깃털·타락한 심장으로 만든다
- w_mage9:{name:'마왕의 지팡이',slot:'weapon',cls:'mage',atk:400,mp:576,mpr:8,tier:9,price:500000,craft:1},
+ w_mage9:{name:'마왕의 지팡이',slot:'weapon',cls:'mage',atk:400,tier:9,price:500000,craft:1},
  angelsword:{name:'천사 검',slot:'weapon',atk:530,def:70,hp:650,tier:9,price:3000000,craft:1,desc:'최대 체력 +20% · 1초마다 최대 체력의 0.5% 회복 (결투 중엔 회복 없음)'},
  devilsword:{name:'악마 검',slot:'weapon',atk:530,def:70,hp:650,tier:9,price:3000000,craft:1,desc:'공격력 +20% · 1초마다 최대 체력의 1%가 깎여요 (체력 1 아래로는 안 내려가요)'},
  w_sword9:{name:'타락천사의 대검',slot:'weapon',cls:'sword',atk:423,def:67,hp:608,tier:9,price:500000,craft:1},
- w_archer9:{name:'악마 날개 장궁',slot:'weapon',cls:'archer',atk:412,spd:0.75,luck:29,tier:9,price:500000,craft:1},
- w_ranger9:{name:'지옥불 캐논',slot:'weapon',cls:'ranger',atk:396,mp:272,hp:352,tier:9,price:500000,craft:1},
- w_msword9:{name:'마신의 마검',slot:'weapon',cls:'msword',atk:423,mp:496,tier:9,price:500000,craft:1},
+ w_archer9:{name:'악마 날개 장궁',slot:'weapon',cls:'archer',atk:412,spd:0.75,tier:9,price:500000,craft:1},
+ w_ranger9:{name:'지옥불 캐논',slot:'weapon',cls:'ranger',atk:396,hp:352,tier:9,price:500000,craft:1},
+ w_msword9:{name:'마신의 마검',slot:'weapon',cls:'msword',atk:423,tier:9,price:500000,craft:1},
  w_ninja9:{name:'악마 발톱 쿠나이',slot:'weapon',cls:'ninja',atk:425,spd:0.55,tier:9,price:500000,craft:1},
- w_spirit9:{name:'악마 정령의 홀',slot:'weapon',cls:'spirit',atk:400,mp:576,mpr:8,tier:9,price:500000,craft:1}
+ w_spirit9:{name:'악마 정령의 홀',slot:'weapon',cls:'spirit',atk:400,tier:9,price:500000,craft:1}
 };
 const STATNAME={atk:'공격',def:'방어',hp:'체력',mp:'마나',spd:'속도',hpr:'체력회복',mpr:'마나회복',luck:'행운',gold:'골드획득%'};
 const ENEMIES={
@@ -895,12 +895,12 @@ const DROPS={frostwisp:[['frostc',1,1,.2]],cgolem:[['frostc',1,2,.5]],orbis:[['v
 // 대장장이 제작법: [만들 장비, {재료:개수}, 골드]
 const GONE=new Set(['w_sword9','w_miner9','w_mage9','w_archer9','w_ranger9','w_msword9','w_ninja9','w_spirit9']); // 없앤 9단계 악마 무기 (→ 천사 검·악마 검으로 대체)
 function goneRefund(){let n=0,G=0;const M={};const add=(k,v)=>{M[k]=(M[k]||0)+v;};
- const ref=e=>{n++;G+=500000;add('imphorn',250);add('fdfeather',60);add('fheart',3);for(let p=0;p<(e.plus|0);p++){const q={id:e.id,plus:p};G+=enhCost(q);const m=enhMats(q);if(m)for(const k in m)add(k,m[k]);}};
+ const ref=e=>{n++;G+=500000;add('imphorn',250);add('fdfeather',60);add('fheart',3);for(let p=0;p<(e.plus|0);p++){const q={id:e.id,plus:p},up=Math.min(95,Math.max(6,90-9*p)+3),tries=100/up; /* 실패 포함: 황금 주사위 1강(행운 9.2 → +3%p) 기준 평균 시도 횟수 */G+=Math.round(enhCost(q)*tries);const m=enhMats(q);if(m)for(const k in m)add(k,Math.ceil(m[k]*tries));}};
  P.bag=P.bag.filter(e=>{if(e&&GONE.has(e.id)){ref(e);return false;}return true;});
  for(const k in P.eq){const e=P.eq[k];if(e&&GONE.has(e.id)){ref(e);P.eq[k]=null;}}
  if(!n)return;P.gold+=G;for(const k in M)P.mats[k]=(P.mats[k]||0)+M[k];calc();
  const txt=Object.entries(M).map(([k,v])=>(MATS[k]?MATS[k][0]:k)+' '+v).join(', ');
- setTimeout(()=>{dialog('📦 장비 정리',['9단계 악마 무기('+[...GONE].map(k=>ITEMS[k]&&ITEMS[k].name).filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).slice(0,0).join('')+'타락천사·악마 무기)가 사라지고 천사 검·악마 검으로 바뀌었어요.','만들 때 쓴 재료와 강화에 쓴 돈·재료를 돌려드렸어요.\n'+G.toLocaleString()+'G · '+txt],[{t:'확인'}]);log('📦 9단계 악마 무기 '+n+'개 정리 · '+G.toLocaleString()+'G, '+txt+' 돌려받음');},2600);save(true);}
+ setTimeout(()=>{dialog('📦 장비 정리',['9단계 악마 무기('+[...GONE].map(k=>ITEMS[k]&&ITEMS[k].name).filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).slice(0,0).join('')+'타락천사·악마 무기)가 사라지고 천사 검·악마 검으로 바뀌었어요.','만들 때 쓴 재료와 강화에 쓴 돈·재료(실패 포함, 황금 주사위 1강 기준)를 돌려드렸어요.\n'+G.toLocaleString()+'G · '+txt],[{t:'확인'}]);log('📦 9단계 악마 무기 '+n+'개 정리 · '+G.toLocaleString()+'G, '+txt+' 돌려받음');},2600);save(true);}
 const SKYREC=new Set(['angelsword','devilsword','w_{cls}9','r_cerb','a_golem']);let CRAFTSKY=0; // 천상 장비는 천상 대장장이만, 지상 장비는 지상 대장장이만
 const RECIPES=[['angelsword',{awing:1,aring:750,hfeather:120,hheart:8},30000000],['devilsword',{dwing:1,imphorn:750,fdfeather:120,fheart:8},30000000],['w_{cls}9',{imphorn:250,fdfeather:60,fheart:3},500000],['r_cerb',{ctooth:8,imphorn:150},3000000],['a_hide',{hide:8,bone2:4},200],['r_slime',{slime:30},150],['a_bone',{bone2:20,hide:5},500],['r_heart',{heart:3,flesh:10},800],
  ['r_lich',{bone:6},1500],['r_horn',{horn:4,scale:6},1500],['w_{cls}5',{dscale:50,dtooth:13,dheart:3},0],['a_dragon',{dscale:100,dheart:5},0],['a_scale',{scale:35,hide:20,horn:3,ltooth:2},4000],['w_{cls}4',{ltooth:12,scale:45,horn:8,bone:4},9000],['w_{cls}6',{ahide:40,aheart:2,aspear:1},50000],['w_{cls}7',{yfur:60,yhand:15,yeye:2},100000],['a_anubis',{ahide:60,aheart:2},80000],['a_yeti',{yfur:80,yhand:20,yeye:1},150000],['w_{cls}8',{silk:80,sfang:20,seye:3},180000],['a_spider',{silk:100,sleg:60,aheart2:1},220000],['a_golem',{gshard:60,gheart:2},300000]];
@@ -4441,9 +4441,21 @@ function drawHolySword(o,wx,wy,fl,A){const sw=o.atk?7:0,X=wx+fl*sw,L=30,t=gameT;
  px(X-1,wy+1,3,5,A?'#fff8e1':'#3e2723');px(X-2,wy+6,5,2,GD);
  if(A){ctx.globalAlpha=.6+.3*Math.sin(t*3);px(X-4,wy-L-9,9,1,'#ffd54f');px(X-5,wy-L-8,1,1,'#ffd54f');px(X+5,wy-L-8,1,1,'#ffd54f');ctx.globalAlpha=1;}
  if(isLive()&&Math.random()<.12)parts.push({x:X+rnd(-4,4),y:wy-rnd(4,L),vx:rnd(-8,8),vy:A?-rnd(10,30):-rnd(20,40),life:.5,color:A?'#fff59d':'#ff3d00',s:A?2:1});}
+function drawAngelWeapon(o,wx,wy,fl){const sw=o.atk?6:0,X=wx+fl*sw,t=gameT,W='#fffde7',G='#ffd54f',S='#4fc3f7',live=isLive();
+ const halo=(yy,r)=>{ctx.globalAlpha=.55+.3*Math.sin(t*3);ctx.strokeStyle=G;ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(X,yy,r,r*.35,0,0,7);ctx.stroke();ctx.globalAlpha=1;};
+ const wing=(x,y,d)=>{px(x,y,5*d>0?5:5,2,'#ffffff');px(x+(d>0?2:-2),y-2,4,2,'#ffffff');px(x+(d>0?4:-3),y-4,3,2,W);};
+ const spark=yy=>{if(live&&Math.random()<.15)parts.push({x:X+rnd(-5,5),y:yy-rnd(0,16),vx:rnd(-8,8),vy:-rnd(12,30),life:.5,color:Math.random()<.5?'#fff59d':'#ffffff',s:2});};
+ if(o.weapon==='staff'){const h=wy-24;ctx.globalAlpha=.25;px(X-6,h-14,13,14,'#fff9c4');ctx.globalAlpha=1;px(X-1,h,3,30,W);px(X-1,h+8,3,2,G);px(X-1,h+16,3,2,G);px(X-1,h+26,3,2,G);
+  px(X-4,h-10,8,8,S);px(X-3,h-9,3,3,'#e1f5fe');px(X-5,h-3,10,2,G);wing(X-11,h-6,-1);wing(X+6,h-6,1);halo(h-14,6);spark(h);return;}
+ if(o.weapon==='bow'){const R=15,cx=X-fl*2,cy=wy-2;ctx.strokeStyle=W;ctx.lineWidth=4;ctx.beginPath();ctx.arc(cx,cy,R,fl>0?-1.3:1.84,fl>0?1.3:4.44);ctx.stroke();ctx.strokeStyle=G;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(cx,cy,R+1,fl>0?-1.3:1.84,fl>0?1.3:4.44);ctx.stroke();
+  px(cx,cy-R,1,R*2,'#fff8e1');const tx=cx+fl*Math.cos(1.3)*R;wing(tx-(fl>0?0:5),cy-R*Math.sin(1.3)-2,fl);wing(tx-(fl>0?0:5),cy+R*Math.sin(1.3),fl);px(cx+fl*R-2,cy-2,4,4,S);spark(cy);return;}
+ if(o.weapon==='gun'){const L=18,gx=X-(fl<0?L-1:0);px(gx,wy-4,L,6,W);px(gx,wy-4,L,1,'#ffffff');px(gx+4,wy-4,2,6,G);px(gx+10,wy-4,2,6,G);px(gx+(fl>0?L-3:0),wy-5,3,8,G);
+  px(X+(fl<0?-2:0),wy+2,3,5,'#fff8e1');wing(X+(fl>0?-8:3),wy-6,-fl);const mx=X+(fl<0?-L:L-1);ctx.globalAlpha=.4+.3*Math.sin(t*6);px(mx-2,wy-3,5,5,S);ctx.globalAlpha=1;spark(wy);return;}
+ if(o.weapon==='shovel'){const Y=wy+(o.atk?3:0);px(X-1,Y-16,2,22,W);px(X,Y-16,1,22,G);px(X-9,Y-21,19,4,G);px(X-11,Y-19,3,4,G);px(X+9,Y-19,3,4,G);px(X-9,Y-18,19,1,'#fff8e1');px(X-1,Y-21,3,3,S);wing(X-16,Y-22,-1);wing(X+12,Y-22,1);spark(Y-18);return;}
+ drawHolySword(o,wx,wy,fl,true);}
 function drawWpnBody(o,wx,wy,fl,wt){
+ if(o.hs){const A=o.hs==='a';if(o.weapon==='sword'||o.weapon==='stick')drawHolySword(o,wx,wy,fl,A);else if(!A){if(o.weapon==='shovel')drawShovel(o,wx,wy,fl,9);else drawDemonWeapon(o,wx,wy,fl);}else drawAngelWeapon(o,wx,wy,fl);return;} // 천사 검·악마 검: 직업 무기 모양에 맞춰 그린다
  if(o.weapon==='shovel'){drawShovel(o,wx,wy,fl,wt);return;}
- if(o.weapon==='angels'||o.weapon==='devils'){drawHolySword(o,wx,wy,fl,o.weapon==='angels');return;}
  if(wt>=4&&drawHiWeapon(o,wx,wy,fl,wt))return;
  else if(o.weapon==='baton'){const sw=o.atk?5:0,X=wx+fl*sw;px(X-1,wy-15,3,18,'#212121');px(X,wy-15,1,18,'#424242');px(X-1,wy,3,5,'#616161');px(X+fl*2-(fl<0?3:0),wy-1,4,2,'#424242');}
  else if(o.weapon==='dkwand'){const sw=o.atk?5:0,X=wx+fl*sw;px(X-1,wy-12,2,16,'#f8bbd0');px(X-5,wy-18,4,4,'#ff4081');px(X+1,wy-18,4,4,'#ff4081');px(X-5,wy-15,10,3,'#ff4081');px(X-3,wy-12,6,2,'#ff4081');px(X-1,wy-10,2,1,'#ff4081');px(X-4,wy-17,2,1,'#fff');}
@@ -4459,8 +4471,8 @@ function drawWpnBody(o,wx,wy,fl,wt){
 const EQIC={};const ARMDRAW=new Set(['a1','a2','a3','cloak','a_hide','a_bone','a_scale','a_dragon','a_anubis','a_yeti','a_spider','a_desert','a_snow','a_golem']);
 function eqIconURL(id){const it=ITEMS[id];if(!it||(it.slot!=='weapon'&&!(it.slot==='armor'&&ARMDRAW.has(id))))return null;const cls=it.cls||(P&&P.cls)||'sword',key=id+'|'+cls;if(EQIC[key])return EQIC[key];
  const c=document.createElement('canvas');c.width=c.height=96;const g=c.getContext('2d',{willReadFrequently:true}),old=ctx;ctx=g;g.imageSmoothingEnabled=false;let top=0,bot=96;
- try{if(it.slot==='weapon'){const sp=['catsword','baton','dalkong'].includes(id),wp=id==='angelsword'?'angels':id==='devilsword'?'devils':id==='catsword'?'cat':id==='baton'?'baton':id==='dalkong'?'dkwand':({mage:'staff',sword:'sword',archer:'bow',ranger:'gun',msword:'sword',novice:'stick',spirit:'staff',ninja:'sword',miner:'shovel'}[cls]||'sword'),wt=sp?1:Math.min(9,it.tier||1);
-   drawWpnBody({weapon:wp,wt,wcol:cls==='ninja'?'#cfd8dc':cls==='msword'?(['#b388ff','#d1b3ff','#ffd1ff'][wt-1]||'#b388ff'):null,atk:false},48,62,1,wt);}
+ try{if(it.slot==='weapon'){const sp=['catsword','baton','dalkong'].includes(id),wp=id==='catsword'?'cat':id==='baton'?'baton':id==='dalkong'?'dkwand':({mage:'staff',sword:'sword',archer:'bow',ranger:'gun',msword:'sword',novice:'stick',spirit:'staff',ninja:'sword',miner:'shovel'}[cls]||'sword'),wt=sp?1:Math.min(9,it.tier||1);
+   drawWpnBody({hs:id==='angelsword'?'a':id==='devilsword'?'d':0,weapon:wp,wt,wcol:cls==='ninja'?'#cfd8dc':cls==='msword'?(['#b388ff','#d1b3ff','#ffd1ff'][wt-1]||'#b388ff'):null,atk:false},48,62,1,wt);}
   else{const T=['a_anubis','a_desert','a_snow'].includes(id)?'#8e86a3':'rgba(0,0,0,0)';drawHuman(48,70,{skin:T,hair:T,outfit:'#6d5a8a',armor:id,hatType:'',weapon:'',wt:1,br:0,roll:1,walk:0,left:false,up:true});bot=70-7;}}catch(er){}finally{ctx=old;}
  const d=g.getImageData(0,0,96,96).data;let x0=96,y0=96,x1=-1,y1=-1;for(let y=top;y<bot;y++)for(let x=0;x<96;x++)if(d[(y*96+x)*4+3]>90){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}
  if(x1<0)return EQIC[key]=null;const w=x1-x0+1,h=y1-y0+1,N=Math.max(w,h)+2,o2=document.createElement('canvas');o2.width=o2.height=N;const g2=o2.getContext('2d');g2.drawImage(c,x0,y0,w,h,((N-w)/2)|0,((N-h)/2)|0,w,h);return EQIC[key]=o2.toDataURL();}
@@ -4537,7 +4549,7 @@ function drawChar0(o){
  const r=RACES[o.race]||RACES.human,c=CLASSES[o.cls]||CLASSES.mage,J=(o.job3&&JOBS3[o.job3])||JOBS[o.job];
  const ht={miner:'miner',ninja:'ninja',mage:'wiz',sword:'helm',archer:'hood',ranger:'cow',msword:'hood',novice:'cap',spirit:'hood'}[o.cls];
  const wp=o.wpo||{mage:'staff',sword:'sword',archer:'bow',ranger:'gun',msword:'sword',novice:'stick',spirit:'staff',ninja:'sword',miner:'shovel'}[o.cls];
- drawHuman(o.x,o.y,{skin:r.skin,hair:r.hair,outfit:J?J.color:c.color,hat:J?J.hat:{miner:'#fbc02d',mage:'#3a2a8a',sword:'#999',archer:'#1f5e3a',ranger:'#6b4423',msword:'#1d1440',novice:'#a1887f',spirit:'#1b5e20'}[o.cls],wcol:o.cls==='ninja'?'#cfd8dc':o.cls==='msword'?(['#b388ff','#d1b3ff','#ffd1ff'][((ITEMS[o.wp]||{}).tier||1)-1]||'#b388ff'):null,wt:['catsword','baton','dalkong'].includes(o.wp)?1:Math.min(9,(ITEMS[o.wp]||{}).tier||1),armor:ITEMS[o.ar]&&ITEMS[o.ar].slot==='armor'?o.ar:null,hatType:map&&map.mine?'miner':ht,gd:o.gd,roll:o.roll,br:o.roll?0:(o.w?(Math.cos((o.walk||0)*2)>.3?-1:0):(Math.sin(gameT*2.4+(o.x||0)*.37)>.55?1:0)),left:o.fx<0,up:o.fy<-.7,walk:o.walk,ear:r.ear,beard:r.beard,horn:r.horn,wl:map&&map.mine?0:o.wl||0,orb:map&&map.mine?0:o.orb,weapon:map&&map.mine?'pick':o.wp==='angelsword'?'angels':o.wp==='devilsword'?'devils':o.wp==='catsword'?'cat':o.wp==='baton'?'baton':o.wp==='dalkong'?'dkwand':wp,atk:o.atk});
+ drawHuman(o.x,o.y,{skin:r.skin,hair:r.hair,outfit:J?J.color:c.color,hat:J?J.hat:{miner:'#fbc02d',mage:'#3a2a8a',sword:'#999',archer:'#1f5e3a',ranger:'#6b4423',msword:'#1d1440',novice:'#a1887f',spirit:'#1b5e20'}[o.cls],wcol:o.cls==='ninja'?'#cfd8dc':o.cls==='msword'?(['#b388ff','#d1b3ff','#ffd1ff'][((ITEMS[o.wp]||{}).tier||1)-1]||'#b388ff'):null,wt:['catsword','baton','dalkong'].includes(o.wp)?1:Math.min(9,(ITEMS[o.wp]||{}).tier||1),armor:ITEMS[o.ar]&&ITEMS[o.ar].slot==='armor'?o.ar:null,hatType:map&&map.mine?'miner':ht,gd:o.gd,roll:o.roll,br:o.roll?0:(o.w?(Math.cos((o.walk||0)*2)>.3?-1:0):(Math.sin(gameT*2.4+(o.x||0)*.37)>.55?1:0)),left:o.fx<0,up:o.fy<-.7,walk:o.walk,ear:r.ear,beard:r.beard,horn:r.horn,wl:map&&map.mine?0:o.wl||0,orb:map&&map.mine?0:o.orb,hs:o.wp==='angelsword'?'a':o.wp==='devilsword'?'d':0,weapon:map&&map.mine?'pick':o.wp==='catsword'?'cat':o.wp==='baton'?'baton':o.wp==='dalkong'?'dkwand':wp,atk:o.atk});
 }
 function drawPlayer(){const big=P&&(P.bigU||0)>Date.now();if(!big){drawPlayer0();return;}ctx.save();ctx.translate(P.x,P.y);ctx.scale(1.5,1.5);ctx.translate(-P.x,-P.y);try{drawPlayer0();}finally{ctx.restore();}}
 function drawPlayer0(){
