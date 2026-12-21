@@ -895,11 +895,11 @@ const DROPS={frostwisp:[['frostc',1,1,.2]],cgolem:[['frostc',1,2,.5]],orbis:[['v
 // 대장장이 제작법: [만들 장비, {재료:개수}, 골드]
 const GONE=new Set(['w_sword9','w_miner9','w_mage9','w_archer9','w_ranger9','w_msword9','w_ninja9','w_spirit9']); // 없앤 9단계 악마 무기 (→ 천사 검·악마 검으로 대체)
 function goneRefund(){let n=0,G=0;const M={};const add=(k,v)=>{M[k]=(M[k]||0)+v;};
- const ref=e=>{n++;G+=500000;add('imphorn',250);add('fdfeather',60);add('fheart',3);for(let p=0;p<(e.plus|0);p++){const q={id:e.id,plus:p},up=Math.min(95,Math.max(6,90-9*p)+3),tries=100/up; /* 실패 포함: 황금 주사위 1강(행운 9.2 → +3%p) 기준 평균 시도 횟수 */G+=Math.round(enhCost(q)*tries);const m=enhMats(q);if(m)for(const k in m)add(k,Math.ceil(m[k]*tries));}};
+ const ref=e=>{n++;G+=500000;if(e.orb){const ok=e.orb===true?'golem':e.orb;if(ORBS[ok]){P.pots['orb'+ok]=(P.pots['orb'+ok]||0)+1;add('_orb_'+ok,1);}}add('imphorn',250);add('fdfeather',60);add('fheart',3);for(let p=0;p<(e.plus|0);p++){const q={id:e.id,plus:p},up=Math.min(95,Math.max(6,90-9*p)+3),tries=100/up; /* 실패 포함: 황금 주사위 1강(행운 9.2 → +3%p) 기준 평균 시도 횟수 */G+=Math.round(enhCost(q)*tries);const m=enhMats(q);if(m)for(const k in m)add(k,Math.ceil(m[k]*tries));}};
  P.bag=P.bag.filter(e=>{if(e&&GONE.has(e.id)){ref(e);return false;}return true;});
  for(const k in P.eq){const e=P.eq[k];if(e&&GONE.has(e.id)){ref(e);P.eq[k]=null;}}
- if(!n)return;P.gold+=G;for(const k in M)P.mats[k]=(P.mats[k]||0)+M[k];calc();
- const txt=Object.entries(M).map(([k,v])=>(MATS[k]?MATS[k][0]:k)+' '+v).join(', ');
+ if(!n)return;P.gold+=G;for(const k in M)if(!k.startsWith('_orb_'))P.mats[k]=(P.mats[k]||0)+M[k];calc();
+ const txt=Object.entries(M).map(([k,v])=>(k.startsWith('_orb_')?ORBS[k.slice(5)].n:MATS[k]?MATS[k][0]:k)+' '+v).join(', ');
  setTimeout(()=>{dialog('📦 장비 정리',['9단계 악마 무기('+[...GONE].map(k=>ITEMS[k]&&ITEMS[k].name).filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).slice(0,0).join('')+'타락천사·악마 무기)가 사라지고 천사 검·악마 검으로 바뀌었어요.','만들 때 쓴 재료와 강화에 쓴 돈·재료(실패 포함, 황금 주사위 1강 기준)를 돌려드렸어요.\n'+G.toLocaleString()+'G · '+txt],[{t:'확인'}]);log('📦 9단계 악마 무기 '+n+'개 정리 · '+G.toLocaleString()+'G, '+txt+' 돌려받음');},2600);save(true);}
 const SKYREC=new Set(['angelsword','devilsword','w_{cls}9','r_cerb','a_golem']);let CRAFTSKY=0; // 천상 장비는 천상 대장장이만, 지상 장비는 지상 대장장이만
 const RECIPES=[['angelsword',{awing:1,aring:750,hfeather:120,hheart:8},30000000],['devilsword',{dwing:1,imphorn:750,fdfeather:120,fheart:8},30000000],['w_{cls}9',{imphorn:250,fdfeather:60,fheart:3},500000],['r_cerb',{ctooth:8,imphorn:150},3000000],['a_hide',{hide:8,bone2:4},200],['r_slime',{slime:30},150],['a_bone',{bone2:20,hide:5},500],['r_heart',{heart:3,flesh:10},800],
@@ -6156,7 +6156,8 @@ const POLN=["윤석열", "이재명", "문재인", "박근혜", "이명박", "�
 const JCHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',JJUNG='ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ',JJONG=['','ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ','ㄽ','ㄾ','ㄿ','ㅀ','ㅁ','ㅂ','ㅄ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
 function jamoOf(t){let o='';for(const c of String(t)){const k=c.charCodeAt(0)-0xac00;if(k>=0&&k<11172)o+=JCHO[Math.floor(k/588)]+JJUNG[Math.floor((k%588)/28)]+JJONG[k%28];else if(/\p{L}/u.test(c))o+=c.toLowerCase();}return o;}
 const POLJ=POLN.map(w=>[...jamoOf(w)]);
-function nameBad(t){t=String(t||'');if(!t)return false;if(hasBad(t))return true;const a=[...jamoOf([...t].filter(c=>/\p{L}/u.test(c)).join(''))];
+const NAMEW=["똥꼬", "똥구멍", "똥구녕", "항문", "애널", "자위", "딸딸이", "딸치", "섹스", "쎅스", "섹시", "야동", "포르노", "음란", "변태", "성기", "보지", "자지", "잠지", "꼬추", "꼬츄", "불알", "부랄", "젖꼭지", "유두", "가슴만져", "오르가즘", "사정해", "콘돔", "몸캠", "따먹", "먹버", "떡치", "떡방", "성폭행", "강간", "노출증", "페티시", "거유", "빨통", "봊", "ㅅㅅ", "ㅂㅈ", "ㅈㅈ", "sex", "sexy", "porn", "dick", "pussy", "penis", "vagina", "boob", "tits", "nude", "horny", "hentai", "nsfw", "milf"].map(w=>[...w].filter(c=>/\p{L}/u.test(c)).join('').toLowerCase());
+function nameBad(t){t=String(t||'');if(!t)return false;if(hasBad(t))return true;{const f=[...t].filter(c=>/\p{L}/u.test(c)).join('').toLowerCase();if(NAMEW.some(w=>w&&f.includes(w)))return true;}const a=[...jamoOf([...t].filter(c=>/\p{L}/u.test(c)).join(''))];
  for(const w of POLJ){const L=w.length;for(let i=0;i+L<=a.length;i++){let d=0,ok=true;for(let k=0;k<L;k++)if(a[i+k]!==w[k]){if(!(JJUNG.includes(a[i+k])&&JJUNG.includes(w[k]))||++d>(L>=7?1:0)){ok=false;break;}}if(ok)return true;}}return false;}
 function hasBad(t){const f=[...String(t||'')].filter(c=>/\p{L}/u.test(c)).join('').toLowerCase();return BADW.some(w=>f.includes(w));}
 const CHATLOG=[];const isBlocked=u=>!!(P&&P.blocked&&P.blocked.some(b=>b[0]===u));
