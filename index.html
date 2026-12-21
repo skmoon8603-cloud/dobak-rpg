@@ -5139,11 +5139,11 @@ function log(h){const l=$('log');const d=document.createElement('div');d.innerHT
 
 // ================= 대화 =================
 let dlgState=null;
-function dialog(who,lines,opts){if(!Array.isArray(lines))lines=[lines];dlgState={who,lines,i:0,opts};paused=true;renderDlg();}
+function dialog(who,lines,opts){if(!Array.isArray(lines))lines=[lines];dlgState={who,lines,i:0,opts,t0:performance.now()};paused=true;renderDlg();}
 function renderDlg(){const d=$('dlg');d.classList.remove('hidden');d.querySelector('.who').textContent=dlgState.who;{const tx=d.querySelector('.txt');tx.style.maxHeight='';tx.style.overflow='';tx.textContent=dlgState.lines[dlgState.i];}const o=d.querySelector('.opts');o.innerHTML='';
  const last=dlgState.i>=dlgState.lines.length-1;
  if(!last||!dlgState.opts){const b=document.createElement('button');b.className='btn';b.textContent=last?'닫기':'다음 ▶';b.onclick=dlgNext;o.appendChild(b);}
- else dlgState.opts.forEach((op,oi)=>{const b=document.createElement('button');b.className='btn'+(op.c?' '+op.c:'');b.textContent=op.t;if(PCKEY&&oi===(dlgState.sel||0))b.style.outline='3px solid #fff';b.onclick=()=>{if(op.keep){op.f&&op.f();if(dlgState)renderDlg();return;}closeDlg();op.f&&op.f();};o.appendChild(b);});}
+ else dlgState.opts.forEach((op,oi)=>{const b=document.createElement('button');b.className='btn'+(op.c?' '+op.c:'');b.textContent=op.t;if(PCKEY&&oi===(dlgState.sel||0))b.style.outline='3px solid #fff';b.onclick=()=>{if(dlgState&&performance.now()-(dlgState.t0||0)<450)return; /* 버튼을 누른 손가락이 떼어질 때 선택지가 바로 눌리지 않게 */if(op.keep){op.f&&op.f();if(dlgState)renderDlg();return;}closeDlg();op.f&&op.f();};o.appendChild(b);});}
 function dlgPick(){const D=dlgState;if(!D||!D.opts)return;const bs=$('dlg').querySelectorAll('.opts .btn');const b=bs[D.sel||0];if(b)b.click();}
 const PCKEY=matchMedia('(pointer:fine)').matches;
 function dlgNext(){if(!dlgState)return;if(dlgState.i<dlgState.lines.length-1){dlgState.i++;renderDlg();}else if(!dlgState.opts)closeDlg();}
@@ -5403,7 +5403,7 @@ function elderChain(){
 
 // ================= 메뉴 =================
 let menuTab='stat';
-function openMenu(tab){if(P.dead)return;if(tab==='guild'&&typeof GLD!=='undefined')GLD.t=0;if(tab==='equip')INVAUTO=1;if(map&&map.pvp&&(tab==='equip'||tab==='shop')){toast('결투 중에는 인벤토리를 열 수 없어요');return;}paused=true;menuTab=tab||'stat';$('menu').classList.remove('hidden');renderMenu();}
+function openMenu(tab){if(P.dead)return;if(tab==='guild'&&typeof GLD!=='undefined')GLD.t=0;if(tab==='equip')INVAUTO=1;if(map&&map.pvp&&(tab==='equip'||tab==='shop')){toast('결투 중에는 인벤토리를 열 수 없어요');return;}menuTab=tab||'stat';$('menu').classList.remove('hidden');renderMenu();}
 $('mClose').onclick=()=>{$('menu').classList.add('hidden');if(!dlgState)paused=false;calc();};
 // ===== 픽셀 아이콘: 스킬·아이템 모양을 직접 그린다 (이모지 대신) =====
 // k 테두리 · 1 주색 · 2 밝은색 · 3 어두운색 · w 흰색 · y 금색 · b 갈색 · g 회색 · r 빨강 · . 투명
