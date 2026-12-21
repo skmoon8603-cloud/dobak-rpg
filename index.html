@@ -1918,7 +1918,7 @@ async function stakeGo(ms,fn){const t0=performance.now();const ok=await saveSure
 const needNet=()=>{if(netOk())return true;toast('📶 인터넷에 연결돼 있어야 할 수 있어요');return false;};
 function saveLoss(){save(true);try{netFlush();}catch(e){}} // 도박에서 잃으면 바로 서버까지 저장
 function hasSave(){try{return !!localStorage.getItem(SAVEKEY);}catch(e){return false;}}
-function applySave(d){if(!d||!d.race||!RACES[d.race]||!CLASSES[d.cls])return false;P=Object.assign(newPlayer(d.name,d.race,d.cls),d);fixPlayer();if(nameBad(P.name)){P.name='모험가';setTimeout(()=>toast('이름이 규칙에 맞지 않아 「모험가」로 바뀌었어요'),2500);}return true;}
+function applySave(d){if(!d||!d.race||!RACES[d.race]||!CLASSES[d.cls])return false;P=Object.assign(newPlayer(d.name,d.race,d.cls),d);fixPlayer();{const li=QUESTS.findIndex(q=>q.tgt==='lich');if(li>=0&&P.q&&P.q.i>li&&!P.flags.dice){P.flags.dice=1;const has=P.bag.some(e=>e&&e.id==='r4')||Object.values(P.eq||{}).some(e=>e&&e.id==='r4');if(!has){P.bag.push({id:'r4',plus:0});setTimeout(()=>{toast('🎲 1장을 깬 영웅에게 촌장이 황금 주사위를 보냈어요! (가방 확인)');log('🎲 촌장이 보낸 황금 주사위가 가방에 들어왔다');},3000);}}}if(nameBad(P.name)){P.name='모험가';setTimeout(()=>toast('이름이 규칙에 맞지 않아 「모험가」로 바뀌었어요'),2500);}return true;}
 function load(){try{return applySave(JSON.parse(localStorage.getItem(SAVEKEY)));}catch(e){return false;}}
 function fixPlayer(){monReset();take2x();homeRefund();homeFix();if(!P.pets||typeof P.pets!=='object')P.pets={};for(const t in P.pets){if(!PETS[pb(t)])delete P.pets[t];else{const p=P.pets[t];p.lv=Math.max(0,Math.min(PET_MAX,p.lv|0));p.xp=Math.max(0,p.xp|0);}}if(!petCur()){P.petOn='';P.petRide=false;}
  delete P.say;delete P.sayT;
