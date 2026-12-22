@@ -11,6 +11,9 @@ const grab = (start) => {
 const ctx = vm.createContext({ Math });
 const ENEMIES = vm.runInContext('(' + grab('const ENEMIES=') + ')', ctx);
 const ELV = vm.runInContext('(' + grab('const ELV=') + ')', ctx);
+// 관리자만 갈 수 있는 행성의 몹은 최대 레벨 규칙에서 뺀다 (경험치 검사는 그대로)
+const ADM = new Set(); { const m = src.match(/const ADMPLANET=new Set\(\[([^\]]*)\]\)/); const pl = m ? m[1].match(/[a-z]+/g) || [] : [];
+  for (const p of pl) for (const f of src.matchAll(new RegExp("key:'" + p + "'[\\s\\S]*?start:", 'g'))) for (const t of f[0].matchAll(/type:'([a-z0-9]+)'/g)) ADM.add(t[1]); }
 const CAP = +(src.match(/const CAP=(\d+)/) || [])[1];
 const need = (lv) => Math.floor(30 * Math.pow(lv, 1.6));
 const MIN_KILLS = 7;      // 일반 몹: 같은 레벨에서 1레벨 올리는 데 최소 7마리
@@ -18,7 +21,7 @@ const MIN_KILLS_BOSS = 0.6; // 보스: 1마리에 최대 약 1.5레벨 (일부�
 const bad = []; let top = 0, topName = '';
 for (const [k, b] of Object.entries(ENEMIES)) {
   const lv = ELV[k] || b.lv || 0; if (!lv || !(b.exp > 0)) continue;
-  if (lv > top && !b.raid) { top = lv; topName = b.name; }
+  if (lv > top && !b.raid && !ADM.has(k)) { top = lv; topName = b.name; }
   if (lv < 100 || b.xpBig) continue; // 저렙 구간은 검사 안 함 (초반은 빨라도 됨)
   const kills = need(lv) / b.exp, min = b.boss ? MIN_KILLS_BOSS : MIN_KILLS;
   if (kills < min) bad.push(`${b.name}(${k}) Lv${lv}: 경험치 ${b.exp} → ${kills.toFixed(1)}마리에 1레벨 (최소 ${min})`);
